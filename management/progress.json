@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.94.0",
+  "wikiVersion": "ver.0.95.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-02",
   "datePrecision": "day (JST)",
-  "baselineCommit": "9fd011c3178403925c009b166f498f1f627999f8",
+  "baselineCommit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "9fd011c3178403925c009b166f498f1f627999f8",
-      "method": "GitHub recursive tree; progress.json新規追加1件を反映した予定コミットの件数"
+      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
+      "method": "GitHub recursive tree; 新規ダッシュボード4ファイル加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "9fd011c3178403925c009b166f498f1f627999f8",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874091254",
+      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874834266",
       "conclusion": "success"
     }
   },
@@ -29,7 +29,7 @@
     "percentage": "完了数/対象数×100、小数第1位。対象外を分母から除外。重複を集計しない。分子・分母が未確定又は分母0の場合はnull。",
     "unknown": "nullは未算出・未確認。0は確認範囲で実際に0件と確認した数値。",
     "scope": "仕様決定、タスク完了、実装、記事完成、データ登録、検証、公開、正式リリースを区別。総合完成率は算出しない。",
-    "update": "手動更新のJSONスナップショット。自動集計・管理画面・定期実行は未実装。",
+    "update": "手動更新のJSONスナップショット。画面表示時の再集計・照合に対応。永続データの自動集計と定期実行は未実装。",
     "privacy": "docs/外の公開リポジトリ内ファイル。個人情報・認証情報・非公開情報を含めない。",
     "commit": "同一コミットの自己参照SHAは記録しない。バージョンとGit履歴で照合する。"
   },
@@ -238,12 +238,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 2,
+      "numerator": 3,
       "denominator": 50,
-      "percent": 4
+      "percent": 6
     },
     "statusCounts": {
-      "未着手": 48,
+      "未着手": 47,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -254,7 +254,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 2,
+      "完了": 3,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -267,12 +267,12 @@
         "total": 5,
         "excluded": 0,
         "completion": {
-          "numerator": 2,
+          "numerator": 3,
           "denominator": 5,
-          "percent": 40
+          "percent": 60
         },
         "statusCounts": {
-          "未着手": 3,
+          "未着手": 2,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -283,7 +283,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 2,
+          "完了": 3,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -467,13 +467,14 @@
     ],
     "completedIds": [
       "A-01",
-      "A-02"
+      "A-02",
+      "A-03"
     ],
-    "nextRecommendedTaskId": "A-03",
+    "nextRecommendedTaskId": "A-04",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 182,
+    "repositoryFiles": 186,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 67,
@@ -503,7 +504,8 @@
         }
       ]
     },
-    "note": "ファイル存在は機能・記事完成を意味しない。"
+    "note": "ファイル存在は機能・記事完成を意味しない。",
+    "dashboardFiles": 4
   },
   "implementation": {
     "completion": {
@@ -523,8 +525,13 @@
     "commonDatabase": "独立ゲームデータJSON未構築（ファイル一覧上）",
     "managementRegistry": "実装・構造検証済み",
     "progressJson": "実装・構造検証済み",
-    "dashboard": "未実装",
-    "automaticAggregation": "未実装"
+    "dashboard": "実装済み・ロジック検証済み・実ブラウザ未検証",
+    "automaticAggregation": "未実装",
+    "dashboardDetails": {
+      "path": "management/dashboard/index.html",
+      "readOnly": true,
+      "scope": "ローカル閲覧・公開攻略サイト対象外"
+    }
   },
   "articles": {
     "completion": {
@@ -683,14 +690,14 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "9fd011c3178403925c009b166f498f1f627999f8",
+      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874834266",
       "conclusion": "success",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874091254",
-      "scope": "直前バージョンのActions結果"
+      "scope": "直前版のActions結果"
     },
     "currentBuildAndDeploy": {
       "conclusion": null,
-      "note": "今回コミット後に確認する。"
+      "note": "新コミットの公開結果は未確認"
     }
   },
   "automation": {

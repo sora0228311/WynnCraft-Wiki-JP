@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.94.0",
+  "wikiVersion": "ver.0.95.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-02",
   "datePrecision": "day (JST)",
@@ -168,7 +168,7 @@
       "verificationStatus": "JSON構造・タスク集計・未算出値・仕様件数の整合性検証済み",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.94.0",
-      "relatedCommit": null,
+      "relatedCommit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
       "evidence": [
         {
           "path": "management/progress.json",
@@ -203,7 +203,7 @@
       "title": "管理用進捗ダッシュボードの構築",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "タスク・進捗データから管理画面を生成し、公開攻略サイトから分離する。",
       "completionCriteria": "タスク・進捗データから管理画面を生成し、公開攻略サイトから分離する。",
       "dependencies": [
@@ -212,26 +212,49 @@
       "specificationRefs": [
         "11-12 M/N/S"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/dashboard/index.html",
+        "management/dashboard/dashboard.css",
+        "management/dashboard/dashboard.js",
+        "management/dashboard/README.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
+      "startedAt": "2026-12-02",
+      "completedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み",
+      "verificationStatus": "JSON・集計・検索・依存関係ロジック検証済み（実ブラウザ未検証）",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.95.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "management/dashboard/index.html",
+          "version": "ver.0.95.0",
+          "note": "閲覧専用ローカル管理画面。実ブラウザ検証は未実施。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-02",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のA-03実施指示"
+        },
+        {
+          "date": "2026-12-02",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "管理画面構築とロジック検証"
         }
       ]
     },
@@ -2154,5 +2177,11 @@
         }
       ]
     }
-  ]
+  ],
+  "dashboard": {
+    "path": "management/dashboard/index.html",
+    "status": "作成済み",
+    "mode": "閲覧専用・ローカルHTTP",
+    "browserVerification": "未実施"
+  }
 }
