@@ -6,8 +6,10 @@
 
 ## アーキタイプ
 
-- [Summoner](summoner.md)
-- [Ritualist](ritualist.md)
-- [Acolyte](acolyte.md)
+日本語名はカタカナによる参考表記です。
+
+- [Summoner（サモナー）](summoner.md)
+- [Ritualist（リチュアリスト）](ritualist.md)
+- [Acolyte（アコライト）](acolyte.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
