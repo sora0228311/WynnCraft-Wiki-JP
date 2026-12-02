@@ -11,15 +11,15 @@ function initEquipmentComparison(){
  document.querySelectorAll(".equipment-comparison").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   const subject=root.dataset.comparisonLabel||"装備";
-  const contentMode=subject==="コンテンツ",materialMode=subject==="素材・Ingredients",moneyMode=subject==="生活スキル金策";
-  const ratings=contentMode?["総合攻略難易度","戦闘難易度","ボス戦難易度","ギミック・パズル難易度","パルクール難易度","必要装備の水準","操作難易度","パーティー連携の難易度","ソロ攻略難易度","初回攻略難易度","安定周回の難易度","レベリング適性","金策適性","装備入手適性","素材入手適性","初心者へのおすすめ度","復帰勢へのおすすめ度","ソロ攻略適性","パーティー攻略適性","高速周回適性","総合おすすめ度"]:materialMode?["総合おすすめ度","入手難易度","コストパフォーマンス"]:moneyMode?["総合おすすめ度","金策難易度","収益の安定性","コストパフォーマンス"]:baseRatings;
-  const axes=contentMode?["戦闘難易度","ボス戦難易度","ギミック・パズル難易度","パルクール難易度","操作難易度","パーティー連携の難易度"]:baseAxes;
+  const contentMode=subject==="コンテンツ",materialMode=subject==="素材・Ingredients",moneyMode=subject==="生活スキル金策",professionMode=subject==="生活スキル効率";
+  const ratings=contentMode?["総合攻略難易度","戦闘難易度","ボス戦難易度","ギミック・パズル難易度","パルクール難易度","必要装備の水準","操作難易度","パーティー連携の難易度","ソロ攻略難易度","初回攻略難易度","安定周回の難易度","レベリング適性","金策適性","装備入手適性","素材入手適性","初心者へのおすすめ度","復帰勢へのおすすめ度","ソロ攻略適性","パーティー攻略適性","高速周回適性","総合おすすめ度"]:materialMode?["総合おすすめ度","入手難易度","コストパフォーマンス"]:moneyMode?["総合おすすめ度","金策難易度","収益の安定性","コストパフォーマンス"]:professionMode?["レベリング難易度","採集難易度","製作難易度","素材の入手難易度","必要道具・設備の水準","必要費用の評価","操作難易度","時間的負担","金策難易度","レベリング適性","金策適性","素材収集適性","装備製作適性","消耗品製作適性","初心者へのおすすめ度","復帰勢へのおすすめ度","低予算での育成適性","ソロ育成適性","パーティー育成適性","最終装備への活用度","総合おすすめ度"]:baseRatings;
+  const axes=contentMode?["戦闘難易度","ボス戦難易度","ギミック・パズル難易度","パルクール難易度","操作難易度","パーティー連携の難易度"]:professionMode?["レベリング適性","金策適性","初心者へのおすすめ度","低予算での育成適性","ソロ育成適性","最終装備への活用度"]:baseAxes;
   const records=Array.from(root.querySelectorAll("tbody tr")).map((r,i)=>({i,name:r.cells[0]?.textContent.trim(),group:r.cells[1]?.textContent.trim(),condition:r.cells[2]?.textContent.trim(),source:r.cells[3]?.textContent.trim(),ratings:obj(r.dataset.ratings),values:obj(r.dataset.values)})).filter(r=>r.name&&r.group&&r.condition&&r.source);
   const controls=make("div");controls.className="crafted-fields";
   function select(label,options){const l=make("label",label),s=make("select");options.forEach(([v,t])=>{const o=make("option",t);o.value=v;s.append(o);});l.append(s);controls.append(l);return s;}
   const group=select("比較条件",[...new Set(records.map(r=>r.group))].map(x=>[x,x]));
   const metric=select("評価・効率順",ratings.map(x=>["r:"+x,x]));
-  function updateMetrics(){const old=metric.value;metric.replaceChildren();const keys=[...new Set(records.filter(r=>r.group===group.value).flatMap(r=>Object.keys(r.values)))].sort();const opts=ratings.map(x=>["r:"+x,x]).concat((contentMode||materialMode||moneyMode)?keys.flatMap(k=>[["n-:"+k,k+"：高い順"],["n+:"+k,k+"：低い順"]]):[]);opts.forEach(([v,t])=>{const o=make("option",t);o.value=v;metric.append(o);});if(opts.some(([v])=>v===old))metric.value=old;else if(contentMode)metric.value="r:総合おすすめ度";}
+  function updateMetrics(){const old=metric.value;metric.replaceChildren();const keys=[...new Set(records.filter(r=>r.group===group.value).flatMap(r=>Object.keys(r.values)))].sort();const opts=ratings.map(x=>["r:"+x,x]).concat((contentMode||materialMode||moneyMode||professionMode)?keys.flatMap(k=>[["n-:"+k,k+"：高い順"],["n+:"+k,k+"：低い順"]]):[]);opts.forEach(([v,t])=>{const o=make("option",t);o.value=v;metric.append(o);});if(opts.some(([v])=>v===old))metric.value=old;else if(contentMode)metric.value="r:総合おすすめ度";}
   const numeric=select("棒グラフの指標",[]);
   const choices=make("div"),ranking=make("div"),output=make("div"),status=make("p");status.setAttribute("role","status");
   root.prepend(controls,status,choices,ranking,output);
@@ -46,7 +46,7 @@ function initEquipmentComparison(){
    const ordered=same().slice().sort((a,b)=>{const x=metricValue(a),y=metricValue(b);if(x===null||y===null)return x===y?a.name.localeCompare(b.name,"ja"):x===null?1:-1;return (ascending?x-y:y-x)||a.name.localeCompare(b.name,"ja");});
    status.textContent="同条件の"+subject+"から最大4件選択（"+rows.length+"/4）。";
    ordered.forEach(r=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=selected.includes(r.i);c.disabled=!c.checked&&selected.length>=4;c.addEventListener("change",()=>{selected=c.checked?[...selected,r.i]:selected.filter(i=>i!==r.i);render();});l.append(c,document.createTextNode(" "+r.name+"　"));choices.append(l);});
-   ranking.append(make("strong","登録済み"+subject+"の"+(isRating?"評価":"数値")+"順："+key+(key.includes("難易度")||key==="必要装備の水準"?"（高いほど困難・要求水準が高い）":"")));
+   ranking.append(make("strong","登録済み"+subject+"の"+(isRating?"評価":"数値")+"順："+key+(key.includes("難易度")||["必要装備の水準","必要道具・設備の水準","必要費用の評価","時間的負担"].includes(key)?"（高いほど困難・要求水準が高い）":"")));
    const ol=make("ol");ordered.filter(r=>metricValue(r)!==null).forEach(r=>ol.append(make("li",r.name+"　"+(isRating?"★":"")+fmt(metricValue(r)))));ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価済みデータなし"));
    const old=numeric.value,keys=[...new Set(rows.flatMap(r=>Object.keys(r.values)))].sort();numeric.replaceChildren();keys.forEach(k=>{const o=make("option",k);o.value=k;numeric.append(o);});if(keys.includes(old))numeric.value=old;
    if(!rows.length)return;
