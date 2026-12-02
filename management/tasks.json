@@ -3,7 +3,7 @@
   "project": "Wynncraft 日本語攻略Wiki",
   "wikiVersion": "ver.0.95.0",
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
   "sourceOfSpecifications": "AGENTS.md",
   "baselineCommit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -229,7 +229,7 @@
       "verificationStatus": "JSON・集計・検索・依存関係ロジック検証済み（実ブラウザ未検証）",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.95.0",
-      "relatedCommit": null,
+      "relatedCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
       "evidence": [
         {
           "path": "management/dashboard/index.html",
@@ -264,7 +264,7 @@
       "title": "仕様間の矛盾・重複の総合点検",
       "type": "調査",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "全確定仕様を照合し、矛盾・重複・保留事項と修正候補を記録する。変更は別途承認する。",
       "completionCriteria": "全確定仕様を照合し、矛盾・重複・保留事項と修正候補を記録する。変更は別途承認する。",
       "dependencies": [
@@ -275,27 +275,46 @@
         "11-13 B"
       ],
       "relatedPaths": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "management/specification-audit.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "対象外（調査）",
+      "verificationStatus": "全6,857件の完全一致・件数検査、各節の方針と関連条件の照合。意味の総当たり比較・ゲーム内検証は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.95.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "management/specification-audit.md",
+          "version": "ver.0.95.0",
+          "note": "点検対象コミットと全450種類の同名項目・12修正候補を記録。仕様変更は承認待ち。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者からA-04実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "件数・完全一致・主要条件の照合と点検結果記録。修正候補は未承認"
         }
       ]
     },
@@ -2183,5 +2202,11 @@
     "status": "作成済み",
     "mode": "閲覧専用・ローカルHTTP",
     "browserVerification": "未実施"
+  },
+  "specificationAudit": {
+    "path": "management/specification-audit.md",
+    "status": "点検記録作成済み・修正候補未承認",
+    "sourceCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+    "candidateCount": 12
   }
 }

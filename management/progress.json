@@ -3,15 +3,15 @@
   "project": "Wynncraft 日本語攻略Wiki",
   "wikiVersion": "ver.0.95.0",
   "phase": "機能実装",
-  "snapshotDate": "2026-12-02",
+  "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
+  "baselineCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
-      "method": "GitHub recursive tree; 新規ダッシュボード4ファイル加算"
+      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+      "method": "GitHub recursive tree; specification-audit.md新規追加1件加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874834266",
+      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46877009723",
       "conclusion": "success"
     }
   },
@@ -232,18 +232,31 @@
         "approvedItems": 438
       }
     ],
-    "scope": "予定仕様の承認・登録完了。矛盾・重複総合点検とリリース必須範囲確定は未実施。目次の13項目は詳細件数に加算しない。"
+    "scope": "予定仕様の承認・登録完了。A-04点検記録作成済み、修正候補の承認・反映とリリース必須範囲確定は未実施。目次は詳細件数に加算しない。",
+    "audit": {
+      "date": "2026-12-03",
+      "sourceCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+      "path": "management/specification-audit.md",
+      "reviewedItems": 6857,
+      "distinctLabels": 6004,
+      "repeatedLabels": 450,
+      "repeatedOccurrences": 1303,
+      "additionalOccurrences": 853,
+      "proposedChanges": 12,
+      "approvedChanges": 0,
+      "scope": "完全一致・件数・各節方針と関連条件。意味の総当たり比較は未実施。"
+    }
   },
   "taskProgress": {
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 3,
+      "numerator": 4,
       "denominator": 50,
-      "percent": 6
+      "percent": 8
     },
     "statusCounts": {
-      "未着手": 47,
+      "未着手": 46,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -254,7 +267,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 3,
+      "完了": 4,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -267,12 +280,12 @@
         "total": 5,
         "excluded": 0,
         "completion": {
-          "numerator": 3,
+          "numerator": 4,
           "denominator": 5,
-          "percent": 60
+          "percent": 80
         },
         "statusCounts": {
-          "未着手": 2,
+          "未着手": 1,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -283,7 +296,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 3,
+          "完了": 4,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -468,13 +481,14 @@
     "completedIds": [
       "A-01",
       "A-02",
-      "A-03"
+      "A-03",
+      "A-04"
     ],
-    "nextRecommendedTaskId": "A-04",
+    "nextRecommendedTaskId": "A-05",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 186,
+    "repositoryFiles": 187,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 67,
@@ -690,14 +704,14 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "e342199e93c687792be8e6b8cf4e2152a57fb328",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46874834266",
+      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46877009723",
       "conclusion": "success",
-      "scope": "直前版のActions結果"
+      "scope": "点検対象コミットのActions結果"
     },
     "currentBuildAndDeploy": {
       "conclusion": null,
-      "note": "新コミットの公開結果は未確認"
+      "note": "管理記録コミット後の結果未確認。Wikiバージョン維持。"
     }
   },
   "automation": {
