@@ -50,6 +50,7 @@ nav:
       - professions/index.md
       - 基本システム: professions/basics.md
       - レベリング: professions/leveling.md
+      - 採集道具・経験値補正: professions/tools-boosts.md
       - 素材・Ingredients一覧: professions/materials.md
       - 採集スキル:
           - ⛏️ Mining（採掘）: professions/mining.md
@@ -131,4 +132,5 @@ extra_javascript:
   - javascripts/gathering-catalogue.js
   - javascripts/profession-leveling.js
   - javascripts/profession-materials.js
+  - javascripts/profession-boosts.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
