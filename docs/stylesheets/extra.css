@@ -178,3 +178,9 @@
 .md-typeset .market-catalogue, .md-typeset .market-history { overflow-x:auto; }
 .md-typeset .market-catalogue tr[hidden] { display:none !important; }
 .md-typeset .market-history svg { max-width:100%; height:auto; }
+
+/* Equipment comparison */
+.md-typeset .equipment-table-scroll { overflow-x:auto; }
+.md-typeset .equipment-comparison svg { display:block; width:100%; max-width:600px; height:auto; margin:1rem auto; }
+.md-typeset .equipment-comparison label { cursor:pointer; }
+.md-typeset .equipment-comparison input[type=checkbox] { accent-color:#319568; }
