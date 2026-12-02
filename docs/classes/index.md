@@ -1,3 +1,11 @@
 # 職業・ビルド
 
-Archer、Warrior、Mage、Assassin、Shamanの攻略記事を掲載予定です。
+Archer、Warrior、Mage、Assassin、Shamanの基本5職業を対象に、戦闘スタイルや装備構成を紹介します。
+
+## 共通ガイド
+
+- [アーキタイプ（Archetype）](archetypes.md)：全15種類の戦闘スタイルと特徴。
+
+## 職業別攻略・ビルド
+
+各職業のアビリティツリー、装備構成、運用方法を順次掲載予定です。
