@@ -131,3 +131,5 @@
 .quest-image-dialog img { display: block; max-width: 100%; max-height: 70vh; object-fit: contain; margin: .5rem auto; }
 .quest-image-dialog button { cursor: pointer; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .25rem; }
 .quest-image-dialog a { color: var(--md-typeset-a-color); text-decoration: underline; }
+
+.md-typeset .quest-important { color: var(--md-default-fg-color); font-weight: 700; font-size: .65rem; white-space: nowrap; }
