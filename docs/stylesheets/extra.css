@@ -204,3 +204,9 @@
 .md-typeset .gathering-catalogue th, .md-typeset .gathering-catalogue td { padding:.5rem; border:1px solid var(--md-default-fg-color--lightest); min-width:4rem; }
 .md-typeset .gathering-catalogue th { background:var(--md-default-fg-color--lightest); }
 .md-typeset .gathering-catalogue tr[hidden] { display:none !important; }
+
+/* Profession material and ingredient catalogue */
+.md-typeset .profession-material-catalogue table { border-collapse:collapse; width:100%; font-size:.75rem; }
+.md-typeset .profession-material-catalogue th, .md-typeset .profession-material-catalogue td { padding:.5rem; border:1px solid var(--md-default-fg-color--lightest); min-width:4rem; }
+.md-typeset .profession-material-catalogue th { background:var(--md-default-fg-color--lightest); }
+.md-typeset .profession-material-catalogue tr[hidden] { display:none !important; }
