@@ -96,4 +96,5 @@ extra_css:
 extra_javascript:
   - javascripts/wynnbuilder.js
   - javascripts/build-radar.js
+  - javascripts/leveling-charts.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
