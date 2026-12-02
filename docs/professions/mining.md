@@ -52,7 +52,15 @@
 
 ### 採集場所一覧（登録準備中）
 
-<div class="gathering-catalogue" data-kind="location"><div class="gathering-table-scroll" tabindex="0" aria-label="採集場所一覧"><table><thead><tr><th scope="col">必要採集レベル</th><th scope="col">採集場所（日英）</th><th scope="col">素材（日英）</th><th scope="col">地域</th><th scope="col">最寄りの街・移動拠点</th><th scope="col">座標（X Y Z）</th><th scope="col">推奨レベル帯</th><th scope="col">情報源・確認日・バージョン</th></tr></thead><tbody></tbody></table></div></div>
+<div class="gathering-catalogue" data-kind="location"><div class="gathering-table-scroll" tabindex="0" aria-label="採集場所一覧"><table><thead><tr><th scope="col">必要採集レベル</th><th scope="col">採集場所（日英）</th><th scope="col">素材（日英）</th><th scope="col">地域</th><th scope="col">最寄りの街・移動拠点</th><th scope="col">座標（X Y Z）</th><th scope="col">推奨レベル帯</th><th scope="col">情報源・確認日・バージョン</th><th scope="col">採集数/時（素材個数）</th><th scope="col">採集XP/時</th><th scope="col">推定売却額（E/時）</th><th scope="col">比較条件</th></tr></thead><tbody></tbody></table></div></div>
+
+効率順の並べ替えは比較条件を選択して利用します。数値は測定条件が同じものだけを比較します。
+
+### 採集ノード・おすすめルート（登録準備中）
+
+| ルート・目的 | ノード巡回順・座標 | 所要時間・再出現 | 注意点・代替ルート |
+| --- | --- | --- | --- |
+| 未登録 | — | — | — |
 
 ## 素材・活用方法
 
