@@ -104,4 +104,5 @@ extra_javascript:
   - javascripts/item-catalogue.js
   - javascripts/identification-tools.js
   - javascripts/powder-tools.js
+  - javascripts/crafted-tools.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
