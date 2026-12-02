@@ -3,6 +3,47 @@ site_description: Wynncraft 日本語非公式攻略Wiki
 site_url: https://sora0228311.github.io/WynnCraft-Wiki-JP/
 repo_url: https://github.com/sora0228311/WynnCraft-Wiki-JP
 repo_name: WynnCraft-Wiki-JP
+nav:
+  - ホーム: index.md
+  - 初心者ガイド:
+      - guide/index.md
+      - Wynncraftの始め方: guide/getting-started.md
+      - おすすめMODパック: guide/modpacks.md
+      - Prism Launcherの導入方法: guide/prism-launcher.md
+  - 職業・ビルド:
+      - classes/index.md
+      - Archer:
+          - classes/archer/index.md
+          - Boltslinger: classes/archer/boltslinger.md
+          - Sharpshooter: classes/archer/sharpshooter.md
+          - Trapper: classes/archer/trapper.md
+      - Warrior:
+          - classes/warrior/index.md
+          - Fallen: classes/warrior/fallen.md
+          - Battle Monk: classes/warrior/battle-monk.md
+          - Paladin: classes/warrior/paladin.md
+      - Mage:
+          - classes/mage/index.md
+          - Riftwalker: classes/mage/riftwalker.md
+          - Light Bender: classes/mage/light-bender.md
+          - Arcanist: classes/mage/arcanist.md
+      - Assassin:
+          - classes/assassin/index.md
+          - Shadestepper: classes/assassin/shadestepper.md
+          - Trickster: classes/assassin/trickster.md
+          - Acrobat: classes/assassin/acrobat.md
+      - Shaman:
+          - classes/shaman/index.md
+          - Summoner: classes/shaman/summoner.md
+          - Ritualist: classes/shaman/ritualist.md
+          - Acolyte: classes/shaman/acolyte.md
+  - レベリング: leveling/index.md
+  - クエスト攻略: quests/index.md
+  - 装備・アイテム: items/index.md
+  - ダンジョン・レイド: endgame/index.md
+  - 生活スキル: professions/index.md
+  - 探索: exploration/index.md
+  - ギルド: guilds/index.md
 theme:
   name: material
   language: ja
@@ -23,6 +64,7 @@ theme:
         name: ダークモード
   features:
     - navigation.tabs
+    - navigation.indexes
     - navigation.sections
     - navigation.top
     - search.suggest
