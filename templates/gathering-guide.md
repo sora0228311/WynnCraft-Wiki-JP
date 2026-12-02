@@ -132,3 +132,5 @@
 採集場所・ノード・ルート・効率比較は `templates/gathering-route.md` の59項目の書式を併用し、採集場所一覧に追加4列を設定する。
 
 採集育成ルート・XP・必要回数・推定時間・費用は `templates/profession-leveling.md` の61項目の書式を併用する。
+
+素材一覧・品質別の相場・入手方法・個別記事は `templates/profession-materials.md` の75項目の書式を併用し、個別スキルと総合一覧のデータを整合させる。
