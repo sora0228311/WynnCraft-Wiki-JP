@@ -46,7 +46,7 @@ templates/quest-media.md の座標掲載書式を使用する。
 
 ### ギミック・パズルの解説
 
-未記入
+templates/quest-puzzles.md の共通書式を使用し、詳細ステップと対応させる。
 
 ### クエストボスの攻略
 
