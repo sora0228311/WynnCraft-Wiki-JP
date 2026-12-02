@@ -10,6 +10,7 @@ nav:
       - Wynncraftの始め方: guide/getting-started.md
       - おすすめMODパック: guide/modpacks.md
       - Prism Launcherの導入方法: guide/prism-launcher.md
+      - 基本システム: guide/basic-systems.md
   - 職業・ビルド:
       - classes/index.md
       - Archer（アーチャー）:
