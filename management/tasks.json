@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.97.0",
+  "wikiVersion": "ver.0.98.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -418,7 +418,7 @@
       "verificationStatus": "Draft 2020-12標準検証：4テスト群、40種別・9値型・20異常ケース・空データセット合格。個別仕様・実データ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.97.0",
-      "relatedCommit": null,
+      "relatedCommit": "fca9479806066b79a8aa9c25302cbcc16907b13b",
       "evidence": [
         {
           "path": "data/schemas/common.schema.json",
@@ -459,7 +459,7 @@
       "title": "固有ID・参照関係の管理",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "一意IDの生成・参照・改訂ルールを定義し、重複・無効参照を検証する。",
       "completionCriteria": "一意IDの生成・参照・改訂ルールを定義し、重複・無効参照を検証する。",
       "dependencies": [
@@ -468,26 +468,54 @@
       "specificationRefs": [
         "11-5 A/G"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "data/id-policy.md",
+        "scripts/data/id-integrity.mjs",
+        "scripts/data/validate-ids.mjs",
+        "tests/data/test_id_integrity.mjs"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT JavaScript・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（ID・参照検証ロジック）",
+      "verificationStatus": "72ケースの純粋JavaScriptロジック合格。Node CLI・実ゲームデータ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.98.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/id-policy.md",
+          "version": "ver.0.98.0",
+          "note": "40種別のID命名・維持・参照規則"
+        },
+        {
+          "path": "tests/data/test_id_integrity.mjs",
+          "version": "ver.0.98.0",
+          "note": "72ケース実行合格（純粋ロジック）"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-02実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "固有ID・参照検証・スナップショット比較を構築しロジック検証"
         }
       ],
       "releaseScope": "必須"
@@ -2330,5 +2358,15 @@
     "commonTypes": 40,
     "status": "共通構造実装・検証済み",
     "dataRecords": "未登録"
+  },
+  "databaseIdentity": {
+    "policy": "data/id-policy.md",
+    "library": "scripts/data/id-integrity.mjs",
+    "cli": "scripts/data/validate-ids.mjs",
+    "test": "tests/data/test_id_integrity.mjs",
+    "format": "datasetType:uuid-v4",
+    "types": 40,
+    "logicCasesPassed": 72,
+    "cliVerification": "未実施"
   }
 }
