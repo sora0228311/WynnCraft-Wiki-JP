@@ -162,3 +162,5 @@ Discoveryの攻略・報酬・発見済みチェックと達成率は `templates
 Lootrunの地域別攻略・効果・報酬・比較は `templates/exploration-lootrun.md` の120項目の書式を併用する。
 
 ワールドイベント・特殊エリアの開催・攻略・報酬・比較は `templates/exploration-events.md` の98項目の書式を併用する。
+
+目的別探索ルート・移動区間・達成率は `templates/exploration-routes.md` の87項目の書式を併用する。
