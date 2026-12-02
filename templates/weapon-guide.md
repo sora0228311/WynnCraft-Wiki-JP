@@ -98,3 +98,5 @@
 ## 情報源
 
 - 出典URL・資料名・確認記録
+
+Powderの性能・適用前後の比較・構成は `templates/powder-guide.md` と整合させる。
