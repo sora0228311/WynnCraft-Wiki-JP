@@ -140,3 +140,5 @@
 | 未確認 | 未記入 | 未確認 | 未確認 | 未記入 |
 
 既存の quest-progress、quest-coords、quest-image、quest-spoiler を利用する。固有ID・改訂番号を設定し、進捗はブラウザ保存のみ。画像は docs/assets/endgame/ に整理し、向き・凡例・出典を記載する。攻略図は確認済みゲーム内画像・許諾済み資料から作成する。未確認と対象外を区別し、公開前に機能・検索索引を検証する。
+
+報酬・交換・必要周回数は `templates/endgame-rewards.md` の52項目の書式を併用する。
