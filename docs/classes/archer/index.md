@@ -6,20 +6,8 @@
 
 ## アーキタイプ
 
-### Boltslinger
-
-多段攻撃、連射。
-
-### Sharpshooter
-
-精密射撃、遠距離火力。
-
-### Trapper
-
-罠、範囲制御。
-
-## アビリティツリー・ビルド
-
-詳細は順次掲載予定。
+- [Boltslinger](boltslinger.md)
+- [Sharpshooter](sharpshooter.md)
+- [Trapper](trapper.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
