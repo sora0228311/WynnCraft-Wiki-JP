@@ -2,7 +2,8 @@
 function initQuestProgress() {
   document.querySelectorAll(".quest-progress").forEach(root=>{
     if(root.dataset.ready) return;
-    const entries=Array.from(root.querySelectorAll("li[data-step]")).filter(li=>li.dataset.step);
+    const seen=new Set();
+    const entries=Array.from(root.querySelectorAll("li[data-step]")).filter(li=>{const id=li.dataset.step;if(!id||seen.has(id))return false;seen.add(id);return true;});
     if(!entries.length) return;
     root.dataset.ready="1";
     const key="wynnwiki:quest:"+location.pathname+":"+(root.dataset.quest||"default")+":"+(root.dataset.revision||"1");
@@ -13,7 +14,7 @@ function initQuestProgress() {
     } catch {storageOK=false;}
     const panel=document.createElement("div");panel.className="quest-progress-panel";
     const status=document.createElement("p");status.setAttribute("role","status");
-    const meter=document.createElement("progress");meter.max=entries.length;meter.setAttribute("aria-label","攻略進捗");
+    const meter=document.createElement("progress");meter.max=entries.length;meter.setAttribute("aria-label",root.dataset.progressLabel||"攻略進捗");
     const reset=document.createElement("button");reset.type="button";reset.className="md-button";reset.textContent="攻略進捗をリセット";
     const note=document.createElement("p");note.className="quest-progress-note";
     panel.append(status,meter,reset,note);root.prepend(panel);
@@ -33,7 +34,7 @@ function initQuestProgress() {
     function render(){
       inputs.forEach(({li,check,id})=>{check.checked=done.has(id);li.classList.toggle("quest-step-done",check.checked);});
       meter.value=done.size;
-      status.textContent="攻略進捗："+done.size+" / "+entries.length;
+      status.textContent=(root.dataset.progressLabel||"攻略進捗")+"："+done.size+" / "+entries.length+(root.dataset.progressLabel?"（"+(100*done.size/entries.length).toFixed(1)+"%）":"");
       note.textContent=storageOK?"このブラウザに保存されます。キャラクターや端末間では同期されません。":"保存できないため、このページを開いている間のみ進捗を保持します。";
     }
     reset.addEventListener("click",()=>{if(done.size && !window.confirm("この攻略進捗をリセットしますか？"))return;done.clear();save();render();});
