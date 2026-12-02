@@ -114,3 +114,5 @@ Ingredientsの配置図は確認済みゲーム内の枠数・向きに合わせ
 | 未確認 | 未記入 | 未確認 | 未確認 | 未記入 |
 
 製作スキルの個別ページは `templates/crafting-profession-guide.md` の62項目の書式を併用する。レシピ一覧の data-level-kind="profession" の場合は第2列を必要製作レベルとし、装備一覧の必要装備レベルと区別する。
+
+詳細レシピ・在庫を考慮した材料計算・配置案編集は `templates/profession-recipes.md` の77項目の書式を併用し、完成品性能の自動計算は現行仕様確認後に実装する。
