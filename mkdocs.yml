@@ -126,4 +126,5 @@ extra_javascript:
   - javascripts/endgame-catalogue.js
   - javascripts/endgame-rewards.js
   - javascripts/endgame-efficiency.js
+  - javascripts/gathering-catalogue.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
