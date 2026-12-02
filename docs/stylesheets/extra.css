@@ -152,3 +152,12 @@
 /* Rarity name colors: register verified rarity keys and accessible theme-specific colors here. */
 .md-typeset .item-rarity-name { color: var(--item-rarity-light, var(--md-default-fg-color)); font-weight: 700; }
 [data-md-color-scheme="slate"] .md-typeset .item-rarity-name { color: var(--item-rarity-dark, var(--md-default-fg-color)); }
+
+/* Identification tools */
+.md-typeset .id-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.md-typeset .id-controls input, .md-typeset .id-controls select, .md-typeset .id-roll-row input { border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-default-fg-color); padding: .3rem; min-width: 0; max-width: 100%; }
+.md-typeset .id-stat-catalogue { overflow-x: auto; }
+.md-typeset .id-stat-catalogue tr[hidden] { display: none !important; }
+.md-typeset .id-roll-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: .5rem; align-items: end; padding: .7rem; margin: .5rem 0; border: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .id-roll-row label { display: grid; gap: .2rem; font-size: .75rem; }
+.md-typeset .id-roll-row progress { width: 100%; accent-color: #319568; }
