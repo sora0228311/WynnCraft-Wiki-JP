@@ -114,3 +114,5 @@
 Powderの情報・比較には `templates/powder-guide.md` を適用する。
 
 Crafted装備は `templates/crafted-guide.md` を併用し、レシピ単位の性能・材料配置・耐久状態を記載する。
+
+入手経路・取引相場・費用比較には `templates/market-guide.md` を併用する。出品価格と成約価格を区別する。
