@@ -6,11 +6,11 @@ function initGuildReference(){
   if(root.dataset.ready)return;const tbody=root.querySelector("tbody");if(!tbody)return;root.dataset.ready="1";
   const rows=Array.from(tbody.rows),texts=new Map(rows.map(r=>[r,norm(r.textContent)]));
   const controls=make("div");controls.className="quest-controls";
-  const benefits=root.dataset.kind==="benefits";
-  const label=make("label",benefits?"メリット・適用条件の検索":root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
+  const benefits=root.dataset.kind==="benefits",territory=root.dataset.kind==="territory",defense=root.dataset.kind==="defense";
+  const label=make("label",benefits?"メリット・適用条件の検索":territory?"領土・接続先の検索":defense?"防衛レベル・設定の検索":root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
   const search=make("input");search.type="search";label.append(search);controls.append(label);
   const tags=(r,i)=>(r.cells[i]?.textContent||"").split("、").map(x=>x.trim()).filter(Boolean);
-  const facets=benefits?[[1,"目的"],[2,"区分"]].map(([i,t])=>{const l=make("label",t),s=make("select");for(const v of ["",...[...new Set(rows.flatMap(r=>tags(r,i)))].sort((a,b)=>a.localeCompare(b,"ja"))]){const o=make("option",v||"すべて");o.value=v;s.append(o);}l.append(s);controls.append(l);return [i,s];}):[];
+  const facets=(benefits?[[1,"目的"],[2,"区分"]]:territory?[[1,"地域"],[2,"領土の種類"]]:defense?[[1,"比較条件"]]:[]).map(([i,t])=>{const l=make("label",t),s=make("select");for(const v of ["",...[...new Set(rows.flatMap(r=>tags(r,i)))].sort((a,b)=>a.localeCompare(b,"ja"))]){const o=make("option",v||"すべて");o.value=v;s.append(o);}l.append(s);controls.append(l);return [i,s];});
   const reset=make("button","検索を解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
   if(root.dataset.kind==="commands")rows.forEach(row=>{
