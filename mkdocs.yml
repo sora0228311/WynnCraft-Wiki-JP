@@ -46,7 +46,23 @@ nav:
   - クエスト攻略: quests/index.md
   - 装備・アイテム: items/index.md
   - ダンジョン・レイド: endgame/index.md
-  - 生活スキル: professions/index.md
+  - 生活スキル:
+      - professions/index.md
+      - 基本システム: professions/basics.md
+      - 採集スキル:
+          - ⛏️ Mining（採掘）: professions/mining.md
+          - 🪓 Woodcutting（伐採）: professions/woodcutting.md
+          - 🎣 Fishing（釣り）: professions/fishing.md
+          - 🌾 Farming（農業）: professions/farming.md
+      - 製作スキル:
+          - ⚔️ Weaponsmithing（武器製作）: professions/weaponsmithing.md
+          - 🛡️ Armouring（防具製作）: professions/armouring.md
+          - 🪵 Woodworking（木工）: professions/woodworking.md
+          - 🧵 Tailoring（裁縫）: professions/tailoring.md
+          - 💍 Jeweling（宝飾）: professions/jeweling.md
+          - 🍳 Cooking（料理）: professions/cooking.md
+          - ⚗️ Alchemism（錬金術）: professions/alchemism.md
+          - 📜 Scribing（書写）: professions/scribing.md
   - 探索: exploration/index.md
   - ギルド: guilds/index.md
   - 更新履歴: changelog.md
