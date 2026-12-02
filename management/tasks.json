@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.96.0",
+  "wikiVersion": "ver.0.97.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -354,7 +354,7 @@
       "verificationStatus": "承認内容の件数・タスク区分・依存関係・JSON整合性検証済み。リリース判定条件の合格検証は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.96.0",
-      "relatedCommit": null,
+      "relatedCommit": "b59cc1abbdc5d6d417e7f0a89e9e7de0cb88a9bc",
       "evidence": [
         {
           "path": "management/release-criteria.json",
@@ -390,7 +390,7 @@
       "title": "共通JSONスキーマの構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "バージョン、出典、確認日、欠落・未確認・対象外の表現を含む共通スキーマを定義する。",
       "completionCriteria": "バージョン、出典、確認日、欠落・未確認・対象外の表現を含む共通スキーマを定義する。",
       "dependencies": [
@@ -399,26 +399,56 @@
       "specificationRefs": [
         "11-5 A/D/G"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "data/schemas/common.schema.json",
+        "data/dataset-types.json",
+        "data/README.md",
+        "tests/data/common.fixture.json",
+        "tests/data/test_common.py",
+        "tests/data/requirements.txt"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT・Python jsonschema 4.26.0・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（共通構造）",
+      "verificationStatus": "Draft 2020-12標準検証：4テスト群、40種別・9値型・20異常ケース・空データセット合格。個別仕様・実データ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.97.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/schemas/common.schema.json",
+          "version": "ver.0.97.0",
+          "note": "標準バリデーターによる検証済み共通スキーマ"
+        },
+        {
+          "path": "tests/data/test_common.py",
+          "version": "ver.0.97.0",
+          "note": "全40種別を共通構造で検証。実データではない。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-01実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "共通スキーマ・40種別一覧・テスト・説明を追加し標準検証"
         }
       ],
       "releaseScope": "必須"
@@ -2292,5 +2322,13 @@
       "optional": 3,
       "postRelease": 6
     }
+  },
+  "databaseSchema": {
+    "path": "data/schemas/common.schema.json",
+    "catalogPath": "data/dataset-types.json",
+    "schemaVersion": "1.0.0",
+    "commonTypes": 40,
+    "status": "共通構造実装・検証済み",
+    "dataRecords": "未登録"
   }
 }

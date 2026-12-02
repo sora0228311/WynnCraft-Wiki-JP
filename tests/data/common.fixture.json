@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetType": "weapons",
+  "datasetRevision": 1,
+  "updatedAt": "2026-12-03T00:00:00Z",
+  "purpose": "test_fixture",
+  "records": [
+    {
+      "id": "fixture-only",
+      "revision": 1,
+      "names": {"english": "Synthetic fixture", "englishStatus": "known", "japanese": "架空テスト", "japaneseStatus": "reference", "reading": null, "aliases": []},
+      "gameVersion": {"status": "unknown", "value": null},
+      "createdAt": "2026-12-03T00:00:00Z",
+      "updatedAt": "2026-12-03T00:00:00Z",
+      "verifiedOn": "2026-12-03",
+      "verificationStatus": "partial",
+      "lifecycle": "unknown",
+      "origin": "manual",
+      "approval": {"status": "unapproved", "approvedOn": null, "evidence": null},
+      "sources": [{"id": "fixture-source", "kind": "test_fixture", "title": "Synthetic values only", "url": null, "locator": "B-01 test", "retrievedAt": null}],
+      "facts": {
+        "zero": {"state": "known", "valueType": "integer", "value": 0, "unit": null, "basis": "measured", "sourceIds": ["fixture-source"], "verifiedOn": "2026-12-03"},
+        "missing": {"state": "unknown", "valueType": "number", "value": null, "unit": null, "basis": null, "sourceIds": [], "verifiedOn": null},
+        "pending": {"state": "unregistered", "valueType": "text", "value": null, "unit": null, "basis": null, "sourceIds": [], "verifiedOn": null},
+        "irrelevant": {"state": "not_applicable", "valueType": "boolean", "value": null, "unit": null, "basis": null, "sourceIds": [], "verifiedOn": null}
+      },
+      "references": [],
+      "protectedFields": [],
+      "tags": []
+    }
+  ]
+}

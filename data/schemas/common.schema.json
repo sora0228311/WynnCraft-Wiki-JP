@@ -1,0 +1,1205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wynncraft JP Wiki common dataset 1.0.0",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "datasetType": {
+      "$ref": "#/$defs/datasetType"
+    },
+    "datasetRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "purpose": {
+      "enum": [
+        "game_data",
+        "test_fixture"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "datasetType",
+    "datasetRevision",
+    "updatedAt",
+    "purpose",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "datasetType": {
+      "enum": [
+        "classes",
+        "archetypes",
+        "abilities",
+        "weapons",
+        "armour",
+        "accessories",
+        "other-items",
+        "mythic-items",
+        "item-sets",
+        "powders",
+        "tomes-aspects",
+        "crafted-items",
+        "builds",
+        "leveling-spots",
+        "experience",
+        "quests",
+        "npcs",
+        "mobs",
+        "bosses",
+        "dungeons",
+        "raids",
+        "rewards-drops",
+        "professions",
+        "gathering-spots",
+        "materials-ingredients",
+        "crafting-recipes",
+        "gathering-tools",
+        "regions-towns",
+        "transportation",
+        "discoveries",
+        "secret-discoveries",
+        "loot-chests",
+        "lootruns",
+        "world-events",
+        "guilds",
+        "guild-wars",
+        "guild-raids",
+        "market-prices",
+        "game-changes",
+        "translations"
+      ]
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "known"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "names": {
+      "type": "object",
+      "properties": {
+        "english": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "englishStatus": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "japanese": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "japaneseStatus": {
+          "enum": [
+            "official",
+            "reference",
+            "katakana",
+            "untranslated",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "reading": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "english",
+        "englishStatus",
+        "japanese",
+        "japaneseStatus",
+        "reading",
+        "aliases"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "englishStatus": {
+                "enum": [
+                  "known"
+                ]
+              }
+            },
+            "required": [
+              "englishStatus"
+            ]
+          },
+          "then": {
+            "properties": {
+              "english": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "english": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "japaneseStatus": {
+                "enum": [
+                  "official",
+                  "reference",
+                  "katakana"
+                ]
+              }
+            },
+            "required": [
+              "japaneseStatus"
+            ]
+          },
+          "then": {
+            "properties": {
+              "japanese": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "japanese": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "enum": [
+            "official_api",
+            "official_site",
+            "official_other",
+            "community",
+            "in_game",
+            "user_provided",
+            "manual_other",
+            "test_fixture"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrievedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "url",
+        "locator",
+        "retrievedAt"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "official_api"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "retrievedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "datasetType": {
+          "$ref": "#/$defs/datasetType"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "datasetType",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "datasetType": {
+          "$ref": "#/$defs/datasetType"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "datasetType",
+        "id",
+        "relation"
+      ],
+      "additionalProperties": false
+    },
+    "coordinate": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "base": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "known",
+            "unknown",
+            "unregistered",
+            "not_applicable"
+          ]
+        },
+        "valueType": {
+          "enum": [
+            "integer",
+            "number",
+            "text",
+            "boolean",
+            "coordinate",
+            "range",
+            "reference",
+            "list",
+            "object"
+          ]
+        },
+        "value": {},
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "official",
+            "measured",
+            "estimated",
+            "derived",
+            "manual",
+            null
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "verifiedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "required": [
+        "state",
+        "valueType",
+        "value",
+        "unit",
+        "basis",
+        "sourceIds",
+        "verifiedOn"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "known"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "basis": {
+                "enum": [
+                  "official",
+                  "measured",
+                  "estimated",
+                  "derived",
+                  "manual"
+                ]
+              },
+              "sourceIds": {
+                "minItems": 1
+              },
+              "verifiedOn": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "basis": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "number"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "text"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "coordinate"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/coordinate"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "range"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/range"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "reference"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "list"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "known"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "valueType": {
+                    "enum": [
+                      "object"
+                    ]
+                  }
+                },
+                "required": [
+                  "valueType"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "approved",
+            "unapproved"
+          ]
+        },
+        "approvedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "approvedOn",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approvedOn": {
+                "type": "string",
+                "format": "date"
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "approvedOn": {
+                "type": "null"
+              },
+              "evidence": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "gameVersion": {
+          "$ref": "#/$defs/version"
+        },
+        "minecraftVersion": {
+          "$ref": "#/$defs/version"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verifiedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "verificationStatus": {
+          "enum": [
+            "verified",
+            "partial",
+            "unverified"
+          ]
+        },
+        "lifecycle": {
+          "enum": [
+            "current",
+            "obsolete",
+            "unknown"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "api",
+            "manual",
+            "mixed"
+          ]
+        },
+        "approval": {
+          "$ref": "#/$defs/approval"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "uniqueItems": true
+        },
+        "facts": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          },
+          "uniqueItems": true
+        },
+        "protectedFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "names",
+        "gameVersion",
+        "createdAt",
+        "updatedAt",
+        "verifiedOn",
+        "verificationStatus",
+        "lifecycle",
+        "origin",
+        "approval",
+        "sources",
+        "facts",
+        "references",
+        "protectedFields",
+        "tags"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verificationStatus": {
+                "enum": [
+                  "verified",
+                  "partial"
+                ]
+              }
+            },
+            "required": [
+              "verificationStatus"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verifiedOn": {
+                "type": "string",
+                "format": "date"
+              },
+              "sources": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "verifiedOn": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "enum": [
+              "game_data"
+            ]
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "items": {
+              "properties": {
+                "approval": {
+                  "properties": {
+                    "status": {
+                      "const": "approved"
+                    }
+                  }
+                },
+                "sources": {
+                  "minItems": 1,
+                  "items": {
+                    "properties": {
+                      "kind": {
+                        "not": {
+                          "const": "test_fixture"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
