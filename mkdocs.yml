@@ -74,6 +74,7 @@ nav:
       - 基本システム: exploration/basics.md
       - 地域・エリア探索: exploration/regions.md
       - 街・村の探索: exploration/towns.md
+      - 移動手段・ファストトラベル: exploration/travel.md
       - 通常のDiscoveries: exploration/discoveries.md
       - Secret Discoveries: exploration/secret-discoveries.md
       - Loot Chest（宝箱）: exploration/loot-chests.md
@@ -152,4 +153,5 @@ extra_javascript:
   - javascripts/profession-money.js
   - javascripts/profession-efficiency.js
   - javascripts/exploration-catalogue.js
+  - javascripts/exploration-travel.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
