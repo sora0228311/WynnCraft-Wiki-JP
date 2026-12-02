@@ -165,4 +165,5 @@ extra_javascript:
   - javascripts/exploration-catalogue.js
   - javascripts/exploration-travel.js
   - javascripts/exploration-hub.js
+  - javascripts/guild-reference.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
