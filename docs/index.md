@@ -20,6 +20,8 @@ Wynncraftの日本語非公式攻略Wikiへようこそ！
 
 ver.0.1：Wikiの初期構築。攻略記事は準備中です。
 
+2026年12月2日：ChatGPTとGitHubの連携による記事更新を開始しました。
+
 ## 参考リンク
 
 - [Wynncraft公式サイト](https://wynncraft.com/)
