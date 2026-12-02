@@ -60,3 +60,5 @@
 座標・攻略画像・マップは `templates/quest-media.md` の共通書式も適用する。
 
 ギミック・パズルの詳細攻略は `templates/quest-puzzles.md` の共通書式を適用する。
+
+クエストボスの詳細攻略は `templates/quest-boss.md` の共通書式を適用する。
