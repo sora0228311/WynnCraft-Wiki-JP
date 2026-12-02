@@ -50,7 +50,7 @@ templates/quest-puzzles.md の共通書式を使用し、詳細ステップと�
 
 ### クエストボスの攻略
 
-未記入
+templates/quest-boss.md の共通書式を使用し、詳細ステップと対応させる。
 
 ### 攻略画像・マップ
 
