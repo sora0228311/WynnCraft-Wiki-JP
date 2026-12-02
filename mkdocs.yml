@@ -93,4 +93,6 @@ markdown_extensions:
       permalink: true
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/wynnbuilder.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
