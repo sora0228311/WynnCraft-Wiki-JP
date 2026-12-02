@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.93.0",
+  "wikiVersion": "ver.0.94.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-02",
   "datePrecision": "day (JST)",
@@ -16,7 +16,7 @@
     },
     "progress": {
       "path": "management/progress.json",
-      "status": "作成予定"
+      "status": "作成済み"
     },
     "roadmap": {
       "path": "management/roadmap.md",
@@ -116,7 +116,7 @@
       "verificationStatus": "JSON構造・ID・依存関係検証済み",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.93.0",
-      "relatedCommit": null,
+      "relatedCommit": "9fd011c3178403925c009b166f498f1f627999f8",
       "evidence": [
         {
           "path": "management/tasks.json",
@@ -145,7 +145,7 @@
       "title": "制作進捗データのJSON管理",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "仕様・機能・記事・データ・検証を分離した進捗JSONを作成し、分母未確定の率は未算出にする。",
       "completionCriteria": "仕様・機能・記事・データ・検証を分離した進捗JSONを作成し、分母未確定の率は未算出にする。",
       "dependencies": [
@@ -158,24 +158,42 @@
         "management/progress.json"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
+      "startedAt": "2026-12-02",
+      "completedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み",
+      "verificationStatus": "JSON構造・タスク集計・未算出値・仕様件数の整合性検証済み",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.94.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "management/progress.json",
+          "version": "ver.0.94.0",
+          "note": "同一コミットで登録。未知の分母はnull。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-02",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のA-02実施指示"
+        },
+        {
+          "date": "2026-12-02",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "進捗JSON作成・集計値検証"
         }
       ]
     },
