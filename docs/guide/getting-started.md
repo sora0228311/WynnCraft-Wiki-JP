@@ -37,19 +37,17 @@ play.wynncraft.com
 
 ## 4. 職業を選ぶ
 
-Wynncraftには5種類の基本職業と、各職業に対応する5種類のランク限定リスキン職業がある。戦闘システム上は5職業、名称・外見の違いまで含めると10種類となる。
+Wynncraftの基本職業は5種類。好みの戦闘スタイルに合わせて選ぼう。
 
-### 基本職業とリスキン職業
+### 基本職業
 
-| 基本職業（無料） | 武器 | ランク限定職業 | 必要ランク（以上） | 特徴 |
-| --- | --- | --- | --- | --- |
-| Archer（アーチャー） | Bow（弓） | Hunter（ハンター） | VIP | 遠距離攻撃、連射、罠 |
-| Warrior（ウォリアー） | Spear（槍） | Knight（ナイト） | VIP | 近接戦闘、耐久、支援 |
-| Mage（メイジ） | Wand（杖） | Dark Wizard（ダークウィザード） | VIP+ | 魔法攻撃、回復、機動力 |
-| Assassin（アサシン） | Dagger（短剣） | Ninja（ニンジャ） | VIP+ | 近距離攻撃、奇襲、機動力 |
-| Shaman（シャーマン） | Relik（レリック） | Skyseer（スカイシーア） | HERO | トーテム、召喚、範囲攻撃 |
-
-リスキンは基本職業の強化版ではなく、名前やスキルの演出が異なるもの。2026年11月20日のアップデートではリスキンの演出が大幅に拡充された。
+| 職業 | 武器 | 特徴 |
+| --- | --- | --- |
+| Archer（アーチャー） | Bow（弓） | 遠距離攻撃、連射、罠 |
+| Warrior（ウォリアー） | Spear（槍） | 近接戦闘、耐久、支援 |
+| Mage（メイジ） | Wand（杖） | 魔法攻撃、回復、機動力 |
+| Assassin（アサシン） | Dagger（短剣） | 近距離攻撃、奇襲、機動力 |
+| Shaman（シャーマン） | Relik（レリック） | トーテム、召喚、範囲攻撃 |
 
 ### アーキタイプ（Archetype）
 
@@ -57,21 +55,21 @@ Wynncraftには5種類の基本職業と、各職業に対応する5種類のラ
 
 | 職業 | アーキタイプ | 特徴 |
 | --- | --- | --- |
-| Archer / Hunter | Boltslinger | 多段攻撃、連射 |
-| Archer / Hunter | Sharpshooter | 精密射撃、遠距離火力 |
-| Archer / Hunter | Trapper | 罠、範囲制御 |
-| Warrior / Knight | Fallen | 高リスクの火力型 |
-| Warrior / Knight | Battle Monk | 機動力、コンボ |
-| Warrior / Knight | Paladin | 耐久、味方支援 |
-| Mage / Dark Wizard | Riftwalker | 機動力、継続戦闘 |
-| Mage / Dark Wizard | Light Bender | 回復、支援、攻撃 |
-| Mage / Dark Wizard | Arcanist | マナ活用、魔法火力 |
-| Assassin / Ninja | Shadestepper | 奇襲、瞬間火力 |
-| Assassin / Ninja | Trickster | 分身、撹乱 |
-| Assassin / Ninja | Acrobat | 空中機動、コンボ |
-| Shaman / Skyseer | Summoner | 召喚、範囲制御 |
-| Shaman / Skyseer | Ritualist | 仮面による戦闘スタイル切替 |
-| Shaman / Skyseer | Acolyte | 自身の体力を利用した攻撃・支援 |
+| Archer | Boltslinger | 多段攻撃、連射 |
+| Archer | Sharpshooter | 精密射撃、遠距離火力 |
+| Archer | Trapper | 罠、範囲制御 |
+| Warrior | Fallen | 高リスクの火力型 |
+| Warrior | Battle Monk | 機動力、コンボ |
+| Warrior | Paladin | 耐久、味方支援 |
+| Mage | Riftwalker | 機動力、継続戦闘 |
+| Mage | Light Bender | 回復、支援、攻撃 |
+| Mage | Arcanist | マナ活用、魔法火力 |
+| Assassin | Shadestepper | 奇襲、瞬間火力 |
+| Assassin | Trickster | 分身、撹乱 |
+| Assassin | Acrobat | 空中機動、コンボ |
+| Shaman | Summoner | 召喚、範囲制御 |
+| Shaman | Ritualist | 仮面による戦闘スタイル切替 |
+| Shaman | Acolyte | 自身の体力を利用した攻撃・支援 |
 
 条件を満たす範囲で複数のアーキタイプの能力を組み合わせることもできる。実際の性能は装備とアビリティツリーによって変わる。
 
@@ -107,5 +105,3 @@ Minecraftの言語設定だけでサーバー内の文章がすべて日本語�
 
 - [公式Wiki：Classes](https://wynncraft.wiki.gg/wiki/Classes)
 - [公式Wiki：Archetypes](https://wynncraft.wiki.gg/wiki/Archetypes)
-- [公式ストア：ランク特典](https://store.wynncraft.com/category/241622)
-- [公式ニュース：2026年11月20日アップデート](https://wynncraft.com/news/blog/824)
