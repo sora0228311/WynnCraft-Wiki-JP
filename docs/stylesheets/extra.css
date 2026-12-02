@@ -11,3 +11,81 @@
   --md-typeset-a-color: #285e47;
 }
 .md-typeset h1 { font-weight: 700; }
+
+/* Homepage category cards */
+.md-typeset .wiki-category-grid > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .wiki-category-grid > ul > li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  border-radius: .5rem;
+}
+.md-typeset .wiki-category-grid > ul > li > a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 6.5rem;
+  height: 100%;
+  padding: .75rem .4rem;
+  border: 1px solid #52705a;
+  border-radius: .5rem;
+  background: #243e30;
+  color: #f2e9d8;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.md-typeset .wiki-category-grid > ul > li > a:hover,
+.md-typeset .wiki-category-grid > ul > li > a:focus-visible {
+  background: #30543f;
+  border-color: #e4c477;
+  color: #fff4d6;
+  outline: 2px solid #e4c477;
+  outline-offset: 2px;
+}
+.md-typeset .wiki-category-grid .twemoji {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: #e4c477;
+}
+.md-typeset .wiki-category-grid .twemoji svg {
+  width: 100%;
+  height: 100%;
+}
+[data-md-color-scheme="default"] .md-typeset .wiki-category-grid > ul > li > a {
+  color: #204535;
+  background: #f1f5ee;
+  border-color: #bdcbbd;
+}
+[data-md-color-scheme="default"] .md-typeset .wiki-category-grid .twemoji {
+  color: #84621f;
+}
+[data-md-color-scheme="default"] .md-typeset .wiki-category-grid > ul > li > a:hover,
+[data-md-color-scheme="default"] .md-typeset .wiki-category-grid > ul > li > a:focus-visible {
+  background: #e4eddf;
+  border-color: #84621f;
+}
+@media screen and (max-width: 44.99em) {
+  .md-typeset .wiki-category-grid > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .md-typeset .wiki-category-grid > ul > li > a {
+    min-height: 5.6rem;
+    font-size: .75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .wiki-category-grid > ul > li > a { transition: none; }
+}
