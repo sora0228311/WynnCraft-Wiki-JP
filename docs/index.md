@@ -1,4 +1,4 @@
-# Wynncraft Wiki JP
+# Wynncraft 日本語攻略Wiki
 
 Wynncraftの日本語非公式攻略Wikiへようこそ！
 
