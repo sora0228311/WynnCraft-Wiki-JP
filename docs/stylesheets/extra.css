@@ -148,3 +148,7 @@
 .md-typeset .item-catalogue th { background: var(--md-default-fg-color--lightest); }
 .md-typeset .item-catalogue tr[hidden] { display: none !important; }
 .md-typeset .item-controls input:disabled { opacity: .5; }
+
+/* Rarity name colors: register verified rarity keys and accessible theme-specific colors here. */
+.md-typeset .item-rarity-name { color: var(--item-rarity-light, var(--md-default-fg-color)); font-weight: 700; }
+[data-md-color-scheme="slate"] .md-typeset .item-rarity-name { color: var(--item-rarity-dark, var(--md-default-fg-color)); }
