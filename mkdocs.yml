@@ -85,7 +85,15 @@ nav:
       - マップ・探索進捗・統合検索: exploration/map.md
       - 探索中に発見できるNPC: exploration/npcs.md
       - その他の探索コンテンツ: exploration/other.md
-  - ギルド: guilds/index.md
+  - ギルド:
+      - guilds/index.md
+      - ギルドの基本システム: guilds/basics.md
+      - ギルドに所属するメリット: guilds/benefits.md
+      - Guild Warの基本システム: guilds/war-basics.md
+      - Guild War攻略: guilds/war-guide.md
+      - Guild War向けビルド・編成: guilds/war-builds.md
+      - Guild Raid（ギルドレイド）: guilds/raids.md
+      - ギルド関連報酬・育成: guilds/rewards.md
   - 更新履歴: changelog.md
 theme:
   name: material
