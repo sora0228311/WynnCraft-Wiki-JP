@@ -152,3 +152,5 @@
 公開前に地域・座標・出典・リンク・マップ・進捗・検索索引を検証する。
 
 街・村・施設・NPC・販売情報・利便性評価は `templates/exploration-town.md` の80項目の書式を併用する。
+
+移動手段・経路・解放条件・移動費用は `templates/exploration-travel.md` の76項目の書式を併用する。
