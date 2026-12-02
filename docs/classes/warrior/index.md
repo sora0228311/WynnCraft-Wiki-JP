@@ -6,8 +6,10 @@
 
 ## アーキタイプ
 
-- [Fallen](fallen.md)
-- [Battle Monk](battle-monk.md)
-- [Paladin](paladin.md)
+日本語名はカタカナによる参考表記です。
+
+- [Fallen（フォールン）](fallen.md)
+- [Battle Monk（バトルモンク）](battle-monk.md)
+- [Paladin（パラディン）](paladin.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
