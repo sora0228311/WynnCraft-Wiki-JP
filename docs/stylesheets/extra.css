@@ -96,3 +96,11 @@
 
 /* Build rating radar */
 .md-typeset .build-radar-chart { display: block; width: 100%; max-width: 24rem; height: auto; margin: 1rem auto; }
+
+/* Leveling efficiency comparisons */
+.md-typeset .leveling-chart { margin: 1rem 0; padding: .8rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem; }
+.md-typeset .leveling-chart-title { font-weight: 700; margin: 0 0 .6rem; }
+.md-typeset .leveling-chart-row { margin: .5rem 0; }
+.md-typeset .leveling-chart-label { font-size: .75rem; overflow-wrap: anywhere; }
+.md-typeset .leveling-chart-track { height: .65rem; background: var(--md-default-fg-color--lightest); border-radius: .3rem; overflow: hidden; }
+.md-typeset .leveling-chart-bar { background: #319568; height: 100%; border-radius: .3rem; }
