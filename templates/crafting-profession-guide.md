@@ -131,3 +131,5 @@
 確認済みのWynnCrafter等の実URL・画像・動画のみ掲載する。検索・計算・比較・座標・進捗・リンクの動作と現行ゲーム仕様は公開前に確認する。
 
 製作育成ルート・XP・必要素材・推定時間・費用は `templates/profession-leveling.md` の61項目の書式を併用する。
+
+素材・Ingredientsの効果・条件・入手・価格・関連レシピは `templates/profession-materials.md` の75項目の書式を併用する。
