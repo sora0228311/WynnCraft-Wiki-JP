@@ -1,0 +1,58 @@
+/* Comparison and ranking of editor-verified configurations. */
+function initEquipmentComparison(){
+ const ratings=["総合おすすめ度","火力性能","耐久性能","継戦能力","マナ効率","移動性能","回復・支援性能","汎用性","入手難易度","コストパフォーマンス","ビルドへの組み込みやすさ","レベリング適性","通常の探索適性","ボス戦適性","ダンジョン適性","レイド適性","Lootrun適性","ギルド戦適性","ソロ適性","パーティー適性"];
+ const axes=ratings.slice(1,7);
+ const colors=["#398e69","#427bbd","#c17e32","#a45bb1"];
+ const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
+ const obj=(s)=>{try{const v=JSON.parse(s||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}};
+ const score=(v)=>Number.isInteger(v)&&v>=1&&v<=5?v:null;
+ const val=(v)=>typeof v==="number"&&Number.isFinite(v)?v:null;
+ const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
+ document.querySelectorAll(".equipment-comparison").forEach(root=>{
+  if(root.dataset.ready)return;root.dataset.ready="1";
+  const records=Array.from(root.querySelectorAll("tbody tr")).map((r,i)=>({i,name:r.cells[0]?.textContent.trim(),group:r.cells[1]?.textContent.trim(),condition:r.cells[2]?.textContent.trim(),source:r.cells[3]?.textContent.trim(),ratings:obj(r.dataset.ratings),values:obj(r.dataset.values)})).filter(r=>r.name&&r.group&&r.condition&&r.source);
+  const controls=make("div");controls.className="crafted-fields";
+  function select(label,options){const l=make("label",label),s=make("select");options.forEach(([v,t])=>{const o=make("option",t);o.value=v;s.append(o);});l.append(s);controls.append(l);return s;}
+  const group=select("比較条件",[...new Set(records.map(r=>r.group))].map(x=>[x,x]));
+  const metric=select("評価順・ランキング",ratings.map(x=>[x,x]));
+  const numeric=select("棒グラフの指標",[]);
+  const choices=make("div"),ranking=make("div"),output=make("div"),status=make("p");status.setAttribute("role","status");
+  root.prepend(controls,status,choices,ranking,output);
+  if(!records.length){status.textContent="確認済みの装備評価は登録準備中です。";controls.hidden=true;return;}
+  let selected=[];
+  const same=()=>records.filter(r=>r.group===group.value);
+  function svgEl(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(txt!==undefined)e.textContent=txt;return e;}
+  function radar(rows){
+   const valid=rows.filter(r=>axes.every(a=>score(r.ratings[a])!==null));
+   if(!valid.length)return;
+   const svg=svgEl("svg",{viewBox:"0 0 400 290",role:"img","aria-label":"基本性能6項目のレーダーチャート。数値は比較表を参照。"});
+   const xy=(i,s)=>[200+Math.cos(-Math.PI/2+i*Math.PI/3)*95*s,145+Math.sin(-Math.PI/2+i*Math.PI/3)*95*s];
+   for(let s=1;s<=5;s++)svg.append(svgEl("polygon",{points:axes.map((_,i)=>xy(i,s/5).join(",")).join(" "),fill:"none",stroke:"currentColor","stroke-opacity":0.2}));
+   axes.forEach((a,i)=>{const [x,y]=xy(i,1.25);svg.append(svgEl("text",{x,y,"font-size":11,"text-anchor":"middle",fill:"currentColor"},a));});
+   valid.forEach(r=>svg.append(svgEl("polygon",{points:axes.map((a,i)=>xy(i,score(r.ratings[a])/5).join(",")).join(" "),fill:colors[rows.indexOf(r)],"fill-opacity":0.12,stroke:colors[rows.indexOf(r)],"stroke-width":2})));
+   output.append(svg);
+   const legend=make("p",valid.map(r=>r.name).join(" ／ "));legend.textContent="レーダー：";valid.forEach(r=>{const span=make("span","● "+r.name+"　");span.style.color=colors[rows.indexOf(r)];legend.append(span);});output.append(legend);
+  }
+  function render(){
+   const rows=selected.map(i=>records.find(r=>r.i===i)).filter(Boolean);
+   choices.replaceChildren();ranking.replaceChildren();output.replaceChildren();
+   const ordered=same().slice().sort((a,b)=>(score(b.ratings[metric.value])??-1)-(score(a.ratings[metric.value])??-1)||a.name.localeCompare(b.name,"ja"));
+   status.textContent="同条件の装備から最大4件選択（"+rows.length+"/4）。";
+   ordered.forEach(r=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=selected.includes(r.i);c.disabled=!c.checked&&selected.length>=4;c.addEventListener("change",()=>{selected=c.checked?[...selected,r.i]:selected.filter(i=>i!==r.i);render();});l.append(c,document.createTextNode(" "+r.name+"　"));choices.append(l);});
+   ranking.append(make("strong",metric.value==="入手難易度"?"入手難易度順（高いほど困難）":"登録済み装備の評価順："+metric.value));
+   const ol=make("ol");ordered.filter(r=>score(r.ratings[metric.value])!==null).forEach(r=>ol.append(make("li",r.name+"　★"+score(r.ratings[metric.value]))));ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価済みデータなし"));
+   const old=numeric.value,keys=[...new Set(rows.flatMap(r=>Object.keys(r.values)))].sort();numeric.replaceChildren();keys.forEach(k=>{const o=make("option",k);o.value=k;numeric.append(o);});if(keys.includes(old))numeric.value=old;
+   if(!rows.length)return;
+   const wrap=make("div");wrap.className="equipment-table-scroll";const table=make("table"),head=make("tr");head.append(make("th","比較項目"),...rows.map(r=>make("th",r.name)));table.append(head);
+   function line(label,values){const tr=make("tr");tr.append(make("th",label),...values.map(x=>make("td",x)));table.append(tr);}
+   line("条件・評価理由",rows.map(r=>r.condition));line("出典・確認日・バージョン",rows.map(r=>r.source));
+   ratings.forEach(k=>line(k,rows.map(r=>{const s=score(r.ratings[k]);return s===null?"未評価":"★".repeat(s)+"☆".repeat(5-s);})));
+   keys.forEach(k=>{const base=val(rows[0].values[k]);line(k,rows.map((r,i)=>{const n=val(r.values[k]);if(n===null)return "未確認";if(i===0||base===null)return fmt(n);const d=n-base;return fmt(n)+"（差 "+(d>0?"+":"")+fmt(d)+(base>0?" / "+fmt(d/base*100)+"%":"")+"）";}));});
+   wrap.append(table);output.append(wrap);radar(rows);
+   if(numeric.value){const key=numeric.value,vs=rows.map(r=>val(r.values[key]));const low=Math.min(0,...vs.filter(v=>v!==null)),high=Math.max(0,...vs.filter(v=>v!==null)),range=high-low||1;
+    output.append(make("strong",key+"（0基準）"));const svg=svgEl("svg",{viewBox:"0 0 500 "+(rows.length*34+18),role:"img","aria-label":key+"の比較。数値は表を参照。"});const zero=120+(0-low)/range*350;svg.append(svgEl("line",{x1:zero,y1:0,x2:zero,y2:rows.length*34,stroke:"currentColor","stroke-opacity":0.5}));rows.forEach((r,i)=>{const y=i*34+8,n=vs[i];svg.append(svgEl("text",{x:4,y:y+13,fill:"currentColor","font-size":10},r.name.slice(0,18)));if(n!==null){const x=120+(n-low)/range*350;svg.append(svgEl("rect",{x:Math.min(x,zero),y,width:Math.abs(x-zero),height:16,fill:colors[i]}));}else svg.append(svgEl("text",{x:125,y:y+13,fill:"currentColor","font-size":11},"未確認"));});output.append(svg);}
+  }
+  group.addEventListener("change",()=>{selected=[];render();});metric.addEventListener("change",render);numeric.addEventListener("change",render);render();
+ });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEquipmentComparison);else initEquipmentComparison();
