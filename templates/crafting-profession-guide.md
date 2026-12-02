@@ -135,3 +135,5 @@
 素材・Ingredientsの効果・条件・入手・価格・関連レシピは `templates/profession-materials.md` の75項目の書式を併用する。
 
 詳細レシピ・材料不足数・配置案・完成品比較は `templates/profession-recipes.md` の77項目の書式を併用する。
+
+効率・難易度・適性評価・比較は `templates/profession-efficiency.md` の79項目の統一基準を併用する。
