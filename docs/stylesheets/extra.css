@@ -215,3 +215,13 @@
 .md-typeset .exploration-catalogue table { border-collapse:collapse; width:100%; font-size:.75rem; }
 .md-typeset .exploration-catalogue th, .md-typeset .exploration-catalogue td { padding:.5rem; border:1px solid var(--md-default-fg-color--lightest); min-width:4rem; }
 .md-typeset .exploration-catalogue tr[hidden] { display:none !important; }
+
+/* Exploration hub: coordinate plot and progress controls */
+.md-typeset .exploration-hub svg { display:block; width:100%; max-height:70vh; background:var(--md-default-bg-color); color:var(--md-default-fg-color); }
+.md-typeset .exploration-hub svg g[role=button] { cursor:pointer; }
+.md-typeset .exploration-hub svg g[role=button]:focus circle { stroke-width:4px; }
+.md-typeset .exploration-hub progress { width:100%; accent-color:var(--md-accent-fg-color); }
+.md-typeset .exploration-hub [hidden] { display:none !important; }
+.md-typeset .exploration-hub .gathering-table-scroll table { min-width:36rem; }
+.md-typeset .exploration-hub button { margin:.15rem; white-space:normal; }
+.md-typeset .exploration-hub div:fullscreen { overflow:auto; background:var(--md-default-bg-color); color:var(--md-default-fg-color); padding:1rem; }
