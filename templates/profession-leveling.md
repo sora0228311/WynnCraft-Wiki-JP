@@ -122,3 +122,5 @@ quest-progress の固有ID・改訂番号でレベル帯別の育成目標を管
 公開前に経験値表・計算式・条件・リンク・グラフ・進捗を検証する。
 
 生活スキルXPの補正条件・費用・重複方式は `templates/profession-tools-boosts.md` の71項目の書式を併用する。適用後のXPを入力する際は同じ補正の二重計上を避ける。
+
+効率・難易度・適性評価・比較は `templates/profession-efficiency.md` の79項目の統一基準を併用する。
