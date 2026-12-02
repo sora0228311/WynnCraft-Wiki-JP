@@ -140,3 +140,5 @@ docs/professions/recipes.md の .crafted-recipe-catalogue[data-level-kind="profe
 | ゲームバージョン | 確認日 | 変更前 | 変更後 | 出典 |
 | --- | --- | --- | --- | --- |
 | 未確認 | 未記入 | 未確認 | 未確認 | 未記入 |
+
+売却益・費用・損益分岐・金策比較は `templates/profession-money.md` の71項目の書式を併用する。
