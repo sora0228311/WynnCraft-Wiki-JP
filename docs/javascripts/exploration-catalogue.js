@@ -18,17 +18,32 @@ function initExplorationCatalogue(){
   const npc=town?input("施設・NPC名（日英）","search"):null;
   const travel=root.dataset.kind==="travel";
   const departure=travel?input("出発地（日英）","search"):null,destination=travel?input("目的地（日英）","search"):null;
-  const sort=select("並べ替え",[["asc","必要レベル：低い順"],["desc","必要レベル：高い順"],["name","名称順"],["region","地域順"],["rating","おすすめ度：高い順"]]);
+  const discovery=root.dataset.kind==="discovery";
+  const reward=discovery?select("報酬分類",[["","すべて"],...[...new Set(rows.flatMap(r=>tags(cell(r,9))))].sort(cmp.compare).map(x=>[x,x])]):null;
+  const xpMin=discovery?input("初回XP下限","number"):null,xpMax=discovery?input("初回XP上限","number"):null;
+  const sort=select("並べ替え",[["asc","必要レベル：低い順"],["desc","必要レベル：高い順"],["name","名称順"],["region","地域順"],["rating","おすすめ度：高い順"],...(discovery?[["xp","初回XP：高い順"],["difficulty","攻略難易度：低い順"],["priority","攻略優先度：高い順"]]:[])]);
   const reset=make("button","絞り込みを解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
+  const xp=r=>num(r.cells[10]?.dataset.xp),grade=(r,i,k)=>{const x=num(r.cells[i]?.dataset[k]);return x!==null&&x>=1&&x<=5?x:null;};
+  if(discovery){
+   const ids=rows.map(r=>r.dataset.discoveryId||""),eligible=rows.filter((r,i)=>ids[i]&&ids.indexOf(ids[i])===ids.lastIndexOf(ids[i])&&r.dataset.discoveryRegion&&r.cells.length>=14);
+   const key="wynnwiki:discovery:found:v1";let done=new Set(),saved=true;
+   try{const raw=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(raw))done=new Set(raw.filter(x=>typeof x==="string"));}catch{saved=false;}
+   const panel=make("div"),total=make("p"),regional=make("div"),note=make("p"),resetFound=make("button","発見済みチェックをリセット");total.setAttribute("role","status");resetFound.type="button";resetFound.className="md-button";panel.append(total,regional,note,resetFound);root.prepend(panel);
+   const checks=eligible.map(r=>{const id=r.dataset.discoveryId,cb=make("input");cb.type="checkbox";cb.setAttribute("aria-label",cell(r,1)+" を発見済みにする");r.cells[13].append(cb);cb.addEventListener("change",()=>{if(cb.checked)done.add(id);else done.delete(id);persist();renderProgress();});return {id,cb,region:r.dataset.discoveryRegion};});
+   function persist(){try{localStorage.setItem(key,JSON.stringify([...done]));saved=true;}catch{saved=false;}}
+   function renderProgress(){const fmt=a=>a.length?`${a.filter(x=>done.has(x.id)).length} / ${a.length}（${(100*a.filter(x=>done.has(x.id)).length/a.length).toFixed(1)}%）`:"未算出（登録なし）";checks.forEach(x=>x.cb.checked=done.has(x.id));total.textContent="全体の発見達成率："+fmt(checks);regional.replaceChildren();const regions=[...new Set(checks.map(x=>x.region))].sort(cmp.compare);regions.forEach(region=>regional.append(make("p",region+"："+fmt(checks.filter(x=>x.region===region)))));note.textContent=(saved?"このブラウザに保存します。":"保存不可：このページ内のみ保持します。")+" ゲーム内進捗とは同期しません。"+(eligible.length<rows.length?" ID・所属地域の不足や重複がある行は集計対象外です。":"");}
+   resetFound.disabled=!eligible.length;resetFound.addEventListener("click",()=>{if(!window.confirm("発見済みチェックをリセットしますか？"))return;done.clear();persist();renderProgress();});renderProgress();
+  }
   function refresh(){
    const l=num(lo.value),h=num(hi.value),invalid=[lo,hi].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(l!==null&&h!==null&&l>h);
    const name=r=>r.cells[1]?.dataset.yomi||cell(r,1),rating=r=>{const v=num(r.cells[6]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
-   rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (sort.value==="asc"?x-y:y-x)||tie;});
-   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
-   status.textContent=invalid?"必要レベルの範囲を確認してください。":rows.length?count+" / "+rows.length+" 件":"確認済み探索データは登録準備中です。";
+   rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):sort.value==="xp"?xp(r):sort.value==="difficulty"?grade(r,11,"difficulty"):sort.value==="priority"?grade(r,12,"priority"):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (["asc","difficulty"].includes(sort.value)?x-y:y-x)||tie;});
+   const xl=xpMin?num(xpMin.value):null,xh=xpMax?num(xpMax.value):null,xInvalid=discovery&&([xpMin,xpMax].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(xl!==null&&xh!==null&&xl>xh));
+   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(discovery&&(xInvalid||(reward.value&&!tags(cell(r,9)).includes(reward.value))||(xl!==null&&(xp(r)===null||xp(r)<xl))||(xh!==null&&(xp(r)===null||xp(r)>xh))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
+   status.textContent=invalid||xInvalid?"必要レベル・XPの範囲を確認してください。":rows.length?count+" / "+rows.length+" 件":"確認済み探索データは登録準備中です。";
   }
-  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(facility)facility.value="";if(npc)npc.value="";if(departure)departure.value="";if(destination)destination.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
+  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(facility)facility.value="";if(npc)npc.value="";if(departure)departure.value="";if(destination)destination.value="";if(reward)reward.value="";if(xpMin)xpMin.value="";if(xpMax)xpMax.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initExplorationCatalogue);else initExplorationCatalogue();
