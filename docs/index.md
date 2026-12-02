@@ -6,15 +6,19 @@ Wynncraftの日本語非公式攻略Wikiへようこそ！
 
 ## 攻略カテゴリー
 
-- [初心者ガイド](guide/index.md)
-- [職業・ビルド](classes/index.md)
-- [レベリング](leveling/index.md)
-- [クエスト攻略](quests/index.md)
-- [装備・アイテム](items/index.md)
-- [ダンジョン・レイド](endgame/index.md)
-- [生活スキル](professions/index.md)
-- [探索](exploration/index.md)
-- [ギルド](guilds/index.md)
+<div class="wiki-category-grid" markdown="1">
+
+- [:material-book-open-variant: 初心者ガイド](guide/index.md)
+- [:material-sword-cross: 職業・ビルド](classes/index.md)
+- [:material-chart-line: レベリング](leveling/index.md)
+- [:material-scroll-text: クエスト攻略](quests/index.md)
+- [:material-shield: 装備・アイテム](items/index.md)
+- [:material-skull: ダンジョン・レイド](endgame/index.md)
+- [:material-hammer: 生活スキル](professions/index.md)
+- [:material-compass: 探索](exploration/index.md)
+- [:material-account-group: ギルド](guilds/index.md)
+
+</div>
 
 ## お知らせ
 
