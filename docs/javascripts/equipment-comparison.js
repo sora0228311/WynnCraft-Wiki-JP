@@ -10,6 +10,7 @@ function initEquipmentComparison(){
  const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
  document.querySelectorAll(".equipment-comparison").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
+  const subject=root.dataset.comparisonLabel||"装備";
   const records=Array.from(root.querySelectorAll("tbody tr")).map((r,i)=>({i,name:r.cells[0]?.textContent.trim(),group:r.cells[1]?.textContent.trim(),condition:r.cells[2]?.textContent.trim(),source:r.cells[3]?.textContent.trim(),ratings:obj(r.dataset.ratings),values:obj(r.dataset.values)})).filter(r=>r.name&&r.group&&r.condition&&r.source);
   const controls=make("div");controls.className="crafted-fields";
   function select(label,options){const l=make("label",label),s=make("select");options.forEach(([v,t])=>{const o=make("option",t);o.value=v;s.append(o);});l.append(s);controls.append(l);return s;}
@@ -18,7 +19,7 @@ function initEquipmentComparison(){
   const numeric=select("棒グラフの指標",[]);
   const choices=make("div"),ranking=make("div"),output=make("div"),status=make("p");status.setAttribute("role","status");
   root.prepend(controls,status,choices,ranking,output);
-  if(!records.length){status.textContent="確認済みの装備評価は登録準備中です。";controls.hidden=true;return;}
+  if(!records.length){status.textContent="確認済みの"+subject+"評価は登録準備中です。";controls.hidden=true;return;}
   let selected=[];
   const same=()=>records.filter(r=>r.group===group.value);
   function svgEl(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(txt!==undefined)e.textContent=txt;return e;}
@@ -37,9 +38,9 @@ function initEquipmentComparison(){
    const rows=selected.map(i=>records.find(r=>r.i===i)).filter(Boolean);
    choices.replaceChildren();ranking.replaceChildren();output.replaceChildren();
    const ordered=same().slice().sort((a,b)=>(score(b.ratings[metric.value])??-1)-(score(a.ratings[metric.value])??-1)||a.name.localeCompare(b.name,"ja"));
-   status.textContent="同条件の装備から最大4件選択（"+rows.length+"/4）。";
+   status.textContent="同条件の"+subject+"から最大4件選択（"+rows.length+"/4）。";
    ordered.forEach(r=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=selected.includes(r.i);c.disabled=!c.checked&&selected.length>=4;c.addEventListener("change",()=>{selected=c.checked?[...selected,r.i]:selected.filter(i=>i!==r.i);render();});l.append(c,document.createTextNode(" "+r.name+"　"));choices.append(l);});
-   ranking.append(make("strong",metric.value==="入手難易度"?"入手難易度順（高いほど困難）":"登録済み装備の評価順："+metric.value));
+   ranking.append(make("strong",metric.value==="入手難易度"?"入手難易度順（高いほど困難）":"登録済み"+subject+"の評価順："+metric.value));
    const ol=make("ol");ordered.filter(r=>score(r.ratings[metric.value])!==null).forEach(r=>ol.append(make("li",r.name+"　★"+score(r.ratings[metric.value]))));ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価済みデータなし"));
    const old=numeric.value,keys=[...new Set(rows.flatMap(r=>Object.keys(r.values)))].sort();numeric.replaceChildren();keys.forEach(k=>{const o=make("option",k);o.value=k;numeric.append(o);});if(keys.includes(old))numeric.value=old;
    if(!rows.length)return;
