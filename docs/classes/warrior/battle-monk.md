@@ -1,6 +1,8 @@
-# Battle Monk
+# Battle Monk（バトルモンク）
 
-職業：[ Warrior ](index.md)
+日本語名はカタカナによる参考表記です。
+
+職業：[Warrior（ウォリアー）](index.md)
 
 ## 特徴
 
