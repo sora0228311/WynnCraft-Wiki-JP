@@ -6,9 +6,13 @@
 !!! note "記事準備中"
     現行ゲームの名称・条件・座標・報酬は確認後に登録します。
 
-## 探索情報
+## NPC一覧（登録準備中）
 
-確認済みの個別記事・地域・必要レベル・解放条件・報酬・注意点を登録後に掲載します。
+名称・地域・役割（分類）・必要レベルで検索できます。所在地・条件・販売品・価格は確認済み情報を登録後に掲載します。
+
+<div class="exploration-catalogue" data-kind="npc"><div class="gathering-table-scroll" tabindex="0" aria-label="NPC一覧"><table><thead><tr><th scope="col">必要レベル</th><th scope="col">名称（日英）</th><th scope="col">分類</th><th scope="col">地域</th><th scope="col">推奨レベル</th><th scope="col">目的</th><th scope="col">おすすめ度</th><th scope="col">解放条件・概要</th><th scope="col">出典・確認日・ゲームバージョン</th></tr></thead><tbody></tbody></table></div></div>
+
+[街・村・主要施設一覧](towns.md)
 
 ネタバレを含む詳細は折りたたみ内に掲載します。
 
