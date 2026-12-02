@@ -7,6 +7,7 @@ function initProfessionMaterials(){
  const finite=v=>typeof v==="number"&&Number.isFinite(v)?v:null;
  document.querySelectorAll(".profession-material-catalogue").forEach(root=>{
   if(root.dataset.ready)return;const body=root.querySelector("tbody");if(!body)return;root.dataset.ready="1";
+  const boost=root.dataset.kind==="boost";
   const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"",effects=r=>obj(r.cells[5]?.dataset.effects);
   const price=r=>int(r.cells[9]?.dataset.price),rating=r=>{const v=int(r.cells[11]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
   const controls=make("div");controls.className="quest-controls";
@@ -23,12 +24,13 @@ function initProfessionMaterials(){
   const reset=make("button","絞り込みを解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
   function refresh(){
-   const canPrice=!!(priceType.value&&group.value),canEffect=!!(effect.value&&group.value),canRate=!!group.value;
+   const canPrice=!!(priceType.value&&group.value),canEffect=!!(effect.value&&group.value),canRate=!!group.value,canLevel=!boost||!!group.value;
+   lo.disabled=hi.disabled=!canLevel;
    [pl,ph].forEach(e=>e.disabled=!canPrice);threshold.disabled=!canEffect;
-   Array.from(sort.options).forEach(o=>o.disabled=o.value.startsWith("price")?!canPrice:o.value==="effect"?!canEffect:o.value==="rating"?!canRate:false);
-   if(sort.selectedOptions[0]?.disabled)sort.value="level";
-   const l=int(lo.value),h=int(hi.value),p=canPrice?int(pl.value):null,P=canPrice?int(ph.value):null,T=canEffect&&threshold.value!==""&&threshold.checkValidity()?Number(threshold.value):null;
-   const invalid=[lo,hi,...(canPrice?[pl,ph]:[])].some(e=>e.value!==""&&(!e.checkValidity()||int(e.value)===null))||(l!==null&&h!==null&&l>h)||(p!==null&&P!==null&&p>P)||(canEffect&&threshold.value!==""&&(!threshold.checkValidity()||!Number.isFinite(T)));
+   Array.from(sort.options).forEach(o=>o.disabled=o.value.startsWith("price")?!canPrice:o.value==="effect"?!canEffect:o.value==="rating"?!canRate:o.value==="level"?!canLevel:false);
+   if(sort.selectedOptions[0]?.disabled)sort.value=canLevel?"level":"name";
+   const l=canLevel?int(lo.value):null,h=canLevel?int(hi.value):null,p=canPrice?int(pl.value):null,P=canPrice?int(ph.value):null,T=canEffect&&threshold.value!==""&&threshold.checkValidity()?Number(threshold.value):null;
+   const invalid=[...(canLevel?[lo,hi]:[]),...(canPrice?[pl,ph]:[])].some(e=>e.value!==""&&(!e.checkValidity()||int(e.value)===null))||(l!==null&&h!==null&&l>h)||(p!==null&&P!==null&&p>P)||(canEffect&&threshold.value!==""&&(!threshold.checkValidity()||!Number.isFinite(T)));
    const ev=r=>Object.hasOwn(effects(r),effect.value)?finite(effects(r)[effect.value]):null;
    const value=r=>sort.value==="effect"?ev(r):sort.value.startsWith("price")?price(r):sort.value==="rating"?rating(r):int(cell(r,1));
    rows.sort((a,b)=>{const byName=collator.compare(a.cells[0]?.dataset.yomi||cell(a,0),b.cells[0]?.dataset.yomi||cell(b,0));if(sort.value==="name")return byName;const x=value(a),y=value(b);if(x===null||y===null)return x===y?byName:x===null?1:-1;return (["effect","price-desc","rating"].includes(sort.value)?y-x:x-y)||byName;});
