@@ -33,3 +33,5 @@ docs/items/index.md の item-catalogue の tbody に、確認済みアイテム1
 武器の種類タグは `templates/weapon-guide.md` に従い、該当する武器種類・職業を登録する。
 
 防具・アクセサリーの種類タグは `templates/armor-accessory-guide.md` に従い、該当する装備部位を登録する。
+
+レアリティ名・アイテム名の色分けは `templates/rarity-set-guide.md` に従う。英語名・日本語名の表示要素に `class="item-rarity-name" data-rarity="確認済みの英語名"` を付ける。レアリティ欄の名称は検索に使用するため維持する。
