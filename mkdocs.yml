@@ -52,6 +52,7 @@ nav:
       - レベリング: professions/leveling.md
       - 採集道具・経験値補正: professions/tools-boosts.md
       - 素材・Ingredients一覧: professions/materials.md
+      - クラフトレシピ・製作方法: professions/recipes.md
       - 採集スキル:
           - ⛏️ Mining（採掘）: professions/mining.md
           - 🪓 Woodcutting（伐採）: professions/woodcutting.md
@@ -133,4 +134,5 @@ extra_javascript:
   - javascripts/profession-leveling.js
   - javascripts/profession-materials.js
   - javascripts/profession-boosts.js
+  - javascripts/profession-recipes.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
