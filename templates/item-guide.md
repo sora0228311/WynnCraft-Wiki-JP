@@ -106,3 +106,5 @@
 武器の記事には `templates/weapon-guide.md` の39項目の追加書式を適用し、共通項目の重複を避ける。
 
 防具・アクセサリーの記事には `templates/armor-accessory-guide.md` の44項目の追加書式を適用し、共通項目の重複を避ける。
+
+レアリティの色分け・セット効果は `templates/rarity-set-guide.md` を適用する。構成品からセット装備の詳細記事へ案内する。
