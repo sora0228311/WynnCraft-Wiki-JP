@@ -110,3 +110,5 @@
 レアリティの色分け・セット効果は `templates/rarity-set-guide.md` を適用する。構成品からセット装備の詳細記事へ案内する。
 
 鑑定ステータスの効果・計算式・鑑定率の扱いは `templates/identification-guide.md` を適用する。Wiki独自の参考計算とWynntilsの表示を区別する。
+
+Powderの情報・比較には `templates/powder-guide.md` を適用する。
