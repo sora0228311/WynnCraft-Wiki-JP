@@ -1,6 +1,8 @@
-# Shadestepper
+# Shadestepper（シェードステッパー）
 
-職業：[Assassin](index.md)
+日本語名はカタカナによる参考表記です。
+
+職業：[Assassin（アサシン）](index.md)
 
 ## 特徴
 
