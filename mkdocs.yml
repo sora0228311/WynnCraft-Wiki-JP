@@ -95,4 +95,5 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - javascripts/wynnbuilder.js
+  - javascripts/build-radar.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
