@@ -99,4 +99,5 @@ extra_javascript:
   - javascripts/leveling-charts.js
   - javascripts/quest-catalogue.js
   - javascripts/quest-progress.js
+  - javascripts/quest-images.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
