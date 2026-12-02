@@ -136,3 +136,5 @@
 素材一覧・品質別の相場・入手方法・個別記事は `templates/profession-materials.md` の75項目の書式を併用し、個別スキルと総合一覧のデータを整合させる。
 
 採集道具・修理・経験値および採集速度補正は `templates/profession-tools-boosts.md` の71項目の書式を併用する。
+
+効率・難易度・適性評価・比較は `templates/profession-efficiency.md` の79項目の統一基準を併用する。
