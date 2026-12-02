@@ -35,3 +35,5 @@ docs/items/index.md の item-catalogue の tbody に、確認済みアイテム1
 防具・アクセサリーの種類タグは `templates/armor-accessory-guide.md` に従い、該当する装備部位を登録する。
 
 レアリティ名・アイテム名の色分けは `templates/rarity-set-guide.md` に従う。英語名・日本語名の表示要素に `class="item-rarity-name" data-rarity="確認済みの英語名"` を付ける。レアリティ欄の名称は検索に使用するため維持する。
+
+Crafted装備は `templates/crafted-guide.md` のレシピ単位の管理に従う。レシピごとに確認済みの性能と条件を区別して登録する。
