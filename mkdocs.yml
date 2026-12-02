@@ -12,31 +12,31 @@ nav:
       - Prism Launcherの導入方法: guide/prism-launcher.md
   - 職業・ビルド:
       - classes/index.md
-      - Archer:
+      - Archer（アーチャー）:
           - classes/archer/index.md
-          - Boltslinger: classes/archer/boltslinger.md
-          - Sharpshooter: classes/archer/sharpshooter.md
-          - Trapper: classes/archer/trapper.md
-      - Warrior:
+          - Boltslinger（ボルトスリンガー）: classes/archer/boltslinger.md
+          - Sharpshooter（シャープシューター）: classes/archer/sharpshooter.md
+          - Trapper（トラッパー）: classes/archer/trapper.md
+      - Warrior（ウォリアー）:
           - classes/warrior/index.md
-          - Fallen: classes/warrior/fallen.md
-          - Battle Monk: classes/warrior/battle-monk.md
-          - Paladin: classes/warrior/paladin.md
-      - Mage:
+          - Fallen（フォールン）: classes/warrior/fallen.md
+          - Battle Monk（バトルモンク）: classes/warrior/battle-monk.md
+          - Paladin（パラディン）: classes/warrior/paladin.md
+      - Mage（メイジ）:
           - classes/mage/index.md
-          - Riftwalker: classes/mage/riftwalker.md
-          - Light Bender: classes/mage/light-bender.md
-          - Arcanist: classes/mage/arcanist.md
-      - Assassin:
+          - Riftwalker（リフトウォーカー）: classes/mage/riftwalker.md
+          - Light Bender（ライトベンダー）: classes/mage/light-bender.md
+          - Arcanist（アルカニスト）: classes/mage/arcanist.md
+      - Assassin（アサシン）:
           - classes/assassin/index.md
-          - Shadestepper: classes/assassin/shadestepper.md
-          - Trickster: classes/assassin/trickster.md
-          - Acrobat: classes/assassin/acrobat.md
-      - Shaman:
+          - Shadestepper（シェードステッパー）: classes/assassin/shadestepper.md
+          - Trickster（トリックスター）: classes/assassin/trickster.md
+          - Acrobat（アクロバット）: classes/assassin/acrobat.md
+      - Shaman（シャーマン）:
           - classes/shaman/index.md
-          - Summoner: classes/shaman/summoner.md
-          - Ritualist: classes/shaman/ritualist.md
-          - Acolyte: classes/shaman/acolyte.md
+          - Summoner（サモナー）: classes/shaman/summoner.md
+          - Ritualist（リチュアリスト）: classes/shaman/ritualist.md
+          - Acolyte（アコライト）: classes/shaman/acolyte.md
   - レベリング: leveling/index.md
   - クエスト攻略: quests/index.md
   - 装備・アイテム: items/index.md
