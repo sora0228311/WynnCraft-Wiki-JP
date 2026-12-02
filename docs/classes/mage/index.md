@@ -6,20 +6,8 @@
 
 ## アーキタイプ
 
-### Riftwalker
-
-機動力、継続戦闘。
-
-### Light Bender
-
-回復、支援、攻撃。
-
-### Arcanist
-
-マナ活用、魔法火力。
-
-## アビリティツリー・ビルド
-
-詳細は順次掲載予定。
+- [Riftwalker](riftwalker.md)
+- [Light Bender](light-bender.md)
+- [Arcanist](arcanist.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
