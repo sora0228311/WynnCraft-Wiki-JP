@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.98.0",
+  "wikiVersion": "ver.0.99.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -485,7 +485,7 @@
       "verificationStatus": "72ケースの純粋JavaScriptロジック合格。Node CLI・実ゲームデータ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.98.0",
-      "relatedCommit": null,
+      "relatedCommit": "4ec3d2e0699697d7b005b6d1e0b68193b17ad440",
       "evidence": [
         {
           "path": "data/id-policy.md",
@@ -526,7 +526,7 @@
       "title": "日英翻訳用語データベースの構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "英語名・公式訳・参考訳・別名の管理と検証を実装する。",
       "completionCriteria": "英語名・公式訳・参考訳・別名の管理と検証を実装する。",
       "dependencies": [
@@ -536,26 +536,54 @@
       "specificationRefs": [
         "11-5 E"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "data/datasets/translations.json",
+        "data/translation-policy.md",
+        "scripts/data/translations.mjs",
+        "tests/data/test_translations.mjs"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT JavaScript・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（翻訳辞書基盤・検証）",
+      "verificationStatus": "76ケースの純粋JavaScriptロジック合格。空辞書検証済み。Node入出力・実用語未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.99.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/datasets/translations.json",
+          "version": "ver.0.99.0",
+          "note": "空辞書。実用語未登録"
+        },
+        {
+          "path": "tests/data/test_translations.mjs",
+          "version": "ver.0.99.0",
+          "note": "76ケース合格（純粋ロジック）"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-03実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "翻訳辞書・検索・検証・保護比較ロジック構築とテスト"
         }
       ],
       "releaseScope": "必須"
@@ -2368,5 +2396,14 @@
     "types": 40,
     "logicCasesPassed": 72,
     "cliVerification": "未実施"
+  },
+  "translationDatabase": {
+    "path": "data/datasets/translations.json",
+    "policy": "data/translation-policy.md",
+    "library": "scripts/data/translations.mjs",
+    "test": "tests/data/test_translations.mjs",
+    "registeredTerms": 0,
+    "logicCasesPassed": 76,
+    "automaticPublication": false
   }
 }
