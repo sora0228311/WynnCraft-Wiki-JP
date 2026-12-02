@@ -104,3 +104,13 @@
 .md-typeset .leveling-chart-label { font-size: .75rem; overflow-wrap: anywhere; }
 .md-typeset .leveling-chart-track { height: .65rem; background: var(--md-default-fg-color--lightest); border-radius: .3rem; overflow: hidden; }
 .md-typeset .leveling-chart-bar { background: #319568; height: 100%; border-radius: .3rem; }
+
+/* Quest catalogue */
+.md-typeset .quest-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .6rem; margin: 1rem 0; align-items: end; }
+.md-typeset .quest-controls label { display: flex; flex-direction: column; gap: .2rem; font-size: .75rem; min-width: 0; }
+.md-typeset .quest-controls input, .md-typeset .quest-controls select { width: 100%; min-width: 0; padding: .45rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .25rem; }
+.md-typeset .quest-table-scroll { overflow-x: auto; }
+.md-typeset .quest-catalogue table { border-collapse: collapse; width: 100%; font-size: .75rem; }
+.md-typeset .quest-catalogue th, .md-typeset .quest-catalogue td { padding: .5rem; border: 1px solid var(--md-default-fg-color--lightest); min-width: 4rem; }
+.md-typeset .quest-catalogue th { background: var(--md-default-fg-color--lightest); }
+.md-typeset .quest-catalogue tr[hidden] { display: none !important; }
