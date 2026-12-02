@@ -154,3 +154,5 @@
 街・村・施設・NPC・販売情報・利便性評価は `templates/exploration-town.md` の80項目の書式を併用する。
 
 移動手段・経路・解放条件・移動費用は `templates/exploration-travel.md` の76項目の書式を併用する。
+
+Discoveryの攻略・報酬・発見済みチェックと達成率は `templates/exploration-discovery.md` の82項目の書式を併用する。地域内の一般探索目標とDiscovery専用台帳は独立管理する。
