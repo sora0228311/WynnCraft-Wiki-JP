@@ -7,282 +7,409 @@
       "key": "classes",
       "specItem": 15,
       "title": "職業データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/classes.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/classes.json",
+      "requiredFacts": 6,
+      "optionalFacts": 6
     },
     {
       "key": "archetypes",
       "specItem": 16,
       "title": "アーキタイプデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/archetypes.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/archetypes.json",
+      "requiredFacts": 7,
+      "optionalFacts": 6
     },
     {
       "key": "abilities",
       "specItem": 17,
       "title": "アビリティ・スキルデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/abilities.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/abilities.json",
+      "requiredFacts": 10,
+      "optionalFacts": 6
     },
     {
       "key": "weapons",
       "specItem": 18,
       "title": "武器データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/weapons.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/weapons.json",
+      "requiredFacts": 11,
+      "optionalFacts": 9
     },
     {
       "key": "armour",
       "specItem": 19,
       "title": "防具データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/armour.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/armour.json",
+      "requiredFacts": 11,
+      "optionalFacts": 6
     },
     {
       "key": "accessories",
       "specItem": 20,
       "title": "アクセサリーデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/accessories.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/accessories.json",
+      "requiredFacts": 11,
+      "optionalFacts": 6
     },
     {
       "key": "other-items",
       "specItem": 21,
       "title": "その他アイテムデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/other-items.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/other-items.json",
+      "requiredFacts": 6,
+      "optionalFacts": 5
     },
     {
       "key": "mythic-items",
       "specItem": 22,
       "title": "Mythic装備データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/mythic-items.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/mythic-items.json",
+      "requiredFacts": 2,
+      "optionalFacts": 3
     },
     {
       "key": "item-sets",
       "specItem": 23,
       "title": "セット装備データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/item-sets.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/item-sets.json",
+      "requiredFacts": 2,
+      "optionalFacts": 2
     },
     {
       "key": "powders",
       "specItem": 24,
       "title": "Powderデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/powders.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/powders.json",
+      "requiredFacts": 7,
+      "optionalFacts": 6
     },
     {
       "key": "tomes-aspects",
       "specItem": 25,
       "title": "Tome・Aspectデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/tomes-aspects.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/tomes-aspects.json",
+      "requiredFacts": 6,
+      "optionalFacts": 5
     },
     {
       "key": "crafted-items",
       "specItem": 26,
       "title": "Crafted装備データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/crafted-items.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/crafted-items.json",
+      "requiredFacts": 10,
+      "optionalFacts": 6
     },
     {
       "key": "builds",
       "specItem": 27,
       "title": "ビルドデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/builds.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/builds.json",
+      "requiredFacts": 11,
+      "optionalFacts": 5
     },
     {
       "key": "leveling-spots",
       "specItem": 28,
       "title": "レベリング・狩場データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/leveling-spots.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/leveling-spots.json",
+      "requiredFacts": 6,
+      "optionalFacts": 11
     },
     {
       "key": "experience",
       "specItem": 29,
       "title": "必要経験値データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/experience.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/experience.json",
+      "requiredFacts": 4,
+      "optionalFacts": 2
     },
     {
       "key": "quests",
       "specItem": 30,
       "title": "クエストデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/quests.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/quests.json",
+      "requiredFacts": 14,
+      "optionalFacts": 5
     },
     {
       "key": "npcs",
       "specItem": 31,
       "title": "NPCデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/npcs.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/npcs.json",
+      "requiredFacts": 3,
+      "optionalFacts": 4
     },
     {
       "key": "mobs",
       "specItem": 32,
       "title": "モブデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/mobs.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/mobs.json",
+      "requiredFacts": 9,
+      "optionalFacts": 4
     },
     {
       "key": "bosses",
       "specItem": 33,
       "title": "ボスデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/bosses.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/bosses.json",
+      "requiredFacts": 12,
+      "optionalFacts": 8
     },
     {
       "key": "dungeons",
       "specItem": 34,
       "title": "ダンジョンデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/dungeons.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/dungeons.json",
+      "requiredFacts": 14,
+      "optionalFacts": 5
     },
     {
       "key": "raids",
       "specItem": 35,
       "title": "レイドデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/raids.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/raids.json",
+      "requiredFacts": 14,
+      "optionalFacts": 5
     },
     {
       "key": "rewards-drops",
       "specItem": 36,
       "title": "報酬・ドロップデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/rewards-drops.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/rewards-drops.json",
+      "requiredFacts": 7,
+      "optionalFacts": 5
     },
     {
       "key": "professions",
       "specItem": 37,
       "title": "生活スキルデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/professions.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/professions.json",
+      "requiredFacts": 6,
+      "optionalFacts": 4
     },
     {
       "key": "gathering-spots",
       "specItem": 38,
       "title": "採集場所データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/gathering-spots.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/gathering-spots.json",
+      "requiredFacts": 11,
+      "optionalFacts": 5
     },
     {
       "key": "materials-ingredients",
       "specItem": 39,
       "title": "素材・Ingredientsデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/materials-ingredients.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/materials-ingredients.json",
+      "requiredFacts": 7,
+      "optionalFacts": 5
     },
     {
       "key": "crafting-recipes",
       "specItem": 40,
       "title": "クラフトレシピデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/crafting-recipes.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/crafting-recipes.json",
+      "requiredFacts": 9,
+      "optionalFacts": 7
     },
     {
       "key": "gathering-tools",
       "specItem": 41,
       "title": "採集道具データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/gathering-tools.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/gathering-tools.json",
+      "requiredFacts": 8,
+      "optionalFacts": 6
     },
     {
       "key": "regions-towns",
       "specItem": 42,
       "title": "地域・街データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/regions-towns.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/regions-towns.json",
+      "requiredFacts": 7,
+      "optionalFacts": 8
     },
     {
       "key": "transportation",
       "specItem": 43,
       "title": "移動手段データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/transportation.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/transportation.json",
+      "requiredFacts": 8,
+      "optionalFacts": 6
     },
     {
       "key": "discoveries",
       "specItem": 44,
       "title": "Discoveriesデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/discoveries.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/discoveries.json",
+      "requiredFacts": 8,
+      "optionalFacts": 3
     },
     {
       "key": "secret-discoveries",
       "specItem": 45,
       "title": "Secret Discoveriesデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/secret-discoveries.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/secret-discoveries.json",
+      "requiredFacts": 10,
+      "optionalFacts": 3
     },
     {
       "key": "loot-chests",
       "specItem": 46,
       "title": "Loot Chestデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/loot-chests.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/loot-chests.json",
+      "requiredFacts": 7,
+      "optionalFacts": 5
     },
     {
       "key": "lootruns",
       "specItem": 47,
       "title": "Lootrunデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/lootruns.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/lootruns.json",
+      "requiredFacts": 11,
+      "optionalFacts": 6
     },
     {
       "key": "world-events",
       "specItem": 48,
       "title": "ワールドイベントデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/world-events.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/world-events.json",
+      "requiredFacts": 9,
+      "optionalFacts": 6
     },
     {
       "key": "guilds",
       "specItem": 49,
       "title": "ギルド関連データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/guilds.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/guilds.json",
+      "requiredFacts": 10,
+      "optionalFacts": 3
     },
     {
       "key": "guild-wars",
       "specItem": 50,
       "title": "Guild Warデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/guild-wars.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/guild-wars.json",
+      "requiredFacts": 12,
+      "optionalFacts": 5
     },
     {
       "key": "guild-raids",
       "specItem": 51,
       "title": "Guild Raidデータベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/guild-raids.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/guild-raids.json",
+      "requiredFacts": 12,
+      "optionalFacts": 6
     },
     {
       "key": "market-prices",
       "specItem": 52,
       "title": "取引相場データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/market-prices.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/market-prices.json",
+      "requiredFacts": 8,
+      "optionalFacts": 3
     },
     {
       "key": "game-changes",
       "specItem": 53,
       "title": "ゲームバージョン・変更履歴データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/game-changes.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/game-changes.json",
+      "requiredFacts": 6,
+      "optionalFacts": 2
     },
     {
       "key": "translations",
       "specItem": 54,
       "title": "日英翻訳用語データベース",
-      "schema": "schemas/common.schema.json",
-      "status": "共通構造対応・個別構造未構築"
+      "schema": "schemas/categories/translations.schema.json",
+      "status": "個別構造・空データセット検証済み、実データ未登録",
+      "dataset": "datasets/translations.json",
+      "requiredFacts": 3,
+      "optionalFacts": 0
     }
   ],
-  "note": "共通形式の対応一覧。実データ・個別必須フィールドの完成を意味しない。"
+  "note": "40種別すべての共通・個別構造と実データ用空ファイル。実レコード未登録。",
+  "categoryManifest": "category-fields.psv",
+  "categoryPolicy": "category-policy.md",
+  "fieldCounts": {
+    "required": 335,
+    "optional": 203,
+    "total": 538
+  }
 }

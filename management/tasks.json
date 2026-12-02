@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.99.0",
+  "wikiVersion": "ver.0.100.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -553,7 +553,7 @@
       "verificationStatus": "76ケースの純粋JavaScriptロジック合格。空辞書検証済み。Node入出力・実用語未検証。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.99.0",
-      "relatedCommit": null,
+      "relatedCommit": "3248e3789e4fc3ed051cffa2461620e0c86a9e9b",
       "evidence": [
         {
           "path": "data/datasets/translations.json",
@@ -594,7 +594,7 @@
       "title": "カテゴリー別データベースの構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "承認済み対象データの構造と保存先を整備し、未確認値を創作しない。",
       "completionCriteria": "承認済み対象データの構造と保存先を整備し、未確認値を創作しない。",
       "dependencies": [
@@ -605,26 +605,56 @@
       "specificationRefs": [
         "11-5 B"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "data/schemas/categories/",
+        "data/datasets/",
+        "data/category-fields.psv",
+        "data/category-policy.md",
+        "scripts/data/generate-category-schemas.mjs",
+        "tests/data/test_categories.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "Node.js・Python jsonschema 4.26.0・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（40種別の個別構造・空保存ファイル）",
+      "verificationStatus": "Draft 2020-12標準検証3,601チェック合格。実ゲームデータ未登録、意味的整合性はB-05。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.100.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/category-policy.md",
+          "version": "ver.0.100.0",
+          "note": "40種別、必須335・任意203の初期構造と対応仕様"
+        },
+        {
+          "path": "tests/data/test_categories.py",
+          "version": "ver.0.100.0",
+          "note": "標準検証3,601チェック合格"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-04実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "40種別専用スキーマ・空保存ファイル・生成器・標準テスト追加"
         }
       ],
       "releaseScope": "必須"
@@ -2405,5 +2435,17 @@
     "registeredTerms": 0,
     "logicCasesPassed": 76,
     "automaticPublication": false
+  },
+  "categoryDatabases": {
+    "schemaDirectory": "data/schemas/categories/",
+    "datasetDirectory": "data/datasets/",
+    "manifest": "data/category-fields.psv",
+    "policy": "data/category-policy.md",
+    "schemaCount": 40,
+    "datasetCount": 40,
+    "records": 0,
+    "requiredFields": 335,
+    "optionalFields": 203,
+    "checksPassed": 3601
   }
 }
