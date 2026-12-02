@@ -142,3 +142,5 @@ docs/exploration/towns.md の .exploration-catalogue[data-kind="town"] に既存
 | 未確認 | 未記入 | 未確認 | 未確認 | 未記入 |
 
 公開前に施設タグ・NPC検索・比較・リンク・座標・ネタバレ・ゲーム仕様を検証する。
+
+移動手段・経路・解放条件・移動費用は `templates/exploration-travel.md` の76項目の書式を併用する。
