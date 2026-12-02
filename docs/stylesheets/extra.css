@@ -173,3 +173,8 @@
 .md-typeset .crafted-fields input, .md-typeset .crafted-fields select { border:1px solid var(--md-default-fg-color--lighter); background:var(--md-default-bg-color); color:var(--md-default-fg-color); padding:.3rem; min-width:0; width:100%; }
 .md-typeset .crafted-recipe-catalogue { overflow-x:auto; }
 .md-typeset .crafted-recipe-catalogue tr[hidden] { display:none !important; }
+
+/* Market observations */
+.md-typeset .market-catalogue, .md-typeset .market-history { overflow-x:auto; }
+.md-typeset .market-catalogue tr[hidden] { display:none !important; }
+.md-typeset .market-history svg { max-width:100%; height:auto; }
