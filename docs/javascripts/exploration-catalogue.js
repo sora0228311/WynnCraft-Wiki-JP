@@ -18,7 +18,8 @@ function initExplorationCatalogue(){
   const npc=town?input("施設・NPC名（日英）","search"):null;
   const travel=root.dataset.kind==="travel";
   const departure=travel?input("出発地（日英）","search"):null,destination=travel?input("目的地（日英）","search"):null;
-  const discovery=root.dataset.kind==="discovery";
+  const discovery=root.dataset.kind==="discovery",chest=root.dataset.kind==="chest";
+  if(chest){for(const [i,t] of [[9,"Tier"],[10,"報酬分類"]])facets.push([i,select(t,[["","すべて"],...[...new Set(rows.flatMap(r=>tags(cell(r,i))))].sort(cmp.compare).map(x=>[x,x])])]);}
   const reward=discovery?select("報酬分類",[["","すべて"],...[...new Set(rows.flatMap(r=>tags(cell(r,9))))].sort(cmp.compare).map(x=>[x,x])]):null;
   const xpMin=discovery?input("初回XP下限","number"):null,xpMax=discovery?input("初回XP上限","number"):null;
   const sort=select("並べ替え",[["asc","必要レベル：低い順"],["desc","必要レベル：高い順"],["name","名称順"],["region","地域順"],["rating","おすすめ度：高い順"],...(discovery?[["xp","初回XP：高い順"],["difficulty","攻略難易度：低い順"],["priority","攻略優先度：高い順"]]:[])]);
