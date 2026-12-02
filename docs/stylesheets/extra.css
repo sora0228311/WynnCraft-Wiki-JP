@@ -166,3 +166,10 @@
 .md-typeset .powder-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.5rem; align-items:end; padding:.5rem; border-bottom:1px solid var(--md-default-fg-color--lightest); }
 .md-typeset .powder-fields label { display:grid; gap:.2rem; font-size:.75rem; }
 .md-typeset .powder-fields input { border:1px solid var(--md-default-fg-color--lighter); background:var(--md-default-bg-color); color:var(--md-default-fg-color); padding:.3rem; min-width:0; width:100%; }
+
+/* Crafted recipe tools */
+.md-typeset .crafted-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.5rem; align-items:end; padding:.5rem; border-bottom:1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .crafted-fields label { display:grid; gap:.2rem; font-size:.75rem; }
+.md-typeset .crafted-fields input, .md-typeset .crafted-fields select { border:1px solid var(--md-default-fg-color--lighter); background:var(--md-default-bg-color); color:var(--md-default-fg-color); padding:.3rem; min-width:0; width:100%; }
+.md-typeset .crafted-recipe-catalogue { overflow-x:auto; }
+.md-typeset .crafted-recipe-catalogue tr[hidden] { display:none !important; }
