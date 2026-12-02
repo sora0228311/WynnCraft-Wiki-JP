@@ -6,8 +6,10 @@
 
 ## アーキタイプ
 
-- [Shadestepper](shadestepper.md)
-- [Trickster](trickster.md)
-- [Acrobat](acrobat.md)
+日本語名はカタカナによる参考表記です。
+
+- [Shadestepper（シェードステッパー）](shadestepper.md)
+- [Trickster（トリックスター）](trickster.md)
+- [Acrobat（アクロバット）](acrobat.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
