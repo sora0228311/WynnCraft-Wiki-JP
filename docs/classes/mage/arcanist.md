@@ -1,6 +1,8 @@
-# Arcanist
+# Arcanist（アルカニスト）
 
-職業：[Mage](index.md)
+日本語名はカタカナによる参考表記です。
+
+職業：[Mage（メイジ）](index.md)
 
 ## 特徴
 
