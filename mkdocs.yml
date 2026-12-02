@@ -1,0 +1,42 @@
+site_name: Wynncraft Wiki JP
+site_description: Wynncraft 日本語非公式攻略Wiki
+site_url: https://sora0228311.github.io/WynnCraft-Wiki-JP/
+repo_url: https://github.com/sora0228311/WynnCraft-Wiki-JP
+repo_name: WynnCraft-Wiki-JP
+theme:
+  name: material
+  language: ja
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモード
+    - scheme: default
+      primary: custom
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: ダークモード
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang:
+        - ja
+        - en
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+extra_css:
+  - stylesheets/extra.css
+copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
