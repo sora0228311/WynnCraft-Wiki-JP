@@ -49,6 +49,7 @@ nav:
   - 生活スキル:
       - professions/index.md
       - 基本システム: professions/basics.md
+      - レベリング: professions/leveling.md
       - 採集スキル:
           - ⛏️ Mining（採掘）: professions/mining.md
           - 🪓 Woodcutting（伐採）: professions/woodcutting.md
@@ -127,4 +128,5 @@ extra_javascript:
   - javascripts/endgame-rewards.js
   - javascripts/endgame-efficiency.js
   - javascripts/gathering-catalogue.js
+  - javascripts/profession-leveling.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
