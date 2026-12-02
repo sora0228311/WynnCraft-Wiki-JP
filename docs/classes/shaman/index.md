@@ -6,20 +6,8 @@
 
 ## アーキタイプ
 
-### Summoner
-
-召喚、範囲制御。
-
-### Ritualist
-
-仮面による戦闘スタイル切替。
-
-### Acolyte
-
-自身の体力を利用した攻撃・支援。
-
-## アビリティツリー・ビルド
-
-詳細は順次掲載予定。
+- [Summoner](summoner.md)
+- [Ritualist](ritualist.md)
+- [Acolyte](acolyte.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
