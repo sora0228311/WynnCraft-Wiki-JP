@@ -107,4 +107,5 @@ extra_javascript:
   - javascripts/crafted-tools.js
   - javascripts/market-tools.js
   - javascripts/equipment-comparison.js
+  - javascripts/endgame-catalogue.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
