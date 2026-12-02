@@ -123,3 +123,11 @@
 .md-typeset .quest-step-done a { text-decoration: line-through; opacity: .7; }
 .md-typeset .quest-coordinate-copy { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .25rem; padding: .15rem .4rem; margin-inline: .3rem; cursor: pointer; font-size: .7rem; }
 .md-typeset .quest-copy-status { margin-inline-start: .25rem; }
+
+/* Quest image enlargement */
+.md-typeset a.quest-image img { cursor: zoom-in; max-width: 100%; height: auto; }
+.quest-image-dialog { position: fixed; inset: 0; margin: auto; max-width: min(92vw, 64rem); max-height: 92vh; overflow: auto; padding: 1rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); text-align: center; }
+.quest-image-dialog::backdrop { background: rgba(0,0,0,.8); }
+.quest-image-dialog img { display: block; max-width: 100%; max-height: 70vh; object-fit: contain; margin: .5rem auto; }
+.quest-image-dialog button { cursor: pointer; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .25rem; }
+.quest-image-dialog a { color: var(--md-typeset-a-color); text-decoration: underline; }
