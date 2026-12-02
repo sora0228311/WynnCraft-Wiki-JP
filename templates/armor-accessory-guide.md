@@ -111,3 +111,5 @@ Powder枠の有無と適用可否を確認し、適用できる場合のみ種�
 - 出典URL・資料名・確認記録
 
 セット効果・部分装備とフルセットの比較には `templates/rarity-set-guide.md` を併用する。
+
+Powderの性能・適用前後の比較・構成は `templates/powder-guide.md` と整合させる。
