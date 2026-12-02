@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.100.0",
+  "wikiVersion": "ver.0.101.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -624,7 +624,7 @@
       "verificationStatus": "Draft 2020-12標準検証3,601チェック合格。実ゲームデータ未登録、意味的整合性はB-05。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.100.0",
-      "relatedCommit": null,
+      "relatedCommit": "957b2724d2db2471254c6806f3aa4a3e7dbbede8",
       "evidence": [
         {
           "path": "data/category-policy.md",
@@ -665,7 +665,7 @@
       "title": "データの検証・差分・履歴管理",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "実装済み",
       "purpose": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
       "completionCriteria": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
       "dependencies": [
@@ -674,26 +674,55 @@
       "specificationRefs": [
         "11-5 F/G/J/K"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/database-review.mjs",
+        "scripts/data/validate-structure.py",
+        "scripts/data/database-workspace.mjs",
+        "tests/data/test_database_review.mjs",
+        "data/update-policy.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-03",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT JavaScript・GitHub",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（統合レビュー・ローカル履歴）",
+      "verificationStatus": "78純粋ロジックケース合格。標準検証器連携・CLI I/O・障害復旧実行未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.101.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/update-policy.md",
+          "version": "ver.0.101.0",
+          "note": "設計・検証範囲"
+        },
+        {
+          "path": "tests/data/test_database_review.mjs",
+          "version": "ver.0.101.0",
+          "note": "78純粋ロジック合格、スキーマ結果スタブ"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-05実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "実装済み",
+          "reason": "統合レビュー・ローカル履歴構築、純粋ロジック検証。CLI検証待ち"
         }
       ],
       "releaseScope": "必須"
@@ -2447,5 +2476,16 @@
     "requiredFields": 335,
     "optionalFields": 203,
     "checksPassed": 3601
+  },
+  "databaseReview": {
+    "policyPath": "data/update-policy.md",
+    "validationPath": "scripts/data/database-review.mjs",
+    "workspacePath": "scripts/data/database-workspace.mjs",
+    "schemaRunner": "scripts/data/validate-structure.py",
+    "testPath": "tests/data/test_database_review.mjs",
+    "logicCasesPassed": 78,
+    "cliVerified": false,
+    "status": "実装済み・追加検証待ち",
+    "gameDataChanged": false
   }
 }

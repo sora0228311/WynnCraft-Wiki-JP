@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.100.0",
+  "wikiVersion": "ver.0.101.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "3248e3789e4fc3ed051cffa2461620e0c86a9e9b",
+  "baselineCommit": "957b2724d2db2471254c6806f3aa4a3e7dbbede8",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "3248e3789e4fc3ed051cffa2461620e0c86a9e9b",
-      "method": "GitHub recursive tree; B-04新規83ファイル加算"
+      "commit": "957b2724d2db2471254c6806f3aa4a3e7dbbede8",
+      "method": "GitHub recursive tree; B-05新規5ファイル加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -256,12 +256,12 @@
       "percent": 18
     },
     "statusCounts": {
-      "未着手": 41,
+      "未着手": 40,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
       "作業中": 0,
-      "実装済み": 0,
+      "実装済み": 1,
       "データ登録待ち": 0,
       "検証待ち": 0,
       "検証中": 0,
@@ -314,12 +314,12 @@
           "percent": 66.7
         },
         "statusCounts": {
-          "未着手": 2,
+          "未着手": 1,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
           "作業中": 0,
-          "実装済み": 0,
+          "実装済み": 1,
           "データ登録待ち": 0,
           "検証待ち": 0,
           "検証中": 0,
@@ -493,7 +493,7 @@
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 285,
+    "repositoryFiles": 290,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 67,
@@ -541,7 +541,7 @@
       "note": "ソース確認数。ブラウザ動作合格数ではない。"
     },
     "siteInfrastructure": "基盤あり",
-    "commonDatabase": "共通スキーマ・固有ID・翻訳辞書・全40種別個別スキーマ/空保存ファイル構築済み。実データ・統合検証・公開反映は未完了。",
+    "commonDatabase": "全40種別の個別構造・ID/翻訳、B-05統合レビュー・ローカル履歴を実装。CLI/標準検証器連携の実行確認、記事反映、実データ登録は未完了。",
     "managementRegistry": "実装・構造検証済み",
     "progressJson": "実装・構造検証済み",
     "dashboard": "実装済み・ロジック検証済み・実ブラウザ未検証",
@@ -781,6 +781,19 @@
         "semanticIntegrationVerified": false
       },
       "sourceManifest": "data/category-fields.psv"
+    },
+    "reviewAndHistory": {
+      "logicCasesPassed": 78,
+      "policyPath": "data/update-policy.md",
+      "validationPath": "scripts/data/database-review.mjs",
+      "workspacePath": "scripts/data/database-workspace.mjs",
+      "testPath": "tests/data/test_database_review.mjs",
+      "all40SyntheticTypesChecked": true,
+      "schemaGateSimulated": true,
+      "cliVerified": false,
+      "fileFailureRecoveryVerified": false,
+      "gameDataVerified": false,
+      "status": "実装済み・追加検証待ち"
     }
   },
   "qualityAndTesting": {

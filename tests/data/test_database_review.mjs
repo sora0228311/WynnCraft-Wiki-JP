@@ -1,0 +1,51 @@
+import {readFileSync} from 'node:fs';
+import {canonical,validate,makeReview,verifyState,nextState} from '../../scripts/data/database-review.mjs';
+const types=JSON.parse(readFileSync(new URL('../../data/dataset-types.json',import.meta.url),'utf8')).types.map(x=>x.key);
+const empty=JSON.parse(readFileSync(new URL('../../data/datasets/translations.json',import.meta.url),'utf8'));
+const fixture=JSON.parse(readFileSync(new URL('./common.fixture.json',import.meta.url),'utf8'));
+const clone=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>canonical(a)===canonical(b);
+function runTests(types,empty,fixture){
+ const cases=[],check=(name,ok)=>{if(!ok)throw Error("FAIL "+name);cases.push(name);},ok={ok:true};
+ const ds=types.map(datasetType=>({...clone(empty),datasetType,records:[]}));
+ const uid=i=>"00000000-0000-4000-8000-"+String(i).padStart(12,"0"),ref=(type,i)=>({datasetType:type,id:type+":"+uid(i)});
+ const f=(valueType,value,unit=null,basis="official")=>({state:"known",valueType,value,unit,basis,sourceIds:["fixture-source"],verifiedOn:"2026-12-03"});
+ const record=(type,i)=>{const r=clone(fixture.records[0]);r.id=ref(type,i).id;r.names.english="Synthetic "+i;r.names.japanese=null;r.names.japaneseStatus="untranslated";r.names.reading=null;r.facts={};r.origin="api";r.sources=[{...r.sources[0],kind:"official_site",url:"https://example.invalid/fixture"}];r.approval={status:"approved",approvedOn:"2026-12-03",evidence:"synthetic"};return r;};
+ const put=(ds,type,r)=>{const d=ds.find(x=>x.datasetType===type);d.records.push(r);d.datasetRevision=1;d.updatedAt="2026-12-03T12:00:00Z";};
+ const meta={acquisitionStatus:"complete",source:"synthetic",reason:"test",maxChanges:10},review=(a,b,m=meta)=>makeReview(a,b,types,m,ok,ok),has=(r,code)=>r.blockers.some(x=>x.code===code);
+ check("40 synthetic empty datasets + existing B02/B03",validate(ds,types,ok).ok);
+ check("schema gate failed",!validate(ds,types,{ok:false}).ok);
+ for(const type of types)check("missing "+type,!validate(ds.filter(d=>d.datasetType!==type),types,ok).ok);
+ const before=clone(ds),weapon=record("weapons",1);
+ weapon.facts={requiredLevel:f("integer",10,"level"),damage:f("object",{neutral:f("range",{min:1,max:2},"damage")})};put(before,"weapons",weapon);
+ const after=clone(before),w=after.find(d=>d.datasetType==="weapons");w.records[0].facts.requiredLevel.value=11;w.records[0].revision++;w.datasetRevision++;
+ const good=review(before,after);check("field diff",good.ok&&good.counts.changed===1&&good.changed[0].fields.some(x=>x.path.join(".")==="facts.requiredLevel.value"&&x.before===10&&x.after===11));
+ check("no mutation",weapon.facts.requiredLevel.value===10);check("no change",review(before,before).counts.total===0);
+ for(const status of ["failed","partial","unknown"])check("acquisition "+status,has(review(before,after,{...meta,acquisitionStatus:status}),"ACQUISITION_INCOMPLETE"));
+ check("threshold missing",has(review(before,after,{...meta,maxChanges:null}),"THRESHOLD_REQUIRED"));
+ check("reason missing",has(review(before,after,{...meta,reason:""}),"REASON_REQUIRED"));
+ const mut=(name,fn,code)=>{const d=clone(after),x=d.find(d=>d.datasetType==="weapons");fn(d,x,x.records[0]);check(name,has(review(before,d),code));};
+ mut("revision",(_,d,r)=>r.revision=1,"RECORD_REVISION");mut("dataset revision",(_,d)=>d.datasetRevision=1,"DATASET_REVISION");
+ mut("deletion",(_,d)=>d.records=[],"DELETION_CANDIDATE");mut("source missing",(_,d,r)=>r.facts.requiredLevel.sourceIds=["missing"],"VALIDATION_FAILED");
+ mut("nested range",(_,d,r)=>r.facts.damage.value.neutral.value.min=9,"VALIDATION_FAILED");mut("nested source",(_,d,r)=>r.facts.damage.value.neutral.sourceIds=["missing"],"VALIDATION_FAILED");
+ mut("unit",(_,d,r)=>r.facts.requiredLevel.unit="s","VALIDATION_FAILED");mut("time",(_,d,r)=>r.createdAt="2026-12-04T00:00:00Z","VALIDATION_FAILED");
+ mut("known lost",(_,d,r)=>Object.assign(r.facts.requiredLevel,{state:"unknown",value:null,basis:null,sourceIds:[],verifiedOn:null}),"KNOWN_VALUE_LOSS");
+ mut("name",(_,d,r)=>r.names.english="changed","PROTECTED_CHANGE");
+ for(const kind of ["manual","measured","path","record"]){
+  const a=clone(before),ar=a.find(d=>d.datasetType==="weapons").records[0];if(kind==="path")ar.protectedFields=["facts.requiredLevel"];else if(kind==="record")ar.origin="manual";else ar.facts.requiredLevel.basis=kind;
+  const b=clone(a),bd=b.find(d=>d.datasetType==="weapons");bd.records[0].facts.requiredLevel.value=99;bd.records[0].revision++;bd.datasetRevision++;
+  check("protect "+kind,has(review(a,b),"PROTECTED_CHANGE"));
+ }
+ let d=clone(before),q1=record("quests",2),q2=record("quests",3);q1.facts.prerequisites=f("list",[ref("quests",3)]);q2.facts.prerequisites=f("list",[ref("quests",2)]);put(d,"quests",q1);put(d,"quests",q2);check("quest cycle",validate(d,types,ok).errors.some(x=>x.code==="PREREQUISITE_CYCLE"));
+ d=clone(before);const c1=record("classes",2),c2=record("classes",3),b=record("builds",4);put(d,"classes",c1);put(d,"classes",c2);d.find(x=>x.datasetType==="weapons").records[0].facts.classes=f("list",[ref("classes",2)]);b.facts={class:f("reference",ref("classes",3)),equipment:f("list",[ref("weapons",1)]),levelBand:f("range",{min:1,max:5},"level")};put(d,"builds",b);const br=validate(d,types,ok);check("build class",br.errors.some(x=>x.code==="EQUIPMENT_CLASS"));check("build level",br.errors.some(x=>x.code==="EQUIPMENT_LEVEL"));
+ d=clone(before);const term=record("translations",5);term.names=clone(weapon.names);term.facts={category:f("text","weapons"),context:f("text","synthetic"),translationEvidence:{state:"unknown",valueType:"text",value:null,basis:null,sourceIds:[],verifiedOn:null,unit:null}};term.protectedFields=["names"];term.references=[{...ref("weapons",1),relation:"translation_of"}];put(d,"translations",term);check("translation linked",validate(d,types,ok).ok);let e=clone(d),td=e.find(x=>x.datasetType==="translations");td.records[0].facts.context.value="changed";td.records[0].revision++;td.datasetRevision++;check("translation protected",has(review(d,e),"TRANSLATION_PROTECTION"));
+ e=clone(after);put(e,"classes",record("classes",6));check("large change",has(review(before,e,{...meta,maxChanges:1}),"LARGE_CHANGE"));
+ const digest=canonical,state={schemaVersion:1,current:clone(before),currentDigest:digest(before),history:[]},approval={baseDigest:digest(before),candidateDigest:digest(after),reviewDigest:digest(good),evidence:"synthetic"};
+ const next=nextState(state,after,good,approval,digest,"test");check("snapshot history",next.history.length===1&&same(next.history[0].snapshot,before)&&verifyState(next,digest)===next);check("old state preserved",state.history.length===0&&same(state.current,before));
+ const reject=(name,fn)=>{let bad=false;try{fn();}catch{bad=true;}check(name,bad);};
+ reject("approval absent",()=>nextState(state,after,good,null,digest,"test"));reject("stale",()=>nextState(state,after,good,{...approval,baseDigest:"bad"},digest,"test"));reject("candidate changed",()=>nextState(state,before,good,approval,digest,"test"));reject("review changed",()=>nextState(state,after,{...good,warnings:["changed"]},approval,digest,"test"));reject("failed review",()=>nextState(state,after,{...good,ok:false},approval,digest,"test"));let corrupt=clone(next);corrupt.history[0].digest="bad";reject("history corruption",()=>verifyState(corrupt,digest));
+ return cases;
+}
+const cases=runTests(types,empty,fixture);
+for(const c of cases)console.log('PASS '+c);
+console.log(cases.length+' pure logic cases passed; schema gate simulated');
