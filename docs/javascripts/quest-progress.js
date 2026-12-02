@@ -36,7 +36,7 @@ function initQuestProgress() {
       status.textContent="攻略進捗："+done.size+" / "+entries.length;
       note.textContent=storageOK?"このブラウザに保存されます。キャラクターや端末間では同期されません。":"保存できないため、このページを開いている間のみ進捗を保持します。";
     }
-    reset.addEventListener("click",()=>{if(done.size && !window.confirm("このクエストの攻略進捗をリセットしますか？"))return;done.clear();save();render();});
+    reset.addEventListener("click",()=>{if(done.size && !window.confirm("この攻略進捗をリセットしますか？"))return;done.clear();save();render();});
     render();
   });
   document.querySelectorAll(".quest-coords").forEach(el=>{
