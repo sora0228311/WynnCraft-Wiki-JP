@@ -1,0 +1,29 @@
+/* Exploration catalogue: spoiler-safe registered metadata only. */
+function initExplorationCatalogue(){
+ const make=(t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;return e;};
+ const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim(),tags=s=>String(s??"").split("、").map(x=>x.trim()).filter(Boolean);
+ const num=s=>/^\d+$/.test(String(s??"").trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
+ const cmp=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
+ document.querySelectorAll(".exploration-catalogue").forEach(root=>{
+  const body=root.querySelector("tbody");if(root.dataset.ready||!body)return;root.dataset.ready="1";
+  const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"";
+  const controls=make("div");controls.className="quest-controls";
+  function field(t,e){const l=make("label"),s=make("span",t);l.append(s,e);controls.append(l);return e;}
+  function input(t,type){const e=make("input");e.type=type;if(type==="number"){e.min="0";e.step="1";}return field(t,e);}
+  function select(t,opts){const e=make("select");opts.forEach(([v,s])=>{const o=make("option",s);o.value=v;e.append(o);});return field(t,e);}
+  const q=input("名称（日英）","search"),lo=input("必要レベル下限","number"),hi=input("必要レベル上限","number");
+  const facets=[[2,"分類"],[3,"地域"],[5,"目的"]].map(([i,t])=>[i,select(t,[["","すべて"],...[...new Set(rows.flatMap(r=>tags(cell(r,i))))].sort(cmp.compare).map(x=>[x,x])])]);
+  const sort=select("並べ替え",[["asc","必要レベル：低い順"],["desc","必要レベル：高い順"],["name","名称順"],["region","地域順"],["rating","おすすめ度：高い順"]]);
+  const reset=make("button","絞り込みを解除");reset.type="button";reset.className="md-button";controls.append(reset);
+  const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
+  function refresh(){
+   const l=num(lo.value),h=num(hi.value),invalid=[lo,hi].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(l!==null&&h!==null&&l>h);
+   const name=r=>r.cells[1]?.dataset.yomi||cell(r,1),rating=r=>{const v=num(r.cells[6]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
+   rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (sort.value==="asc"?x-y:y-x)||tie;});
+   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value));if(!r.hidden)count++;body.append(r);});
+   status.textContent=invalid?"必要レベルの範囲を確認してください。":rows.length?count+" / "+rows.length+" 件":"確認済み探索データは登録準備中です。";
+  }
+  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
+ });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initExplorationCatalogue);else initExplorationCatalogue();
