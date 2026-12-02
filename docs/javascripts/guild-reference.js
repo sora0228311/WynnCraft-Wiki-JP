@@ -6,8 +6,11 @@ function initGuildReference(){
   if(root.dataset.ready)return;const tbody=root.querySelector("tbody");if(!tbody)return;root.dataset.ready="1";
   const rows=Array.from(tbody.rows),texts=new Map(rows.map(r=>[r,norm(r.textContent)]));
   const controls=make("div");controls.className="quest-controls";
-  const label=make("label",root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
+  const benefits=root.dataset.kind==="benefits";
+  const label=make("label",benefits?"メリット・適用条件の検索":root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
   const search=make("input");search.type="search";label.append(search);controls.append(label);
+  const tags=(r,i)=>(r.cells[i]?.textContent||"").split("、").map(x=>x.trim()).filter(Boolean);
+  const facets=benefits?[[1,"目的"],[2,"区分"]].map(([i,t])=>{const l=make("label",t),s=make("select");for(const v of ["",...[...new Set(rows.flatMap(r=>tags(r,i)))].sort((a,b)=>a.localeCompare(b,"ja"))]){const o=make("option",v||"すべて");o.value=v;s.append(o);}l.append(s);controls.append(l);return [i,s];}):[];
   const reset=make("button","検索を解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
   if(root.dataset.kind==="commands")rows.forEach(row=>{
@@ -18,8 +21,8 @@ function initGuildReference(){
    b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(value);msg.textContent=" コピーしました。引数・使用条件を確認してください。";}catch{msg.textContent=" コピーできません。構文を選択してコピーしてください。";}});
    code.after(b,msg);
   });
-  function refresh(){const q=norm(search.value);let n=0;rows.forEach(r=>{r.hidden=!texts.get(r).includes(q);if(!r.hidden)n++;});status.textContent=rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";}
-  search.addEventListener("input",refresh);reset.addEventListener("click",()=>{search.value="";refresh();});refresh();
+  function refresh(){const q=norm(search.value);let n=0;rows.forEach(r=>{r.hidden=!texts.get(r).includes(q)||!facets.every(([i,s])=>!s.value||tags(r,i).includes(s.value));if(!r.hidden)n++;});status.textContent=rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";}
+  search.addEventListener("input",refresh);facets.forEach(([,s])=>s.addEventListener("change",refresh));reset.addEventListener("click",()=>{search.value="";facets.forEach(([,s])=>s.value="");refresh();});refresh();
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initGuildReference);else initGuildReference();
