@@ -44,6 +44,7 @@ nav:
   - 生活スキル: professions/index.md
   - 探索: exploration/index.md
   - ギルド: guilds/index.md
+  - 更新履歴: changelog.md
 theme:
   name: material
   language: ja
