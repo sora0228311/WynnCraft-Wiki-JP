@@ -106,4 +106,5 @@ extra_javascript:
   - javascripts/powder-tools.js
   - javascripts/crafted-tools.js
   - javascripts/market-tools.js
+  - javascripts/equipment-comparison.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
