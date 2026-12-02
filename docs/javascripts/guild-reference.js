@@ -6,11 +6,19 @@ function initGuildReference(){
   if(root.dataset.ready)return;const tbody=root.querySelector("tbody");if(!tbody)return;root.dataset.ready="1";
   const rows=Array.from(tbody.rows),texts=new Map(rows.map(r=>[r,norm(r.textContent)]));
   const controls=make("div");controls.className="quest-controls";
-  const benefits=root.dataset.kind==="benefits",territory=root.dataset.kind==="territory",defense=root.dataset.kind==="defense",warGuide=root.dataset.kind==="war-guide",towerAttack=root.dataset.kind==="tower-attack";
-  const label=make("label",benefits?"メリット・適用条件の検索":territory?"領土・接続先の検索":defense?"防衛レベル・設定の検索":warGuide?"攻略・職業・条件の検索":towerAttack?"攻撃・対処方法の検索":root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
+  const benefits=root.dataset.kind==="benefits",territory=root.dataset.kind==="territory",defense=root.dataset.kind==="defense",warGuide=root.dataset.kind==="war-guide",towerAttack=root.dataset.kind==="tower-attack",warBuild=root.dataset.kind==="war-build";
+  const label=make("label",benefits?"メリット・適用条件の検索":territory?"領土・接続先の検索":defense?"防衛レベル・設定の検索":warGuide?"攻略・職業・条件の検索":towerAttack?"攻撃・対処方法の検索":warBuild?"ビルド名・条件の検索":root.dataset.kind==="commands"?"コマンド・用途・使用条件の検索":"用語・意味（日英）の検索");
   const search=make("input");search.type="search";label.append(search);controls.append(label);
   const tags=(r,i)=>(r.cells[i]?.textContent||"").split("、").map(x=>x.trim()).filter(Boolean);
-  const facets=(benefits?[[1,"目的"],[2,"区分"]]:territory?[[1,"地域"],[2,"領土の種類"]]:defense?[[1,"比較条件"]]:warGuide?[[1,"防衛レベル"],[2,"職業・役割"]]:towerAttack?[[1,"防衛設定"],[2,"攻撃の種類"]]:[]).map(([i,t])=>{const l=make("label",t),s=make("select");for(const v of ["",...[...new Set(rows.flatMap(r=>tags(r,i)))].sort((a,b)=>a.localeCompare(b,"ja"))]){const o=make("option",v||"すべて");o.value=v;s.append(o);}l.append(s);controls.append(l);return [i,s];});
+  const facets=(benefits?[[1,"目的"],[2,"区分"]]:territory?[[1,"地域"],[2,"領土の種類"]]:defense?[[1,"比較条件"]]:warGuide?[[1,"防衛レベル"],[2,"職業・役割"]]:towerAttack?[[1,"防衛設定"],[2,"攻撃の種類"]]:warBuild?[[1,"職業"],[2,"アーキタイプ"],[3,"役割"],[4,"防衛レベル"],[5,"Mythic使用"]]:[]).map(([i,t])=>{const l=make("label",t),s=make("select");for(const v of ["",...[...new Set(rows.flatMap(r=>tags(r,i)))].sort((a,b)=>a.localeCompare(b,"ja"))]){const o=make("option",v||"すべて");o.value=v;s.append(o);}l.append(s);controls.append(l);return [i,s];});
+  let budget=null,group=null,sort=null;
+  const numeric=s=>typeof s==="string"&&s.trim()!==""&&Number.isFinite(Number(s))&&Number(s)>=0?Number(s):null;
+  if(warBuild){
+   const b=make("label","必要予算上限（E）");budget=make("input");budget.type="number";budget.min="0";budget.step="any";b.append(budget);controls.append(b);
+   const addSelect=(label,options)=>{const l=make("label",label),s=make("select");for(const [v,t] of options){const o=make("option",t);o.value=v;s.append(o);}l.append(s);controls.append(l);return s;};
+   group=addSelect("比較条件",[["","すべて"],...[...new Set(rows.map(r=>r.dataset.group).filter(Boolean))].sort().map(v=>[v,v])]);
+   sort=addSelect("並べ替え",[["name","登録順"],["dps","DPS：高い順"],["ehp","EHP：高い順"],["rating","おすすめ度：高い順"]]);
+  }
   const reset=make("button","検索を解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
   if(root.dataset.kind==="commands")rows.forEach(row=>{
@@ -21,8 +29,10 @@ function initGuildReference(){
    b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(value);msg.textContent=" コピーしました。引数・使用条件を確認してください。";}catch{msg.textContent=" コピーできません。構文を選択してコピーしてください。";}});
    code.after(b,msg);
   });
-  function refresh(){const q=norm(search.value);let n=0;rows.forEach(r=>{r.hidden=!texts.get(r).includes(q)||!facets.every(([i,s])=>!s.value||tags(r,i).includes(s.value));if(!r.hidden)n++;});status.textContent=rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";}
-  search.addEventListener("input",refresh);facets.forEach(([,s])=>s.addEventListener("change",refresh));reset.addEventListener("click",()=>{search.value="";facets.forEach(([,s])=>s.value="");refresh();});refresh();
+  function refresh(){const q=norm(search.value);let n=0;const cap=budget?numeric(budget.value):null,invalid=budget&&budget.value!==""&&(cap===null||!budget.checkValidity());
+   if(warBuild){sort.disabled=!group.value;if(sort.disabled)sort.value="name";const key=sort.value,score=r=>{const v=numeric(r.dataset[key]);return key==="rating"&&(v===null||!Number.isInteger(v)||v<1||v>5)?null:v;};const ordered=[...rows];if(key!=="name")ordered.sort((a,b)=>{const x=score(a),y=score(b);return x===null||y===null?(x===y?0:x===null?1:-1):y-x;});ordered.forEach(r=>tbody.append(r));}
+   rows.forEach(r=>{const cost=warBuild?numeric(r.cells[6]?.dataset.budget):null;r.hidden=!!invalid||!texts.get(r).includes(q)||!facets.every(([i,s])=>!s.value||tags(r,i).includes(s.value))||(warBuild&&((group.value&&r.dataset.group!==group.value)||(cap!==null&&(cost===null||cost>cap))));if(!r.hidden)n++;});status.textContent=invalid?"予算上限を確認してください。":rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";}
+  search.addEventListener("input",refresh);facets.forEach(([,s])=>s.addEventListener("change",refresh));if(warBuild){budget.addEventListener("input",refresh);group.addEventListener("change",refresh);sort.addEventListener("change",refresh);}reset.addEventListener("click",()=>{search.value="";facets.forEach(([,s])=>s.value="");if(warBuild){budget.value="";group.value="";sort.value="name";}refresh();});refresh();
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initGuildReference);else initGuildReference();
