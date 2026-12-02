@@ -66,6 +66,8 @@ templates/quest-media.md の画像・マップ掲載書式を使用する。
 
 ## 報酬・解放要素
 
+詳細は templates/quest-rewards.md の報酬・解放要素・優先度の共通書式に従う。
+
 | 項目 | 内容 |
 | --- | --- |
 | 獲得経験値 | 未記入 |
