@@ -179,3 +179,5 @@
 ステージ別攻略・Buff比較・役割分担・周回・失敗時の対応は `templates/raid-walkthrough.md` の59項目の詳細書式を適用し、共通項目の重複を避ける。
 
 ボス詳細は `templates/endgame-boss.md`、ギミック・パズル詳細は `templates/endgame-puzzles.md` を併用する。
+
+報酬・交換・必要周回数は `templates/endgame-rewards.md` の52項目の書式を併用する。
