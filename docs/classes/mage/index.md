@@ -6,8 +6,10 @@
 
 ## アーキタイプ
 
-- [Riftwalker](riftwalker.md)
-- [Light Bender](light-bender.md)
-- [Arcanist](arcanist.md)
+日本語名はカタカナによる参考表記です。
+
+- [Riftwalker（リフトウォーカー）](riftwalker.md)
+- [Light Bender（ライトベンダー）](light-bender.md)
+- [Arcanist（アルカニスト）](arcanist.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
