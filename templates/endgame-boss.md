@@ -144,3 +144,5 @@
 報酬・交換・必要周回数は `templates/endgame-rewards.md` の52項目の書式を併用する。
 
 おすすめビルド・パーティー編成は `templates/endgame-builds.md` の57項目の書式を併用する。
+
+難易度・周回効率・比較は `templates/endgame-efficiency.md` の65項目の書式と評価基準に従う。
