@@ -54,6 +54,7 @@ nav:
       - 素材・Ingredients一覧: professions/materials.md
       - クラフトレシピ・製作方法: professions/recipes.md
       - 生活スキルによる金策: professions/money.md
+      - 効率・評価・比較・計算機能: professions/efficiency.md
       - 採集スキル:
           - ⛏️ Mining（採掘）: professions/mining.md
           - 🪓 Woodcutting（伐採）: professions/woodcutting.md
@@ -137,4 +138,5 @@ extra_javascript:
   - javascripts/profession-boosts.js
   - javascripts/profession-recipes.js
   - javascripts/profession-money.js
+  - javascripts/profession-efficiency.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
