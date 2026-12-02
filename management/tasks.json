@@ -1,0 +1,2140 @@
+{
+  "schemaVersion": 1,
+  "project": "Wynncraft 日本語攻略Wiki",
+  "wikiVersion": "ver.0.93.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "datePrecision": "day (JST)",
+  "sourceOfSpecifications": "AGENTS.md",
+  "baselineCommit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
+  "phase": "機能実装",
+  "scope": "承認済み50制作タスク。全詳細仕様・全記事の完成率とは別集計。",
+  "managementFiles": {
+    "tasks": {
+      "path": "management/tasks.json",
+      "status": "作成済み"
+    },
+    "progress": {
+      "path": "management/progress.json",
+      "status": "作成予定"
+    },
+    "roadmap": {
+      "path": "management/roadmap.md",
+      "status": "作成予定"
+    },
+    "audit": {
+      "path": "management/implementation-audit.md",
+      "status": "作成予定"
+    }
+  },
+  "rules": {
+    "statusValues": [
+      "未着手",
+      "調査中",
+      "仕様決定待ち",
+      "承認待ち",
+      "作業中",
+      "実装済み",
+      "データ登録待ち",
+      "検証待ち",
+      "検証中",
+      "修正待ち",
+      "公開待ち",
+      "完了",
+      "保留",
+      "中断",
+      "失敗",
+      "対象外"
+    ],
+    "priorityValues": [
+      "高",
+      "中",
+      "低"
+    ],
+    "dependencyMeaning": "前提タスクの完了を確認して着手。並行調査は可能。依存関係は作業順序案として管理し、根拠を記録して見直す。",
+    "completion": "実装・検証・公開・稼働は区別する。完了条件を満たした根拠を記録する。",
+    "privacy": "公開リポジトリに保存される管理情報。docs/から分離するが非公開ではない。個人情報・認証情報・非公開情報を保存しない。",
+    "commitReference": "同一コミットの自己参照SHAは記録せず、関連バージョンとGit履歴で照合する。",
+    "relatedPaths": "現時点の主な参照先。空配列は未確定。",
+    "aggregate": "タスク件数はtasksから集計。対象外は分母から除外。Wiki全体の完成率ではない。"
+  },
+  "groups": [
+    {
+      "id": "A",
+      "title": "制作管理基盤"
+    },
+    {
+      "id": "B",
+      "title": "共通データベース"
+    },
+    {
+      "id": "C",
+      "title": "共通機能"
+    },
+    {
+      "id": "D",
+      "title": "カテゴリー別機能"
+    },
+    {
+      "id": "E",
+      "title": "運営・自動化"
+    },
+    {
+      "id": "F",
+      "title": "検証・セキュリティ"
+    },
+    {
+      "id": "G",
+      "title": "次工程への移行準備"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A-01",
+      "group": "A",
+      "title": "制作タスク管理ファイルの作成",
+      "type": "新規",
+      "priority": "高",
+      "status": "完了",
+      "purpose": "承認済み50件の一意なID・状態・優先度・依存関係・完了条件を持つJSON台帳を作成し、登録内容を検証する。",
+      "completionCriteria": "承認済み50件の一意なID・状態・優先度・依存関係・完了条件を持つJSON台帳を作成し、登録内容を検証する。",
+      "dependencies": [],
+      "specificationRefs": [
+        "11-12 C/D/E/R"
+      ],
+      "relatedPaths": [
+        "management/tasks.json"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": "2026-12-02",
+      "completedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": "ChatGPT・GitHub",
+      "requiresSeparateApproval": false,
+      "implementationStatus": "実装済み",
+      "verificationStatus": "JSON構造・ID・依存関係検証済み",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": "ver.0.93.0",
+      "relatedCommit": null,
+      "evidence": [
+        {
+          "path": "management/tasks.json",
+          "version": "ver.0.93.0",
+          "note": "同一コミットで台帳を登録。コミットIDはGit履歴から参照する。"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-02",
+          "from": "未着手",
+          "to": "完了",
+          "reason": "台帳を構築し構造・件数・依存関係を検証。"
+        }
+      ]
+    },
+    {
+      "id": "A-02",
+      "group": "A",
+      "title": "制作進捗データのJSON管理",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "仕様・機能・記事・データ・検証を分離した進捗JSONを作成し、分母未確定の率は未算出にする。",
+      "completionCriteria": "仕様・機能・記事・データ・検証を分離した進捗JSONを作成し、分母未確定の率は未算出にする。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-12 F〜L/R"
+      ],
+      "relatedPaths": [
+        "management/progress.json"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "A-03",
+      "group": "A",
+      "title": "管理用進捗ダッシュボードの構築",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "タスク・進捗データから管理画面を生成し、公開攻略サイトから分離する。",
+      "completionCriteria": "タスク・進捗データから管理画面を生成し、公開攻略サイトから分離する。",
+      "dependencies": [
+        "A-02"
+      ],
+      "specificationRefs": [
+        "11-12 M/N/S"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "A-04",
+      "group": "A",
+      "title": "仕様間の矛盾・重複の総合点検",
+      "type": "調査",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "全確定仕様を照合し、矛盾・重複・保留事項と修正候補を記録する。変更は別途承認する。",
+      "completionCriteria": "全確定仕様を照合し、矛盾・重複・保留事項と修正候補を記録する。変更は別途承認する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-12 F",
+        "11-13 B"
+      ],
+      "relatedPaths": [
+        "AGENTS.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "A-05",
+      "group": "A",
+      "title": "正式リリース必須項目の確定",
+      "type": "要決定",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "必須・任意・リリース後対応の範囲を整理し、運営者承認を得る。",
+      "completionCriteria": "必須・任意・リリース後対応の範囲を整理し、運営者承認を得る。",
+      "dependencies": [
+        "A-04"
+      ],
+      "specificationRefs": [
+        "11-13 A〜I"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": true,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-01",
+      "group": "B",
+      "title": "共通JSONスキーマの構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "バージョン、出典、確認日、欠落・未確認・対象外の表現を含む共通スキーマを定義する。",
+      "completionCriteria": "バージョン、出典、確認日、欠落・未確認・対象外の表現を含む共通スキーマを定義する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-5 A/D/G"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-02",
+      "group": "B",
+      "title": "固有ID・参照関係の管理",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "一意IDの生成・参照・改訂ルールを定義し、重複・無効参照を検証する。",
+      "completionCriteria": "一意IDの生成・参照・改訂ルールを定義し、重複・無効参照を検証する。",
+      "dependencies": [
+        "B-01"
+      ],
+      "specificationRefs": [
+        "11-5 A/G"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-03",
+      "group": "B",
+      "title": "日英翻訳用語データベースの構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "英語名・公式訳・参考訳・別名の管理と検証を実装する。",
+      "completionCriteria": "英語名・公式訳・参考訳・別名の管理と検証を実装する。",
+      "dependencies": [
+        "B-01",
+        "B-02"
+      ],
+      "specificationRefs": [
+        "11-5 E"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-04",
+      "group": "B",
+      "title": "カテゴリー別データベースの構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "承認済み対象データの構造と保存先を整備し、未確認値を創作しない。",
+      "completionCriteria": "承認済み対象データの構造と保存先を整備し、未確認値を創作しない。",
+      "dependencies": [
+        "B-01",
+        "B-02",
+        "B-03"
+      ],
+      "specificationRefs": [
+        "11-5 B"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-05",
+      "group": "B",
+      "title": "データの検証・差分・履歴管理",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
+      "completionCriteria": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
+      "dependencies": [
+        "B-04"
+      ],
+      "specificationRefs": [
+        "11-5 F/G/J/K"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "B-06",
+      "group": "B",
+      "title": "JSONから一覧表・記事への反映機能",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "承認済みデータを一覧・個別記事へ反映し、既存解説と参照整合性を保護する。",
+      "completionCriteria": "承認済みデータを一覧・個別記事へ反映し、既存解説と参照整合性を保護する。",
+      "dependencies": [
+        "B-04",
+        "B-05"
+      ],
+      "specificationRefs": [
+        "11-5 H"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-01",
+      "group": "C",
+      "title": "検索・絞り込み機能の共通化",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "既存検索コードを比較し、日英名・複数条件・空データ・未確認値を扱う共通処理を検証する。",
+      "completionCriteria": "既存検索コードを比較し、日英名・複数条件・空データ・未確認値を扱う共通処理を検証する。",
+      "dependencies": [
+        "B-01",
+        "B-02"
+      ],
+      "specificationRefs": [
+        "11-10 D"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/item-catalogue.js",
+        "docs/javascripts/quest-catalogue.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "group": "C",
+      "title": "比較・評価・ランキング機能の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "条件・単位を揃え、未評価と最低評価を分離する比較・ランキングを検証する。",
+      "completionCriteria": "条件・単位を揃え、未評価と最低評価を分離する比較・ランキングを検証する。",
+      "dependencies": [
+        "B-01",
+        "B-04"
+      ],
+      "specificationRefs": [
+        "11-6 J",
+        "11-10 E"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/equipment-comparison.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "group": "C",
+      "title": "レーダーチャート・棒グラフの検証",
+      "type": "検証",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "既存チャートの正常・欠落・境界値・端末別表示を確認する。",
+      "completionCriteria": "既存チャートの正常・欠落・境界値・端末別表示を確認する。",
+      "dependencies": [
+        "F-01",
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 E"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/build-radar.js",
+        "docs/javascripts/leveling-charts.js",
+        "docs/javascripts/equipment-comparison.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "group": "C",
+      "title": "計算機の共通処理・入力検証",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "既存計算機の入力、ゼロ除算、異常値、単位、丸めを共通化または検証する。",
+      "completionCriteria": "既存計算機の入力、ゼロ除算、異常値、単位、丸めを共通化または検証する。",
+      "dependencies": [
+        "F-01"
+      ],
+      "specificationRefs": [
+        "11-6 D",
+        "11-10 F"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-05",
+      "group": "C",
+      "title": "攻略チェックリストの共通化",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "クエスト等の進捗ID・改訂・選択・リセットの共通動作を検証する。",
+      "completionCriteria": "クエスト等の進捗ID・改訂・選択・リセットの共通動作を検証する。",
+      "dependencies": [
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 G"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/quest-progress.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-06",
+      "group": "C",
+      "title": "ブラウザ保存・復元機能の改善",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "復元失敗時の部分更新、容量制限、既存データ保護、互換性を検証・改善する。",
+      "completionCriteria": "復元失敗時の部分更新、容量制限、既存データ保護、互換性を検証・改善する。",
+      "dependencies": [
+        "F-01",
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 H",
+        "11-11 F"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/exploration-hub.js",
+        "docs/javascripts/quest-progress.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-07",
+      "group": "C",
+      "title": "座標・コマンドコピー機能の検証",
+      "type": "検証",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "確認済み値とコピー内容、権限拒否時の表示を確認する。",
+      "completionCriteria": "確認済み値とコピー内容、権限拒否時の表示を確認する。",
+      "dependencies": [
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 I"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/quest-progress.js",
+        "docs/javascripts/guild-reference.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-08",
+      "group": "C",
+      "title": "画像拡大・ネタバレ防止機能の検証",
+      "type": "検証",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "画像参照・開閉状態・ネタバレ初期非表示を確認する。",
+      "completionCriteria": "画像参照・開閉状態・ネタバレ初期非表示を確認する。",
+      "dependencies": [
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 I"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/quest-images.js",
+        "docs/javascripts/quest-spoilers.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-09",
+      "group": "C",
+      "title": "WynnBuilder連携の検証・改善",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "確認済み接続先・ビルド内容・リンクコピーを検証し、不適切なURLを扱わない。",
+      "completionCriteria": "確認済み接続先・ビルド内容・リンクコピーを検証し、不適切なURLを扱わない。",
+      "dependencies": [
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-6 E",
+        "11-10 I"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/wynnbuilder.js"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-10",
+      "group": "C",
+      "title": "探索マップ・統合検索の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "登録済み座標データを使用し、地形図と座標図を区別して検索・進捗・表示を検証する。",
+      "completionCriteria": "登録済み座標データを使用し、地形図と座標図を区別して検索・進捗・表示を検証する。",
+      "dependencies": [
+        "B-04",
+        "C-01",
+        "C-06"
+      ],
+      "specificationRefs": [
+        "11-10 I",
+        "探索仕様"
+      ],
+      "relatedPaths": [
+        "docs/javascripts/exploration-hub.js",
+        "docs/exploration/map.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "C-11",
+      "group": "C",
+      "title": "更新履歴の検索・絞り込み機能",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "既存の更新履歴を維持し、バージョン・日付・分類で検索・絞り込み可能にする。",
+      "completionCriteria": "既存の更新履歴を維持し、バージョン・日付・分類で検索・絞り込み可能にする。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-8 G"
+      ],
+      "relatedPaths": [
+        "docs/changelog.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-01",
+      "group": "D",
+      "title": "初心者ガイドの表示・攻略支援整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "既存記事と仕様に沿って攻略支援・表示を整備し、動作確認する。",
+      "completionCriteria": "既存記事と仕様に沿って攻略支援・表示を整備し、動作確認する。",
+      "dependencies": [
+        "C-05",
+        "C-07",
+        "C-08"
+      ],
+      "specificationRefs": [
+        "初心者ガイド仕様"
+      ],
+      "relatedPaths": [
+        "docs/guide/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-02",
+      "group": "D",
+      "title": "職業・ビルド独自機能の整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "5職業・15アーキタイプのビルド表示・評価・装備成立確認を整備する。",
+      "completionCriteria": "5職業・15アーキタイプのビルド表示・評価・装備成立確認を整備する。",
+      "dependencies": [
+        "B-04",
+        "C-02",
+        "C-03",
+        "C-09"
+      ],
+      "specificationRefs": [
+        "職業・ビルド仕様"
+      ],
+      "relatedPaths": [
+        "docs/classes/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-03",
+      "group": "D",
+      "title": "レベリング計算・比較機能の整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "経験値・育成時間・効率の検証済み計算と比較を整備する。",
+      "completionCriteria": "経験値・育成時間・効率の検証済み計算と比較を整備する。",
+      "dependencies": [
+        "B-04",
+        "C-02",
+        "C-04"
+      ],
+      "specificationRefs": [
+        "レベリング仕様"
+      ],
+      "relatedPaths": [
+        "docs/leveling/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-04",
+      "group": "D",
+      "title": "クエスト攻略機能の整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "個別攻略用の検索・手順・画像・進捗の連携をテスト用データで確認する。",
+      "completionCriteria": "個別攻略用の検索・手順・画像・進捗の連携をテスト用データで確認する。",
+      "dependencies": [
+        "B-06",
+        "C-01",
+        "C-05",
+        "C-07",
+        "C-08"
+      ],
+      "specificationRefs": [
+        "クエスト攻略仕様"
+      ],
+      "relatedPaths": [
+        "docs/quests/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-05",
+      "group": "D",
+      "title": "装備・アイテム計算機の整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
+      "completionCriteria": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
+      "dependencies": [
+        "B-06",
+        "C-01",
+        "C-02",
+        "C-04"
+      ],
+      "specificationRefs": [
+        "装備・アイテム仕様"
+      ],
+      "relatedPaths": [
+        "docs/items/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-06",
+      "group": "D",
+      "title": "ダンジョン・レイド独自機能の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
+      "completionCriteria": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
+      "dependencies": [
+        "B-06",
+        "C-02",
+        "C-04",
+        "C-05"
+      ],
+      "specificationRefs": [
+        "ダンジョン・レイド仕様"
+      ],
+      "relatedPaths": [
+        "docs/endgame/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-07",
+      "group": "D",
+      "title": "生活スキル計算・検索機能の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "採集・製作・経験値・素材・レシピ・収益機能の連携を検証する。",
+      "completionCriteria": "採集・製作・経験値・素材・レシピ・収益機能の連携を検証する。",
+      "dependencies": [
+        "B-06",
+        "C-01",
+        "C-04"
+      ],
+      "specificationRefs": [
+        "生活スキル仕様"
+      ],
+      "relatedPaths": [
+        "docs/professions/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-08",
+      "group": "D",
+      "title": "探索独自機能の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "地域・Discovery・Lootrun等の検索、座標、進捗を検証する。",
+      "completionCriteria": "地域・Discovery・Lootrun等の検索、座標、進捗を検証する。",
+      "dependencies": [
+        "C-10",
+        "C-05",
+        "C-07"
+      ],
+      "specificationRefs": [
+        "探索仕様"
+      ],
+      "relatedPaths": [
+        "docs/exploration/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "D-09",
+      "group": "D",
+      "title": "ギルド独自機能・専用計算機の整備",
+      "type": "改善",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
+      "completionCriteria": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
+      "dependencies": [
+        "B-06",
+        "C-02",
+        "C-04",
+        "C-07"
+      ],
+      "specificationRefs": [
+        "ギルド仕様"
+      ],
+      "relatedPaths": [
+        "docs/guilds/index.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-01",
+      "group": "E",
+      "title": "Wynncraft公式APIの調査・接続",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "利用規約、公開エンドポイント、レート制限を確認し、許可された範囲の接続を検証する。",
+      "completionCriteria": "利用規約、公開エンドポイント、レート制限を確認し、許可された範囲の接続を検証する。",
+      "dependencies": [
+        "B-01"
+      ],
+      "specificationRefs": [
+        "11-5 C"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-02",
+      "group": "E",
+      "title": "攻略情報収集・変換処理の構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "出典・確認日・バージョンを記録する取得・変換処理を実装する。",
+      "completionCriteria": "出典・確認日・バージョンを記録する取得・変換処理を実装する。",
+      "dependencies": [
+        "E-01",
+        "B-05"
+      ],
+      "specificationRefs": [
+        "11-2",
+        "11-5 D"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-03",
+      "group": "E",
+      "title": "ゲームアップデート差分検出機能",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
+      "completionCriteria": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
+      "dependencies": [
+        "E-02"
+      ],
+      "specificationRefs": [
+        "11-4"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-04",
+      "group": "E",
+      "title": "記事生成・更新候補作成機能",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "既存テンプレートから承認前の下書き・差分候補を作成する。",
+      "completionCriteria": "既存テンプレートから承認前の下書き・差分候補を作成する。",
+      "dependencies": [
+        "B-06",
+        "E-02",
+        "F-03"
+      ],
+      "specificationRefs": [
+        "11-3"
+      ],
+      "relatedPaths": [
+        "templates/"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-05",
+      "group": "E",
+      "title": "データベース更新候補生成機能",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "新規・変更・削除候補を検証し、取得失敗と削除を区別する。",
+      "completionCriteria": "新規・変更・削除候補を検証し、取得失敗と削除を区別する。",
+      "dependencies": [
+        "B-05",
+        "E-02"
+      ],
+      "specificationRefs": [
+        "11-5 F/L"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-06",
+      "group": "E",
+      "title": "バージョン・更新履歴の自動管理",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
+      "completionCriteria": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
+      "dependencies": [
+        "A-02",
+        "F-04"
+      ],
+      "specificationRefs": [
+        "11-8 K"
+      ],
+      "relatedPaths": [
+        "AGENTS.md",
+        "docs/index.md",
+        "docs/changelog.md"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-07",
+      "group": "E",
+      "title": "定期実行・更新通知の設定",
+      "type": "要承認",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "実行対象・頻度・時刻・通知範囲について別途承認を得て設定し、稼働確認する。",
+      "completionCriteria": "実行対象・頻度・時刻・通知範囲について別途承認を得て設定し、稼働確認する。",
+      "dependencies": [
+        "E-03",
+        "E-05",
+        "F-05",
+        "F-06"
+      ],
+      "specificationRefs": [
+        "11-9"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": true,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "E-08",
+      "group": "E",
+      "title": "定期レポート生成機能",
+      "type": "新規",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "進捗・検査・更新候補を事実に基づき集計する。定期配信は別途承認する。",
+      "completionCriteria": "進捗・検査・更新候補を事実に基づき集計する。定期配信は別途承認する。",
+      "dependencies": [
+        "A-02",
+        "E-03",
+        "E-05"
+      ],
+      "specificationRefs": [
+        "11-9 M"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-01",
+      "group": "F",
+      "title": "JavaScript単体テスト環境の構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "再現可能な環境とテスト用データを整備し、代表的な既存計算処理を検証する。",
+      "completionCriteria": "再現可能な環境とテスト用データを整備し、代表的な既存計算処理を検証する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-10 P"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-02",
+      "group": "F",
+      "title": "ブラウザE2Eテスト環境の構築",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "公開データを変更せず、主要機能のブラウザテストを実行できる環境を整備する。",
+      "completionCriteria": "公開データを変更せず、主要機能のブラウザテストを実行できる環境を整備する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-10 P"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-03",
+      "group": "F",
+      "title": "データ・記事品質検査機能",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
+      "completionCriteria": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
+      "dependencies": [
+        "B-01",
+        "B-02"
+      ],
+      "specificationRefs": [
+        "11-6 N"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-04",
+      "group": "F",
+      "title": "リンク・参照・メタデータ検査",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "リンク、画像、ナビゲーション、出典・確認日、バージョンの検査を整備する。",
+      "completionCriteria": "リンク、画像、ナビゲーション、出典・確認日、バージョンの検査を整備する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-6 M",
+        "11-10 K"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-05",
+      "group": "F",
+      "title": "GitHub Actions検証処理の整備",
+      "type": "改善",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
+      "completionCriteria": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
+      "dependencies": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "specificationRefs": [
+        "11-7 E/F",
+        "11-10 P"
+      ],
+      "relatedPaths": [
+        ".github/workflows/pages.yml"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-06",
+      "group": "F",
+      "title": "権限・認証情報・依存コードの検査",
+      "type": "検証",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
+      "completionCriteria": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
+      "dependencies": [
+        "A-01"
+      ],
+      "specificationRefs": [
+        "11-11 B〜I"
+      ],
+      "relatedPaths": [
+        "requirements.txt",
+        ".github/workflows/pages.yml"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-07",
+      "group": "F",
+      "title": "独立バックアップ・復元機能",
+      "type": "新規",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "認証情報を除外した独立バックアップ・完全性確認・復元テストを整備する。保存先・定期設定は別途承認する。",
+      "completionCriteria": "認証情報を除外した独立バックアップ・完全性確認・復元テストを整備する。保存先・定期設定は別途承認する。",
+      "dependencies": [
+        "F-06"
+      ],
+      "specificationRefs": [
+        "11-11 J〜Q"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "F-08",
+      "group": "F",
+      "title": "端末別表示・アクセシビリティ検証",
+      "type": "検証",
+      "priority": "中",
+      "status": "未着手",
+      "purpose": "PC・スマートフォン・主要ブラウザ、キーボード・読みやすさを確認し環境別結果を記録する。",
+      "completionCriteria": "PC・スマートフォン・主要ブラウザ、キーボード・読みやすさを確認し環境別結果を記録する。",
+      "dependencies": [
+        "F-02"
+      ],
+      "specificationRefs": [
+        "11-10 B/M"
+      ],
+      "relatedPaths": [
+        "docs/stylesheets/extra.css"
+      ],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "G-01",
+      "group": "G",
+      "title": "テスト用データによる機能間連携確認",
+      "type": "検証",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "本番未承認データを公開せず、各機能の結合テストを記録する。",
+      "completionCriteria": "本番未承認データを公開せず、各機能の結合テストを記録する。",
+      "dependencies": [
+        "B-06",
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08",
+        "D-09",
+        "F-05"
+      ],
+      "specificationRefs": [
+        "11-10 P",
+        "11-13 C"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "G-02",
+      "group": "G",
+      "title": "全機能の実装状況・残課題の再集計",
+      "type": "検証",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
+      "completionCriteria": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
+      "dependencies": [
+        "G-01",
+        "F-06",
+        "F-07",
+        "F-08"
+      ],
+      "specificationRefs": [
+        "11-12 G/J/K/L"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    },
+    {
+      "id": "G-03",
+      "group": "G",
+      "title": "データ登録・記事制作工程への移行判定",
+      "type": "要確認",
+      "priority": "高",
+      "status": "未着手",
+      "purpose": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
+      "completionCriteria": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
+      "dependencies": [
+        "G-02",
+        "A-05"
+      ],
+      "specificationRefs": [
+        "11-12 B/P",
+        "11-13 C/D"
+      ],
+      "relatedPaths": [],
+      "createdAt": "2026-12-02",
+      "startedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-02",
+      "assignee": null,
+      "executionEnvironment": null,
+      "requiresSeparateApproval": false,
+      "implementationStatus": "未判定",
+      "verificationStatus": "未検証",
+      "publicationStatus": "対象外（管理用台帳）",
+      "relatedVersion": null,
+      "relatedCommit": null,
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "from": null,
+          "to": "未着手",
+          "reason": "承認済み制作タスクを初期登録"
+        }
+      ]
+    }
+  ]
+}
