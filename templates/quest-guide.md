@@ -38,7 +38,7 @@ templates/quest-steps.md の詳細ステップ書式を使用し、簡易一覧�
 
 ### 移動先・NPCの座標
 
-未記入
+templates/quest-media.md の座標掲載書式を使用する。
 
 ### NPCの会話・指示の日本語訳
 
@@ -54,7 +54,7 @@ templates/quest-steps.md の詳細ステップ書式を使用し、簡易一覧�
 
 ### 攻略画像・マップ
 
-未記入
+templates/quest-media.md の画像・マップ掲載書式を使用する。
 
 ### 攻略時の注意点
 
