@@ -69,7 +69,19 @@ nav:
           - 🍳 Cooking（料理）: professions/cooking.md
           - ⚗️ Alchemism（錬金術）: professions/alchemism.md
           - 📜 Scribing（書写）: professions/scribing.md
-  - 探索: exploration/index.md
+  - 探索:
+      - exploration/index.md
+      - 基本システム: exploration/basics.md
+      - 地域・エリア探索: exploration/regions.md
+      - 街・村の探索: exploration/towns.md
+      - 通常のDiscoveries: exploration/discoveries.md
+      - Secret Discoveries: exploration/secret-discoveries.md
+      - Loot Chest（宝箱）: exploration/loot-chests.md
+      - Lootrun: exploration/lootruns.md
+      - ワールドイベント: exploration/events.md
+      - 隠しエリア・特殊エリア: exploration/special-areas.md
+      - 探索中に発見できるNPC: exploration/npcs.md
+      - その他の探索コンテンツ: exploration/other.md
   - ギルド: guilds/index.md
   - 更新履歴: changelog.md
 theme:
@@ -139,4 +151,5 @@ extra_javascript:
   - javascripts/profession-recipes.js
   - javascripts/profession-money.js
   - javascripts/profession-efficiency.js
+  - javascripts/exploration-catalogue.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
