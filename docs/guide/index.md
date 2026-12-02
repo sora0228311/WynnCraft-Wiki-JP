@@ -7,5 +7,6 @@ Wynncraftを初めて遊ぶ人や復帰する人向けのガイド。
 | [Wynncraftの始め方](getting-started.md) | サーバー参加方法、職業選択、序盤の進め方 |
 | [おすすめMODパック](modpacks.md) | 1.21.11対応パックの比較、便利MOD、日本語化 |
 | [Prism Launcherの導入方法](prism-launcher.md) | Windowsでの導入、ログイン、MODパック設定 |
+| [基本システム](basic-systems.md) | 基本操作・戦闘・育成・通貨・取引・移動など全16項目（解説準備中） |
 
-基本操作や金策などのガイドも順次追加予定です。
+序盤の進め方や金策などのガイドも順次追加予定です。
