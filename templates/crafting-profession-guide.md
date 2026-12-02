@@ -133,3 +133,5 @@
 製作育成ルート・XP・必要素材・推定時間・費用は `templates/profession-leveling.md` の61項目の書式を併用する。
 
 素材・Ingredientsの効果・条件・入手・価格・関連レシピは `templates/profession-materials.md` の75項目の書式を併用する。
+
+詳細レシピ・材料不足数・配置案・完成品比較は `templates/profession-recipes.md` の77項目の書式を併用する。
