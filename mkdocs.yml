@@ -6,6 +6,8 @@ repo_name: WynnCraft-Wiki-JP
 theme:
   name: material
   language: ja
+  logo: assets/wiki-logo.svg
+  favicon: assets/wiki-logo.svg
   palette:
     - scheme: slate
       primary: custom
