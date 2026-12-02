@@ -225,3 +225,7 @@
 .md-typeset .exploration-hub .gathering-table-scroll table { min-width:36rem; }
 .md-typeset .exploration-hub button { margin:.15rem; white-space:normal; }
 .md-typeset .exploration-hub div:fullscreen { overflow:auto; background:var(--md-default-bg-color); color:var(--md-default-fg-color); padding:1rem; }
+
+/* Guild reference tables */
+.md-typeset .guild-reference tr[hidden] { display:none !important; }
+.md-typeset .guild-reference button { margin:.15rem; white-space:normal; }
