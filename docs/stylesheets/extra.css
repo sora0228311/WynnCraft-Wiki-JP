@@ -93,3 +93,6 @@
 /* WynnBuilder build link controls */
 .md-typeset .wynnbuilder-copy { margin-inline-start: .5rem; margin-block: .25rem; cursor: pointer; }
 .md-typeset .wynnbuilder-copy-status { display: block; font-size: .75rem; }
+
+/* Build rating radar */
+.md-typeset .build-radar-chart { display: block; width: 100%; max-width: 24rem; height: auto; margin: 1rem auto; }
