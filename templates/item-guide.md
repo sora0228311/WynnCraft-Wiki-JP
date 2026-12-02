@@ -112,3 +112,5 @@
 鑑定ステータスの効果・計算式・鑑定率の扱いは `templates/identification-guide.md` を適用する。Wiki独自の参考計算とWynntilsの表示を区別する。
 
 Powderの情報・比較には `templates/powder-guide.md` を適用する。
+
+Crafted装備は `templates/crafted-guide.md` を併用し、レシピ単位の性能・材料配置・耐久状態を記載する。
