@@ -13,7 +13,8 @@ function initCraftedTools(){
     const cell=(r,i)=>r.cells[i]?.textContent.trim()||"";
     const controls=make("div");controls.className="crafted-fields";
     const q=make("input");q.type="search";q.placeholder="レシピ名（日英）";q.setAttribute("aria-label","レシピ検索");controls.append(q);
-    const [ll,lo]=numberField("必要レベル（下限）",0),[hl,hi]=numberField("必要レベル（上限）",0);controls.append(ll,hl);
+    const levelLabel=root.dataset.levelKind==="profession"?"必要製作レベル":"必要装備レベル";
+    const [ll,lo]=numberField(levelLabel+"（下限）",0),[hl,hi]=numberField(levelLabel+"（上限）",0);controls.append(ll,hl);
     const filters=[[2,"種類"],[3,"生活スキル・必要レベル"],[4,"用途"],[5,"職業"]].map(([i,label])=>{
       const l=make("label",label),s=make("select"),o=make("option","すべて");o.value="";s.append(o);
       [...new Set(rows.flatMap(r=>tags(cell(r,i))))].sort().forEach(v=>{const op=make("option",v);op.value=v;s.append(op);});
