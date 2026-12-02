@@ -100,4 +100,5 @@ extra_javascript:
   - javascripts/quest-catalogue.js
   - javascripts/quest-progress.js
   - javascripts/quest-images.js
+  - javascripts/quest-spoilers.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
