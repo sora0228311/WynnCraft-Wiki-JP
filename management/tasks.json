@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.95.0",
+  "wikiVersion": "ver.0.96.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -137,7 +137,8 @@
           "to": "完了",
           "reason": "台帳を構築し構造・件数・依存関係を検証。"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "A-02",
@@ -195,7 +196,8 @@
           "to": "完了",
           "reason": "進捗JSON作成・集計値検証"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "A-03",
@@ -256,7 +258,8 @@
           "to": "完了",
           "reason": "管理画面構築とロジック検証"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "A-04",
@@ -289,7 +292,7 @@
       "verificationStatus": "全6,857件の完全一致・件数検査、各節の方針と関連条件の照合。意味の総当たり比較・ゲーム内検証は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": "ver.0.95.0",
-      "relatedCommit": null,
+      "relatedCommit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
       "evidence": [
         {
           "path": "management/specification-audit.md",
@@ -316,7 +319,8 @@
           "to": "完了",
           "reason": "件数・完全一致・主要条件の照合と点検結果記録。修正候補は未承認"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "A-05",
@@ -324,7 +328,7 @@
       "title": "正式リリース必須項目の確定",
       "type": "要決定",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "必須・任意・リリース後対応の範囲を整理し、運営者承認を得る。",
       "completionCriteria": "必須・任意・リリース後対応の範囲を整理し、運営者承認を得る。",
       "dependencies": [
@@ -333,28 +337,52 @@
       "specificationRefs": [
         "11-13 A〜I"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "AGENTS.md",
+        "management/release-criteria.json",
+        "management/tasks.json",
+        "management/progress.json"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "ChatGPT・GitHub",
       "requiresSeparateApproval": true,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "対象外（範囲決定）",
+      "verificationStatus": "承認内容の件数・タスク区分・依存関係・JSON整合性検証済み。リリース判定条件の合格検証は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.96.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "management/release-criteria.json",
+          "version": "ver.0.96.0",
+          "note": "必須41・任意3・リリース後6タスク、主要記事65区分、40データ管理構造、54判定条件の承認内容を記録。正式リリース承認ではない。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のA-05範囲承認・登録指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "承認された範囲・判定条件を仕様と管理JSONに登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-01",
@@ -392,7 +420,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-02",
@@ -430,7 +459,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-03",
@@ -469,7 +499,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-04",
@@ -509,7 +540,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-05",
@@ -547,7 +579,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "B-06",
@@ -586,7 +619,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-01",
@@ -628,7 +662,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-02",
@@ -670,7 +705,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-03",
@@ -713,7 +749,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-04",
@@ -752,7 +789,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-05",
@@ -792,7 +830,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-06",
@@ -835,7 +874,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-07",
@@ -876,7 +916,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-08",
@@ -917,7 +958,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-09",
@@ -958,7 +1000,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-10",
@@ -1002,7 +1045,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "C-11",
@@ -1042,7 +1086,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "任意"
     },
     {
       "id": "D-01",
@@ -1084,7 +1129,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-02",
@@ -1127,7 +1173,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-03",
@@ -1169,7 +1216,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-04",
@@ -1213,7 +1261,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-05",
@@ -1256,7 +1305,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-06",
@@ -1299,7 +1349,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-07",
@@ -1341,7 +1392,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-08",
@@ -1383,7 +1435,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "D-09",
@@ -1426,7 +1479,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "E-01",
@@ -1464,7 +1518,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "任意"
     },
     {
       "id": "E-02",
@@ -1504,7 +1559,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "任意"
     },
     {
       "id": "E-03",
@@ -1542,7 +1598,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "E-04",
@@ -1584,7 +1641,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "E-05",
@@ -1623,7 +1681,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "E-06",
@@ -1666,7 +1725,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "E-07",
@@ -1707,7 +1767,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "E-08",
@@ -1747,7 +1808,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "リリース後"
     },
     {
       "id": "F-01",
@@ -1785,7 +1847,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-02",
@@ -1823,7 +1886,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-03",
@@ -1862,7 +1926,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-04",
@@ -1901,7 +1966,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-05",
@@ -1945,7 +2011,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-06",
@@ -1986,7 +2053,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-07",
@@ -2024,7 +2092,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "F-08",
@@ -2064,7 +2133,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "G-01",
@@ -2113,7 +2183,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "G-02",
@@ -2154,7 +2225,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     },
     {
       "id": "G-03",
@@ -2194,7 +2266,8 @@
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
         }
-      ]
+      ],
+      "releaseScope": "必須"
     }
   ],
   "dashboard": {
@@ -2208,5 +2281,16 @@
     "status": "点検記録作成済み・修正候補未承認",
     "sourceCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
     "candidateCount": 12
+  },
+  "releaseScope": {
+    "path": "management/release-criteria.json",
+    "status": "承認済み",
+    "approvedAt": "2026-12-03",
+    "targetVersion": "ver.1.0.0",
+    "counts": {
+      "required": 41,
+      "optional": 3,
+      "postRelease": 6
+    }
   }
 }

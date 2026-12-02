@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.95.0",
+  "wikiVersion": "ver.0.96.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
+  "baselineCommit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
-      "method": "GitHub recursive tree; specification-audit.md新規追加1件加算"
+      "commit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
+      "method": "GitHub recursive tree; release-criteria.jsonの追加1件を加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46877009723",
+      "commit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46917539771",
       "conclusion": "success"
     }
   },
@@ -232,7 +232,7 @@
         "approvedItems": 438
       }
     ],
-    "scope": "予定仕様の承認・登録完了。A-04点検記録作成済み、修正候補の承認・反映とリリース必須範囲確定は未実施。目次は詳細件数に加算しない。",
+    "scope": "予定仕様の承認・登録完了。A-04点検記録作成済み、12修正候補未承認。A-05正式リリース必須範囲承認済み。既存の詳細仕様数は維持。",
     "audit": {
       "date": "2026-12-03",
       "sourceCommit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
@@ -251,12 +251,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 4,
+      "numerator": 5,
       "denominator": 50,
-      "percent": 8
+      "percent": 10
     },
     "statusCounts": {
-      "未着手": 46,
+      "未着手": 45,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -267,7 +267,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 4,
+      "完了": 5,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -280,12 +280,12 @@
         "total": 5,
         "excluded": 0,
         "completion": {
-          "numerator": 4,
+          "numerator": 5,
           "denominator": 5,
-          "percent": 80
+          "percent": 100
         },
         "statusCounts": {
-          "未着手": 1,
+          "未着手": 0,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -296,7 +296,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 4,
+          "完了": 5,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -482,13 +482,14 @@
       "A-01",
       "A-02",
       "A-03",
-      "A-04"
+      "A-04",
+      "A-05"
     ],
-    "nextRecommendedTaskId": "A-05",
+    "nextRecommendedTaskId": "B-01",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 187,
+    "repositoryFiles": 188,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 67,
@@ -704,14 +705,14 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "f2df4ddba01b16ca9228c1b3670ef7ad8ea91417",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46877009723",
+      "commit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/46917539771",
       "conclusion": "success",
-      "scope": "点検対象コミットのActions結果"
+      "scope": "直前コミットのActions結果"
     },
     "currentBuildAndDeploy": {
       "conclusion": null,
-      "note": "管理記録コミット後の結果未確認。Wikiバージョン維持。"
+      "note": "今回のコミット後の結果未確認"
     }
   },
   "automation": {
@@ -732,9 +733,9 @@
     "releaseDate": null,
     "readiness": {
       "numerator": null,
-      "denominator": null,
+      "denominator": 54,
       "percent": null,
-      "reason": "正式リリース必須範囲・条件未確定"
+      "reason": "判定条件54項目は承認済みだが、候補版に対する合否評価は未実施"
     },
     "approval": "未承認",
     "overallWikiCompletion": {
@@ -743,6 +744,47 @@
       "percent": null,
       "reason": "工程別の母数・完了条件未確定"
     },
-    "nextPhase": "データ登録・記事制作（機能実装工程の完了確認後。依存関係に応じ並行可）"
+    "nextPhase": "データ登録・記事制作（機能実装工程の完了確認後。依存関係に応じ並行可）",
+    "criteriaPath": "management/release-criteria.json",
+    "scopeApproval": "承認済み",
+    "scopeApprovedAt": "2026-12-03",
+    "targetVersion": "ver.1.0.0",
+    "taskScopeCounts": {
+      "required": 41,
+      "optional": 3,
+      "postRelease": 6
+    },
+    "requiredTaskCompletion": {
+      "numerator": 5,
+      "denominator": 41,
+      "percent": 12.2
+    },
+    "optionalTaskCompletion": {
+      "numerator": 0,
+      "denominator": 3,
+      "percent": 0
+    },
+    "postReleaseTaskCompletion": {
+      "numerator": 0,
+      "denominator": 6,
+      "percent": 0
+    },
+    "articleScope": {
+      "scope": "主要記事",
+      "categoryCount": 9,
+      "topicCount": 65,
+      "articleTotal": null
+    },
+    "databaseScope": {
+      "scope": "主要データ",
+      "managementTypeCount": 40,
+      "recordTotal": null
+    },
+    "gateCounts": {
+      "total": 54,
+      "unevaluated": 54,
+      "passed": null,
+      "failed": null
+    }
   }
 }
