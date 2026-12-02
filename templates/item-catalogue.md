@@ -31,3 +31,5 @@ docs/items/index.md の item-catalogue の tbody に、確認済みアイテム1
 個別アイテムページは `templates/item-guide.md` の共通43項目に従い、一覧と個別記事の情報を一致させる。性能の詳細・評価方法は後続仕様で決定する。
 
 武器の種類タグは `templates/weapon-guide.md` に従い、該当する武器種類・職業を登録する。
+
+防具・アクセサリーの種類タグは `templates/armor-accessory-guide.md` に従い、該当する装備部位を登録する。
