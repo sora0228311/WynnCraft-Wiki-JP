@@ -105,4 +105,5 @@ extra_javascript:
   - javascripts/identification-tools.js
   - javascripts/powder-tools.js
   - javascripts/crafted-tools.js
+  - javascripts/market-tools.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
