@@ -134,3 +134,5 @@
 採集育成ルート・XP・必要回数・推定時間・費用は `templates/profession-leveling.md` の61項目の書式を併用する。
 
 素材一覧・品質別の相場・入手方法・個別記事は `templates/profession-materials.md` の75項目の書式を併用し、個別スキルと総合一覧のデータを整合させる。
+
+採集道具・修理・経験値および採集速度補正は `templates/profession-tools-boosts.md` の71項目の書式を併用する。
