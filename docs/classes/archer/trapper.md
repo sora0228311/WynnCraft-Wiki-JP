@@ -1,6 +1,8 @@
-# Trapper
+# Trapper（トラッパー）
 
-職業：[ Archer ](index.md)
+日本語名はカタカナによる参考表記です。
+
+職業：[Archer（アーチャー）](index.md)
 
 ## 特徴
 
