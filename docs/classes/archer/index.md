@@ -6,8 +6,10 @@
 
 ## アーキタイプ
 
-- [Boltslinger](boltslinger.md)
-- [Sharpshooter](sharpshooter.md)
-- [Trapper](trapper.md)
+日本語名はカタカナによる参考表記です。
+
+- [Boltslinger（ボルトスリンガー）](boltslinger.md)
+- [Sharpshooter（シャープシューター）](sharpshooter.md)
+- [Trapper（トラッパー）](trapper.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
