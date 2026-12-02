@@ -6,20 +6,8 @@
 
 ## アーキタイプ
 
-### Fallen
-
-高リスクの火力型。
-
-### Battle Monk
-
-機動力、コンボ。
-
-### Paladin
-
-耐久、味方支援。
-
-## アビリティツリー・ビルド
-
-詳細は順次掲載予定。
+- [Fallen](fallen.md)
+- [Battle Monk](battle-monk.md)
+- [Paladin](paladin.md)
 
 [参考：公式Wiki](https://wynncraft.wiki.gg/wiki/Archetypes)
