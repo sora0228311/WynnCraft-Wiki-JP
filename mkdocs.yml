@@ -102,4 +102,5 @@ extra_javascript:
   - javascripts/quest-images.js
   - javascripts/quest-spoilers.js
   - javascripts/item-catalogue.js
+  - javascripts/identification-tools.js
 copyright: 非公式ファンサイトです。WynncraftおよびMinecraftの公式サイトではありません。
