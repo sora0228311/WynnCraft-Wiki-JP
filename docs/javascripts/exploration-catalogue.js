@@ -16,6 +16,8 @@ function initExplorationCatalogue(){
   const town=root.dataset.kind==="town";
   const facility=town?select("必要な施設",[["","すべて"],...[...new Set(rows.flatMap(r=>tags(cell(r,9))))].sort(cmp.compare).map(x=>[x,x])]):null;
   const npc=town?input("施設・NPC名（日英）","search"):null;
+  const travel=root.dataset.kind==="travel";
+  const departure=travel?input("出発地（日英）","search"):null,destination=travel?input("目的地（日英）","search"):null;
   const sort=select("並べ替え",[["asc","必要レベル：低い順"],["desc","必要レベル：高い順"],["name","名称順"],["region","地域順"],["rating","おすすめ度：高い順"]]);
   const reset=make("button","絞り込みを解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
@@ -23,10 +25,10 @@ function initExplorationCatalogue(){
    const l=num(lo.value),h=num(hi.value),invalid=[lo,hi].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(l!==null&&h!==null&&l>h);
    const name=r=>r.cells[1]?.dataset.yomi||cell(r,1),rating=r=>{const v=num(r.cells[6]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
    rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (sort.value==="asc"?x-y:y-x)||tie;});
-   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(!r.hidden)count++;body.append(r);});
+   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
    status.textContent=invalid?"必要レベルの範囲を確認してください。":rows.length?count+" / "+rows.length+" 件":"確認済み探索データは登録準備中です。";
   }
-  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(facility)facility.value="";if(npc)npc.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
+  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(facility)facility.value="";if(npc)npc.value="";if(departure)departure.value="";if(destination)destination.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initExplorationCatalogue);else initExplorationCatalogue();
