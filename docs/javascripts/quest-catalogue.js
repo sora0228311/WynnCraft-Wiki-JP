@@ -11,6 +11,7 @@ function initQuestCatalogue() {
     root.dataset.ready="1";
     const rows = Array.from(body.rows);
     const cell = (r,i) => r.cells[i]?.textContent.trim() || "";
+    rows.forEach(r=>{const priority=cell(r,12);if(/^★★★★[★☆]$/.test(priority)){const mark=document.createElement("span");mark.className="quest-important";mark.textContent="★ 重要";r.cells[1]?.append(" ",mark);}});
     const controls = document.createElement("div");
     controls.className="quest-controls";
     const add = (name,control) => {
@@ -31,7 +32,7 @@ function initQuestCatalogue() {
     const option=(select,value,label)=>{
       const el=document.createElement("option");el.value=value;el.textContent=label;select.append(el);
     };
-    const facets=[[3,"地域・街"],[4,"シリーズ"],[5,"種類"],[6,"目的・報酬分類"],[7,"報酬"],[8,"難易度"],[9,"推定攻略時間"],[10,"攻略人数"],[11,"前提クエスト"]];
+    const facets=[[3,"地域・街"],[4,"シリーズ"],[5,"種類"],[6,"目的・報酬分類"],[7,"報酬"],[8,"難易度"],[9,"推定攻略時間"],[10,"攻略人数"],[11,"前提クエスト"],[12,"攻略優先度"]];
     const filters=facets.map(([i,name])=>{
       const select=document.createElement("select");
       option(select,"","すべて");
@@ -41,7 +42,7 @@ function initQuestCatalogue() {
       return [i,select];
     });
     const sort=document.createElement("select");
-    [["level","必要レベル：低い順"],["level-desc","必要レベル：高い順"],["en","英語名：A–Z"],["ja","日本語名：五十音順"],["region","地域・街順"],["series","シリーズ順"],["type","種類順"]].forEach(([v,l])=>option(sort,v,l));
+    [["level","必要レベル：低い順"],["level-desc","必要レベル：高い順"],["en","英語名：A–Z"],["ja","日本語名：五十音順"],["region","地域・街順"],["series","シリーズ順"],["type","種類順"],["priority","攻略優先度：高い順"]].forEach(([v,l])=>option(sort,v,l));
     add("並べ替え",sort);
     const reset=document.createElement("button");reset.type="button";reset.className="md-button";reset.textContent="絞り込みを解除";controls.append(reset);
     const count=document.createElement("p");count.setAttribute("role","status");
@@ -51,6 +52,10 @@ function initQuestCatalogue() {
       const order=sort.value;
       const textKey=r=>order==="ja"?(r.cells[2]?.dataset.yomi || cell(r,2)):cell(r,({en:1,region:3,series:4,type:5})[order]??1);
       rows.sort((a,b)=>{
+        if(order==="priority"){
+          const score=r=>(cell(r,12).match(/★/g)||[]).length;
+          return score(b)-score(a)||(number(cell(a,0))??Infinity)-(number(cell(b,0))??Infinity)||collator.compare(cell(a,1),cell(b,1));
+        }
         if(order==="level"||order==="level-desc"){
           const x=number(cell(a,0)),y=number(cell(b,0));
           if(x===null||y===null) return x===y?collator.compare(cell(a,1),cell(b,1)):x===null?1:-1;
