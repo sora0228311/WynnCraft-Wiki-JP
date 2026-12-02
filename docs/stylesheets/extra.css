@@ -89,3 +89,7 @@
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .wiki-category-grid > ul > li > a { transition: none; }
 }
+
+/* WynnBuilder build link controls */
+.md-typeset .wynnbuilder-copy { margin-inline-start: .5rem; margin-block: .25rem; cursor: pointer; }
+.md-typeset .wynnbuilder-copy-status { display: block; font-size: .75rem; }
