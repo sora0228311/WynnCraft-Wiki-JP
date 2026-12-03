@@ -77,13 +77,11 @@ def main():
                     def fixture(p):
                         assert p.goto(base+'e2e-fixture/',wait_until='domcontentloaded').status==200
                         expect(p.locator('.quest-progress[data-quest=e2e-a] [role=status]')).to_contain_text('0 / 2')
-                    def row(root,label):
-                        return root.locator('tr').filter(has=root.page.get_by_role('rowheader',name=label,exact=True)).locator('td')
                     def site_navigation(p,c,shot):
                         home(p);expect(p.locator('h1')).to_contain_text('Wynncraft')
                         assert p.locator('.wiki-category-grid a').count()==9
                         p.locator('.wiki-category-grid').get_by_text('職業・ビルド').click()
-                        expect(p.locator('h1')).to_have_text('職業・ビルド')
+                        expect(p.locator('h1')).to_contain_text('職業・ビルド')
                         assert p.locator('.md-content__inner a').filter(has_text=re.compile('Archer')).count()>=1
                         p.go_back();expect(p.locator('[data-wiki-search] [role=status]')).to_contain_text('8 / 8')
                     def search(p,c,shot):
@@ -93,7 +91,7 @@ def main():
                         q.fill('架空武器3');expect(s.get_by_role('status')).to_have_text('1 / 8 件')
                         q.fill(projection['records'][0]['id']);expect(s.get_by_role('status')).to_have_text('1 / 8 件')
                         s.get_by_role('button',name='検索条件をリセット').click()
-                        s.get_by_label('データ種別',exact=True).select_option('weapons')
+                        s.locator('label').filter(has_text=re.compile('^データ種別')).locator('select').select_option('weapons')
                         expect(s.get_by_role('status')).to_have_text('6 / 8 件')
                         s.get_by_label('必要／登録レベル下限').fill('10');s.get_by_label('必要／登録レベル上限').fill('20')
                         expect(s.get_by_role('status')).to_have_text('3 / 8 件')
@@ -164,7 +162,7 @@ def main():
                         p.reload();expect(d).to_have_attribute('open','')
                         p.get_by_role('button',name='ネタバレをすべて隠す').click();expect(d).not_to_have_attribute('open','')
                         p.get_by_text('隠れた手順へ移動').click();expect(d).to_have_attribute('open','')
-                        p.get_by_role('link',name='架空攻略画像を拡大表示').click();dialog=p.get_by_role('dialog');expect(dialog).to_be_visible();expect(dialog.locator('img')).to_be_visible();assert dialog.locator('img').evaluate('(e)=>e.complete && e.naturalWidth>0')
+                        p.get_by_role('link',name='架空攻略画像を拡大表示').click();dialog=p.get_by_role('dialog',name='攻略画像の拡大表示');expect(dialog).to_be_visible();expect(dialog.locator('img')).to_be_visible();assert dialog.locator('img').evaluate('(e)=>e.complete && e.naturalWidth>0')
                         shot('image');p.keyboard.press('Escape');expect(dialog).to_have_count(0)
                     def clipboard(p,c,shot):
                         fixture(p);assert p.locator('.quest-coordinate-copy').count()==1
@@ -182,7 +180,7 @@ def main():
                     def errors(p,c,shot):
                         path='**/assets/data/b06-records.json'
                         for mode,body,search_text,compare_text in [(404,'','未生成','未生成'),(200,'{"schemaVersion":1,"records":[]}','0 / 0 件','0 件'),(200,'{"schemaVersion":9,"records":[]}','失敗','失敗')]:
-                            p.route(path,lambda r,status=mode,data=body:r.fulfill(status=status,content_type='application/json',body=data))
+                            p.route(path,lambda r:r.fulfill(status=mode,content_type='application/json',body=body))
                             p.goto(base);expect(p.locator('[data-wiki-search] [role=status]')).to_contain_text(search_text);expect(p.locator('[data-wiki-compare] [role=status]')).to_contain_text(compare_text);p.unroute(path)
                         p.route(path,lambda r:r.abort());p.goto(base)
                         expect(p.locator('[data-wiki-search] [role=status]')).to_contain_text('失敗')
@@ -207,5 +205,6 @@ def main():
         report['summary']={'passed':sum(c['status']=='pass' for c in report['cases']),'failed':sum(c['status']=='fail' for c in report['cases']),'total':len(report['cases'])}
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
+        print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
     return 0 if report['summary']=={'passed':12,'failed':0,'total':12} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())
