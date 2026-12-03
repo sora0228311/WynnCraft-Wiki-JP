@@ -56,7 +56,7 @@ def main():
                 r['protectedFields']=['names']
             if k=='quests':r['facts'].update(steps=fact('list',[dict(stepId='1',description='SECRET_B06_SPOILER_TOKEN',coordinate=dict(x=1,y=2,z=3),spoiler=True)]),spoiler=fact('boolean',True))
             if k=='gathering-spots':r['facts']['location']=fact('coordinate',dict(x=0,y=1,z=-2))
-            if k=='builds':r['facts']['wynnBuilderUrl']=fact('text','https://example.invalid/builder#synthetic')
+            if k=='builds':r['facts']['wynnBuilderUrl']=fact('text','https://wynnbuilder.github.io/builder/#C09Synthetic_+-')
             p=repo/f'data/datasets/{k}.json';d=read(p);d.update(datasetRevision=1,updatedAt='2026-12-03T00:00:00Z',records=[r]);write(p,d)
         settings['ids']=[ids['weapons']];write(sel,settings)
         subset=run(repo,'plan',sel)['plan']
@@ -66,6 +66,12 @@ def main():
         check('unselected IDs not leaked into staged public data',ids['classes'] not in asset['content'] and ids['other-items'] not in asset['content'])
         settings['ids']=list(ids.values());settings['bindings']={ids['classes']:'docs/classes/archer/index.md'};write(sel,settings)
         orig=(repo/'docs/classes/archer/index.md').read_bytes();top=(repo/'docs/classes/index.md').read_bytes()
+        # C-09: invalid destinations must be refused before generation.
+        bp=repo/'data/datasets/builds.json';saved_build=read(bp)
+        for bad in ('https://example.invalid/builder/#abc','https://wynnbuilder.github.io/builder/','https://wynnbuilder.github.io.evil.test/builder/#abc','https://wynnbuilder.github.io/builder/?redirect=evil#abc'):
+            changed=copy.deepcopy(saved_build);changed['records'][0]['facts']['wynnBuilderUrl']['value']=bad;write(bp,changed)
+            check('C-09 refuses '+bad,'Unsafe WynnBuilder URL' in run(repo,'plan',sel,good=False))
+        write(bp,saved_build)
         allplan=run(repo,'plan',sel);write(plan,allplan);p=allplan['plan'];changes={c['path']:c for c in p['changes']}
         check('all 40 types produce list and detail paths',p['records']==40 and sum(x.endswith('/index.md') and '/records/' in x for x in changes)==40 and sum('/records/' in x and not x.endswith('/index.md') for x in changes)==39)
         check('existing article preserved byte-for-byte before managed block',changes['docs/classes/archer/index.md']['content'].encode().startswith(orig))
