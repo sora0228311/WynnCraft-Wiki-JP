@@ -1,9 +1,9 @@
 /* Exploration catalogue: spoiler-safe registered metadata only. */
 function initExplorationCatalogue(){
  const make=(t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;return e;};
- const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim(),tags=s=>String(s??"").split("、").map(x=>x.trim()).filter(Boolean);
- const num=s=>/^\d+$/.test(String(s??"").trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
- const cmp=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
+ const norm=WikiSearch.normalize,tags=WikiSearch.tags;
+ const num=WikiSearch.integer;
+ const cmp=WikiSearch.collator;
  document.querySelectorAll(".exploration-catalogue").forEach(root=>{
   const body=root.querySelector("tbody");if(root.dataset.ready||!body)return;root.dataset.ready="1";
   const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"";
@@ -50,8 +50,8 @@ function initExplorationCatalogue(){
    rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):sort.value==="xp"?xp(r):sort.value==="minutes"?minutes(r):sort.value==="difficulty"?grade(r,eventArea?13:11,"difficulty"):sort.value==="priority"?grade(r,eventArea?14:12,"priority"):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (["asc","difficulty","minutes"].includes(sort.value)?x-y:y-x)||tie;});
    const xl=xpMin?num(xpMin.value):null,xh=xpMax?num(xpMax.value):null,xInvalid=discovery&&([xpMin,xpMax].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(xl!==null&&xh!==null&&xl>xh));
    const maxTime=timeMax&&timeMax.value!==""?Number(timeMax.value):null,timeInvalid=timeMax!==null&&maxTime!==null&&(!timeMax.checkValidity()||!Number.isFinite(maxTime)||maxTime<0);
-   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!norm(cell(r,1)+" "+(r.cells[1]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(discovery&&(xInvalid||(reward.value&&!tags(cell(r,9)).includes(reward.value))||(xl!==null&&(xp(r)===null||xp(r)<xl))||(xh!==null&&(xp(r)===null||xp(r)>xh))))r.hidden=true;if(lootrunEffect&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(effectQuery.value)))r.hidden=true;if(route&&(timeInvalid||(maxTime!==null&&(minutes(r)===null||minutes(r)>maxTime))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
-   status.textContent=timeInvalid?"所要時間の範囲を確認してください。":invalid||xInvalid?"必要レベル・XPの範囲を確認してください。":rows.length?count+" / "+rows.length+" 件":"確認済み探索データは登録準備中です。";
+   let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!WikiSearch.matchRow(r,[1],q.value)||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!WikiSearch.matchFacets(r,facets,cell)||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(discovery&&(xInvalid||(reward.value&&!tags(cell(r,9)).includes(reward.value))||(xl!==null&&(xp(r)===null||xp(r)<xl))||(xh!==null&&(xp(r)===null||xp(r)>xh))))r.hidden=true;if(lootrunEffect&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(effectQuery.value)))r.hidden=true;if(route&&(timeInvalid||(maxTime!==null&&(minutes(r)===null||minutes(r)>maxTime))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
+   status.textContent=timeInvalid?"所要時間の範囲を確認してください。":invalid||xInvalid?"必要レベル・XPの範囲を確認してください。":WikiSearch.countText(count,rows.length,"確認済み探索データは登録準備中です。");
   }
   controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(facility)facility.value="";if(npc)npc.value="";if(departure)departure.value="";if(destination)destination.value="";if(reward)reward.value="";if(effectQuery)effectQuery.value="";if(timeMax)timeMax.value="";if(xpMin)xpMin.value="";if(xpMax)xpMax.value="";facets.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
  });

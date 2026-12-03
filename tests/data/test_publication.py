@@ -94,6 +94,9 @@ def main():
         page.write_bytes(orig)
         result=run(repo,'stage',plan,approval,staged)
         check('approved stage builds actual MkDocs strictly',result['ok'] and result['strictBuild'] and (staged/'site/index.html').is_file())
+        if os.environ.get('C01_VERIFY_PROJECTION')=='1':
+            subprocess.run(['node',str(ROOT/'tests/search/test_search.cjs'),'--projection',str(staged/'site/assets/data/b06-records.json')],check=True,timeout=60)
+            check('C-01 actual B-06 projection contract verified',True)
         check('source repository unchanged by stage',page.read_bytes()==orig and (repo/'docs/classes/index.md').read_bytes()==top and not (repo/'docs/assets/data/b06-records.json').exists())
         search=(staged/'site/search/search_index.json').read_text(encoding='utf-8')
         check('spoiler absent from actual MkDocs search index','SECRET_B06_SPOILER_TOKEN' not in search)

@@ -1,14 +1,14 @@
 /* Exploration hub: verified game coordinates only. No external map data or game sync. */
 function initExplorationHub(){
  const el=(t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;return e;};
- const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim(),arr=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"):[];
+ const norm=WikiSearch.normalize,arr=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"):[];
  const finite=x=>typeof x==="number"&&Number.isFinite(x),num=x=>finite(x)&&x>=0?x:null,grade=x=>Number.isInteger(x)&&x>=1&&x<=5?x:null;
  const validId=x=>typeof x==="string"&&x.length>0&&x.length<=256&&!/[\x00-\x1f]/.test(x);
  const manualKey="wynnwiki:exploration:manual:v1",discoveryKey="wynnwiki:discovery:found:v1";
  const validKey=k=>typeof k==="string"&&k.length<=1024&&(k===manualKey||k===discoveryKey||(/^wynnwiki:quest:\/[^\x00-\x1f]+:[^:]+:[^:]+$/.test(k)));
  const read=k=>{const a=JSON.parse(localStorage.getItem(k)||"[]");if(!Array.isArray(a)||!a.every(validId))throw Error("保存形式不正");return new Set(a);};
  const write=(k,a)=>localStorage.setItem(k,JSON.stringify([...a]));
- const cmp=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
+ const cmp=WikiSearch.collator;
  document.querySelectorAll(".exploration-hub").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   let raw;try{raw=JSON.parse(root.querySelector('script[type="application/json"]').textContent);}catch{raw=null;}
@@ -63,7 +63,7 @@ function initExplorationHub(){
    if(!storageOK)summary.append(el("p","一部の保存データを読み取れません。"));
   }
   function refresh(){load();const limit=e=>e.value===""?null:Number(e.value),limits=[lv,rec,xp,minutes],invalid=limits.some(e=>e.value!==""&&(!e.checkValidity()||!Number.isFinite(Number(e.value))||Number(e.value)<0));const upper=(v,e)=>limit(e)===null||(num(v)!==null&&v<=limit(e)),lower=(v,e)=>limit(e)===null||(num(v)!==null&&v>=limit(e));
-   rows=invalid?[]:visible().filter(r=>norm([r.name,r.yomi,...arr(r.facilities)].join(" ")).includes(norm(q.value))&&norm(arr(r.conditions).join(" ")).includes(norm(condition.value))&&upper(r.level,lv)&&upper(r.recommended,rec)&&lower(r.xp,xp)&&upper(r.minutes,minutes)&&facets.every(([k,s])=>!s.value||values(r,k).includes(s.value))&&(!progress.value||(progress.value==="done"?complete(r)===true:progress.value==="todo"?complete(r)===false:complete(r)===null)));
+   rows=invalid?[]:visible().filter(r=>norm([r.name,r.yomi,r.id,...arr(r.aliases),...arr(r.facilities)].join(" ")).includes(norm(q.value))&&norm(arr(r.conditions).join(" ")).includes(norm(condition.value))&&upper(r.level,lv)&&upper(r.recommended,rec)&&lower(r.xp,xp)&&upper(r.minutes,minutes)&&facets.every(([k,s])=>!s.value||values(r,k).includes(s.value))&&(!progress.value||(progress.value==="done"?complete(r)===true:progress.value==="todo"?complete(r)===false:complete(r)===null)));
    rows.sort((a,b)=>{const tie=cmp.compare(a.name,b.name);if(sort.value==="name")return tie;const x=grade(a[sort.value]),y=grade(b[sort.value]);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (sort.value==="difficulty"?x-y:y-x)||tie;});
    status.textContent=invalid?"数値条件を確認してください。":records.length?rows.length+" 件（登録済み）":"確認済み探索データは登録準備中です。";if(raw.length!==records.length)status.textContent+=" 無効・重複IDの行は除外しました。";
    stats();tablePanel.replaceChildren();const table=el("table"),head=el("tr");["名称","種類・地域","必要/推奨Lv","座標 X Y Z","達成状況","記事"].forEach(t=>{const th=el("th",t);th.scope="col";head.append(th);});const thead=el("thead");thead.append(head);table.append(thead);const body=el("tbody");

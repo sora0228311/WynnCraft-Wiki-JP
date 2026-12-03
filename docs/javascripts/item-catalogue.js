@@ -1,9 +1,9 @@
 /* Item catalogue: verified data only, combined filters. */
 function initItemCatalogue(){
-  const collator=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
-  const norm=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
-  const tags=s=>String(s||"").split("、").map(v=>v.trim()).filter(Boolean);
-  const num=s=>s!==""&&s!==null&&s!==undefined&&Number.isFinite(Number(s))?Number(s):null;
+  const collator=WikiSearch.collator;
+  const norm=WikiSearch.normalize;
+  const tags=WikiSearch.tags;
+  const num=WikiSearch.number;
   const data=(cell,attr)=>{try{const v=JSON.parse(cell?.dataset[attr]||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}};
   document.querySelectorAll(".item-catalogue").forEach(root=>{
     if(root.dataset.ready)return;
@@ -27,10 +27,11 @@ function initItemCatalogue(){
     const sort=select("並べ替え",[["lv","必要レベル：低い順"],["lv-desc","必要レベル：高い順"],["en","英語名：A–Z"],["ja","日本語名：五十音順"],["type","種類順"],["rarity","レアリティ名順"],["stat","選択した鑑定値の上限：高い順"]]);
     const reset=document.createElement("button");reset.type="button";reset.className="md-button";reset.textContent="絞り込みを解除";controls.append(reset);
     const count=document.createElement("p");count.setAttribute("role","status");root.prepend(controls,count);
-    function compareNumeric(a,b,desc=false){if(a===null||b===null)return a===b?0:a===null?1:-1;return desc?b-a:a-b;}
+    const compareNumeric=WikiSearch.compareNumber;
     function refresh(){
       statMin.disabled=!stat.value;
       const needle=norm(query.value),min=num(lo.value),max=num(hi.value),threshold=num(statMin.value);
+      const invalid=WikiSearch.invalidRange(lo,hi)||[...skillFilters.map(([,e])=>e),...(stat.value?[statMin]:[])].some(e=>e.validity.badInput||!e.checkValidity()||(e.value!==""&&num(e.value)===null));
       const statValue=r=>stat.value&&Object.hasOwn(ids(r),stat.value)?num(ids(r)[stat.value]):null;
       rows.sort((a,b)=>{
         let cmp=0;
@@ -43,14 +44,14 @@ function initItemCatalogue(){
       let visible=0;
       rows.forEach(r=>{
         const lv=num(cell(r,0)), requirements=req(r), value=statValue(r);
-        const ok=(!needle||norm(cell(r,1)+" "+cell(r,2)+" "+(r.cells[2]?.dataset.yomi||"")).includes(needle))
+        const ok=!invalid&&(!needle||WikiSearch.matchRow(r,[1,2],needle))
           &&(min===null||(lv!==null&&lv>=min))&&(max===null||(lv!==null&&lv<=max))
-          &&filters.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))
+          &&WikiSearch.matchFacets(r,filters,cell)
           &&skillFilters.every(([key,el])=>{const limit=num(el.value),v=Object.hasOwn(requirements,key)?num(requirements[key]):null;return limit===null||(v!==null&&v<=limit);})
           &&(!stat.value||(value!==null&&(threshold===null||value>=threshold)));
         r.hidden=!ok;if(ok)visible++;body.append(r);
       });
-      count.textContent=rows.length?visible+" / "+rows.length+" 件":"アイテム情報は登録準備中です。";
+      count.textContent=invalid?"検索条件の数値・範囲を確認してください。":WikiSearch.countText(visible,rows.length,"アイテム情報は登録準備中です。");
     }
     controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);
     reset.addEventListener("click",()=>{query.value=lo.value=hi.value=statMin.value="";filters.forEach(([,s])=>s.value="");skillFilters.forEach(([,s])=>s.value="");stat.value="";sort.value="lv";refresh();});

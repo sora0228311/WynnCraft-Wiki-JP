@@ -1,9 +1,9 @@
 /* Search verified gathering materials and places. */
 function initGatheringCatalogues(){
- const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim();
- const tags=s=>String(s??"").split("、").map(x=>x.trim()).filter(Boolean);
- const num=s=>/^\d+$/.test(String(s).trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
- const collator=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
+ const norm=WikiSearch.normalize;
+ const tags=WikiSearch.tags;
+ const num=WikiSearch.integer;
+ const collator=WikiSearch.collator;
  const make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
  document.querySelectorAll(".gathering-catalogue").forEach(root=>{
   const body=root.querySelector("tbody");if(!body||root.dataset.ready)return;root.dataset.ready="1";
@@ -27,8 +27,8 @@ function initGatheringCatalogues(){
    Array.from(sort.options).filter(o=>o.value.startsWith("eff")).forEach(o=>o.disabled=!comparable);
    if(sort.value.startsWith("eff")&&!comparable)sort.value="asc";
    rows.sort((a,b)=>{if(sort.value==="name")return collator.compare(name(a),name(b));const eff=sort.value.startsWith("eff"),x=eff?efficiency(a):num(cell(a,0)),y=eff?efficiency(b):num(cell(b,0));return (x===null||y===null?x===y?0:x===null?1:-1:eff||sort.value==="desc"?y-x:x-y)||collator.compare(name(a),name(b));});
-   let n=0;rows.forEach(r=>{const level=num(cell(r,0)),text=(material?[1]:[1,2,3,4]).map(i=>cell(r,i)+" "+(r.cells[i]?.dataset.yomi||"")).join(" ");r.hidden=invalid||(comparable&&cell(r,11)!==compareGroup.value)||(sort.value.startsWith("eff")&&efficiency(r)===null)||!norm(text).includes(query)||(l!==null&&(level===null||level<l))||(h!==null&&(level===null||level>h))||!filters.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value));if(!r.hidden)n++;body.append(r);});
-   count.textContent=invalid?"必要採集レベルの範囲を確認してください。":rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";
+   let n=0;rows.forEach(r=>{const level=num(cell(r,0)),text=(material?[1]:[1,2,3,4]).map(i=>cell(r,i)+" "+(r.cells[i]?.dataset.yomi||"")).join(" ");r.hidden=invalid||(comparable&&cell(r,11)!==compareGroup.value)||(sort.value.startsWith("eff")&&efficiency(r)===null)||!WikiSearch.matchRow(r,material?[1]:[1,2,3,4],query)||(l!==null&&(level===null||level<l))||(h!==null&&(level===null||level>h))||!WikiSearch.matchFacets(r,filters,cell);if(!r.hidden)n++;body.append(r);});
+   count.textContent=invalid?"必要採集レベルの範囲を確認してください。":WikiSearch.countText(n,rows.length,"確認済みデータは登録準備中です。");
   }
   controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";if(compareGroup)compareGroup.value="";filters.forEach(([,s])=>s.value="");sort.value="asc";refresh();});refresh();
  });
