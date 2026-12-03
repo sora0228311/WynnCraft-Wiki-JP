@@ -1,0 +1,32 @@
+name: C-09 isolated builder verification
+on:
+  push:
+    branches: [c-09-wynnbuilder]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r tests/data/requirements.txt -r tests/e2e/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: node tests/run-unit.cjs --output="$RUNNER_TEMP/c09-unit"
+      - run: python tests/data/test_publication.py
+      - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/c09-browser"
+      - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/c09-build"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-verification
+          path: |
+            ${{ runner.temp }}/c09-unit
+            ${{ runner.temp }}/c09-browser
+          if-no-files-found: warn
