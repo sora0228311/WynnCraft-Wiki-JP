@@ -175,7 +175,7 @@ def main():
                             return
                         c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
                         p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='-12 64 0'
-                        p.locator('.wynnbuilder-copy').click();expect(p.locator('.wynnbuilder-copy-status')).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='https://example.invalid/builder#synthetic'
+                        p.locator('.wynnbuilder-copy').click();expect(p.locator('.wynnbuilder-copy-status')).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='https://wynnbuilder.github.io/builder/#C09Synthetic_+-'
                         p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
                         p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーできません')
                     def errors(p,c,shot):
@@ -526,6 +526,45 @@ def main():
                         expect(p.locator('#c08-answer')).not_to_have_attribute('open','')
                     run_case('media-desktop',media_desktop)
                     run_case('media-mobile',media_mobile,True)
+                    def builder_desktop(p,c,shot):
+                        fixture(p)
+                        link=p.get_by_text('架空ビルド',exact=True);btn=p.locator('.wynnbuilder-copy');note=p.locator('.wynnbuilder-copy-status').first
+                        expect(btn).to_have_count(1)
+                        for a in p.locator('#c09-links a').all():
+                            expect(a).to_have_attribute('aria-disabled','true')
+                            assert a.get_attribute('href') is None
+                        expect(p.locator('#c09-links .wynnbuilder-copy')).to_have_count(0)
+                        if args.browser=='chromium':
+                            c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
+                            btn.focus();p.keyboard.press('Enter');expect(note).to_contain_text('コピーしました')
+                            assert p.evaluate('navigator.clipboard.readText()')=='https://wynnbuilder.github.io/builder/#C09Synthetic_+-'
+                        link.evaluate("(a)=>a.setAttribute('href','https://hppeng-wynn.github.io/builder?v=8#C09Legacy_+-')")
+                        if args.browser=='chromium':
+                            btn.click();expect(note).to_contain_text('コピーしました')
+                            assert p.evaluate('navigator.clipboard.readText()')=='https://hppeng-wynn.github.io/builder?v=8#C09Legacy_+-'
+                        p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
+                        btn.click();expect(note).to_contain_text('コピーできませんでした');expect(btn).to_be_enabled()
+                        p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
+                        btn.click();expect(note).to_contain_text('コピーできませんでした')
+                        link.evaluate("(a)=>a.setAttribute('href','https://evil.test/builder/#C09')")
+                        btn.click();expect(note).to_contain_text('無効');expect(btn).to_be_disabled()
+                        assert link.get_attribute('href') is None
+                        shot('invalid')
+                    def builder_touch(p,c,shot):
+                        fixture(p);btn=p.locator('.wynnbuilder-copy');note=p.locator('.wynnbuilder-copy-status').first
+                        if args.browser=='chromium':
+                            c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
+                        else:p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
+                        for size in [{'width':390,'height':844},{'width':768,'height':1024},{'width':844,'height':390}]:
+                            p.set_viewport_size(size);btn.tap()
+                            expect(note).to_contain_text('コピーしました' if args.browser=='chromium' else 'コピーできませんでした')
+                            assert btn.evaluate('(e)=>e.getBoundingClientRect().height>=44')
+                            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            shot('touch-'+str(size['width']))
+                        assert p.locator('#c09-links a[href]').count()==0
+                        if args.browser=='chromium':assert p.evaluate('navigator.clipboard.readText()')=='https://wynnbuilder.github.io/builder/#C09Synthetic_+-'
+                    run_case('builder-desktop',builder_desktop)
+                    run_case('builder-touch',builder_touch,True)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -537,5 +576,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':25,'failed':0,'total':25} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':27,'failed':0,'total':27} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())
