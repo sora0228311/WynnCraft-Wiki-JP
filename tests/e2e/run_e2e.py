@@ -452,7 +452,7 @@ def main():
                             r.locator('button').first.click();expect(r).to_contain_text('コピーできません');return
                         c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
                         def check(btn,scope,expected):
-                            btn.click();expect(btn.locator('following-sibling::span[1]')).to_contain_text('コピーしました')
+                            btn.click();expect(btn.locator('xpath=following-sibling::span[1]')).to_contain_text('コピーしました')
                             assert p.evaluate('navigator.clipboard.readText()')==expected
                         check(r.get_by_role('button',name='座標 0 0 0 をコピー'),r,'0 0 0')
                         check(r.get_by_role('button',name='座標 -30000000 0 30000000 をコピー'),r,'-30000000 0 30000000')
