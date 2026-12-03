@@ -1,0 +1,25 @@
+name: B-05 one-time verification
+on:
+  push:
+    branches: [verify/b05-once-20261203]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/data/requirements.txt
+      - run: python tests/data/test_common.py
+      - run: python tests/data/test_categories.py
+      - run: node tests/data/test_id_integrity.mjs
+      - run: node tests/data/test_translations.mjs
+      - run: node tests/data/test_database_review.mjs
+      - run: python tests/data/test_database_workspace.py
