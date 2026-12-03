@@ -175,7 +175,7 @@ def main():
                             return
                         c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
                         p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='-12 64 0'
-                        p.locator('.wynnbuilder-copy').click();expect(p.locator('.wynnbuilder-copy-status')).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='https://wynnbuilder.github.io/builder/#C09Synthetic_+-'
+                        p.locator('.wynnbuilder-copy').click();expect(p.locator('.wynnbuilder-copy-status').first).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='https://wynnbuilder.github.io/builder/#C09Synthetic_+-'
                         p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
                         p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーできません')
                     def errors(p,c,shot):
@@ -550,6 +550,10 @@ def main():
                         btn.click();expect(note).to_contain_text('無効');expect(btn).to_be_disabled()
                         assert link.get_attribute('href') is None
                         shot('invalid')
+                        p.reload();link=p.get_by_text('架空ビルド',exact=True)
+                        link.evaluate("(a)=>a.setAttribute('href','https://evil.test/builder/#C09')")
+                        before=p.url;link.click();assert p.url==before
+                        expect(link).to_have_attribute('aria-disabled','true')
                     def builder_touch(p,c,shot):
                         fixture(p);btn=p.locator('.wynnbuilder-copy');note=p.locator('.wynnbuilder-copy-status').first
                         if args.browser=='chromium':
