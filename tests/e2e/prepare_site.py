@@ -59,5 +59,9 @@ def prepare(tmp):
     assert len(projection['records'])==8
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
-    assert (site/'e2e-fixture/index.html').is_file()
+    html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')
+    index=(site/'search/search_index.json').read_text(encoding='utf-8')
+    for token in ('C08SECRETANSWERXYZ','C08SECRETHINTXYZ','C08SECRETSECONDXYZ'):
+        assert token in html and token.lower() not in index.lower(), token
+    assert 'c08publiccontrolxyz' in index.lower(), 'safe text must remain searchable'
     return site,projection
