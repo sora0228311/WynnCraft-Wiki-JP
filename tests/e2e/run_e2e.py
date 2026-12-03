@@ -98,7 +98,8 @@ def main():
                         s.get_by_label('必要／登録レベル下限').fill('30');expect(s.get_by_role('status')).to_contain_text('範囲')
                         s.get_by_role('button',name='検索条件をリセット').click()
                         q.fill('Synthetic weapon 3');expect(s.get_by_role('status')).to_have_text('1 / 8 件')
-                        shot('search');s.locator('tbody a').click();expect(p.locator('h1')).to_contain_text('Synthetic weapon 3')
+                        shot('search');link=s.locator('tbody a');expected=link.get_attribute('href');assert expected.startswith(base+'items/records/weapons/'),expected
+                        link.click();expect(p).to_have_url(expected);expect(p.locator('h1')).to_contain_text('Synthetic weapon 3')
                     def comparison(p,c,shot):
                         home(p);r=p.locator('[data-wiki-compare]');r.get_by_label('データ種別').select_option('weapons')
                         r.get_by_label('ランキング指標').select_option('requiredLevel')

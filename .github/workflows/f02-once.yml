@@ -26,4 +26,8 @@ jobs:
           path: ${{ runner.temp }}/f02-results/
           if-no-files-found: warn
       - run: node tests/run-unit.cjs --output="$RUNNER_TEMP/f02-unit"
+      - run: npm install --prefix "$RUNNER_TEMP/f02-jsdom" --no-audit --no-fund --ignore-scripts jsdom@26.1.0
+      - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/f02-regression"
+      - run: NODE_PATH="$RUNNER_TEMP/f02-jsdom/node_modules" node tests/search/test_search.cjs "$RUNNER_TEMP/f02-regression"
+      - run: NODE_PATH="$RUNNER_TEMP/f02-jsdom/node_modules" node tests/comparison/test_comparison.cjs "$RUNNER_TEMP/f02-regression"
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/f02-site"
