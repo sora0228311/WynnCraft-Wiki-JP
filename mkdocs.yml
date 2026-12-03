@@ -140,6 +140,8 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - javascripts/search-core.js
+  - javascripts/comparison-core.js
+  - javascripts/public-comparison.js
   - javascripts/public-search.js
   - javascripts/wynnbuilder.js
   - javascripts/build-radar.js
