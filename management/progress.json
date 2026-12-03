@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.114.0",
+  "wikiVersion": "ver.0.115.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-04",
   "datePrecision": "day (JST)",
-  "baselineCommit": "c7997e61d483b20b4530e76bdfd449f682206261",
+  "baselineCommit": "382c814c5fe49b56b70f47df43c6aed244a92c78",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "c7997e61d483b20b4530e76bdfd449f682206261",
-      "method": "C-08記録330ファイルにC-09新規単体テスト1ファイルを加算。検証専用CIは除外。"
+      "commit": "382c814c5fe49b56b70f47df43c6aed244a92c78",
+      "method": "C-09記録331ファイルにC-10の共通JSと単体テストの2ファイルを加算。検証専用CIは除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "c7997e61d483b20b4530e76bdfd449f682206261",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47227816272",
+      "commit": "382c814c5fe49b56b70f47df43c6aed244a92c78",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47230108246",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -86,6 +86,11 @@
     "c09Verification": {
       "commit": "9515e4c5c7412b4eaea6f890a9a2a7001eb08b9c",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921",
+      "conclusion": "success"
+    },
+    "c10Verification": {
+      "commit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
       "conclusion": "success"
     }
   },
@@ -316,12 +321,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 22,
+      "numerator": 23,
       "denominator": 50,
-      "percent": 44
+      "percent": 46
     },
     "statusCounts": {
-      "未着手": 28,
+      "未着手": 27,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -332,7 +337,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 22,
+      "完了": 23,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -403,12 +408,12 @@
         "total": 11,
         "excluded": 0,
         "completion": {
-          "numerator": 9,
+          "numerator": 10,
           "denominator": 11,
-          "percent": 81.8
+          "percent": 90.9
         },
         "statusCounts": {
-          "未着手": 2,
+          "未着手": 1,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -419,7 +424,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 9,
+          "完了": 10,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -564,18 +569,19 @@
       "C-07",
       "C-08",
       "C-09",
+      "C-10",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "C-10",
+    "nextRecommendedTaskId": "C-11",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 331,
+    "repositoryFiles": 333,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 36,
+    "javascriptFiles": 37,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -945,6 +951,47 @@
       "physicalDeviceVerified": false,
       "realBuildVerified": false,
       "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "explorationVerification": {
+      "status": "完了（架空台帳による機能検証）",
+      "core": "docs/javascripts/exploration-core.js",
+      "hub": "docs/javascripts/exploration-hub.js",
+      "guide": "templates/exploration-map.md",
+      "test": "tests/unit/exploration.test.cjs",
+      "maxRecords": 2000,
+      "coordinatePlotOnly": true,
+      "confirmedCoordinatesOnly": true,
+      "legacyProgressKeysPreserved": true,
+      "backupVersion": 1,
+      "searchIndexFixtureVerified": true,
+      "newUnitChecks": 58,
+      "unitChecks": 785,
+      "unitSuites": 14,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 29,
+      "e2ePassed": 29,
+      "screenshots": 61,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "initialFailure": {
+        "runId": 47231075457,
+        "e2ePassed": 28,
+        "e2eTotal": 29,
+        "reason": "地域選択欄のアクセシブル名の特定でタイムアウト。各操作欄に明示aria-labelを追加して解消。"
+      },
+      "verifiedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
+      "artifactId": 15786283488,
+      "physicalDeviceVerified": false,
+      "realGameCoordinatesVerified": false,
+      "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
     }
   },
   "articles": {
@@ -1248,8 +1295,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "c7997e61d483b20b4530e76bdfd449f682206261",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47227816272",
+      "commit": "382c814c5fe49b56b70f47df43c6aed244a92c78",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47230108246",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1525,6 +1572,47 @@
       "physicalDeviceVerified": false,
       "realBuildVerified": false,
       "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "explorationVerification": {
+      "status": "完了（架空台帳による機能検証）",
+      "core": "docs/javascripts/exploration-core.js",
+      "hub": "docs/javascripts/exploration-hub.js",
+      "guide": "templates/exploration-map.md",
+      "test": "tests/unit/exploration.test.cjs",
+      "maxRecords": 2000,
+      "coordinatePlotOnly": true,
+      "confirmedCoordinatesOnly": true,
+      "legacyProgressKeysPreserved": true,
+      "backupVersion": 1,
+      "searchIndexFixtureVerified": true,
+      "newUnitChecks": 58,
+      "unitChecks": 785,
+      "unitSuites": 14,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 29,
+      "e2ePassed": 29,
+      "screenshots": 61,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "initialFailure": {
+        "runId": 47231075457,
+        "e2ePassed": 28,
+        "e2eTotal": 29,
+        "reason": "地域選択欄のアクセシブル名の特定でタイムアウト。各操作欄に明示aria-labelを追加して解消。"
+      },
+      "verifiedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
+      "artifactId": 15786283488,
+      "physicalDeviceVerified": false,
+      "realGameCoordinatesVerified": false,
+      "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
     }
   },
   "automation": {
@@ -1567,9 +1655,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 22,
+      "numerator": 23,
       "denominator": 41,
-      "percent": 53.7
+      "percent": 56.1
     },
     "optionalTaskCompletion": {
       "numerator": 0,
