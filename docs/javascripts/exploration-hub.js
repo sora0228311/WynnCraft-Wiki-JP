@@ -72,9 +72,9 @@ function initExplorationHub(){
   button(backup,"JSONエクスポート",async()=>{try{const text=await S.lock(()=>S.exportBackup(localStorage));const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));const a=el("a");a.href=url;a.download="wynnwiki-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent="進捗JSONを出力しました。";}catch(e){notice.textContent="進捗を出力できません。"+S.message(e);}});
   const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label","進捗バックアップJSON");backup.append(file);
   let busy=false,blocked=false;
-  async function operation(fn){if(busy||blocked)return;busy=true;try{await fn();}catch(e){if(e?.rolledBack===false)blocked=true;notice.textContent=S.message(e);}finally{busy=false;refresh();}}
+  async function operation(fn){if(busy||blocked)return;busy=true;for(const b of backup.querySelectorAll("button"))b.disabled=true;try{await fn();}catch(e){if(e?.rolledBack===false)blocked=true;notice.textContent=S.message(e);}finally{busy=false;for(const b of backup.querySelectorAll("button"))b.disabled=blocked&&b.textContent!=="JSONエクスポート";refresh();}}
   button(backup,"JSONを取り込む（既存と統合）",()=>operation(async()=>{const f=file.files?.[0];if(!f)throw {code:"format"};if(f.size>S.limits.bytes)throw {code:"size"};const pairs=S.validateBackup(await f.text());
-   if(!window.confirm("バックアップの"+pairs.length+"件の保存キーを既存進捗と統合しますか？"))return;
+   if(!window.confirm("バックアップの"+pairs.length+"件の保存キーを既存進捗と統合しますか？")){notice.textContent="復元をキャンセルしました。変更していません。";return;}
    const result=await S.transact(localStorage,S.mergeOperations(pairs));if(!result.ok)throw result;notice.textContent="進捗を統合しました。";}));
   button(backup,"統合台帳の手動進捗を一括リセット",()=>operation(async()=>{if(!window.confirm("統合台帳の手動目標と対応するDiscoveryのチェックを解除します。個別記事の攻略手順は保持します。よろしいですか？"))return;
    const keys=new Map();records.forEach(r=>{const p=tracked(r);if(p?.edit){if(!keys.has(p.key))keys.set(p.key,new Set());p.ids.forEach(id=>keys.get(p.key).add(id));}});

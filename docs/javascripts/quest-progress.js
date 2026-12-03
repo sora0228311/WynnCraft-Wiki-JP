@@ -60,7 +60,7 @@ function initQuestProgress() {
     all.addEventListener("click",()=>apply("all"));
     function confirmClear(){if(!window.confirm("この攻略進捗をリセットしますか？（表示中の手順のみ）"))return;apply("clear");}
     clear.addEventListener("click",confirmClear);reset.addEventListener("click",confirmClear);
-    window.addEventListener("storage",event=>{if(event.key!==key||!storageOK)return;const state=C.decode(event.newValue);if(state.ok){stored=state.ids;render();}else{invalidStored=true;storageOK=false;render();}});
+    window.addEventListener("storage",event=>{if((event.key!==key&&event.key!==null)||!storageOK)return;const state=C.decode(event.newValue);if(state.ok){stored=state.ids;render();}else{invalidStored=true;storageOK=false;render();}});
     window.addEventListener("wynnwiki-progress",event=>{if(!storageOK||!event.detail.keys.includes(key))return;const latest=read();if(latest!==null)stored=latest;render();});
     render();
   });

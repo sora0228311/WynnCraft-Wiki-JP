@@ -339,8 +339,8 @@ def main():
                         expect(p.locator('#c05-empty [role=status]')).to_contain_text('対象なし')
                         r=p.locator('#c05-partial');expect(r.locator('input')).to_have_count(2);expect(r).to_contain_text('重複 1 件・欠落または不正 1 件')
                         expect(r.get_by_role('status')).to_contain_text('1 / 2')
-                        r.get_by_role('button',name='すべて選択').click()
-                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='攻略進捗をリセット').click()
+                        r.get_by_role('button',name='すべて選択').click();expect(r.get_by_role('status')).to_contain_text('2 / 2')
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='攻略進捗をリセット').click();expect(r.get_by_role('status')).to_contain_text('0 / 2')
                         assert p.evaluate("JSON.parse(localStorage.getItem('wynnwiki:quest:'+location.pathname+':c05-partial:1'))")==['old-hidden']
                         r=p.locator('#c05-equipment');r.locator('input').first.check();expect(r.get_by_role('status')).to_contain_text('1 / 3')
                         expect(r).to_contain_text('元の保存データを保護')
@@ -365,10 +365,12 @@ def main():
                         def restore(accept=True):
                             p.once('dialog',lambda d:d.accept() if accept else d.dismiss());r.get_by_role('button',name='JSONを取り込む（既存と統合）').click()
                         upload({a:['c06-manual'],b:['c06-found'],q:['1','2']});restore(False)
+                        expect(r).to_contain_text('復元をキャンセルしました。')
                         expect(r.get_by_role('checkbox',name='架空訪問 を達成済みにする')).not_to_be_checked()
                         restore();expect(r).to_contain_text('進捗を統合しました。')
                         expect(r.get_by_role('checkbox',name='架空訪問 を達成済みにする')).to_be_checked()
                         expect(p.locator('[data-quest=e2e-a] input:checked')).to_have_count(2)
+                        expect(p.locator('#c06-discovery-table input[type=checkbox]')).to_be_checked()
                         assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",a)==['old','c06-manual']
                         assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",b)==['other','c06-found']
                         with p.expect_download() as d:r.get_by_role('button',name='JSONエクスポート').click()
@@ -414,6 +416,33 @@ def main():
                     run_case('backup-restore',backup_restore)
                     run_case('restore-failure',restore_failure)
                     run_case('storage-tabs',storage_tabs)
+                    def discovery_and_restart(p,c,shot):
+                        fixture(p);key='wynnwiki:discovery:found:v1'
+                        p.evaluate("(k)=>localStorage.setItem(k,'[\"hidden\"]')",key);p.reload()
+                        r=p.locator('#c06-discovery-table');r.locator('input[type=checkbox]').check()
+                        expect(r).to_contain_text('1 / 1')
+                        expect(p.locator('#c06-hub').get_by_role('checkbox',name='架空発見 を達成済みにする')).to_be_checked()
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='発見済みチェックをリセット').click()
+                        expect(r).to_contain_text('0 / 1')
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)==['hidden']
+                        p.evaluate("(k)=>localStorage.setItem(k,'{bad')",key);p.reload()
+                        r.locator('input[type=checkbox]').check();expect(r).to_contain_text('保存不可')
+                        assert p.evaluate("(k)=>localStorage.getItem(k)",key)=='{bad'
+                        # Close and reopen a real persistent browser profile, not a saved-state simulation.
+                        with tempfile.TemporaryDirectory(prefix='wynn-restart-') as profile:
+                            for i in range(2):
+                                pc=getattr(pw,args.browser).launch_persistent_context(profile,headless=True,service_workers='block')
+                                try:
+                                    pc.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc==urlsplit(origin).netloc else route.abort())
+                                    pp=pc.pages[0] if pc.pages else pc.new_page();fixture(pp)
+                                    item=pp.locator('[data-quest=e2e-a] input').first
+                                    if i==0:
+                                        item.check();expect(pp.locator('[data-quest=e2e-a] [role=status]')).to_contain_text('1 / 2')
+                                    else:
+                                        expect(item).to_be_checked();expect(pp.locator('[data-quest=e2e-a] [role=status]')).to_contain_text('1 / 2')
+                                finally:pc.close()
+                        r.scroll_into_view_if_needed();shot('discovery')
+                    run_case('discovery-and-restart',discovery_and_restart)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -425,5 +454,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':20,'failed':0,'total':20} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':21,'failed':0,'total':21} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())
