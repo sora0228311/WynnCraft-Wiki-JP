@@ -66,6 +66,7 @@ class CommonSchemaTests(unittest.TestCase):
             "unknown game version with value": lambda d: record(d)["gameVersion"].update(value="fake"),
             "known game version without value": lambda d: record(d)["gameVersion"].update(status="known"),
             "false translation status": lambda d: record(d)["names"].update(japaneseStatus="untranslated"),
+            "invalid URI": lambda d: record(d)["sources"][0].update(url="not a URI"),
             "invalid timestamp": lambda d: record(d).update(updatedAt="2026-12-03"),
             "approval without evidence": lambda d: record(d)["approval"].update(status="approved"),
             "test fixture in game data": lambda d: d.update(purpose="game_data"),

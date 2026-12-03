@@ -70,6 +70,10 @@ def main():
         check('wrong value type rejected by standard validator',run('validate',candidate,good=False)['errors'][0]['code']=='SCHEMA_FAILED')
         bad = copy.deepcopy(d); bad['records'][0]['facts']['requiredLevel']['unit']='s'; write(w,bad)
         check('semantic invalid unit rejected after schema',any(e['code']=='UNIT_MISMATCH' for e in run('validate',candidate,good=False)['errors']))
+        bad = copy.deepcopy(d); bad['records'][0]['updatedAt']='2026-12-03'; write(w,bad)
+        check('invalid timestamp rejected',run('validate',candidate,good=False)['errors'][0]['code']=='SCHEMA_FAILED')
+        bad = copy.deepcopy(d); bad['records'][0]['sources'][0]['url']='not a URI'; write(w,bad)
+        check('invalid URI rejected',run('validate',candidate,good=False)['errors'][0]['code']=='SCHEMA_FAILED')
         write(w,d)
         inside = ROOT/'tests/data'
         check('repository workspace rejected','outside repository' in run('init',inside,base,good=False)['stderr'])
