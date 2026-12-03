@@ -278,3 +278,19 @@
 @media (pointer: coarse) {
   .md-typeset .wynnbuilder-copy, .md-typeset .wynnbuilder-link { min-height: 44px; min-width: 44px; }
 }
+
+/* C-10: coordinate plot controls, visible focus and touch alternatives. */
+.md-typeset .exploration-hub { min-width: 0; overflow-wrap: anywhere; }
+.md-typeset .exploration-hub svg { overflow: hidden; }
+.md-typeset .exploration-hub button:disabled { opacity: .6; cursor: default; }
+.md-typeset .exploration-hub :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.md-typeset .exploration-hub svg g[role=button]:focus-visible circle:last-of-type { stroke-width: 4px; }
+.md-typeset .exploration-hub .exploration-map-state { font-size: .75rem; }
+.md-typeset .exploration-hub .gathering-table-scroll { max-width: 100%; }
+@media (pointer: coarse) {
+  .md-typeset .exploration-hub button, .md-typeset .exploration-hub select { min-height: 44px; }
+  .md-typeset .exploration-hub input[type=checkbox] { min-width: 24px; min-height: 24px; }
+}
+@media (max-width: 30rem) {
+  .md-typeset .exploration-hub .quest-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+}
