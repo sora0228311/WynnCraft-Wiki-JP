@@ -4,6 +4,7 @@
 const S=typeof module==="object"&&module.exports?require("./search-core.js"):root.WikiSearch;
 const MAX=4,own=(o,k)=>Object.hasOwn(o,k),obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const str=x=>typeof x==="string"&&x.trim()?x.trim():null;
+const knownText=x=>{const t=str(x);return t&&!/^(?:未確認|未評価|未記入|未登録|登録準備中|対象外|不明|なし|[-—]+)$/u.test(t)?t:null;};
 const finite=x=>typeof x==="number"&&Number.isFinite(x)?x:null;
 const score=x=>Number.isInteger(x)&&x>=1&&x<=5?x:null;
 const stars=x=>score(x)===null?"未評価":"★".repeat(x)+"☆".repeat(5-x);
@@ -29,12 +30,13 @@ function select(ids,id,checked,allowed){
  return safe.includes(id)||safe.length>=MAX||!allowed.includes(id)?safe:[...safe,id];
 }
 function legacyUnit(key,units){
- if(obj(units)&&own(units,key))return str(units[key]);
+ const explicit=obj(units)&&own(units,key);
+ const declared=explicit?knownText(units[key]):null;
  // Existing template requires the unit in the metric key. A suffix is explicit, not inferred.
  const match=String(key).match(/[（(]([^()（）]+)[）)]\s*$/u);
- if(match&&/^(?:E|EB|LE|E\/h|E\/時|XP|XP\/h|XP\/時|HP|DPS|%|秒|分|時間|個|個\/時|回|回\/時|pt|SP|AP|Lv|レベル|ブロック|ブロック\/秒|無単位)$/u.test(match[1].trim()))return match[1].trim();
+ if(match&&/^(?:E|EB|LE|E\/h|E\/時|XP|XP\/h|XP\/時|HP|DPS|%|秒|分|時間|個|個\/時|回|回\/時|pt|SP|AP|Lv|レベル|ブロック|ブロック\/秒|無単位)$/u.test(match[1].trim()))return explicit&&declared!==match[1].trim()?null:match[1].trim();
  const suffix=String(key).match(/(?:^|[\s：:])(XP\/h|E\/h|HP|DPS|XP\/時|E\/時|個\/時|回\/時)$/u);
- return suffix?suffix[1]:null;
+ return suffix?(explicit&&declared!==suffix[1]?null:suffix[1]):declared;
 }
 function legacyNumber(r,key,group){
  const value=finite(r.values[key]);
@@ -45,7 +47,7 @@ function legacyNumber(r,key,group){
  return units.size===1&&!units.has(null)?value:null;
 }
 function legacyRating(r,key){
- return str(r.condition)&&str(r.source)?score(r.ratings[key]):null;
+ return knownText(r.condition)&&knownText(r.source)?score(r.ratings[key]):null;
 }
 // Only intrinsic, same-version, official data can be ranked without extra editorial context.
 // No contextual efficiency, price, DPS, drop rate or opinion is inferred to be comparable.
@@ -131,6 +133,6 @@ function publicRecords(raw){
  return normalized.map(r=>({...r,name:S.nameLabel(r.names),sources:r.spoilerExcluded?[]:Array.isArray(byId.get(r.id).sources)?byId.get(r.id).sources.filter(s=>obj(s)&&str(s.id)&&str(s.title)).map(s=>({id:s.id,title:s.title})):[]}));
 }
 function cell(m){return m.state!=="known"?(m.rating&&["unknown","unregistered"].includes(m.state)?"未評価（"+stateLabel[m.state]+"）":stateLabel[m.state]??"未確認"): (m.rating?stars(m.value):fmt(m.value)+(m.unit?" "+m.unit:"（単位未確認）"))+(m.basis?"（"+(basisLabels[m.basis]??m.basis)+"）":"");}
-const api={MAX,score,stars,finite,fmt,difficulty,rank,difference,select,legacyUnit,legacyNumber,legacyRating,publicRecords,context,metricKeys,metricLabel,metric,signature,partition,cell,stateLabel,basisLabels};
+const api={MAX,score,stars,finite,fmt,knownText,difficulty,rank,difference,select,legacyUnit,legacyNumber,legacyRating,publicRecords,context,metricKeys,metricLabel,metric,signature,partition,cell,stateLabel,basisLabels};
 if(typeof module==="object"&&module.exports)module.exports=api;else root.WikiCompare=Object.freeze(api);
 })(typeof globalThis!=="undefined"?globalThis:this);

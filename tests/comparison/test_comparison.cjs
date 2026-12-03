@@ -27,6 +27,8 @@ function logic(){
  const x=l(0),y=l(-5),z=l(1,{"HP（HP）":"E"});
  check("legacy explicit unit suffix and zero/negative retained",C.legacyUnit("HP（HP）",{})==="HP"&&C.legacyNumber(x,"HP（HP）",[x,y])===0&&C.legacyNumber(y,"HP（HP）",[x,y])===-5);
  check("legacy conflicting unit blocked for all group members",C.legacyNumber(x,"HP（HP）",[x,z])===null&&C.legacyNumber(z,"HP（HP）",[x,z])===null);
+ check("declared unit conflicting with label rejected even if all rows have same declaration",C.legacyUnit("HP（HP）",{"HP（HP）":"E"})===null);
+ check("placeholder comparison condition and evidence rejected",C.knownText("未確認")===null&&C.knownText("未記入")===null&&C.legacyRating(l(0,{},"未記入"),"score")===null);
  check("legacy undeclared unit cannot be compared",C.legacyNumber({values:{m:4},units:{}},"m",[{values:{m:4},units:{}}])===null);
  check("legacy rating requires reason and source",C.legacyRating(x,"score")===1&&C.legacyRating(l(0,{},""),"score")===null);
  const records=C.publicRecords(projection(raw)),idx=new Map(records.map(r=>[r.id,r])),gs=new Map(records.map(r=>[r.id,C.context(r,idx)])),w=i=>idx.get(id("weapons",i)),m=(i,k)=>C.metric(w(i),k,gs.get(w(i).id));
