@@ -4,13 +4,14 @@ function endgameEfficiency(v){
  const nonnegative=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
  const valid=Number.isSafeInteger(attempts)&&attempts>0&&Number.isSafeInteger(successes)&&successes>=0&&successes<=attempts&&nonnegative(totalMinutes)&&totalMinutes>0;
  if(!valid)return null;
- const rate=successes/attempts,average=totalMinutes/attempts;
- const cost=[entry,consumables,other].every(nonnegative)?entry+consumables+other:null;
- const net=nonnegative(revenue)&&cost!==null?revenue-cost:null;
- const hourly=x=>nonnegative(x)?x*60/totalMinutes:null;
- const trials=nonnegative(plannedMinutes)?Math.floor(plannedMinutes/average):null;
- const project=x=>trials!==null&&nonnegative(x)?x/attempts*trials:null;
- return {rate:rate*100,average,clearAverage:successes>0&&nonnegative(successMinutes)&&successMinutes>0&&successMinutes<=totalMinutes?successMinutes/successes:null,clearsPerHour:successes*60/totalMinutes,xpPerAttempt:nonnegative(xp)?xp/attempts:null,xpPerHour:hourly(xp),revenuePerAttempt:nonnegative(revenue)?revenue/attempts:null,revenuePerHour:hourly(revenue),cost,net,netPerHour:net!==null?net*60/totalMinutes:null,itemsPerHour:hourly(items),trials,expectedClears:trials!==null?trials*rate:null,projectedXP:project(xp),projectedRevenue:project(revenue),projectedNet:net!==null&&trials!==null?net/attempts*trials:null,projectedItems:project(items)};
+ const finite=x=>Number.isFinite(x)?x:null;
+ const rate=successes/attempts,rawAverage=totalMinutes/attempts,average=rawAverage>0?finite(rawAverage):null;
+ const cost=[entry,consumables,other].every(nonnegative)?finite(entry+consumables+other):null;
+ const net=nonnegative(revenue)&&cost!==null?finite(revenue-cost):null;
+ const hourly=x=>nonnegative(x)?finite(x*60/totalMinutes):null;
+ const trials=nonnegative(plannedMinutes)&&average!==null?finite(Math.floor(plannedMinutes/average)):null;
+ const project=x=>trials!==null&&nonnegative(x)?finite(x/attempts*trials):null;
+ return {rate:rate*100,average,clearAverage:successes>0&&nonnegative(successMinutes)&&successMinutes>0&&successMinutes<=totalMinutes?finite(successMinutes/successes):null,clearsPerHour:hourly(successes),xpPerAttempt:nonnegative(xp)?xp/attempts:null,xpPerHour:hourly(xp),revenuePerAttempt:nonnegative(revenue)?revenue/attempts:null,revenuePerHour:hourly(revenue),cost,net,netPerHour:net!==null?finite(net*60/totalMinutes):null,itemsPerHour:hourly(items),trials,expectedClears:trials!==null?finite(trials*rate):null,projectedXP:project(xp),projectedRevenue:project(revenue),projectedNet:net!==null&&trials!==null?finite(net/attempts*trials):null,projectedItems:project(items)};
 }
 function initEndgameEfficiency(){
  const make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};

@@ -3,7 +3,10 @@ function wikiRollPercent(worst,best,value){
   if(![worst,best,value].every(Number.isFinite))return null;
   if(value<Math.min(worst,best)||value>Math.max(worst,best))return null;
   if(best===worst)return null;
-  return (value-worst)/(best-worst)*100;
+  const span=best-worst,offset=value-worst;
+  if(!Number.isFinite(span)||!Number.isFinite(offset))return null;
+  const percent=offset/span*100;
+  return Number.isFinite(percent)?percent:null;
 }
 function initIdentificationTools(){
   document.querySelectorAll(".id-stat-catalogue").forEach(root=>{

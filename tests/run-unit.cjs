@@ -29,7 +29,7 @@ for(const suite of suites){
  const t=Date.now(),a=suite.native?["--test","--test-reporter=tap",suite.file]:[suite.file];
  const run=cp.spawnSync(process.execPath,a,{cwd:root,encoding:"utf8",timeout:60000,maxBuffer:4*1024*1024,env:{...process.env,TZ:"UTC"}});
  const stdout=run.stdout??"",stderr=run.stderr??"";
- const readCount=k=>{const m=stdout.match(new RegExp("^# "+k+" (\\\\d+)\\\\s*$","m"));return m?Number(m[1]):null;};
+ const readCount=k=>{const m=stdout.match(new RegExp("^# "+k+" (\\d+)\\s*$","m"));return m?Number(m[1]):null;};
  const passed=suite.native?readCount("pass"):stdout.split(/\r?\n/).filter(l=>l.startsWith("PASS ")).length;
  const failed=suite.native?readCount("fail"):null;
  const total=suite.native?readCount("tests"):null;
