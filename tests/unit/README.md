@@ -33,7 +33,8 @@ Windowsでは利用環境に応じたリポジトリ外の絶対パスを用い�
 | C06-storage | 48 | 保存形式・制限・復元・巻き戻し・競合 |
 | C07-copy | 52 | 座標・コマンド・確認状態・コピー |
 | C08-media | 30 | 画像URL・倍率・ネタバレ保存形式 |
-| 合計 | 676 | 12群 |
+| C09-wynnbuilder | 51 | 共有URL・接続先・不正形式 |
+| 合計 | 727 | 13群 |
 
 F-01の新規テストはwikiRollPercent、endgameEfficiency、professionLevelPlan、recipeStockPlan、professionBoostEstimate、professionMoneyPlan、professionEfficiency、explorationTravelEstimate。正常系、異常系、境界値、0/未確認の区別、負数、不正型、除算、オーバーフロー、整数範囲、入力非変更を検証する。
 
@@ -82,3 +83,7 @@ report.jsonには開始/終了UTC、Node版、OS・アーキテクチャ、Git�
 ## C-08追加
 
 media.test.cjsで30件追加、12群676チェック合格。画像URL・倍率境界・破損真偽値マップ・旧ID保護を検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47223590034。
+
+## C-09追加
+
+wynnbuilder.test.cjsで51件追加、13群727チェック合格。共有URLの保存、許可ホストとパス、空ハッシュ、危険な文字・不正形式を検証。B-06統合36件も合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921。
