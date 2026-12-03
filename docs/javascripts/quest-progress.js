@@ -66,12 +66,12 @@ function initQuestProgress() {
   });
   document.querySelectorAll(".quest-coords").forEach(el=>{
     if(el.dataset.copyReady) return;
-    const value=el.textContent.trim();
-    if(!/^-?\d+\s+-?\d+\s+-?\d+$/.test(value))return;
+    const value=WikiCopy.coordinate(el.textContent,WikiCopy.sourceStatus(el));
+    if(value===null)return;
     el.dataset.copyReady="1";
     const button=document.createElement("button");button.type="button";button.className="quest-coordinate-copy";button.textContent="座標コピー";button.setAttribute("aria-label","座標 "+value+" をコピー");
-    const status=document.createElement("span");status.setAttribute("role","status");status.className="quest-copy-status";
-    button.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(value.replace(/\s+/g," "));status.textContent="コピーしました";}catch{status.textContent="コピーできませんでした。座標を選択してコピーしてください。";}});
+    const status=document.createElement("span");status.className="quest-copy-status";
+    WikiCopy.bind(button,status,()=>WikiCopy.coordinate(el.textContent,WikiCopy.sourceStatus(el)),"coordinate");
     el.after(button,status);
   });
 }

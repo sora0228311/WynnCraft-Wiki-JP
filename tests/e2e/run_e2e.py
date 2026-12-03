@@ -166,18 +166,18 @@ def main():
                         p.get_by_role('link',name='架空攻略画像を拡大表示').click();dialog=p.get_by_role('dialog',name='攻略画像の拡大表示');expect(dialog).to_be_visible();expect(dialog.locator('img')).to_be_visible();assert dialog.locator('img').evaluate('(e)=>e.complete && e.naturalWidth>0')
                         shot('image');p.keyboard.press('Escape');expect(dialog).to_have_count(0)
                     def clipboard(p,c,shot):
-                        fixture(p);assert p.locator('.quest-coordinate-copy').count()==1
+                        fixture(p);assert p.locator('.quest-coordinate-copy').count()==3
                         # Permission-granted real Chromium clipboard; no command execution.
                         if args.browser!='chromium':
                             # Other engines do not expose equivalent permissions. Test failure path.
                             p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
-                            p.locator('.quest-coordinate-copy').click();expect(p.locator('.quest-copy-status')).to_contain_text('コピーできません')
+                            p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーできません')
                             return
                         c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
-                        p.locator('.quest-coordinate-copy').click();expect(p.locator('.quest-copy-status')).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='-12 64 0'
+                        p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='-12 64 0'
                         p.locator('.wynnbuilder-copy').click();expect(p.locator('.wynnbuilder-copy-status')).to_contain_text('コピーしました');assert p.evaluate('navigator.clipboard.readText()')=='https://example.invalid/builder#synthetic'
                         p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
-                        p.locator('.quest-coordinate-copy').click();expect(p.locator('.quest-copy-status')).to_contain_text('コピーできません')
+                        p.locator('.quest-coordinate-copy').first.click();expect(p.locator('.quest-copy-status').first).to_contain_text('コピーできません')
                     def errors(p,c,shot):
                         path='**/assets/data/b06-records.json'
                         for mode,body,search_text,compare_text in [(404,'','未生成','未生成'),(200,'{"schemaVersion":1,"records":[]}','0 / 0 件','0 件'),(200,'{"schemaVersion":9,"records":[]}','失敗','失敗')]:
@@ -443,6 +443,48 @@ def main():
                                 finally:pc.close()
                         r.scroll_into_view_if_needed();shot('discovery')
                     run_case('discovery-and-restart',discovery_and_restart)
+                    def copy_verified(p,c,shot):
+                        fixture(p);r=p.locator('#c07-coords');cmd=p.locator('#c07-commands');m=p.locator('#c07-map')
+                        expect(r.locator('button')).to_have_count(2)
+                        expect(cmd.get_by_role('button',name='コマンドをコピー')).to_have_count(1)
+                        if args.browser!='chromium':
+                            p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
+                            r.locator('button').first.click();expect(r).to_contain_text('コピーできません');return
+                        c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
+                        def check(btn,scope,expected):
+                            btn.click();expect(scope).to_contain_text('コピーしました')
+                            assert p.evaluate('navigator.clipboard.readText()')==expected
+                        check(r.get_by_role('button',name='座標 0 0 0 をコピー'),r,'0 0 0')
+                        check(r.get_by_role('button',name='座標 -30000000 0 30000000 をコピー'),r,'-30000000 0 30000000')
+                        check(cmd.locator('#c07-command button'),cmd,'/fixture  <arg> 日本語')
+                        m.get_by_role('button',name='架空座標地点',exact=True).click()
+                        check(m.get_by_role('button',name='X Y Z をコピー'),m,'-15 0 27')
+                        for name in ['架空Y欠落地点','架空未確認地点']:
+                            m.get_by_role('button',name=name,exact=True).click();expect(m.get_by_role('button',name='X Y Z をコピー')).to_have_count(0)
+                        # Revalidate live text before copying; stale invalid text must not write.
+                        p.locator('#c07-zero').evaluate("(e)=>e.textContent='未確認'")
+                        r.get_by_role('button',name='座標 0 0 0 をコピー').click();expect(r).to_contain_text('コピーしていません')
+                        assert p.evaluate('navigator.clipboard.readText()')=='-15 0 27'
+                        p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new DOMException('denied','NotAllowedError')}}})")
+                        cmd.locator('#c07-command button').click();expect(cmd).to_contain_text('コピーできません')
+                        m.get_by_role('button',name='架空座標地点',exact=True).click();m.get_by_role('button',name='X Y Z をコピー').click();expect(m).to_contain_text('コピーできません')
+                        p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
+                        r.locator('button').last.click();expect(r).to_contain_text('コピーできません')
+                        cmd.scroll_into_view_if_needed();shot('permission')
+                    def copy_mobile(p,c,shot):
+                        fixture(p);r=p.locator('#c07-coords');cmd=p.locator('#c07-commands')
+                        c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin) if args.browser=='chromium' else None
+                        # Touch interaction uses actual clipboard on Chromium; other engines check denial.
+                        if args.browser!='chromium':p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
+                        btn=r.get_by_role('button',name='座標 0 0 0 をコピー')
+                        btn.tap();expect(r).to_contain_text('コピーしました' if args.browser=='chromium' else 'コピーできません')
+                        if args.browser=='chromium':assert p.evaluate('navigator.clipboard.readText()')=='0 0 0'
+                        assert btn.evaluate('(e)=>e.getBoundingClientRect().height>=44')
+                        cmd.locator('#c07-command button').tap();expect(cmd).to_contain_text('コピーしました' if args.browser=='chromium' else 'コピーできません')
+                        if args.browser=='chromium':assert p.evaluate('navigator.clipboard.readText()')=='/fixture  <arg> 日本語'
+                        cmd.scroll_into_view_if_needed();shot('touch')
+                    run_case('copy-verified',copy_verified)
+                    run_case('copy-mobile',copy_mobile,True)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -454,5 +496,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':21,'failed':0,'total':21} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':23,'failed':0,'total':23} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

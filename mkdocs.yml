@@ -151,6 +151,7 @@ extra_javascript:
   - javascripts/quest-catalogue.js
   - javascripts/checklist-core.js
   - javascripts/storage-core.js
+  - javascripts/copy-core.js
   - javascripts/quest-progress.js
   - javascripts/quest-images.js
   - javascripts/quest-spoilers.js
