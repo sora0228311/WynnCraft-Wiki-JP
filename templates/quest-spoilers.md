@@ -55,3 +55,5 @@
 Material for MkDocs の data-search-exclude を使用する。詳細欄を含む見出しにも必要に応じて { data-search-exclude } を指定する。公開前に生成された search/search_index.json で重大なネタバレが索引に含まれないことを確認する。必要なら記事全体を search.exclude: true で除外し、安全なクエスト一覧から案内する。クエスト一覧のタグ・報酬比較表にはネタバレのない分類・要約のみ記載する。公開HTML内の内容自体は閲覧可能であり、外部検索・ブラウザ内検索からの完全な秘匿は保証しない。
 
 参考： https://squidfunk.github.io/mkdocs-material/setup/setting-up-site-search/#search-exclusion
+
+C-08：既存のページ別真偽値マップを維持する。ID欠落・重複は保存対象外、破損値や書込拒否時は元の保存を変更せずページ内で切り替える。既存の進捗バックアップには含めない。隔離テストで生成索引を検査するが、実記事の重大なネタバレや目次・画像名・altの意味判定は公開前の編集者確認が必要。
