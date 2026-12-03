@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.101.0",
+  "wikiVersion": "ver.0.102.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -665,7 +665,7 @@
       "title": "データの検証・差分・履歴管理",
       "type": "新規",
       "priority": "高",
-      "status": "実装済み",
+      "status": "完了",
       "purpose": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
       "completionCriteria": "スキーマ検査、差分検出、手動修正保護、更新履歴と失敗時の処理を実装する。",
       "dependencies": [
@@ -679,19 +679,22 @@
         "scripts/data/validate-structure.py",
         "scripts/data/database-workspace.mjs",
         "tests/data/test_database_review.mjs",
-        "data/update-policy.md"
+        "data/update-policy.md",
+        "tests/data/test_database_workspace.py",
+        "tests/data/test_common.py",
+        "tests/data/requirements.txt"
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-03",
-      "completedAt": null,
+      "completedAt": "2026-12-03",
       "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": "ChatGPT JavaScript・GitHub",
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / Python 3.12 / jsonschema 4.26.0",
       "requiresSeparateApproval": false,
-      "implementationStatus": "実装済み（統合レビュー・ローカル履歴）",
-      "verificationStatus": "78純粋ロジックケース合格。標準検証器連携・CLI I/O・障害復旧実行未検証。",
+      "implementationStatus": "実装済み（統合レビュー・ローカル履歴・形式検証の起動時確認）",
+      "verificationStatus": "既存回帰テストおよび実CLI統合35ケース合格（架空データ、障害注入・復元再検証を含む）",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": "ver.0.101.0",
+      "relatedVersion": "ver.0.102.0",
       "relatedCommit": null,
       "evidence": [
         {
@@ -703,6 +706,16 @@
           "path": "tests/data/test_database_review.mjs",
           "version": "ver.0.101.0",
           "note": "78純粋ロジック合格、スキーマ結果スタブ"
+        },
+        {
+          "path": "tests/data/test_database_workspace.py",
+          "version": "ver.0.102.0",
+          "note": "統合35ケース合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019; 検証コミット: 549d1c37cd1c978442809e42c22c9088fd3538e2"
+        },
+        {
+          "path": "scripts/data/validate-structure.py",
+          "version": "ver.0.102.0",
+          "note": "形式検証器の不足時停止と日時・URI検証"
         }
       ],
       "history": [
@@ -723,6 +736,12 @@
           "from": "作業中",
           "to": "実装済み",
           "reason": "統合レビュー・ローカル履歴構築、純粋ロジック検証。CLI検証待ち"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "実装済み",
+          "to": "完了",
+          "reason": "標準検証器との連携・Node CLI・実ファイルI/O・障害復旧35ケースと既存回帰検証に合格。https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019"
         }
       ],
       "releaseScope": "必須"
@@ -2484,8 +2503,13 @@
     "schemaRunner": "scripts/data/validate-structure.py",
     "testPath": "tests/data/test_database_review.mjs",
     "logicCasesPassed": 78,
-    "cliVerified": false,
-    "status": "実装済み・追加検証待ち",
-    "gameDataChanged": false
+    "cliVerified": true,
+    "status": "完了（架空データによる統合実行・障害復旧検証済み）",
+    "gameDataChanged": false,
+    "fileFailureRecoveryVerified": true,
+    "integrationTestPath": "tests/data/test_database_workspace.py",
+    "integrationCasesPassed": 35,
+    "verifiedCommit": "549d1c37cd1c978442809e42c22c9088fd3538e2",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019"
   }
 }

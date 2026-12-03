@@ -33,3 +33,21 @@ metadata.jsonは acquisitionStatus（complete/partial/failed）、source（取�
 node tests/data/test_database_review.mjs
 python tests/data/test_categories.py
 ```
+
+### ver.0.102.0 追加検証（2026年12月3日）
+
+2026年12月3日、B-05追加検証として、日時・URI形式の任意依存関係不足により不正日時を通過させる不具合を確認し、rfc3339-validator 0.1.4・rfc3986-validator 0.1.1を追加。形式検証器の欠落・無効時に停止する起動時検査を実装。検証専用ブランチのGitHub Actions（Ubuntu、Node.js 22、Python 3.12、jsonschema 4.26.0）で共通4テスト群（異常21ケース）、40種別3,601チェック、ID72・翻訳76・レビュー78ケース、Node/Python連携・CLI実ファイルI/O・障害復旧35統合ケースすべて合格。旧状態のバイト一致、fsync/rename例外注入時の保護・ロック/一時ファイル解放、手動ロック復旧、履歴破損検出、保存状態の復元・再検証を架空データで確認。検証コミット 549d1c37cd1c978442809e42c22c9088fd3538e2、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019。B-05の完了条件を満たし10/50タスク、必須10/41完了。B-06へ進行可。実データ0件、実ゲーム値・電源断耐久性・独立バックアップ・承認済み削除/移行・全端末検証は未実施。検証専用ワークフローはmainに反映せず、定期実行・権限・公開用ワークフロー・既存確定仕様・A-04未承認案は変更しない。
+
+再実行（手動）:
+
+```sh
+python -m pip install -r tests/data/requirements.txt
+python tests/data/test_common.py
+python tests/data/test_categories.py
+node tests/data/test_id_integrity.mjs
+node tests/data/test_translations.mjs
+node tests/data/test_database_review.mjs
+python tests/data/test_database_workspace.py
+```
+
+最初の実行（[失敗ログ](https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47032851524)）で日時形式検証の欠落を発見し、依存関係を追加。修正後の[全テスト成功ログ](https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019)で確認した。以前の検証記録は当時の状態として保持する。障害復旧は例外注入・テスト用保存状態の復元であり、実際の電源断や独立バックアップからの復元を保証するものではない。

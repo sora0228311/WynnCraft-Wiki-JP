@@ -12,6 +12,11 @@ def read(path):
 def reject_constant(value):
     raise ValueError('Invalid JSON constant: ' + value)
 def main():
+    checker = FormatChecker()
+    invalid_examples = {'date': '2026-02-30', 'date-time': '2026-12-03', 'uri': 'not a URI'}
+    if any(kind not in checker.checkers or checker.conforms(value, kind)
+           for kind, value in invalid_examples.items()):
+        raise RuntimeError('Required date/date-time/URI format validators unavailable')
     common = read(ROOT / 'data/schemas/common.schema.json')
     Draft202012Validator.check_schema(common)
     registry = Registry().with_resource(URI, Resource.from_contents(common))
@@ -28,7 +33,7 @@ def main():
         seen.add(key)
         schema = read(ROOT / 'data/schemas/categories' / (key + '.schema.json'))
         Draft202012Validator.check_schema(schema)
-        v = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
+        v = Draft202012Validator(schema, registry=registry, format_checker=checker)
         for e in v.iter_errors(d):
             errors.append({'datasetType': key, 'path': list(e.absolute_path), 'rule': e.validator, 'message': e.message})
     print(json.dumps({'ok': not errors, 'errors': errors}, ensure_ascii=False))
