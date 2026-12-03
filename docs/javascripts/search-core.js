@@ -20,7 +20,7 @@ function countText(n,total,empty="確認済みデータは登録準備中です�
 function aliases(el){try{return strings(JSON.parse(el?.dataset?.aliases||"[]"));}catch{return [];}}
 function rowText(row,fields){
  const cells=fields.map(i=>row.cells[i]).filter(Boolean);
- return [...cells.flatMap(c=>[c.textContent,c.dataset.yomi,c.dataset.recordId,...aliases(c)]),row.dataset.yomi,row.dataset.recordId,...aliases(row)].filter(x=>typeof x==="string").join(" ");
+ return [...cells.flatMap(c=>[c.textContent,c.dataset.yomi,c.dataset.recordId,...aliases(c)]),row.dataset.yomi,row.dataset.recordId,row.dataset.discoveryId,...aliases(row)].filter(x=>typeof x==="string").join(" ");
 }
 function matchRow(row,fields,q){return normalize(rowText(row,fields)).includes(normalize(q));}
 function matchFacets(row,filters,cell){return filters.every(([i,s])=>!s.value||tags(cell(row,i)).includes(s.value));}
@@ -50,12 +50,12 @@ function nameLabel(n){
 }
 function loadProjection(raw){
  if(!object(raw)||raw.schemaVersion!==1||!Array.isArray(raw.records))throw Error("公開用JSON形式不正");
- const seen=new Set(),records=[];
+ const seen=new Set(),articles=new Set(),records=[];
  for(const r of raw.records){
-  if(!object(r)||!owns(config.routes,r.datasetType)||!idOK(r.id,r.datasetType)||seen.has(r.id)||!articleOK(r.article,r.datasetType)||!object(r.names)||!owns(translationLabels,r.names.japaneseStatus)||!owns(verificationLabels,r.verificationStatus)||!owns(lifecycleLabels,r.lifecycle)||!object(r.facts)||!Array.isArray(r.tags)||typeof r.spoilerExcluded!=="boolean")throw Error("不正または重複した公開レコード");
+  if(!object(r)||!owns(config.routes,r.datasetType)||!idOK(r.id,r.datasetType)||seen.has(r.id)||!articleOK(r.article,r.datasetType)||articles.has(r.article)||!object(r.names)||!owns(translationLabels,r.names.japaneseStatus)||!owns(verificationLabels,r.verificationStatus)||!owns(lifecycleLabels,r.lifecycle)||!object(r.facts)||!Array.isArray(r.tags)||typeof r.spoilerExcluded!=="boolean")throw Error("不正または重複した公開レコード");
   const translated=["official","reference","katakana"].includes(r.names.japaneseStatus);
   if((r.names.english!==null&&typeof r.names.english!=="string")||(translated?!string(r.names.japanese).trim():r.names.japanese!==null))throw Error("名称形式不正");
-  seen.add(r.id);
+  seen.add(r.id);articles.add(r.article);
   const hidden=r.spoilerExcluded||config.spoilerTypes.includes(r.datasetType);
   const facts=Object.create(null);
   if(!hidden)for(const [key,f] of Object.entries(r.facts)){
@@ -90,10 +90,13 @@ function facetValues(r,key,index){
  if(key==="tag")return r.tags.map(t=>make("v:"+normalize(t),t));
  if(!owns(facetFields,key))return [];
  const out=[];
+ const elementNames={neutral:"Neutral（無属性）",earth:"Earth（地）",thunder:"Thunder（雷）",water:"Water（水）",fire:"Fire（火）",air:"Air（風）"};
+ function elementTag(v){for(const [key,label] of Object.entries(elementNames)){const ja=label.slice(label.indexOf("（")+1,-1);if([key,normalize(label),normalize(ja)].includes(normalize(v)))return {value:"v:"+key,label};}return null;}
+ if(key==="element")for(const t of r.tags){const e=elementTag(t);if(e)out.push(e);}
  if((key==="class"&&r.datasetType==="classes")||(key==="archetype"&&r.datasetType==="archetypes"))out.push(make("id:"+r.id,nameLabel(r.names)));
  function add(v){
   if(Array.isArray(v)){v.forEach(add);return;}
-  if(typeof v==="string"&&v.trim())out.push(make("v:"+normalize(v),v));
+  if(typeof v==="string"&&v.trim())out.push(key==="element"?(elementTag(v)??make("v:"+normalize(v),v)):make("v:"+normalize(v),v));
   else if(object(v)&&typeof v.id==="string"&&index.has(v.id)&&index.get(v.id).datasetType===v.datasetType)out.push(make("id:"+v.id,nameLabel(index.get(v.id).names)));
  }
  for(const k of facetFields[key])if(owns(r.facts,k)){const f=fact(r,k);if(f.state==="known")add(f.value);}

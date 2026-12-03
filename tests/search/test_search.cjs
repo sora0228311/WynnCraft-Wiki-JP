@@ -34,6 +34,7 @@ function logic(){
  check("multiple terms AND across name and alias",find("alpha old").count===1&&find("alpha missing").count===0);
  check("AND across facets, OR inside one facet",find("",{datasetType:"weapons",rarity:["v:mythic","v:legendary"],itemKind:"v:bow"}).count===2);
  check("class/archetype/region/element reference filters",find("",{datasetType:"weapons",class:"id:"+id("classes",1),archetype:"id:"+id("archetypes",2),region:"id:"+id("regions-towns",3),element:"v:fire"}).count===1);
+ check("explicit element tags normalized without inferring unknown attributes",S.search(S.loadProjection(projection([rec("weapons",20,{tags:["Fire（火）"]}),rec("weapons",21,{tags:["Fire build"]})])),{filters:{element:"v:fire"}}).count===1);
  check("category and tag filters",find("",{category:"items",tag:"v:"+S.normalize("攻撃")}).count===1);
  check("verification/lifecycle/translation filters",find("",{verification:"partial",lifecycle:"obsolete",translation:"reference"}).count===1);
  check("facet labels resolve reference names",S.options(records,"class").some(x=>x.value==="id:"+id("classes",1)&&x.label.includes("Synthetic classes")));
@@ -52,6 +53,7 @@ function logic(){
  check("unknown and reference translation displayed distinctly",S.nameLabel(records[0].names).includes("参考訳")&&S.nameLabel({english:"Name",japanese:null,japaneseStatus:"untranslated"}).includes("未翻訳"));
  check("projection empty accepted",S.loadProjection(projection([])).length===0);
  check("malformed version, duplicates, invalid IDs rejected",[{},projection([raw[0],raw[0]]),projection([{...raw[0],id:"bad"}]),{schemaVersion:2,records:[]}].every(v=>rejected(()=>S.loadProjection(v))));
+ check("duplicate article paths rejected",rejected(()=>S.loadProjection(projection([raw[0],{...rec("classes",80),article:raw[0].article}]))));
  check("path traversal and cross-category paths rejected",["../index.md","classes/../index.md","https://bad.example/x.md","classes/%2e%2e/a.md","items/x.md","classes/a.md?x=1"].every(article=>rejected(()=>S.loadProjection(projection([{...raw[0],article}])))));
  check("directory URL resolves under GitHub Pages subpath",S.articleURL("classes/archer/index.md","https://example.test/WynnCraft-Wiki-JP/","classes")==="https://example.test/WynnCraft-Wiki-JP/classes/archer/"&&S.articleURL("items/a.md","https://example.test/WynnCraft-Wiki-JP/","weapons")==="https://example.test/WynnCraft-Wiki-JP/items/a/");
  check("known null and unknown numeric values rejected",[fact(null),{state:"unknown",value:1}].every(v=>rejected(()=>S.loadProjection(projection([rec("weapons",1,{facts:{requiredLevel:v}})])))));
@@ -90,7 +92,7 @@ async function domTests(site){
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));await wait();
   return {d,w,root:w.document.querySelector("[data-wiki-search]"),calls:()=>calls};
  }
- const many=Array.from({length:51},(_,i)=>rec("weapons",i+1,{facts:{requiredLevel:fact(i)},names:{english:i===0?"<img src=x onerror=alert(1)>":"Weapon "+i,japanese:"テスト"+i,japaneseStatus:"reference",reading:"てすと"+i,aliases:["alias"+i]}}));
+ const many=Array.from({length:51},(_,i)=>rec("weapons",i+1,{facts:{requiredLevel:fact(i),rarity:fact(i%2?"Legendary":"Mythic")},names:{english:i===0?"<img src=x onerror=alert(1)>":"Weapon "+i,japanese:"テスト"+i,japaneseStatus:"reference",reading:"てすと"+i,aliases:["alias"+i]}}));
  let x=await publicDOM(projection(many));let {w,root}=x;
  const status=()=>root.querySelector("[role=status]").textContent;
  check("public search actual HTML initializes once and paginates",x.calls()===1&&root.querySelectorAll(".quest-controls").length===1&&root.querySelectorAll("tbody tr").length===50&&status().includes("51 / 51"));
@@ -103,7 +105,11 @@ async function domTests(site){
  change(w,q,"alias0");check("public alias filter and count",status().includes("1 / 51")&&root.querySelectorAll("tbody tr").length===1);
  change(w,q,"not-present");check("public no-result state",status().includes("0 / 51")&&status().includes("該当なし"));
  buttons().find(b=>b.textContent==="検索条件をリセット").click();check("public reset restores query and results",q.value===""&&status().includes("51 / 51")&&root.querySelectorAll("tbody tr").length===50);
- const num=root.querySelectorAll("input[type=number]");change(w,num[0],"10");change(w,num[1],"5");check("public reversed range error",status().includes("範囲")&&!root.querySelector("tbody tr"));
+ const num=root.querySelectorAll("input[type=number]");const selectLabel=t=>[...root.querySelectorAll("label")].find(l=>l.firstChild?.textContent===t)?.querySelector("select");
+ change(w,selectLabel("レアリティ"),"v:mythic","change");change(w,num[0],"10");change(w,num[1],"15");
+ check("public UI combines facet and numeric range",status().includes("3 / 51"));
+ change(w,selectLabel("並べ替え"),"level-desc","change");check("public UI descending level sort",root.querySelector("tbody tr").cells[2].textContent==="14");
+ change(w,num[1],"5");check("public reversed range error",status().includes("範囲")&&!root.querySelector("tbody tr"));
  x.d.window.close();
  x=await publicDOM(projection([]));check("public empty JSON count",x.root.textContent.includes("0 / 0 件"));x.d.window.close();
  x=await publicDOM(projection([]),"missing");check("public missing JSON not presented as verified zero",x.root.textContent.includes("未生成")&&!x.root.textContent.includes("0 / 0 件"));x.d.window.close();
@@ -131,9 +137,12 @@ async function domTests(site){
   startLegacy(w,[k]);
   const query=root.querySelector("input[type=search]");check("legacy controls present "+k,!!query);
   change(w,query,"ＡＬＩＡＳ-0");check("legacy alias search "+k,[...body.rows].filter(r=>!r.hidden).length===1&&[...body.rows].find(r=>!r.hidden).dataset.recordId==="fixture-id-0");
+  change(w,query,"テストイチ");check("legacy reading search "+k,[...body.rows].filter(r=>!r.hidden).length===1&&[...body.rows].find(r=>!r.hidden).dataset.recordId==="fixture-id-0");
   change(w,query,"fixture-id-1");check("legacy stable ID search "+k,[...body.rows].filter(r=>!r.hidden).length===1&&[...body.rows].find(r=>!r.hidden).dataset.recordId==="fixture-id-1");
   const reset=Array.from(root.querySelectorAll("button")).find(b=>b.textContent==="絞り込みを解除");if(reset)reset.click();else change(w,query,"");
-  check("legacy reset restores visible rows "+k,[...body.rows].every(r=>!r.hidden));d.window.close();
+  check("legacy reset restores visible rows "+k,[...body.rows].every(r=>!r.hidden));
+  if(k==="item-catalogue"||k==="quest-catalogue"){const ns=root.querySelectorAll("input[type=number]");change(w,ns[0],"20");change(w,ns[1],"5");check("legacy reversed range rejected "+k,[...body.rows].every(r=>r.hidden)&&root.querySelector("[role=status]").textContent.includes("範囲"));reset.click();}
+  d.window.close();
  }
  check("no uncaught DOM initialization or event errors",errors.length===0);
 }
