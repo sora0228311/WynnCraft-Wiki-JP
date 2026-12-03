@@ -16,7 +16,7 @@ function initExplorationHub(){
   function load(){cache=new Map();storageOK=true;for(const r of records){const p=tracked(r);if(p&&!cache.has(p.key)){try{cache.set(p.key,read(p.key));}catch{cache.set(p.key,null);storageOK=false;}}}}
   function complete(r){const p=tracked(r),a=p?cache.get(p.key):null;return a instanceof Set?p.ids.every(x=>a.has(x)):null;}
   const controls=el("div");controls.className="quest-controls";
-  const field=(t,e)=>{const l=el("label",t);l.append(e);controls.append(l);return e;};
+  const field=(t,e)=>{const l=el("label",t);e.setAttribute("aria-label",t);l.append(e);controls.append(l);return e;};
   const input=(t,type="search")=>{const i=el("input");i.type=type;if(type==="number"){i.min="0";i.step=t.includes("レベル")?"1":"any";}return field(t,i);};
   function select(t,values){const s=el("select");values.forEach(([v,label])=>{const o=el("option",label);o.value=v;s.append(o);});return field(t,s);}
   const q=input("名称・施設・NPC"),condition=input("解放条件"),lv=input("必要レベル上限","number"),rec=input("推奨レベル上限","number"),xp=input("獲得XP下限","number"),minutes=input("所要時間上限（分）","number");
