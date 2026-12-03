@@ -269,3 +269,12 @@
   .quest-image-dialog button, .md-typeset .quest-spoiler-controls button { min-height: 44px; min-width: 44px; }
   .md-typeset .quest-spoiler summary { min-height: 44px; }
 }
+
+/* C-09: explicit disabled links and accessible clipboard controls. */
+.md-typeset .wynnbuilder-link[aria-disabled="true"] { opacity: .7; cursor: not-allowed; }
+.md-typeset .wynnbuilder-copy:disabled { opacity: .6; cursor: default; }
+.md-typeset .wynnbuilder-link:focus-visible, .md-typeset .wynnbuilder-copy:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.md-typeset .wynnbuilder-copy-status { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .md-typeset .wynnbuilder-copy, .md-typeset .wynnbuilder-link { min-height: 44px; min-width: 44px; }
+}
