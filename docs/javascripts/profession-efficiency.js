@@ -1,16 +1,16 @@
 /* Gathering/crafting efficiency from user-entered totals, not game formulas. */
 function professionEfficiency(v){
- const nonneg=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
- const integer=x=>Number.isSafeInteger(x)&&x>=0;
- const finite=x=>Number.isFinite(x)?x:null;
+ const nonneg=WikiCalc.nonnegative;
+ const integer=WikiCalc.integer;
+ const finite=WikiCalc.finite;
  const t=nonneg(v.active)&&nonneg(v.extra)&&v.active+v.extra>0?finite(v.active+v.extra):null;
- const hourly=x=>t!==null&&nonneg(x)?finite(x*60/t):null;
+ const hourly=x=>t!==null&&nonneg(x)?WikiCalc.perHour(x,t):null;
  const xp=nonneg(v.xp)?v.xp:null,actions=integer(v.actions)?v.actions:null,items=integer(v.items)?v.items:null,cost=nonneg(v.cost)?v.cost:null;
  return {time:t,actions:hourly(actions),items:hourly(items),xp:hourly(xp),cost:hourly(cost),xpAction:xp!==null&&actions>0?finite(xp/actions):null,xpCost:xp!==null&&cost>0?finite(xp/cost):cost===0?"no-cost":null};
 }
 function initProfessionEfficiency(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const fmt=n=>n==="no-cost"?"費用なし（比率は対象外）":typeof n==="number"&&Number.isFinite(n)?n.toLocaleString("ja-JP",{maximumFractionDigits:2}):"未算出";
+ const fmt=n=>n==="no-cost"?"費用なし（比率は対象外）":WikiCalc.format(n);
  document.querySelectorAll(".profession-efficiency-calculator").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   const panel=make("div");panel.className="crafted-fields";const inputs={};
@@ -18,7 +18,7 @@ function initProfessionEfficiency(){
   const fields=[["active","行動時間（分）","any"],["extra","重複しない追加時間（分）","any"],["actions","行動回数","1"],["items","素材・完成品の獲得個数","1"],["xp","生活スキルXP合計","any"],["cost","費用合計（E）","any"]];
   fields.forEach(([k,t,step])=>{const l=make("label",t),e=make("input");e.type="number";e.min="0";e.step=step;e.placeholder="未入力";l.append(e);panel.append(l);inputs[k]=e;});
   const quality=make("div"),add=make("button","品質別の獲得数を追加"),out=make("div"),status=make("p");add.type="button";add.className="md-button";status.setAttribute("role","status");root.append(panel,quality,add,status,out);const rows=[];
-  const read=e=>e.value.trim()!==""&&e.checkValidity()?Number(e.value):null;
+  const read=WikiCalc.read;
   function refresh(){
    const v=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,read(e)])),r=professionEfficiency(v),gather=mode.value==="gather";
    quality.hidden=add.hidden=!gather;

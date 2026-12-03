@@ -1,6 +1,6 @@
 /* Profession leveling estimates; no embedded game XP values. */
 function professionLevelPlan(v,materials){
- const int=n=>Number.isSafeInteger(n)&&n>=0,positive=n=>typeof n==="number"&&Number.isFinite(n)&&n>0;
+ const int=WikiCalc.integer,positive=n=>WikiCalc.nonnegative(n)&&n>0;
  const {current,target,start,next,goal,progress,xp,minutes,fee}=v;
  if(!int(current)||!int(target)||current<1||target<current||!int(start)||!int(goal)||goal<start||!int(progress))return null;
  if(target===current){if(goal!==start)return null;}
@@ -16,8 +16,8 @@ function professionLevelPlan(v,materials){
 }
 function initProfessionLeveling(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const fmt=n=>n===null||!Number.isFinite(n)?"未算出":n.toLocaleString("ja-JP",{maximumFractionDigits:2});
- const parse=(e)=>e.value.trim()!==""&&e.checkValidity()?Number(e.value):null;
+ const fmt=WikiCalc.format;
+ const parse=WikiCalc.read;
  document.querySelectorAll(".profession-level-calculator").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   const panel=make("div");panel.className="crafted-fields";const inputs={};
@@ -28,7 +28,7 @@ function initProfessionLeveling(){
   tables.forEach(t=>{const op=make("option",t.key);op.value=t.key;skill.append(op);});
   [["current","現在の生活スキルレベル",1],["target","目標レベル",1],["start","現在レベル到達時の累計XP",0],["next","次レベル到達時の累計XP",0],["goal","目標レベル到達時の累計XP",0],["progress","現在レベル内の獲得XP",0],["xp","1回の獲得XP",0,"any"],["minutes","1回の所要時間（分）",0,"any"],["fee","1回の追加費用（E）",0]].forEach(([key,title,min,step])=>field(panel,title,key,min,step||"1"));
   const list=make("div"),add=make("button","材料を追加"),status=make("p"),output=make("div");add.type="button";add.className="md-button";status.setAttribute("role","status");root.append(panel,list,add,status,output);const materials=[];
-  function tableXP(lv){const rows=tables.find(t=>t.key===skill.value)?.rows||[];const match=rows.filter(r=>/^\d+$/.test(r.cells[0]?.textContent.trim()||"")&&Number(r.cells[0].textContent.trim())===lv);if(match.length!==1)return "";const raw=match[0].cells[1]?.textContent.trim().replace(/,/g,"")||"";return /^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?raw:"";}
+  function tableXP(lv){const rows=tables.find(t=>t.key===skill.value)?.rows||[];const match=rows.filter(r=>/^\d+$/.test(r.cells[0]?.textContent.trim()||"")&&Number(r.cells[0].textContent.trim())===lv);if(match.length!==1)return "";const raw=match[0].cells[1]?.textContent.trim()||"";return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)&&WikiCalc.digits(raw.replace(/,/g,""))!==null?raw.replace(/,/g,""):"";}
   function refresh(){
    const auto=skill.value!=="";["start","next","goal"].forEach(k=>inputs[k].readOnly=auto);
    if(auto){const c=parse(inputs.current),g=parse(inputs.target);inputs.start.value=tableXP(c);inputs.next.value=c===null?"":tableXP(c+1);inputs.goal.value=tableXP(g);}

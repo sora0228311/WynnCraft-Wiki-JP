@@ -8,8 +8,8 @@ function professionBoostEstimate(base,bonuses,mode){
 }
 function initProfessionBoosts(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const read=e=>e.value.trim()!==""&&e.checkValidity()?Number(e.value):null;
- const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:6});
+ const read=WikiCalc.read;
+ const fmt=n=>WikiCalc.format(n,6);
  document.querySelectorAll(".profession-boost-calculator").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   const panel=make("div");panel.className="crafted-fields";

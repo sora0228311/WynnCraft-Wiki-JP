@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.108.0",
+  "wikiVersion": "ver.0.109.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "e1b738674669bd8490a61daafee56dcc85b912e8",
+  "baselineCommit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "e1b738674669bd8490a61daafee56dcc85b912e8",
-      "method": "GitHub recursive tree 314 files; C-03新規3ファイル加算"
+      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
+      "method": "GitHub recursive tree 317 files; C-04新規3ファイル加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "e1b738674669bd8490a61daafee56dcc85b912e8",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062485291",
+      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47064233345",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -56,6 +56,11 @@
     "c03Verification": {
       "commit": "e792b75fe7718fabc7fe0c61fa4ee8f94e3f2951",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47063731740",
+      "conclusion": "success"
+    },
+    "c04Verification": {
+      "commit": "2d1e0d2119844ea7f6d3593b21035c1cac524986",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780",
       "conclusion": "success"
     }
   },
@@ -286,12 +291,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 16,
+      "numerator": 17,
       "denominator": 50,
-      "percent": 32
+      "percent": 34
     },
     "statusCounts": {
-      "未着手": 34,
+      "未着手": 33,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -302,7 +307,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 16,
+      "完了": 17,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -373,12 +378,12 @@
         "total": 11,
         "excluded": 0,
         "completion": {
-          "numerator": 3,
+          "numerator": 4,
           "denominator": 11,
-          "percent": 27.3
+          "percent": 36.4
         },
         "statusCounts": {
-          "未着手": 8,
+          "未着手": 7,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -389,7 +394,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 3,
+          "完了": 4,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -528,18 +533,19 @@
       "C-01",
       "C-02",
       "C-03",
+      "C-04",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "C-04",
+    "nextRecommendedTaskId": "C-05",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 317,
+    "repositoryFiles": 320,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 67,
-    "javascriptFiles": 32,
+    "javascriptFiles": 33,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -719,6 +725,30 @@
       "artifactId": 15697734571,
       "physicalDeviceVerified": false,
       "realGameDataVerified": false
+    },
+    "calculationVerification": {
+      "status": "完了（既存計算機の共通処理・架空値検証）",
+      "core": "docs/javascripts/calculation-core.js",
+      "guide": "tests/unit/calculation-policy.md",
+      "test": "tests/unit/calculation-core.test.cjs",
+      "calculatorScripts": 12,
+      "calculatorModes": 14,
+      "newUnitChecks": 66,
+      "unitChecks": 502,
+      "unitSuites": 8,
+      "e2eScenarios": 15,
+      "e2ePassed": 15,
+      "screenshots": 30,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "2d1e0d2119844ea7f6d3593b21035c1cac524986",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780",
+      "artifactId": 15701864048,
+      "physicalDeviceVerified": false,
+      "realGameDataVerified": false,
+      "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
     }
   },
   "articles": {
@@ -1022,8 +1052,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "e1b738674669bd8490a61daafee56dcc85b912e8",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062485291",
+      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47064233345",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1109,6 +1139,30 @@
       "artifactId": 15697734571,
       "physicalDeviceVerified": false,
       "realGameDataVerified": false
+    },
+    "calculationVerification": {
+      "status": "完了（既存計算機の共通処理・架空値検証）",
+      "core": "docs/javascripts/calculation-core.js",
+      "guide": "tests/unit/calculation-policy.md",
+      "test": "tests/unit/calculation-core.test.cjs",
+      "calculatorScripts": 12,
+      "calculatorModes": 14,
+      "newUnitChecks": 66,
+      "unitChecks": 502,
+      "unitSuites": 8,
+      "e2eScenarios": 15,
+      "e2ePassed": 15,
+      "screenshots": 30,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "2d1e0d2119844ea7f6d3593b21035c1cac524986",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780",
+      "artifactId": 15701864048,
+      "physicalDeviceVerified": false,
+      "realGameDataVerified": false,
+      "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
     }
   },
   "automation": {
@@ -1151,9 +1205,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 16,
+      "numerator": 17,
       "denominator": 41,
-      "percent": 39
+      "percent": 41.5
     },
     "optionalTaskCompletion": {
       "numerator": 0,

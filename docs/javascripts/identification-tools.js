@@ -28,7 +28,7 @@ function initIdentificationTools(){
     const add=document.createElement("button");add.type="button";add.className="md-button";add.textContent="ステータスを追加";
     root.append(list,add,summary);
     const rows=[];
-    function read(el){return el.value.trim()===""?NaN:Number(el.value);}
+    const read=WikiCalc.read;
     function refresh(){
       let invalid=false,values=[];
       rows.forEach(r=>{

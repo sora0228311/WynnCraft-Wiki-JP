@@ -52,3 +52,8 @@ localhostの一時HTTPサーバー、ランダムポート、/WynnCraft-Wiki-JP/
 ## C-03追加
 
 既存12シナリオにchart-boundaries・chart-themesを追加し、14/14合格。4画面幅×2テーマの実Chromium模擬表示、スクリーンショット28枚を記録。詳細は[チャート表示・検証](../unit/chart-policy.md)参照。F-02の記録は実施時点の履歴として維持する。
+
+
+## C-04追加
+
+calculator-inputsシナリオ追加、15/15合格、スクリーンショット30枚。対象計算機の代表操作と異常入力を確認。[計算機共通入力・検証](../unit/calculation-policy.md)参照。

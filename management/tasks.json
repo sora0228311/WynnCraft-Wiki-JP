@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.108.0",
+  "wikiVersion": "ver.0.109.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -1056,7 +1056,7 @@
       "title": "計算機の共通処理・入力検証",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存計算機の入力、ゼロ除算、異常値、単位、丸めを共通化または検証する。",
       "completionCriteria": "既存計算機の入力、ゼロ除算、異常値、単位、丸めを共通化または検証する。",
       "dependencies": [
@@ -1066,26 +1066,73 @@
         "11-6 D",
         "11-10 F"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "docs/javascripts/identification-tools.js",
+        "docs/javascripts/powder-tools.js",
+        "docs/javascripts/crafted-tools.js",
+        "docs/javascripts/market-tools.js",
+        "docs/javascripts/endgame-rewards.js",
+        "docs/javascripts/endgame-efficiency.js",
+        "docs/javascripts/profession-leveling.js",
+        "docs/javascripts/profession-recipes.js",
+        "docs/javascripts/profession-boosts.js",
+        "docs/javascripts/profession-money.js",
+        "docs/javascripts/profession-efficiency.js",
+        "docs/javascripts/exploration-travel.js",
+        "docs/javascripts/calculation-core.js",
+        "mkdocs.yml",
+        "tests/unit/browser-functions.cjs",
+        "tests/run-unit.cjs",
+        "tests/search/test_search.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "tests/unit/calculation-core.test.cjs",
+        "tests/unit/calculation-policy.md",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37 / jsdom 26.1.0",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "共通入力・算術・表示整備、既存12本・14表示モード検証済み。未確認ゲーム式は保留。",
+      "verificationStatus": "新規66・全502、E2E15/15、画像30、検索120・比較84・厳格ビルド合格。実ゲーム値未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.109.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/calculation-policy.md",
+          "version": "ver.0.109.0",
+          "note": "共通処理・既存式の範囲・未確認項目・再現手順"
+        },
+        {
+          "path": "tests/unit/calculation-core.test.cjs",
+          "version": "ver.0.109.0",
+          "note": "66追加・全502、E2E15/15、画像30、アーカイブ15701864048: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780; 検証コミット 2d1e0d2119844ea7f6d3593b21035c1cac524986"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-04実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "既存計算機共通処理・単体・実ブラウザ・回帰・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780"
         }
       ],
       "releaseScope": "必須"
@@ -2855,5 +2902,29 @@
     "artifactId": 15697734571,
     "physicalDeviceVerified": false,
     "realGameDataVerified": false
+  },
+  "calculationVerification": {
+    "status": "完了（既存計算機の共通処理・架空値検証）",
+    "core": "docs/javascripts/calculation-core.js",
+    "guide": "tests/unit/calculation-policy.md",
+    "test": "tests/unit/calculation-core.test.cjs",
+    "calculatorScripts": 12,
+    "calculatorModes": 14,
+    "newUnitChecks": 66,
+    "unitChecks": 502,
+    "unitSuites": 8,
+    "e2eScenarios": 15,
+    "e2ePassed": 15,
+    "screenshots": 30,
+    "c01RegressionChecks": 120,
+    "c02RegressionChecks": 84,
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "2d1e0d2119844ea7f6d3593b21035c1cac524986",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780",
+    "artifactId": 15701864048,
+    "physicalDeviceVerified": false,
+    "realGameDataVerified": false,
+    "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
   }
 }
