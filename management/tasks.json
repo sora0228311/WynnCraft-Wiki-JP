@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.104.0",
+  "wikiVersion": "ver.0.105.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -903,7 +903,7 @@
       "title": "比較・評価・ランキング機能の整備",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "条件・単位を揃え、未評価と最低評価を分離する比較・ランキングを検証する。",
       "completionCriteria": "条件・単位を揃え、未評価と最低評価を分離する比較・ランキングを検証する。",
       "dependencies": [
@@ -915,27 +915,58 @@
         "11-10 E"
       ],
       "relatedPaths": [
-        "docs/javascripts/equipment-comparison.js"
+        "docs/javascripts/comparison-core.js",
+        "docs/javascripts/public-comparison.js",
+        "docs/javascripts/equipment-comparison.js",
+        "mkdocs.yml",
+        "templates/equipment-rating.md",
+        "tests/comparison/test_comparison.cjs",
+        "tests/data/test_publication.py",
+        "docs/index.md",
+        "data/comparison-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / Python 3.12 / jsdom 26.1.0 / MkDocs",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（同条件比較・単位保護・5段階評価・競技順位・公開用JSON連携）",
+      "verificationStatus": "比較/DOM84チェック、実生成JSON4チェック、C-01回帰120+4、B-06回帰34、B-05回帰78、厳格ビルド合格。実ブラウザ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.105.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/comparison-policy.md",
+          "version": "ver.0.105.0",
+          "note": "確定仕様照合・単位/比較条件保護・公開JSONの制約"
+        },
+        {
+          "path": "tests/comparison/test_comparison.cjs",
+          "version": "ver.0.105.0",
+          "note": "84＋4チェック合格: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47051579138; 検証コミット e6dc6ee0e5c4dfda71dc609489a9d3314b7d70e2"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-02実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "比較・評価・順位・実HTML/公開JSON連携検証合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47051579138"
         }
       ],
       "releaseScope": "必須"
@@ -2622,5 +2653,32 @@
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47036760805",
     "realBrowserVerified": false,
     "realGameDataVerified": false
+  },
+  "commonComparison": {
+    "status": "完了（架空データ・DOM検証済み）",
+    "policyPath": "data/comparison-policy.md",
+    "corePath": "docs/javascripts/comparison-core.js",
+    "uiPath": "docs/javascripts/public-comparison.js",
+    "testPath": "tests/comparison/test_comparison.cjs",
+    "maxSelection": 4,
+    "ranking": "competition",
+    "ratingRange": [
+      1,
+      5
+    ],
+    "datasetTypes": 40,
+    "legacyPagesVerified": 25,
+    "logicAndDomChecksPassed": 84,
+    "projectionContractChecksPassed": 4,
+    "c01RegressionChecksPassed": 120,
+    "c01ProjectionContractChecksPassed": 4,
+    "b06IntegrationCasesPassed": 34,
+    "b05RegressionCasesPassed": 78,
+    "strictBuildPassed": true,
+    "verifiedCommit": "e6dc6ee0e5c4dfda71dc609489a9d3314b7d70e2",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47051579138",
+    "realBrowserVerified": false,
+    "realGameDataVerified": false,
+    "contextualPublicRanking": "根拠不足時は対象外。既存編集者登録型表で扱う"
   }
 }
