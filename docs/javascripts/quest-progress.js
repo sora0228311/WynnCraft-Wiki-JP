@@ -1,6 +1,6 @@
 /* Checklist for quest, preparation, exploration route, equipment and guild tasks. */
 function initQuestProgress() {
-  const C=WikiChecklist,roots=Array.from(document.querySelectorAll(".quest-progress"));
+  const C=WikiChecklist,S=WikiStorage,roots=Array.from(document.querySelectorAll(".quest-progress"));
   const keys=roots.map(root=>C.key(location.pathname,root.dataset.quest,root.dataset.revision));
   const counts=new Map();keys.forEach(k=>{if(k!==null)counts.set(k,(counts.get(k)||0)+1);});
   const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
@@ -44,18 +44,24 @@ function initQuestProgress() {
       all.disabled=p.count===p.total;clear.disabled=reset.disabled=p.count===0;
       note.textContent=invalidStored?"保存形式が不正なため、元の保存データを保護しています。変更はこのページ内のみです。":storageOK?"このブラウザに保存されます。キャラクターや端末間では同期されません。":"保存できないため、このページを開いている間のみ進捗を保持します。";
     }
+    let pending=Promise.resolve();
     function apply(action,id){
-      // Read latest storage on each edit so other-tab changes and unknown IDs are retained.
-      // If saving previously failed, preserve the in-memory state until a reload.
-      const latest=storageOK?read():null;
-      stored=C.change(latest===null?stored:latest,ids,action,id);
-      if(latest!==null&&!invalidStored){try{localStorage.setItem(key,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}}
-      render();
+      pending=pending.then(async()=>{
+        if(storageOK){
+          try{
+            let updated;
+            const result=await S.transact(localStorage,[[key,old=>{const state=C.decode(JSON.stringify(old));if(!state.ok){invalidStored=true;throw Error("corrupt");}updated=C.change(state.ids,ids,action,id);return updated;}]]);
+            if(!result.ok)throw result;stored=updated;render();return;
+          }catch(e){storageOK=false;if(e?.code==="corrupt")invalidStored=true;}
+        }
+        stored=C.change(stored,ids,action,id);render();
+      });
     }
     all.addEventListener("click",()=>apply("all"));
     function confirmClear(){if(!window.confirm("この攻略進捗をリセットしますか？（表示中の手順のみ）"))return;apply("clear");}
     clear.addEventListener("click",confirmClear);reset.addEventListener("click",confirmClear);
-    window.addEventListener("storage",event=>{if(event.key!==key||!storageOK)return;const state=C.decode(event.newValue);if(state.ok){stored=state.ids;render();}else{invalidStored=true;storageOK=false;render();}});
+    window.addEventListener("storage",event=>{if((event.key!==key&&event.key!==null)||!storageOK)return;const state=C.decode(event.newValue);if(state.ok){stored=state.ids;render();}else{invalidStored=true;storageOK=false;render();}});
+    window.addEventListener("wynnwiki-progress",event=>{if(!storageOK||!event.detail.keys.includes(key))return;const latest=read();if(latest!==null)stored=latest;render();});
     render();
   });
   document.querySelectorAll(".quest-coords").forEach(el=>{

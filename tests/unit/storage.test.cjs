@@ -1,0 +1,28 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict"),S=require("../../docs/javascripts/storage-core.js");
+const a=S.manualKey,b=S.discoveryKey,q="wynnwiki:quest:/wiki/quest/:route:1",old="wynnwiki:quest:/wiki/quest/:default:old";
+function storage(entries={},fault=()=>{}){const m=new Map(Object.entries(entries));return {m,get length(){return m.size},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,setItem(k,v){fault(k,v,"set",m);m.set(k,v)},removeItem(k){fault(k,null,"remove",m);m.delete(k)}};}
+const json=entries=>JSON.stringify({format:"wynnwiki-progress",version:1,entries});
+for(const k of [a,b,q,old])test("legacy key "+k,()=>assert.equal(S.validKey(k),true));
+for(const k of ["unrelated","wynnwiki:spoilers:/wiki/","wynnwiki:quest:bad:a:1","wynnwiki:quest:/wiki/:a:","__proto__","wynnwiki:quest:/wiki/:a:\n"])test("invalid key "+k,()=>assert.equal(S.validKey(k),false));
+test("absent array",()=>assert.deepEqual(S.decode(null),[]));
+test("duplicates removed, legacy colon ID preserved",()=>assert.deepEqual(S.decode('["a","a","weapons:uuid"]'),["a","weapons:uuid"]));
+for(const raw of ["","{}","null","[1]",'[""]','["\\n"]',JSON.stringify(Array(10001).fill("a")),JSON.stringify(["a".repeat(257)])])test("invalid array "+raw.slice(0,30),()=>assert.throws(()=>S.decode(raw)));
+test("valid backup preserves v1",()=>assert.deepEqual(S.validateBackup(json({[q]:["a","a"],[b]:["b"]})),[[q,["a"]],[b,["b"]]]));
+for(const raw of ["{","null","[]",'{"format":"wynnwiki-progress","version":2,"entries":{}}','{"format":"wynnwiki-progress","version":1,"entries":[]}',json({other:["a"]}),json({[q]:[1]}),json({[q]:[""]}),json({[q]:Array(10001).fill("a")}),json(Object.fromEntries(Array.from({length:2001},(_,i)=>["wynnwiki:quest:/wiki/:a"+i+":1",[]]))),"あ".repeat(666667)])test("invalid backup "+raw.slice(0,25),()=>assert.throws(()=>S.validateBackup(raw)));
+test("export only progress keys and roundtrip",()=>{const t=storage({[q]:'["a","a"]',[b]:'["b"]',other:'private',"wynnwiki:spoilers:/wiki/":'{"a":true}'});const out=S.exportBackup(t);assert.ok(!out.includes("private"));assert.deepEqual(JSON.parse(out).entries,{[b]:["b"],[q]:["a"]});});
+test("corrupt existing export refused",()=>assert.throws(()=>S.exportBackup(storage({[q]:"{bad"}))));
+test("merge reads latest and retains old",()=>{const t=storage({[q]:'["old"]'});const ops=S.mergeOperations([[q,["new","old"]]]);t.setItem(q,'["old","tab"]');assert.equal(S.commit(t,S.plan(t,ops)).ok,true);assert.deepEqual(S.read(t,q),["old","tab","new"]);});
+test("no-op preserves exact raw duplicate array",()=>{const t=storage({[q]:'["a", "a"]'});assert.deepEqual(S.plan(t,S.mergeOperations([[q,["a"]]])),[]);assert.equal(t.getItem(q),'["a", "a"]');});
+test("all preflight before writes",()=>{const t=storage({[q]:'["old"]',[b]:"{bad"});assert.throws(()=>S.plan(t,S.mergeOperations([[q,["new"]],[b,["b"]]])));assert.equal(t.getItem(q),'["old"]');});
+test("merged limit",()=>{const t=storage({[q]:JSON.stringify(Array.from({length:10000},(_,i)=>"a"+i))});assert.throws(()=>S.plan(t,S.mergeOperations([[q,["new"]]])));});
+test("duplicate operations rejected",()=>assert.throws(()=>S.plan(storage(),S.mergeOperations([[q,["a"]],[q,["b"]]]))));
+test("quota second key rollback exact raw and absent key",()=>{const t=storage({[q]:'["a", "a"]',other:"keep"},(k,v)=>{if(k===b)throw Error("QuotaExceededError")});const r=S.commit(t,S.plan(t,S.mergeOperations([[q,["new"]],[a,["a"]],[b,["b"]]])));assert.equal(r.ok,false);assert.equal(r.rolledBack,true);assert.equal(t.getItem(q),'["a", "a"]');assert.equal(t.getItem(a),null);assert.equal(t.getItem("other"),"keep");});
+test("conflict before commit does not overwrite",()=>{const t=storage({[q]:'["a"]'}),p=S.plan(t,S.mergeOperations([[q,["new"]]]));t.setItem(q,'["tab"]');const r=S.commit(t,p);assert.equal(r.code,"conflict");assert.equal(t.getItem(q),'["tab"]');});
+test("rollback failure reported",()=>{const t=storage({[q]:'["a"]'},(k,v)=>{if(k===b||k===q&&v==='["a"]')throw Error("quota")});const r=S.commit(t,S.plan(t,S.mergeOperations([[q,["new"]],[b,["b"]]])));assert.equal(r.rolledBack,false);assert.deepEqual(r.unresolved,[q]);assert.match(S.message(r),/巻き戻しもできません/);});
+test("rollback never overwrites external change",()=>{const t=storage({[q]:'["a"]'},(k,v,op,m)=>{if(k===b){m.set(q,'["external"]');throw Error("quota");}});const r=S.commit(t,S.plan(t,S.mergeOperations([[q,["new"]],[b,["b"]]])));assert.equal(r.rolledBack,false);assert.equal(t.getItem(q),'["external"]');});
+test("scoped reset retains unrelated IDs",()=>{const t=storage({[a]:'["x","other"]',[q]:'["keep"]'});assert.equal(S.commit(t,S.plan(t,[[a,old=>old.filter(x=>x!=="x")]])).ok,true);assert.deepEqual(S.read(t,a),["other"]);assert.deepEqual(S.read(t,q),["keep"]);});
+test("reset failure rolls back",()=>{const t=storage({[a]:'["x"]',[b]:'["y"]'},k=>{if(k===b)throw Error()});const r=S.commit(t,S.plan(t,[[a,()=>[]],[b,()=>[]]]));assert.equal(r.rolledBack,true);assert.deepEqual(S.read(t,a),["x"]);});
+test("storage denied before write",()=>assert.throws(()=>S.plan({getItem(){throw Error("denied")}},S.mergeOperations([[a,["x"]]]))));
+test("UTF-8 size cap",()=>assert.throws(()=>S.validateBackup(json({[q]:Array.from({length:3000},(_,i)=>"あ".repeat(250)+i)}))));
+test("fallback sequential asynchronous transaction",async()=>{const t=storage();await Promise.all([S.transact(t,S.mergeOperations([[q,["a"]]])),S.transact(t,S.mergeOperations([[q,["b"]]]))]);assert.deepEqual(S.read(t,q),["a","b"]);});

@@ -62,3 +62,8 @@ calculator-inputsシナリオ追加、15/15合格、スクリーンショット3
 ## C-05追加
 
 checklist-bulk/checklist-compatibilityシナリオ追加、17/17合格、画像34枚。5用途の共通書式、旧改訂、破損保存、他キー、別タブを検証。完全同時書込の原子性・容量・復元は未検証。詳細: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197。
+
+
+## C-06追加
+
+backup-restore、restore-failure、storage-tabs、discovery-and-restartを追加。21/21、画像41枚。実ダウンロード/アップロード、模擬QuotaExceededError、永続プロファイル終了/再起動を確認。詳細は[ブラウザ保存・復元の共通処理](../unit/storage-policy.md)。

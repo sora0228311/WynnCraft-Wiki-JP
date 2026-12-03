@@ -3,11 +3,8 @@ function initExplorationHub(){
  const el=(t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;return e;};
  const norm=WikiSearch.normalize,arr=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"):[];
  const finite=x=>typeof x==="number"&&Number.isFinite(x),num=x=>finite(x)&&x>=0?x:null,grade=x=>Number.isInteger(x)&&x>=1&&x<=5?x:null;
- const validId=x=>typeof x==="string"&&x.length>0&&x.length<=256&&!/[\x00-\x1f]/.test(x);
- const manualKey="wynnwiki:exploration:manual:v1",discoveryKey="wynnwiki:discovery:found:v1";
- const validKey=k=>typeof k==="string"&&k.length<=1024&&(k===manualKey||k===discoveryKey||(/^wynnwiki:quest:\/[^\x00-\x1f]+:[^:]+:[^:]+$/.test(k)));
- const read=k=>{const a=JSON.parse(localStorage.getItem(k)||"[]");if(!Array.isArray(a)||!a.every(validId))throw Error("保存形式不正");return new Set(a);};
- const write=(k,a)=>localStorage.setItem(k,JSON.stringify([...a]));
+ const S=WikiStorage,validId=S.validId,validKey=S.validKey,manualKey=S.manualKey,discoveryKey=S.discoveryKey;
+ const read=k=>new Set(S.read(localStorage,k));
  const cmp=WikiSearch.collator;
  document.querySelectorAll(".exploration-hub").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
@@ -56,7 +53,7 @@ function initExplorationHub(){
   }
   function link(r,parent){if(typeof r.url!=="string"||!r.url)return;try{const u=new URL(r.url,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;const a=el("a","個別記事");a.href=u.href;parent.append(a);}catch{}}
   function showDetail(){detail.replaceChildren();const r=rows.find(s=>s.id===selected);if(!r)return;detail.append(el("h3",r.name),el("p",r.type+" ／ "+r.region),el("p",coords(r)?"X: "+r.x+"　Y: "+(Number.isSafeInteger(r.y)?r.y:"未確認")+"　Z: "+r.z:"座標未確認"),el("p","出典："+r.source+" ／ "+r.checkedAt+" ／ "+r.gameVersion));link(r,detail);if(coords(r)&&Number.isSafeInteger(r.y))button(detail,"X Y Z をコピー",async()=>{try{await navigator.clipboard.writeText([r.x,r.y,r.z].join(" "));notice.textContent="座標をコピーしました。";}catch{notice.textContent="コピーできません。表示座標を選択してください。";}});}
-  function setDone(r,on){const p=tracked(r);if(!p||!p.edit)return;try{const a=read(p.key);for(const id of p.ids)on?a.add(id):a.delete(id);write(p.key,a);notice.textContent="進捗を保存しました。";}catch{notice.textContent="進捗を保存できません。";}refresh();}
+  async function setDone(r,on){const p=tracked(r);if(!p||!p.edit)return;try{const result=await S.transact(localStorage,[[p.key,old=>{const a=new Set(old);for(const id of p.ids)on?a.add(id):a.delete(id);return [...a];}]]);if(!result.ok)throw result;notice.textContent="進捗を保存しました。";}catch(e){notice.textContent=S.message(e);}refresh();}
   function stats(){summary.replaceChildren();const all=records.filter(r=>tracked(r)),known=all.filter(r=>complete(r)!==null),safe=visible().filter(r=>tracked(r)&&complete(r)!==null);function bar(label,a){const done=a.filter(r=>complete(r)).length;const p=el("p",label+"："+(a.length?done+" / "+a.length+"（"+(100*done/a.length).toFixed(1)+"%）":"未算出"));summary.append(p);if(a.length){const m=el("progress");m.max=a.length;m.value=done;m.setAttribute("aria-label",label);summary.append(m);}}
    bar("全体（登録済み・集計可能な目標）",known);summary.append(el("p","未達成："+known.filter(r=>!complete(r)).length+"件 ／ 状態不明："+(all.length-known.length)+"件"));
    for(const k of ["region","type"])for(const v of [...new Set(safe.map(r=>r[k]))].sort(cmp.compare))bar(v,safe.filter(r=>r[k]===v));
@@ -72,10 +69,18 @@ function initExplorationHub(){
   }
   spoiler.addEventListener("change",()=>{selected=null;fillFacets();refresh();});controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{[q,condition,lv,rec,xp,minutes].forEach(e=>e.value="");spoiler.checked=false;fillFacets();facets.forEach(([,s])=>s.value="");progress.value="";sort.value="name";view.value="both";selected=null;zoom=1;dx=dz=0;refresh();});
   const backup=el("div");backup.append(el("h3","Wiki進捗のバックアップ"));root.append(backup);
-  button(backup,"JSONエクスポート",()=>{try{const entries={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(validKey(k))entries[k]=[...read(k)];}const url=URL.createObjectURL(new Blob([JSON.stringify({format:"wynnwiki-progress",version:1,entries},null,2)],{type:"application/json"}));const a=el("a");a.href=url;a.download="wynnwiki-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent="進捗JSONを出力しました。";}catch{notice.textContent="進捗を出力できません。";}});
+  button(backup,"JSONエクスポート",async()=>{try{const text=await S.lock(()=>S.exportBackup(localStorage));const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));const a=el("a");a.href=url;a.download="wynnwiki-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent="進捗JSONを出力しました。";}catch(e){notice.textContent="進捗を出力できません。"+S.message(e);}});
   const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label","進捗バックアップJSON");backup.append(file);
-  button(backup,"JSONを取り込む（既存と統合）",async()=>{try{const f=file.files?.[0];if(!f||f.size>2000000)throw Error();const v=JSON.parse(await f.text());if(v?.format!=="wynnwiki-progress"||v.version!==1||!v.entries||typeof v.entries!=="object"||Array.isArray(v.entries))throw Error();const pairs=Object.entries(v.entries);if(pairs.length>2000||pairs.some(([k,a])=>!validKey(k)||!Array.isArray(a)||a.length>10000||!a.every(validId)))throw Error();const merged=pairs.map(([k,a])=>[k,new Set([...read(k),...a])]);if(!window.confirm("バックアップの"+pairs.length+"件の保存キーを既存進捗と統合しますか？"))return;for(const [k,a] of merged)write(k,a);notice.textContent="進捗を統合しました。";refresh();}catch{notice.textContent="形式・サイズ・保存権限を確認してください。一部書き込み済みの場合があります。";}});
-  button(backup,"統合台帳の手動進捗を一括リセット",()=>{if(!window.confirm("統合台帳の手動目標と対応するDiscoveryのチェックを解除します。個別記事の攻略手順は保持します。よろしいですか？"))return;try{const keys=new Map();records.forEach(r=>{const p=tracked(r);if(p?.edit){if(!keys.has(p.key))keys.set(p.key,read(p.key));p.ids.forEach(id=>keys.get(p.key).delete(id));}});for(const [k,a] of keys)write(k,a);notice.textContent="対象の手動進捗をリセットしました。";refresh();}catch{notice.textContent="リセットできません。一部変更済みの場合があります。";}});
+  let busy=false,blocked=false;
+  async function operation(fn){if(busy||blocked)return;busy=true;for(const b of backup.querySelectorAll("button"))b.disabled=true;try{await fn();}catch(e){if(e?.rolledBack===false)blocked=true;notice.textContent=S.message(e);}finally{busy=false;for(const b of backup.querySelectorAll("button"))b.disabled=blocked&&b.textContent!=="JSONエクスポート";refresh();}}
+  button(backup,"JSONを取り込む（既存と統合）",()=>operation(async()=>{const f=file.files?.[0];if(!f)throw {code:"format"};if(f.size>S.limits.bytes)throw {code:"size"};const pairs=S.validateBackup(await f.text());
+   if(!window.confirm("バックアップの"+pairs.length+"件の保存キーを既存進捗と統合しますか？")){notice.textContent="復元をキャンセルしました。変更していません。";return;}
+   const result=await S.transact(localStorage,S.mergeOperations(pairs));if(!result.ok)throw result;notice.textContent="進捗を統合しました。";}));
+  button(backup,"統合台帳の手動進捗を一括リセット",()=>operation(async()=>{if(!window.confirm("統合台帳の手動目標と対応するDiscoveryのチェックを解除します。個別記事の攻略手順は保持します。よろしいですか？"))return;
+   const keys=new Map();records.forEach(r=>{const p=tracked(r);if(p?.edit){if(!keys.has(p.key))keys.set(p.key,new Set());p.ids.forEach(id=>keys.get(p.key).add(id));}});
+   const result=await S.transact(localStorage,[...keys].map(([k,ids])=>[k,old=>old.filter(id=>!ids.has(id))]));if(!result.ok)throw result;notice.textContent="対象の手動進捗をリセットしました。";}));
+  window.addEventListener("storage",event=>{if(event.key===null||validKey(event.key))refresh();});
+  window.addEventListener("wynnwiki-progress",()=>refresh());
   fillFacets();refresh();
  });
 }

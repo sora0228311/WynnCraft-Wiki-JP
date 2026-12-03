@@ -79,7 +79,7 @@ async function domTests(site){
  function evalScript(w,k){w.eval(source(k));}
  const wait=()=>new Promise(r=>setTimeout(r,25));
  function change(w,e,value,type="input"){e.value=value;e.dispatchEvent(new w.Event(type,{bubbles:true}));}
- function startLegacy(w,keys){evalScript(w,"search-core");evalScript(w,"calculation-core");for(const k of keys)evalScript(w,k);w.document.dispatchEvent(new w.Event("DOMContentLoaded"));}
+ function startLegacy(w,keys){evalScript(w,"search-core");evalScript(w,"calculation-core");evalScript(w,"storage-core");for(const k of keys)evalScript(w,k);w.document.dispatchEvent(new w.Event("DOMContentLoaded"));}
  const probe=dom(home);const scripts=[...probe.window.document.querySelectorAll("script[src]")].map(s=>s.getAttribute("src"));
  check("real HTML loads common core before legacy and public UI",scripts.findIndex(x=>x.endsWith("/search-core.js"))>=0&&["public-search",...Object.keys(legacy)].every(k=>scripts.findIndex(x=>x.endsWith("/"+k+".js"))>scripts.findIndex(x=>x.endsWith("/search-core.js"))));
  probe.window.close();
