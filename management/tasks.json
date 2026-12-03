@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.105.0",
+  "wikiVersion": "ver.0.106.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -2080,7 +2080,7 @@
       "title": "JavaScript単体テスト環境の構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "再現可能な環境とテスト用データを整備し、代表的な既存計算処理を検証する。",
       "completionCriteria": "再現可能な環境とテスト用データを整備し、代表的な既存計算処理を検証する。",
       "dependencies": [
@@ -2089,26 +2089,57 @@
       "specificationRefs": [
         "11-10 P"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "tests/run-unit.cjs",
+        "tests/unit/browser-functions.cjs",
+        "tests/unit/calculations.test.cjs",
+        "tests/unit/calculations.fixture.json",
+        "tests/unit/README.md",
+        "docs/javascripts/identification-tools.js",
+        "docs/javascripts/endgame-efficiency.js"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / node:test / Python 3.12 / MkDocs",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（単体テスト一括実行・8計算関数・結果記録）",
+      "verificationStatus": "6群393チェック、厳格ビルド合格、結果アーカイブ保存。実ブラウザ・実ゲーム値未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.106.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/README.md",
+          "version": "ver.0.106.0",
+          "note": "再現可能な実行手順・検証範囲・既知の制約"
+        },
+        {
+          "path": "tests/run-unit.cjs",
+          "version": "ver.0.106.0",
+          "note": "6群393チェック合格・結果アーカイブID15695135156: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054269110; 検証コミット 02eb972b5320b3cf54845f0942705b2a876d596f"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のF-01実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "単体テスト6群・393チェックと厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054269110"
         }
       ],
       "releaseScope": "必須"
@@ -2680,5 +2711,26 @@
     "realBrowserVerified": false,
     "realGameDataVerified": false,
     "contextualPublicRanking": "根拠不足時は対象外。既存編集者登録型表で扱う"
+  },
+  "unitTesting": {
+    "status": "完了（単体テスト環境構築・代表計算関数検証済み）",
+    "runner": "tests/run-unit.cjs",
+    "guide": "tests/unit/README.md",
+    "fixture": "tests/unit/calculations.fixture.json",
+    "runtime": "Node.js 22.x",
+    "suitesPassed": 6,
+    "suitesTotal": 6,
+    "checksPassed": 393,
+    "newCalculationChecks": 93,
+    "existingLogicChecks": 300,
+    "calculatorFunctions": 8,
+    "defectsFixed": 2,
+    "strictBuildPassed": true,
+    "verifiedCommit": "02eb972b5320b3cf54845f0942705b2a876d596f",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054269110",
+    "artifactId": 15695135156,
+    "realBrowserVerified": false,
+    "realGameDataVerified": false,
+    "permanentCI": false
   }
 }
