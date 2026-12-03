@@ -27,7 +27,8 @@ Windowsでは利用環境に応じたリポジトリ外の絶対パスを用い�
 | B05-review | 78 | 統合レビュー純粋ロジック（スキーマゲートはスタブ） |
 | C01-search | 39 | 検索ロジックのみ |
 | C02-comparison | 35 | 比較・評価・順位ロジックのみ |
-| 合計 | 393 | 6群 |
+| C03-charts | 43 | 6軸・単位・正負・欠落・極端値 |
+| 合計 | 436 | 7群 |
 
 F-01の新規テストはwikiRollPercent、endgameEfficiency、professionLevelPlan、recipeStockPlan、professionBoostEstimate、professionMoneyPlan、professionEfficiency、explorationTravelEstimate。正常系、異常系、境界値、0/未確認の区別、負数、不正型、除算、オーバーフロー、整数範囲、入力非変更を検証する。
 
@@ -47,3 +48,8 @@ report.jsonには開始/終了UTC、Node版、OS・アーキテクチャ、Git�
 
 - [初回失敗](https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054170244)
 - [最終合格と結果アーカイブ](https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054269110)
+
+
+## C-03追加
+
+[チャート表示・検証](chart-policy.md)を参照。7群436チェック合格（F-01時点の393に43件追加）。

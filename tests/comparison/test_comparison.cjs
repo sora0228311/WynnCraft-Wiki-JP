@@ -102,21 +102,21 @@ async function domTests(site){
  for(const file of files(site)){
   const html=fs.readFileSync(file,"utf8");if(!html.includes("equipment-comparison"))continue;
   const d=dom(html),w=d.window,roots=[...w.document.querySelectorAll(".equipment-comparison")];
-  if(roots.length){script(w,"search-core");script(w,"comparison-core");script(w,"equipment-comparison");w.document.dispatchEvent(new w.Event("DOMContentLoaded"));check("legacy comparison actual page "+path.relative(site,file),roots.every(r=>r.dataset.ready==="1"));count+=roots.length;}d.window.close();
+  if(roots.length){script(w,"search-core");script(w,"comparison-core");script(w,"chart-core");script(w,"equipment-comparison");w.document.dispatchEvent(new w.Event("DOMContentLoaded"));check("legacy comparison actual page "+path.relative(site,file),roots.every(r=>r.dataset.ready==="1"));count+=roots.length;}d.window.close();
  }
  check("existing category comparison widgets covered",count>=10);
  const d=dom('<div class="equipment-comparison" data-comparison-label="コンテンツ"><table><tbody></tbody></table></div>'),lw=d.window,lr=lw.document.querySelector(".equipment-comparison"),body=lr.querySelector("tbody");
  for(let i=0;i<6;i++){const tr=lw.document.createElement("tr");tr.dataset.ratings=JSON.stringify({"総合おすすめ度":i<2?5:i===2?1:0});tr.dataset.values=JSON.stringify({"利益（E）":i,"HP（HP）":10+i});if(i===1)tr.dataset.units=JSON.stringify({"HP（HP）":"E"});for(const s of ["Fixture "+i,i===5?"Group B":"Group A","条件と評価理由","出典・確認日・版"]){const td=lw.document.createElement("td");td.textContent=s;tr.append(td);}body.append(tr);}
- script(lw,"search-core");script(lw,"comparison-core");script(lw,"equipment-comparison");lw.document.dispatchEvent(new lw.Event("DOMContentLoaded"));
+ script(lw,"search-core");script(lw,"comparison-core");script(lw,"chart-core");script(lw,"equipment-comparison");lw.document.dispatchEvent(new lw.Event("DOMContentLoaded"));
  const lcontrol=t=>[...lr.querySelectorAll("label")].find(l=>l.firstChild?.textContent===t)?.querySelector("select");
  change(lw,lcontrol("評価・効率順"),"r:総合おすすめ度");
- check("legacy rating ties and unranked",Array.from(lr.querySelectorAll("ol li")).map(li=>li.value).join(",")==="1,1,3");
+ check("legacy rating ties and unranked",Array.from(lr.querySelectorAll(".equipment-ranking li")).map(li=>li.value).join(",")==="1,1,3");
  const lcbs=()=>[...lr.querySelectorAll("input[type=checkbox]")];
  for(let i=0;i<4;i++)lcbs()[i].click();
  check("legacy maximum four and unknown vs star one",lcbs().filter(c=>c.checked).length===4&&lcbs().filter(c=>!c.checked).every(c=>c.disabled)&&lr.textContent.includes("★☆☆☆☆")&&lr.textContent.includes("未評価"));
  check("legacy mismatched unit blocked from difference",lr.textContent.includes("単位未確認・不一致：比較対象外"));
- change(lw,lcontrol("評価・効率順"),"n-:HP（HP）");check("legacy conflicting metric unranked",lr.querySelectorAll("ol li").length===0);
- change(lw,lcontrol("評価・効率順"),"n+:利益（E）");check("legacy numeric ascending zero included",lr.querySelector("ol li").textContent.includes("0"));
+ change(lw,lcontrol("評価・効率順"),"n-:HP（HP）");check("legacy conflicting metric unranked",lr.querySelectorAll(".equipment-ranking li").length===0);
+ change(lw,lcontrol("評価・効率順"),"n+:利益（E）");check("legacy numeric ascending zero included",lr.querySelector(".equipment-ranking li").textContent.includes("0"));
  change(lw,lcontrol("比較条件"),"Group B");check("legacy group change clears selection",lcbs().length===1&&!lcbs()[0].checked);
  d.window.close();check("no DOM exceptions",errors.length===0);
 }

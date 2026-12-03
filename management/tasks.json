@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.107.0",
+  "wikiVersion": "ver.0.108.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -977,7 +977,7 @@
       "title": "レーダーチャート・棒グラフの検証",
       "type": "検証",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存チャートの正常・欠落・境界値・端末別表示を確認する。",
       "completionCriteria": "既存チャートの正常・欠落・境界値・端末別表示を確認する。",
       "dependencies": [
@@ -988,29 +988,64 @@
         "11-10 E"
       ],
       "relatedPaths": [
+        "docs/javascripts/chart-core.js",
         "docs/javascripts/build-radar.js",
         "docs/javascripts/leveling-charts.js",
-        "docs/javascripts/equipment-comparison.js"
+        "docs/javascripts/equipment-comparison.js",
+        "docs/stylesheets/extra.css",
+        "mkdocs.yml",
+        "tests/run-unit.cjs",
+        "tests/unit/charts.test.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "templates/leveling-efficiency.md",
+        "tests/comparison/test_comparison.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/README.md",
+        "tests/unit/chart-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37 / jsdom 26.1.0",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "改善・検証済み（6軸・数値境界・単位/凡例/目盛り・テーマ/画面幅）",
+      "verificationStatus": "43新規単体、全436、E2E14/14、4画面幅×2テーマ、画像28、検索120・比較84・厳格ビルド合格。実端末未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.108.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/chart-policy.md",
+          "version": "ver.0.108.0",
+          "note": "描画規則・検証範囲・再現手順"
+        },
+        {
+          "path": "tests/unit/charts.test.cjs",
+          "version": "ver.0.108.0",
+          "note": "43チェック・全436、E2E14/14・画像28: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47063731740; 検証コミット e792b75fe7718fabc7fe0c61fa4ee8f94e3f2951"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-03実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "単体・実ブラウザ・既存回帰・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47063731740"
         }
       ],
       "releaseScope": "必須"
@@ -2787,5 +2822,38 @@
     "physicalDeviceVerified": false,
     "realGameDataVerified": false,
     "permanentCI": false
+  },
+  "chartVerification": {
+    "status": "完了（既存3描画処理を改善・検証済み）",
+    "core": "docs/javascripts/chart-core.js",
+    "guide": "tests/unit/chart-policy.md",
+    "test": "tests/unit/charts.test.cjs",
+    "newUnitChecks": 43,
+    "unitChecks": 436,
+    "unitSuites": 7,
+    "e2eScenarios": 14,
+    "e2ePassed": 14,
+    "viewportThemes": 8,
+    "viewports": [
+      "1440x900",
+      "768x1024",
+      "390x844",
+      "844x390"
+    ],
+    "themes": [
+      "default",
+      "slate"
+    ],
+    "browser": "Chromium 141.0.7390.37",
+    "screenshots": 28,
+    "c01RegressionChecks": 120,
+    "c02RegressionChecks": 84,
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "e792b75fe7718fabc7fe0c61fa4ee8f94e3f2951",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47063731740",
+    "artifactId": 15697734571,
+    "physicalDeviceVerified": false,
+    "realGameDataVerified": false
   }
 }

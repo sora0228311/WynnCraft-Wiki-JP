@@ -48,3 +48,7 @@ localhostの一時HTTPサーバー、ランダムポート、/WynnCraft-Wiki-JP/
 - [最終合格・結果アーカイブ](https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062000060)
 
 --browser firefox / webkitの選択肢は用意したが未実行。別途対象ブラウザをインストールする必要がある。クリップボード成功検証はChromium限定で、他エンジンは拒否パスを実行する設計。モバイルは模擬表示であり実機試験ではない。スクリーンショットは自動取得で、全画像の人による視覚評価は未実施。
+
+## C-03追加
+
+既存12シナリオにchart-boundaries・chart-themesを追加し、14/14合格。4画面幅×2テーマの実Chromium模擬表示、スクリーンショット28枚を記録。詳細は[チャート表示・検証](../unit/chart-policy.md)参照。F-02の記録は実施時点の履歴として維持する。

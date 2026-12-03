@@ -2,7 +2,6 @@
 function initEquipmentComparison(){
  const baseRatings=["総合おすすめ度","火力性能","耐久性能","継戦能力","マナ効率","移動性能","回復・支援性能","汎用性","入手難易度","コストパフォーマンス","ビルドへの組み込みやすさ","レベリング適性","通常の探索適性","ボス戦適性","ダンジョン適性","レイド適性","Lootrun適性","ギルド戦適性","ソロ適性","パーティー適性"];
  const baseAxes=baseRatings.slice(1,7);
- const colors=["#398e69","#427bbd","#c17e32","#a45bb1"];
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
  const obj=(s)=>{try{const v=JSON.parse(s||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}};
  const C=WikiCompare,score=C.score,val=C.finite,fmt=C.fmt;
@@ -24,18 +23,11 @@ function initEquipmentComparison(){
   if(!records.length){status.textContent="確認済みの"+subject+"評価は登録準備中です。";controls.hidden=true;return;}
   let selected=[];
   const same=()=>records.filter(r=>r.group===group.value);
-  function svgEl(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(txt!==undefined)e.textContent=txt;return e;}
   function radar(rows){
    if(axes.length!==6)return;
-   const valid=rows.filter(r=>axes.every(a=>score(r.ratings[a])!==null));
-   if(!valid.length)return;
-   const svg=svgEl("svg",{viewBox:"0 0 400 290",role:"img","aria-label":"基本性能6項目のレーダーチャート。数値は比較表を参照。"});
-   const xy=(i,s)=>[200+Math.cos(-Math.PI/2+i*Math.PI/3)*95*s,145+Math.sin(-Math.PI/2+i*Math.PI/3)*95*s];
-   for(let s=1;s<=5;s++)svg.append(svgEl("polygon",{points:axes.map((_,i)=>xy(i,s/5).join(",")).join(" "),fill:"none",stroke:"currentColor","stroke-opacity":0.2}));
-   axes.forEach((a,i)=>{const [x,y]=xy(i,1.25);svg.append(svgEl("text",{x,y,"font-size":11,"text-anchor":"middle",fill:"currentColor"},a));});
-   valid.forEach(r=>svg.append(svgEl("polygon",{points:axes.map((a,i)=>xy(i,score(r.ratings[a])/5).join(",")).join(" "),fill:colors[rows.indexOf(r)],"fill-opacity":0.12,stroke:colors[rows.indexOf(r)],"stroke-width":2})));
-   output.append(svg);
-   const legend=make("p",valid.map(r=>r.name).join(" ／ "));legend.textContent="レーダー：";valid.forEach(r=>{const span=make("span","● "+r.name+"　");span.style.color=colors[rows.indexOf(r)];legend.append(span);});output.append(legend);
+   const valid=[],excluded=[];
+   rows.forEach((r,index)=>{const values=WikiCharts.ratingVector(axes,a=>C.legacyRating(r,a));if(values)valid.push({name:r.name,values,index});else excluded.push(r.name);});
+   output.append(WikiCharts.radar(axes,valid,excluded,contentMode?"高いほど難しい":"高いほど各項目の評価が高い"));
   }
   function render(){
    const rows=selected.map(i=>records.find(r=>r.i===i)).filter(Boolean);
@@ -47,7 +39,7 @@ function initEquipmentComparison(){
    status.textContent="同条件の"+subject+"から最大4件選択（"+rows.length+"/4）。";
    ordered.forEach(r=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=selected.includes(r.i);c.disabled=!c.checked&&selected.length>=4;c.addEventListener("change",()=>{selected=C.select(selected,r.i,c.checked,same().map(x=>x.i));render();});l.append(c,document.createTextNode(" "+r.name+"　"));choices.append(l);});
    ranking.append(make("strong","登録済み"+subject+"の"+(isRating?"評価":"数値")+"順："+key+(C.difficulty(key)?"（高いほど困難・要求水準が高い）":"")));
-   const ol=make("ol");ranked.forEach(x=>{const li=make("li",x.row.name+"　"+(isRating?"★":"")+fmt(x.value));li.value=x.rank;ol.append(li);});ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価・比較条件・単位が確認済みの順位対象なし"));if(ordered.length>ranked.length)ranking.append(make("p","順位対象外："+(ordered.length-ranked.length)+"件（未評価・未確認・単位不一致等）"));
+   const ol=make("ol");ol.className="equipment-ranking";ranked.forEach(x=>{const li=make("li",x.row.name+"　"+(isRating?"★":"")+fmt(x.value));li.value=x.rank;ol.append(li);});ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価・比較条件・単位が確認済みの順位対象なし"));if(ordered.length>ranked.length)ranking.append(make("p","順位対象外："+(ordered.length-ranked.length)+"件（未評価・未確認・単位不一致等）"));
    const old=numeric.value,keys=[...new Set(rows.flatMap(r=>Object.keys(r.values)))].sort();numeric.replaceChildren();keys.forEach(k=>{const o=make("option",k);o.value=k;numeric.append(o);});if(keys.includes(old))numeric.value=old;
    if(!rows.length)return;
    const wrap=make("div");wrap.className="equipment-table-scroll";const table=make("table"),head=make("tr");head.append(make("th","比較項目"),...rows.map(r=>make("th",r.name)));table.append(head);
@@ -56,8 +48,9 @@ function initEquipmentComparison(){
    ratings.forEach(k=>line(k,rows.map(r=>{const s=C.legacyRating(r,k);return C.stars(s);})));
    keys.forEach(k=>{const base=C.legacyNumber(rows[0],k,same());line(k,rows.map((r,i)=>{const n=val(r.values[k]);if(n===null)return "未確認";const safe=C.legacyNumber(r,k,same()),unit=C.legacyUnit(k,r.units);if(safe===null)return fmt(n)+(unit?" "+unit:"")+"（単位未確認・不一致：比較対象外）";const d=i>0?C.difference(base,safe):null;return fmt(n)+" "+unit+(d?"（差 "+(d.delta>0?"+":"")+fmt(d.delta)+(d.percent===null?"":" / "+fmt(d.percent)+"%")+"）":"");}));});
    wrap.append(table);output.append(wrap);radar(rows);
-   if(numeric.value){const key=numeric.value,vs=rows.map(r=>C.legacyNumber(r,key,same()));if(vs.every(v=>v===null)){output.append(make("p","棒グラフ：比較可能な同一単位の数値なし"));return;}const low=Math.min(0,...vs.filter(v=>v!==null)),high=Math.max(0,...vs.filter(v=>v!==null)),range=high-low||1;
-    output.append(make("strong",key+"／"+C.legacyUnit(key,rows.find((r,i)=>vs[i]!==null)?.units)+"（0基準）"));const svg=svgEl("svg",{viewBox:"0 0 500 "+(rows.length*34+18),role:"img","aria-label":key+"の比較。数値は表を参照。"});const zero=120+(0-low)/range*350;svg.append(svgEl("line",{x1:zero,y1:0,x2:zero,y2:rows.length*34,stroke:"currentColor","stroke-opacity":0.5}));rows.forEach((r,i)=>{const y=i*34+8,n=vs[i];svg.append(svgEl("text",{x:4,y:y+13,fill:"currentColor","font-size":10},r.name.slice(0,18)));if(n!==null){const x=120+(n-low)/range*350;svg.append(svgEl("rect",{x:Math.min(x,zero),y,width:Math.abs(x-zero),height:16,fill:colors[i]}));}else svg.append(svgEl("text",{x:125,y:y+13,fill:"currentColor","font-size":11},"未確認"));});output.append(svg);}
+   if(numeric.value){const key=numeric.value,vs=rows.map(r=>C.legacyNumber(r,key,same())),first=vs.findIndex(v=>v!==null);
+    output.append(WikiCharts.bars(key,first<0?null:C.legacyUnit(key,rows[first].units),rows.map((r,i)=>({name:r.name,value:vs[i]}))));
+   }
   }
   group.addEventListener("change",()=>{selected=[];updateMetrics();render();});metric.addEventListener("change",render);numeric.addEventListener("change",render);updateMetrics();render();
  });

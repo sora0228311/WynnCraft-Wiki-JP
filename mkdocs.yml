@@ -141,6 +141,7 @@ extra_css:
 extra_javascript:
   - javascripts/search-core.js
   - javascripts/comparison-core.js
+  - javascripts/chart-core.js
   - javascripts/public-comparison.js
   - javascripts/public-search.js
   - javascripts/wynnbuilder.js

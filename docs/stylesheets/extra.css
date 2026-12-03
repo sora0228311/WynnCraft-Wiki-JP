@@ -229,3 +229,16 @@
 /* Guild reference tables */
 .md-typeset .guild-reference tr[hidden] { display:none !important; }
 .md-typeset .guild-reference button { margin:.15rem; white-space:normal; }
+
+/* C-03: high-contrast chart strokes and visible text alternatives. */
+:root { --wiki-chart-series-1:#166c49; --wiki-chart-series-2:#235aa6; --wiki-chart-series-3:#99500a; --wiki-chart-series-4:#823c92; }
+[data-md-color-scheme="slate"] { --wiki-chart-series-1:#70d9a3; --wiki-chart-series-2:#8fc2ff; --wiki-chart-series-3:#ffc37d; --wiki-chart-series-4:#e7a5f4; }
+.md-typeset .wiki-chart-frame { border:1px solid var(--md-default-fg-color--lightest); border-radius:.5rem; padding:.6rem; margin:1rem 0; min-width:0; overflow-wrap:anywhere; }
+.md-typeset .wiki-chart-frame svg { display:block; width:100%; max-width:24rem; height:auto; margin:.5rem auto; }
+.md-typeset .wiki-chart-title { font-weight:700; }
+.md-typeset .wiki-chart-axis-list { columns:2; font-size:.75rem; }
+.md-typeset .wiki-chart-axis-list li { break-inside:avoid; }
+.md-typeset .wiki-chart-legend,.md-typeset .wiki-chart-ticks,.md-typeset .wiki-chart-note { font-size:.75rem; overflow-wrap:anywhere; }
+.md-typeset .wiki-chart-swatch { font-weight:700; }
+.md-typeset .leveling-chart-bar { background:var(--wiki-chart-series-1); }
+@media (max-width:480px) { .md-typeset .wiki-chart-axis-list { columns:1; } }
