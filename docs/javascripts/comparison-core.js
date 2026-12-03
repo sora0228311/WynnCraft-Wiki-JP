@@ -10,7 +10,7 @@ const stars=x=>score(x)===null?"未評価":"★".repeat(x)+"☆".repeat(5-x);
 const fmt=x=>x.toLocaleString("ja-JP",{maximumFractionDigits:6});
 const stateLabel={unknown:"未確認",unregistered:"未登録",not_applicable:"対象外",withheld:"詳細非掲載",unrated:"未評価",invalid:"形式不正"};
 const difficulty=k=>/難易度|依存度|必要装備の水準|必要道具・設備の水準|必要費用の評価|時間的負担|要求水準|difficulty/i.test(k);
-const missing=(state="unknown",reason="")=>({state,value:null,unit:null,basis:null,eligible:false,reason});
+const missing=(state="unknown",reason="",rating=false)=>({state,value:null,unit:null,basis:null,eligible:false,reason,rating});
 function rank(rows,get,ascending=false){
  const candidates=rows.map((row,i)=>({row,i,value:finite(get(row))})).filter(x=>x.value!==null);
  candidates.sort((a,b)=>S.compareNumber(a.value,b.value,!ascending)||S.collator.compare(String(a.row.name??""),String(b.row.name??""))||(String(a.row.id??a.i)<String(b.row.id??b.i)?-1:String(a.row.id??a.i)>String(b.row.id??b.i)?1:0));
@@ -53,7 +53,7 @@ const intrinsic={
  weapons:["requiredLevel","powderSlots"],armour:["requiredLevel","powderSlots","health"],accessories:["requiredLevel","powderSlots","health"],
  "other-items":["requiredLevel"],"tomes-aspects":["requiredLevel","tier"],powders:["tier"],
  "gathering-tools":["requiredLevel","tier","durability"],"materials-ingredients":["requiredLevel","tier"],
- mobs:["level","health","xp"],"crafting-recipes":["requiredLevel","outputCount"],professions:["maxLevel"]
+ mobs:["level","health"],"crafting-recipes":["requiredLevel"],professions:["maxLevel"]
 };
 const contexts={
  weapons:["weaponType","classes"],armour:["slot","classes"],accessories:["slot","classes"],"other-items":["itemType"],
@@ -66,7 +66,7 @@ const ratingKeys=new Set(["difficulty","soloRating","partyRating"]);
 const basisLabels={official:"公式",measured:"実測",estimated:"推定",derived:"計算",manual:"手動登録"};
 const factOf=(r,k)=>own(r.facts,k)?r.facts[k]:null;
 function canonical(v){
- if(Array.isArray(v))return "["+v.map(canonical).sort().join(",")+"]";
+ if(Array.isArray(v))return "["+v.map(canonical).join(",")+"]";
  if(obj(v))return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";
  return JSON.stringify(v);
 }
@@ -79,7 +79,7 @@ function context(r,index){
   if(f?.state!=="known"||f.value===null)return null;
   const verify=v=>Array.isArray(v)?v.length>0&&v.every(verify):typeof v==="string"?!!str(v):obj(v)&&typeof v.id==="string"&&index.has(v.id)&&index.get(v.id).datasetType===v.datasetType&&!index.get(v.id).spoilerExcluded;
   if(!verify(f.value))return null;
-  parts.push([key,f.value]);
+  parts.push([key,Array.isArray(f.value)?[...f.value].sort((a,b)=>canonical(a)<canonical(b)?-1:canonical(a)>canonical(b)?1:0):f.value]);
  }
  return {version,parts,key:canonical([r.datasetType,version,parts])};
 }
@@ -92,14 +92,14 @@ function sourceText(f,r){
 }
 function fromFact(f,r,key,group){
  const rating=ratingKeys.has(key)||key.startsWith("ratings.")||key.startsWith("contentRatings.");
- if(!f)return missing(r.spoilerExcluded?"withheld":"unregistered");
- if(f.state!=="known")return missing(stateLabel[f.state]?f.state:"invalid");
- if(rating&&score(f.value)===null)return missing("invalid","★1～5の整数が必要");
+ if(!f)return missing(r.spoilerExcluded?"withheld":"unregistered","",rating);
+ if(f.state!=="known")return missing(stateLabel[f.state]?f.state:"invalid","",rating);
+ if(rating&&score(f.value)===null)return missing("invalid","★1～5の整数が必要",true);
  const v=finite(f.value);
  if(v===null)return missing("invalid","数値の型が不正");
  const unit=rating?"★（5段階）":str(f.unit);
  const source=sourceText(f,r),basis=str(f.basis),date=str(f.verifiedOn);
- const eligible=!!(!rating&&group&&intrinsic[r.datasetType]?.includes(key)&&unit&&basis==="official"&&source&&date&&r.verificationStatus==="verified");
+ const eligible=!!(!rating&&group&&intrinsic[r.datasetType]?.includes(key)&&unit&&basis==="official"&&source&&date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&r.verificationStatus==="verified");
  return {state:"known",value:v,unit,basis,source,date,rating,eligible,reason:eligible?"":rating?"評価理由・比較条件の明示が必要":!unit?"単位未確認":!group?"同一条件・現行版を確認できない":"比較条件・根拠の追加確認が必要"};
 }
 function metricKeys(r){
@@ -130,7 +130,7 @@ function publicRecords(raw){
  const byId=new Map(raw.records.map(r=>[r.id,r]));
  return normalized.map(r=>({...r,name:S.nameLabel(r.names),sources:r.spoilerExcluded?[]:Array.isArray(byId.get(r.id).sources)?byId.get(r.id).sources.filter(s=>obj(s)&&str(s.id)&&str(s.title)).map(s=>({id:s.id,title:s.title})):[]}));
 }
-function cell(m){return m.state!=="known"?(m.rating&&m.state==="unregistered"?"未評価":stateLabel[m.state]??"未確認"): (m.rating?stars(m.value):fmt(m.value)+(m.unit?" "+m.unit:"（単位未確認）"))+(m.basis?"（"+(basisLabels[m.basis]??m.basis)+"）":"");}
+function cell(m){return m.state!=="known"?(m.rating&&["unknown","unregistered"].includes(m.state)?"未評価（"+stateLabel[m.state]+"）":stateLabel[m.state]??"未確認"): (m.rating?stars(m.value):fmt(m.value)+(m.unit?" "+m.unit:"（単位未確認）"))+(m.basis?"（"+(basisLabels[m.basis]??m.basis)+"）":"");}
 const api={MAX,score,stars,finite,fmt,difficulty,rank,difference,select,legacyUnit,legacyNumber,legacyRating,publicRecords,context,metricKeys,metricLabel,metric,signature,partition,cell,stateLabel,basisLabels};
 if(typeof module==="object"&&module.exports)module.exports=api;else root.WikiCompare=Object.freeze(api);
 })(typeof globalThis!=="undefined"?globalThis:this);
