@@ -446,13 +446,13 @@ def main():
                     def copy_verified(p,c,shot):
                         fixture(p);r=p.locator('#c07-coords');cmd=p.locator('#c07-commands');m=p.locator('#c07-map')
                         expect(r.locator('button')).to_have_count(2)
-                        expect(cmd.get_by_role('button',name='コマンドをコピー')).to_have_count(1)
+                        expect(cmd.locator('td:first-child code.guild-command + button')).to_have_count(1)
                         if args.browser!='chromium':
                             p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:null})")
                             r.locator('button').first.click();expect(r).to_contain_text('コピーできません');return
                         c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
                         def check(btn,scope,expected):
-                            btn.click();expect(scope).to_contain_text('コピーしました')
+                            btn.click();expect(btn.locator('following-sibling::span[1]')).to_contain_text('コピーしました')
                             assert p.evaluate('navigator.clipboard.readText()')==expected
                         check(r.get_by_role('button',name='座標 0 0 0 をコピー'),r,'0 0 0')
                         check(r.get_by_role('button',name='座標 -30000000 0 30000000 をコピー'),r,'-30000000 0 30000000')
