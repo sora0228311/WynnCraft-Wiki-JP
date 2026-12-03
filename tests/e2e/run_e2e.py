@@ -434,7 +434,7 @@ def main():
                                 pc=getattr(pw,args.browser).launch_persistent_context(profile,headless=True,service_workers='block')
                                 try:
                                     pc.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc==urlsplit(origin).netloc else route.abort())
-                                    pp=pc.pages[0] if pc.pages else pc.new_page();fixture(pp)
+                                    pp=pc.pages[0] if pc.pages else pc.new_page();assert pp.goto(base+'e2e-fixture/',wait_until='domcontentloaded').status==200
                                     item=pp.locator('[data-quest=e2e-a] input').first
                                     if i==0:
                                         item.check();expect(pp.locator('[data-quest=e2e-a] [role=status]')).to_contain_text('1 / 2')
