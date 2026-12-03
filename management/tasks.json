@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.102.0",
+  "wikiVersion": "ver.0.103.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -752,7 +752,7 @@
       "title": "JSONから一覧表・記事への反映機能",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "承認済みデータを一覧・個別記事へ反映し、既存解説と参照整合性を保護する。",
       "completionCriteria": "承認済みデータを一覧・個別記事へ反映し、既存解説と参照整合性を保護する。",
       "dependencies": [
@@ -762,26 +762,55 @@
       "specificationRefs": [
         "11-5 H"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "data/publication-routes.json",
+        "management/publication-manifest.json",
+        "scripts/data/wiki-publication.mjs",
+        "tests/data/test_publication.py",
+        "data/publication-policy.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / Python 3.12 / jsonschema 4.26.0 / MkDocs",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（40種別の公開候補生成・管理ブロック・承認/検証ステージ）",
+      "verificationStatus": "架空40種別を使う統合32ケース・B-05回帰78ケース・MkDocs厳格ビルド合格。実データ未登録。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.103.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/publication-policy.md",
+          "version": "ver.0.103.0",
+          "note": "仕様照合・手動公開候補生成と承認手順"
+        },
+        {
+          "path": "tests/data/test_publication.py",
+          "version": "ver.0.103.0",
+          "note": "統合32ケース合格: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47035113968; 検証コミット dce878afafaeac3397922877a8bbe61aeff78cb8"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のB-06実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "全40種別の生成・保護・公開前実検証合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47035113968"
         }
       ],
       "releaseScope": "必須"
@@ -2511,5 +2540,27 @@
     "integrationCasesPassed": 35,
     "verifiedCommit": "549d1c37cd1c978442809e42c22c9088fd3538e2",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47033002019"
+  },
+  "databasePublication": {
+    "policyPath": "data/publication-policy.md",
+    "routesPath": "data/publication-routes.json",
+    "manifestPath": "management/publication-manifest.json",
+    "cliPath": "scripts/data/wiki-publication.mjs",
+    "testPath": "tests/data/test_publication.py",
+    "types": 40,
+    "categoryCount": 9,
+    "fieldSlots": 538,
+    "uniqueLabels": 221,
+    "registeredRecords": 0,
+    "publishedRecords": 0,
+    "generatedArticleCount": 0,
+    "integrationCasesPassed": 32,
+    "b05RegressionCasesPassed": 78,
+    "strictBuildPassed": true,
+    "verifiedCommit": "dce878afafaeac3397922877a8bbe61aeff78cb8",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47035113968",
+    "status": "完了（架空データで生成・保護・承認ステージを検証）",
+    "gameDataVerified": false,
+    "automaticPublication": false
   }
 }
