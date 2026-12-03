@@ -107,6 +107,7 @@ async function domTests(site){
  for(let i=0;i<6;i++){const tr=lw.document.createElement("tr");tr.dataset.ratings=JSON.stringify({"総合おすすめ度":i<2?5:i===2?1:0});tr.dataset.values=JSON.stringify({"利益（E）":i,"HP（HP）":10+i});if(i===1)tr.dataset.units=JSON.stringify({"HP（HP）":"E"});for(const s of ["Fixture "+i,i===5?"Group B":"Group A","条件と評価理由","出典・確認日・版"]){const td=lw.document.createElement("td");td.textContent=s;tr.append(td);}body.append(tr);}
  script(lw,"search-core");script(lw,"comparison-core");script(lw,"equipment-comparison");lw.document.dispatchEvent(new lw.Event("DOMContentLoaded"));
  const lcontrol=t=>[...lr.querySelectorAll("label")].find(l=>l.firstChild?.textContent===t)?.querySelector("select");
+ change(lw,lcontrol("評価・効率順"),"r:総合おすすめ度");
  check("legacy rating ties and unranked",Array.from(lr.querySelectorAll("ol li")).map(li=>li.value).join(",")==="1,1,3");
  const lcbs=()=>[...lr.querySelectorAll("input[type=checkbox]")];
  for(let i=0;i<4;i++)lcbs()[i].click();
