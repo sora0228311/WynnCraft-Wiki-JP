@@ -152,7 +152,7 @@ def main():
                         p.goto(base);p.goto(base+'e2e-fixture/');expect(b.locator('input').first).to_be_checked()
                         keys=p.evaluate('Object.keys(localStorage).filter(k=>k.startsWith("wynnwiki:quest:"))');assert len(keys)==2
                     def storage_blocked(p,c,shot):
-                        c.add_init_script("Storage.prototype.setItem=function(){throw new Error('synthetic blocked storage')}; Storage.prototype.getItem=function(){throw new Error('synthetic blocked storage')};")
+                        c.add_init_script("const g=Storage.prototype.getItem,s=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){if(k.startsWith('wynnwiki:'))throw new Error('synthetic blocked storage');return s.call(this,k,v)}; Storage.prototype.getItem=function(k){if(k.startsWith('wynnwiki:'))throw new Error('synthetic blocked storage');return g.call(this,k)};")
                         fixture(p);a=p.locator('[data-quest=e2e-a]');a.locator('input').first.check();expect(a.get_by_role('status')).to_contain_text('1 / 2');expect(a).to_contain_text('保存できない')
                         p.reload();expect(a.get_by_role('status')).to_contain_text('0 / 2')
                     def corrupt_storage(p,c,shot):
