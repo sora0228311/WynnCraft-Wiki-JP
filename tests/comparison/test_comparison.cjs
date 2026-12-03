@@ -110,13 +110,13 @@ async function domTests(site){
  script(lw,"search-core");script(lw,"comparison-core");script(lw,"chart-core");script(lw,"equipment-comparison");lw.document.dispatchEvent(new lw.Event("DOMContentLoaded"));
  const lcontrol=t=>[...lr.querySelectorAll("label")].find(l=>l.firstChild?.textContent===t)?.querySelector("select");
  change(lw,lcontrol("評価・効率順"),"r:総合おすすめ度");
- check("legacy rating ties and unranked",Array.from(lr.querySelectorAll("ol li")).map(li=>li.value).join(",")==="1,1,3");
+ check("legacy rating ties and unranked",Array.from(lr.querySelectorAll(".equipment-ranking li")).map(li=>li.value).join(",")==="1,1,3");
  const lcbs=()=>[...lr.querySelectorAll("input[type=checkbox]")];
  for(let i=0;i<4;i++)lcbs()[i].click();
  check("legacy maximum four and unknown vs star one",lcbs().filter(c=>c.checked).length===4&&lcbs().filter(c=>!c.checked).every(c=>c.disabled)&&lr.textContent.includes("★☆☆☆☆")&&lr.textContent.includes("未評価"));
  check("legacy mismatched unit blocked from difference",lr.textContent.includes("単位未確認・不一致：比較対象外"));
- change(lw,lcontrol("評価・効率順"),"n-:HP（HP）");check("legacy conflicting metric unranked",lr.querySelectorAll("ol li").length===0);
- change(lw,lcontrol("評価・効率順"),"n+:利益（E）");check("legacy numeric ascending zero included",lr.querySelector("ol li").textContent.includes("0"));
+ change(lw,lcontrol("評価・効率順"),"n-:HP（HP）");check("legacy conflicting metric unranked",lr.querySelectorAll(".equipment-ranking li").length===0);
+ change(lw,lcontrol("評価・効率順"),"n+:利益（E）");check("legacy numeric ascending zero included",lr.querySelector(".equipment-ranking li").textContent.includes("0"));
  change(lw,lcontrol("比較条件"),"Group B");check("legacy group change clears selection",lcbs().length===1&&!lcbs()[0].checked);
  d.window.close();check("no DOM exceptions",errors.length===0);
 }

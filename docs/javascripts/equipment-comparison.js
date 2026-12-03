@@ -39,7 +39,7 @@ function initEquipmentComparison(){
    status.textContent="同条件の"+subject+"から最大4件選択（"+rows.length+"/4）。";
    ordered.forEach(r=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=selected.includes(r.i);c.disabled=!c.checked&&selected.length>=4;c.addEventListener("change",()=>{selected=C.select(selected,r.i,c.checked,same().map(x=>x.i));render();});l.append(c,document.createTextNode(" "+r.name+"　"));choices.append(l);});
    ranking.append(make("strong","登録済み"+subject+"の"+(isRating?"評価":"数値")+"順："+key+(C.difficulty(key)?"（高いほど困難・要求水準が高い）":"")));
-   const ol=make("ol");ranked.forEach(x=>{const li=make("li",x.row.name+"　"+(isRating?"★":"")+fmt(x.value));li.value=x.rank;ol.append(li);});ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価・比較条件・単位が確認済みの順位対象なし"));if(ordered.length>ranked.length)ranking.append(make("p","順位対象外："+(ordered.length-ranked.length)+"件（未評価・未確認・単位不一致等）"));
+   const ol=make("ol");ol.className="equipment-ranking";ranked.forEach(x=>{const li=make("li",x.row.name+"　"+(isRating?"★":"")+fmt(x.value));li.value=x.rank;ol.append(li);});ranking.append(ol);if(!ol.children.length)ranking.append(make("p","評価・比較条件・単位が確認済みの順位対象なし"));if(ordered.length>ranked.length)ranking.append(make("p","順位対象外："+(ordered.length-ranked.length)+"件（未評価・未確認・単位不一致等）"));
    const old=numeric.value,keys=[...new Set(rows.flatMap(r=>Object.keys(r.values)))].sort();numeric.replaceChildren();keys.forEach(k=>{const o=make("option",k);o.value=k;numeric.append(o);});if(keys.includes(old))numeric.value=old;
    if(!rows.length)return;
    const wrap=make("div");wrap.className="equipment-table-scroll";const table=make("table"),head=make("tr");head.append(make("th","比較項目"),...rows.map(r=>make("th",r.name)));table.append(head);

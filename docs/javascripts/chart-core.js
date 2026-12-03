@@ -55,7 +55,7 @@ function radar(axes,series,excluded=[],direction="高いほど評価が高い"){
  wrap.append(svg);
  const keys=el("ol");keys.className="wiki-chart-axis-list";axes.forEach(a=>keys.append(el("li",a)));wrap.append(keys);
  const legend=el("div");legend.className="wiki-chart-legend";
- series.forEach((s,i)=>{const line=el("p"),sw=el("span","━━");sw.className="wiki-chart-swatch";sw.style.color=seriesStyle(s.index??i).stroke;line.append(sw,document.createTextNode(" "+s.name+"："+s.values.map(v=>"★"+v).join("／")));legend.append(line);});
+ series.forEach((s,i)=>{const line=el("p"),sw=el("span",["━━","┄┄","····","━·━"][s.index??i]??"━━");sw.className="wiki-chart-swatch";sw.style.color=seriesStyle(s.index??i).stroke;line.append(sw,document.createTextNode(" "+s.name+"："+s.values.map(v=>"★"+v).join("／")));legend.append(line);});
  wrap.append(legend);if(excluded.length)wrap.append(note("未描画（6軸未評価・欠落・不正値）："+excluded.join("、")));return wrap;
 }
 function bars(key,unit,rows){

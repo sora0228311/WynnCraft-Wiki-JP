@@ -118,11 +118,11 @@ def main():
                     def legacy(p,c,shot):
                         fixture(p);r=p.locator('.equipment-comparison')
                         r.get_by_label('評価・効率順').select_option('r:総合おすすめ度')
-                        assert r.locator('ol li').evaluate_all('(xs)=>xs.map(x=>x.value)')==[1,1,3]
+                        assert r.locator('.equipment-ranking li').evaluate_all('(xs)=>xs.map(x=>x.value)')==[1,1,3]
                         for i in range(4):r.locator('input[type=checkbox]').nth(i).check()
                         expect(r).to_contain_text('★☆☆☆☆');expect(r).to_contain_text('未評価')
                         expect(r).to_contain_text('単位未確認・不一致')
-                        r.get_by_label('評価・効率順').select_option('n-:HP（HP）');expect(r.locator('ol li')).to_have_count(0)
+                        r.get_by_label('評価・効率順').select_option('n-:HP（HP）');expect(r.locator('.equipment-ranking li')).to_have_count(0)
                         r.get_by_label('棒グラフの指標').select_option('利益（E）')
                         expect(r.locator('svg')).to_have_count(2)
                         expect(p.locator('.build-radar').first.locator('svg')).to_have_count(1)
