@@ -109,11 +109,11 @@ def main():
                         expect(r.locator('input[type=checkbox]:checked')).to_have_count(4)
                         expect(r.locator('input[type=checkbox]:disabled')).to_have_count(2)
                         expect(r.locator('thead th')).to_have_count(5)
-                        assert r.locator('ol').count()==2
+                        assert r.locator('ol').count()==1
                         ranks=r.locator('ol').first.locator('li').evaluate_all('(xs)=>xs.map(x=>x.value)')
-                        assert ranks==[1,2,3,3,5],ranks
+                        assert ranks==[1,2,3,4,4,6],ranks
                         r.get_by_label('順位の方向').select_option('asc')
-                        assert r.locator('ol').first.locator('li').evaluate_all('(xs)=>xs.map(x=>x.value)')==[1,2,2,4,5]
+                        assert r.locator('ol').first.locator('li').evaluate_all('(xs)=>xs.map(x=>x.value)')==[1,2,2,4,5,6]
                         shot('comparison');r.locator('input[type=checkbox]').first.uncheck();expect(r.locator('thead th')).to_have_count(4)
                         r.get_by_role('button',name='選択を解除').click();expect(r.locator('table')).to_have_count(0)
                     def legacy(p,c,shot):

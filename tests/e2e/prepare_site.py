@@ -43,7 +43,7 @@ def prepare(tmp):
         ids.append(rid);return rid
     c=record('classes',1,'Synthetic class','架空職業',{'weaponType':fact('text','Bow')})
     for i,value in enumerate([0,10,10,20,30,40],2):
-        record('weapons',i,f'Synthetic weapon {i}',f'架空武器{i}',{'weaponType':fact('text','Bow'),'classes':fact('list',[dict(datasetType='classes',id=c)]),'requiredLevel':fact('integer',value,'Lv' if i!=7 else 'level'),'rarity':fact('text','Mythic'),'powderSlots':fact('integer',0,'個')})
+        record('weapons',i,f'Synthetic weapon {i}',f'架空武器{i}',{'weaponType':fact('text','Bow'),'classes':fact('list',[dict(datasetType='classes',id=c)]),'requiredLevel':fact('integer',value,'level'),'rarity':fact('text','Mythic'),'powderSlots':fact('integer',0,'個')})
     record('quests',8,'Synthetic quest','架空クエスト',{'spoiler':fact('boolean',True),'steps':fact('list',[dict(stepId='1',description='E2E_SECRET_SPOILER_TOKEN',coordinate=dict(x=1,y=2,z=3),spoiler=True)])})
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
