@@ -55,7 +55,8 @@ function init(){
    results.append(table);paging.hidden=pages<=1;prev.disabled=page===0;next.disabled=page===pages-1;pageLabel.textContent=" "+(page+1)+" / "+pages+" ページ ";
   }
   function refresh(){page=0;render();}
-  controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);
+  // Text/number inputs already refresh on input; refreshing on blur destroys a clicked result link.
+  controls.addEventListener("input",refresh);controls.addEventListener("change",event=>{if(event.target.tagName==="SELECT")refresh();});
   reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";Object.values(selects).forEach(s=>s.value="");sort.value="en";refresh();});
   prev.addEventListener("click",()=>{page--;render();});next.addEventListener("click",()=>{page++;render();});
   async function start(){kind="loading";controlsList.forEach(e=>e.disabled=true);retry.hidden=true;render();const data=await load();if(!root.isConnected)return;kind=data.kind;records=data.records;controlsList.forEach(e=>e.disabled=kind!=="ready");retry.hidden=kind==="ready";fill();refresh();}

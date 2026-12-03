@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.106.0",
+  "wikiVersion": "ver.0.107.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -2150,7 +2150,7 @@
       "title": "ブラウザE2Eテスト環境の構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "公開データを変更せず、主要機能のブラウザテストを実行できる環境を整備する。",
       "completionCriteria": "公開データを変更せず、主要機能のブラウザテストを実行できる環境を整備する。",
       "dependencies": [
@@ -2159,26 +2159,56 @@
       "specificationRefs": [
         "11-10 P"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "docs/javascripts/public-search.js",
+        "tests/e2e/fixture.md",
+        "tests/e2e/prepare_site.py",
+        "tests/e2e/run_e2e.py",
+        "tests/e2e/requirements.txt",
+        "tests/e2e/README.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Python 3.12 / Node.js 22 / Playwright 1.56.0 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（隔離サイト・実ブラウザ・保存・異常系・結果記録）",
+      "verificationStatus": "E2E12/12、17枚画像保存、元ソース不変、単体393・検索120・比較84・厳格ビルド合格。実端末等未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.107.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/e2e/README.md",
+          "version": "ver.0.107.0",
+          "note": "環境、実行手順、安全性、範囲、失敗履歴"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.107.0",
+          "note": "実ブラウザ12/12・画像17枚・アーカイブID15698430079: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062000060; 検証コミット 5ccacc44f75f61037e308e4b24ff948155da1bc3"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のF-02実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "実ブラウザ12件・既存回帰・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062000060"
         }
       ],
       "releaseScope": "必須"
@@ -2730,6 +2760,31 @@
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47054269110",
     "artifactId": 15695135156,
     "realBrowserVerified": false,
+    "realGameDataVerified": false,
+    "permanentCI": false
+  },
+  "browserTesting": {
+    "status": "完了（隔離実ブラウザ環境・代表機能検証済み）",
+    "runner": "tests/e2e/run_e2e.py",
+    "guide": "tests/e2e/README.md",
+    "fixture": "tests/e2e/fixture.md",
+    "runtime": "Ubuntu 24.04 / Python 3.12 / Node.js 22 / Playwright 1.56.0",
+    "browser": "Chromium 141.0.7390.37",
+    "scenariosPassed": 12,
+    "scenariosTotal": 12,
+    "screenshotCount": 17,
+    "syntheticRecords": 8,
+    "sourceUnchanged": true,
+    "unitRegressionChecks": 393,
+    "c01RegressionChecks": 120,
+    "c02RegressionChecks": 84,
+    "strictBuildPassed": true,
+    "defectsFixed": 1,
+    "verifiedCommit": "5ccacc44f75f61037e308e4b24ff948155da1bc3",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47062000060",
+    "artifactId": 15698430079,
+    "realBrowserVerified": true,
+    "physicalDeviceVerified": false,
     "realGameDataVerified": false,
     "permanentCI": false
   }
