@@ -145,13 +145,13 @@ extra_javascript:
   - javascripts/calculation-core.js
   - javascripts/public-comparison.js
   - javascripts/public-search.js
-  - javascripts/wynnbuilder.js
   - javascripts/build-radar.js
   - javascripts/leveling-charts.js
   - javascripts/quest-catalogue.js
   - javascripts/checklist-core.js
   - javascripts/storage-core.js
   - javascripts/copy-core.js
+  - javascripts/wynnbuilder.js
   - javascripts/quest-progress.js
   - javascripts/quest-images.js
   - javascripts/quest-spoilers.js
