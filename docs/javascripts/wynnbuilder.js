@@ -5,7 +5,7 @@ const hosts=Object.freeze(["wynnbuilder.github.io","hppeng-wynn.github.io"]);
 function buildURL(raw){
  // Require an absolute HTTPS share URL, not a generic link or a short redirect.
  // Preserve the exact hash: v is a builder data selector, not the game version.
- if(typeof raw!=="string"||raw.length>16384||!/^https:\/\/(?:wynnbuilder\.github\.io|hppeng-wynn\.github\.io)\/builder\/?(?:\?v=[0-9]+)?#[A-Za-z0-9_+\-]+$/.test(raw))return null;
+ if(typeof raw!=="string"||raw.length>16384||/[\x00-\x20\x7f-\uffff]/.test(raw)||!/^https:\/\/(?:wynnbuilder\.github\.io|hppeng-wynn\.github\.io)\/builder\/?(?:\?v=[0-9]+)?#[A-Za-z0-9_+\-]+$/.test(raw))return null;
  try{
   const u=new URL(raw);
   if(u.protocol!=="https:"||!hosts.includes(u.hostname)||u.port||u.username||u.password||!["/builder","/builder/"].includes(u.pathname))return null;
