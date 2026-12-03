@@ -116,11 +116,21 @@ function detail(r,k,path,ctx,block=false){
  if(hide)out+='\n</details>\n';
  return (!block&&hide?'---\nsearch:\n  exclude: true\n---\n\n':'')+out;
 }
-function summaryRows(records,path,ctx){
- return records.map(({record:r,type:k})=>[refLink({id:r.id},path,ctx),sensitive(r,k)?'詳細記事参照':r.facts.requiredLevel?.state==='known'?md(r.facts.requiredLevel.value):'未確認',md(version(r)),md(status[r.verificationStatus])+'／'+md(lifecycle[r.lifecycle])]);
+function summaryTable(k,records,path,ctx){
+ const columns=cfg.summaryFields[k];
+ const allowedWhenSensitive=new Set(['requiredLevel','recommendedLevel','level','difficulty','durationMinutes','playerCount','questType','discoveryType']);
+ function value(r,field){
+  if(sensitive(r,k)&&!allowedWhenSensitive.has(field))return '詳細記事参照';
+  const f=r.facts[field];
+  if(!f)return '未登録';
+  if(f.state!=='known')return states[f.state]??'未確認';
+  const v=field==='priceType'?(f.value==='listing'?'listing（出品）':'transaction（成約）'):field==='category'?(titles[f.value]??f.value):null;
+  return (v===null?val(f.value,path,ctx):md(v))+(f.unit?' '+md(f.unit):'')+'（'+md(basis[f.basis])+'）';
+ }
+ return table(['名称（日英）',...columns.map(f=>cfg.labels[f]),'対応ゲーム版','確認状態'],records.map(({record:r})=>[refLink({id:r.id},path,ctx),...columns.map(f=>value(r,f)),md(version(r)),md(status[r.verificationStatus])+'／'+md(lifecycle[r.lifecycle])]));
 }
 function listPage(k,records,path,ctx){
- return '# '+md(titles[k])+'\n\n承認済み・公開選択済みの構造化データです。攻略解説の完成を意味しません。\n\n'+table(['名称（日英）','必要レベル','対応ゲーム版','確認状態'],summaryRows(records,path,ctx));
+ return '# '+md(titles[k])+'\n\n承認済み・公開選択済みの構造化データです。攻略解説の完成を意味しません。\n\n'+summaryTable(k,records,path,ctx);
 }
 function referencesIn(v,out=new Set()){
  if(v&&typeof v==='object'){
@@ -174,7 +184,7 @@ function navBlock(source,cat,expected,body){
 function fields(){
  const manifest=text('data/category-fields.psv').trim().split('\n');
  const result=Object.fromEntries(manifest.map(l=>{const [k,,req,opt]=l.split('|');return [k,[req,opt].filter(Boolean).join(' ').trim().split(/\s+/).filter(Boolean).map(x=>x.split(':')[0])];}));
- ensure(keys.length===40&&keys.every(k=>cfg.routes[k]&&result[k]?.every(f=>cfg.labels[f])),'Missing routes or Japanese field labels');
+ ensure(keys.length===40&&keys.every(k=>cfg.routes[k]&&result[k]?.every(f=>cfg.labels[f])&&Array.isArray(cfg.summaryFields[k])&&cfg.summaryFields[k].every(f=>result[k].includes(f))),'Missing routes or Japanese field labels');
  return result;
 }
 function plan(selection){
@@ -232,7 +242,7 @@ function plan(selection){
   const b=navBlock(nav,cat,old.blocks['mkdocs.yml#'+cat],lines.join('\n'));nav=b.content;newManifest.blocks['mkdocs.yml#'+cat]=b.hash;
   if(cat!=='classes'){
    const p='docs/'+cat+'/index.md';
-   const body='## 承認済みデータ一覧\n\n'+groups.map(g=>'### ['+md(titles[g.k])+']('+relLink(p,g.p)+')\n\n'+table(['名称（日英）','必要レベル','対応ゲーム版','確認状態'],summaryRows(g.rows,p,ctx))).join('\n');
+   const body='## 承認済みデータ一覧\n\n'+groups.map(g=>'### ['+md(titles[g.k])+']('+relLink(p,g.p)+')\n\n'+summaryTable(g.k,g.rows,p,ctx)).join('\n');
    managed(p,'catalogue',body);
   }
  }

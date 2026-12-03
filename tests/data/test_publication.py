@@ -71,6 +71,7 @@ def main():
         check('existing article preserved byte-for-byte before managed block',changes['docs/classes/archer/index.md']['content'].encode().startswith(orig))
         check('five-class top not modified','docs/classes/index.md' not in changes)
         check('item and quest catalogue blocks added',all('B06 BEGIN catalogue' in changes[f'docs/{k}/index.md']['content'] for k in ['items','quests','professions','exploration','guilds']))
+        check('category-specific columns for equipment, experience and prices',all(label in changes[path]['content'] for path,label in [('docs/items/records/weapons/index.md','攻撃速度'),('docs/leveling/records/experience/index.md','累積経験値'),('docs/items/records/market-prices/index.md','listing（出品）')]))
         check('navigation generated in existing categories','B06 BEGIN classes' in changes['mkdocs.yml']['content'] and 'B06 BEGIN quests' in changes['mkdocs.yml']['content'])
         wpath=next(k for k in changes if '/weapons/' in k and not k.endswith('/index.md'));w=changes[wpath]['content']
         check('zero false range and unknown distinct','0 level（' in w and 'いいえ' in w and '0 ～ 2' in w and '未確認' in w)

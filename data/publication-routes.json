@@ -288,5 +288,198 @@
     "world-events",
     "guild-wars",
     "guild-raids"
-  ]
+  ],
+  "summaryFields": {
+    "classes": [
+      "weaponType",
+      "combatStyle",
+      "difficulty"
+    ],
+    "archetypes": [
+      "class",
+      "role",
+      "difficulty"
+    ],
+    "abilities": [
+      "class",
+      "abilityType",
+      "abilityPoints"
+    ],
+    "weapons": [
+      "requiredLevel",
+      "rarity",
+      "weaponType",
+      "attackSpeed"
+    ],
+    "armour": [
+      "requiredLevel",
+      "rarity",
+      "slot"
+    ],
+    "accessories": [
+      "requiredLevel",
+      "rarity",
+      "slot"
+    ],
+    "other-items": [
+      "requiredLevel",
+      "rarity",
+      "itemType"
+    ],
+    "mythic-items": [
+      "item"
+    ],
+    "item-sets": [
+      "members"
+    ],
+    "powders": [
+      "element",
+      "tier"
+    ],
+    "tomes-aspects": [
+      "requiredLevel",
+      "itemType",
+      "rarity"
+    ],
+    "crafted-items": [
+      "requiredLevel",
+      "itemType",
+      "profession"
+    ],
+    "builds": [
+      "class",
+      "levelBand",
+      "purposes"
+    ],
+    "leveling-spots": [
+      "levelBand",
+      "region",
+      "xpPerHour"
+    ],
+    "experience": [
+      "experienceType",
+      "level",
+      "requiredXp",
+      "cumulativeXp"
+    ],
+    "quests": [
+      "requiredLevel",
+      "questType",
+      "difficulty",
+      "durationMinutes",
+      "playerCount"
+    ],
+    "npcs": [],
+    "mobs": [
+      "level",
+      "health"
+    ],
+    "bosses": [
+      "level",
+      "difficulty"
+    ],
+    "dungeons": [
+      "requiredLevel",
+      "recommendedLevel",
+      "difficulty",
+      "playerCount"
+    ],
+    "raids": [
+      "requiredLevel",
+      "recommendedLevel",
+      "difficulty",
+      "playerCount"
+    ],
+    "rewards-drops": [
+      "rewardType",
+      "random"
+    ],
+    "professions": [
+      "professionType",
+      "maxLevel"
+    ],
+    "gathering-spots": [
+      "requiredLevel",
+      "profession",
+      "region"
+    ],
+    "materials-ingredients": [
+      "materialType",
+      "tier",
+      "requiredLevel"
+    ],
+    "crafting-recipes": [
+      "profession",
+      "requiredLevel",
+      "outputType"
+    ],
+    "gathering-tools": [
+      "profession",
+      "toolType",
+      "tier",
+      "requiredLevel"
+    ],
+    "regions-towns": [
+      "placeType",
+      "province",
+      "requiredLevel"
+    ],
+    "transportation": [
+      "transportType",
+      "requiredLevel",
+      "cost"
+    ],
+    "discoveries": [
+      "discoveryType",
+      "requiredLevel"
+    ],
+    "secret-discoveries": [
+      "requiredLevel"
+    ],
+    "loot-chests": [
+      "chestType",
+      "tier",
+      "region"
+    ],
+    "lootruns": [
+      "requiredLevel",
+      "recommendedLevel",
+      "durationMinutes"
+    ],
+    "world-events": [
+      "requiredLevel",
+      "durationMinutes"
+    ],
+    "guilds": [
+      "guildTag",
+      "guildLevel",
+      "memberLimit"
+    ],
+    "guild-wars": [
+      "requiredLevel",
+      "playerCount"
+    ],
+    "guild-raids": [
+      "requiredLevel",
+      "playerCount",
+      "durationMinutes"
+    ],
+    "market-prices": [
+      "item",
+      "priceType",
+      "observedAt",
+      "priceRange",
+      "sampleCount"
+    ],
+    "game-changes": [
+      "versionLabel",
+      "environment",
+      "changeType",
+      "releasedAt"
+    ],
+    "translations": [
+      "category",
+      "context"
+    ]
+  }
 }
