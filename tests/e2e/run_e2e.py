@@ -125,8 +125,8 @@ def main():
                         r.get_by_label('評価・効率順').select_option('n-:HP（HP）');expect(r.locator('ol li')).to_have_count(0)
                         r.get_by_label('棒グラフの指標').select_option('利益（E）')
                         expect(r.locator('svg')).to_have_count(2)
-                        expect(p.locator('.build-radar svg')).to_have_count(1)
-                        expect(p.locator('.leveling-comparison .leveling-chart')).to_have_count(2)
+                        expect(p.locator('.build-radar').first.locator('svg')).to_have_count(1)
+                        expect(p.locator('.leveling-comparison').first.locator('.leveling-chart')).to_have_count(2)
                         shot('charts')
                     def calculations(p,c,shot):
                         fixture(p);r=p.locator('.id-roll-calculator')
@@ -196,7 +196,61 @@ def main():
                         shot('mobile-search');fixture(p);p.locator('[data-quest=e2e-a] input').first.check();expect(p.locator('[data-quest=e2e-a] [role=status]')).to_contain_text('1 / 2')
                         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                     for name,fn in [('navigation',site_navigation),('public-search',search),('public-comparison',comparison),('legacy-comparison-charts',legacy),('calculations',calculations),('storage-persistence',storage),('storage-blocked',storage_blocked),('storage-corrupt',corrupt_storage),('spoiler-image',spoiler_image),('clipboard',clipboard),('public-json-errors',errors)]:run_case(name,fn)
-                    run_case('mobile-smoke',mobile,True);browser.close()
+                    def chart_boundaries(p,c,shot):
+                        fixture(p);r=p.locator('.equipment-comparison')
+                        r.get_by_label('評価・効率順').select_option('r:総合おすすめ度')
+                        for i in range(4):r.locator('input[type=checkbox]').nth(i).check()
+                        r.get_by_label('棒グラフの指標').select_option('利益（E）')
+                        radar=r.locator('.wiki-radar-chart');bars=r.locator('.wiki-signed-bars')
+                        expect(radar.locator('.wiki-chart-grid')).to_have_count(5)
+                        expect(radar.locator('.wiki-chart-axis')).to_have_count(6)
+                        expect(radar.locator('.wiki-chart-tick')).to_have_count(5)
+                        expect(radar.locator('.wiki-chart-series')).to_have_count(1)
+                        expect(r).to_contain_text('高いほど難しい')
+                        expect(r).to_contain_text('未描画（6軸')
+                        expect(bars.locator('.wiki-bar-value')).to_have_count(2)
+                        expect(bars.locator('.wiki-bar-zero')).to_have_count(1)
+                        expect(bars.locator('.wiki-bar-missing')).to_have_count(1)
+                        assert bars.locator('.wiki-bar-value').evaluate_all("(xs)=>xs.every(x=>Number.isFinite(+x.getAttribute('x'))&&Number.isFinite(+x.getAttribute('width'))&&+x.getAttribute('width')>0)")
+                        expect(r.locator('.wiki-chart-ticks')).to_contain_text('-10 E ／ 0 E ／ 10 E')
+                        expect(p.locator('#chart-missing svg')).to_have_count(0)
+                        expect(p.locator('#chart-missing')).to_contain_text('描画しません')
+                        expect(p.locator('#chart-levels .leveling-chart')).to_have_count(2)
+                        expect(p.locator('#chart-levels .leveling-chart').first.locator('.leveling-chart-bar')).to_have_count(2)
+                        expect(p.locator('#chart-levels')).to_contain_text('架空推定：0 XP/h（推定）')
+                        expect(p.locator('#chart-levels')).to_contain_text('架空未確認、架空不正')
+                        expect(p.locator('#chart-mixed .leveling-chart')).to_have_count(0)
+                        expect(p.locator('#chart-mixed')).to_contain_text('比較条件が混在')
+                        r.get_by_label('棒グラフの指標').select_option('HP（HP）')
+                        expect(r.locator('.wiki-signed-bars')).to_have_count(0)
+                        expect(r).to_contain_text('比較可能な同一単位の数値なし')
+                        r.get_by_label('棒グラフの指標').select_option('利益（E）')
+                        # Extreme geometry uses the real shared renderer, not a copied formula.
+                        p.evaluate("""()=>{const box=document.createElement('div');box.id='chart-extreme';box.append(WikiCharts.bars('架空境界','E',[{name:'最小',value:-Number.MAX_VALUE},{name:'ゼロ',value:0},{name:'最大',value:Number.MAX_VALUE}]));document.querySelector('.md-content__inner').append(box)}""")
+                        assert p.locator('#chart-extreme rect').evaluate_all("(xs)=>xs.length===2&&xs.every(x=>Number.isFinite(+x.getAttribute('width'))&&+x.getAttribute('width')>0)")
+                        p.locator('#chart-extreme').scroll_into_view_if_needed();shot('extreme')
+                    def chart_themes(p,c,shot):
+                        fixture(p);r=p.locator('.equipment-comparison')
+                        for i in range(4):r.locator('input[type=checkbox]').nth(i).check()
+                        r.get_by_label('棒グラフの指標').select_option('利益（E）')
+                        for width,height,label in [(1440,900,'desktop'),(768,1024,'tablet'),(390,844,'phone'),(844,390,'landscape')]:
+                            p.set_viewport_size({'width':width,'height':height})
+                            for scheme in ['default','slate']:
+                                # Use actual theme toggle when current scheme differs.
+                                if p.locator('body').get_attribute('data-md-color-scheme')!=scheme:
+                                    p.locator('label[for^="__palette_"]:visible').first.click()
+                                expect(p.locator('body')).to_have_attribute('data-md-color-scheme',scheme)
+                                r.locator('.wiki-radar-chart').scroll_into_view_if_needed()
+                                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                                for chart in r.locator('svg').all():
+                                    assert chart.evaluate('(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=-2&&b.right<=innerWidth+2}')
+                                stroke=r.locator('.wiki-chart-series').first.evaluate('(e)=>getComputedStyle(e).stroke')
+                                assert stroke==('rgb(22, 108, 73)' if scheme=='default' else 'rgb(112, 217, 163)'),stroke
+                                shot(label+'-'+scheme)
+                    run_case('mobile-smoke',mobile,True)
+                    run_case('chart-boundaries',chart_boundaries)
+                    run_case('chart-themes',chart_themes)
+                    browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
     except Exception:
@@ -207,5 +261,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':12,'failed':0,'total':12} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':14,'failed':0,'total':14} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

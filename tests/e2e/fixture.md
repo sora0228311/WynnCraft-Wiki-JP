@@ -39,4 +39,12 @@
 
 <div class="build-radar"><table><tbody><tr><td>火力</td><td>★1</td></tr><tr><td>耐久力</td><td>★2</td></tr><tr><td>継戦能力</td><td>★3</td></tr><tr><td>マナ効率</td><td>★4</td></tr><tr><td>移動速度</td><td>★5</td></tr><tr><td>回復・支援能力</td><td>★3</td></tr></tbody></table></div>
 
-<div class="leveling-comparison"><table><tbody><tr><td>1</td><td>架空狩場</td><td>100</td><td>20</td><td>架空測定</td></tr></tbody></table></div>
+<div class="leveling-comparison"><table><tbody><tr><td>1</td><td>架空狩場</td><td>100</td><td>20</td><td>実測</td></tr></tbody></table></div>
+
+## C-03 架空チャート境界値
+
+<div id="chart-missing" class="build-radar"><table><tbody><tr><td>火力</td><td>★1</td></tr><tr><td>耐久力</td><td>★2</td></tr><tr><td>継戦能力</td><td>未評価</td></tr><tr><td>マナ効率</td><td>★4</td></tr><tr><td>移動速度</td><td>★5</td></tr><tr><td>回復・支援能力</td><td>★3</td></tr></tbody></table></div>
+
+<div id="chart-levels" class="leveling-comparison"><table><tbody><tr><td>1</td><td>架空実測</td><td>1,000</td><td>0</td><td>実測</td></tr><tr><td>2</td><td>架空推定</td><td>0</td><td>10</td><td>推定</td></tr><tr><td>3</td><td>架空未確認</td><td>未確認</td><td>-1</td><td>実測</td></tr><tr><td>4</td><td>架空不正</td><td>1,2</td><td>20</td><td>未確認</td></tr></tbody></table></div>
+
+<div id="chart-mixed" class="leveling-comparison"><table><tbody><tr data-comparison-group="A"><td>1</td><td>架空条件A</td><td>100</td><td>10</td><td>実測</td></tr><tr data-comparison-group="B"><td>2</td><td>架空条件B</td><td>200</td><td>20</td><td>実測</td></tr></tbody></table></div>
