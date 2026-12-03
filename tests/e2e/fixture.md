@@ -98,3 +98,7 @@
 <div id="c05-empty" class="quest-progress" data-quest="c05-empty" data-revision="1"><ol><li>手順IDなし</li></ol></div>
 
 <div id="c05-partial" class="quest-progress" data-quest="c05-partial" data-revision="1"><ol><li data-step="a">手順A</li><li data-step="a">重複A</li><li>欠落</li><li data-step="b">手順B</li></ol></div>
+
+## C-06 保存・復元（架空）
+
+<div id="c06-hub" class="exploration-hub"><script type="application/json">[{"id":"c06-manual","name":"架空訪問","type":"訪問","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture","progress":{"kind":"manual"}},{"id":"c06-discovery","name":"架空発見","type":"発見","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture","progress":{"kind":"discovery","id":"c06-found"}},{"id":"c06-quest","name":"架空クエスト進捗","type":"クエスト","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture","progress":{"kind":"quest","key":"wynnwiki:quest:/WynnCraft-Wiki-JP/e2e-fixture/:e2e-a:1","steps":["1","2"]}}]</script></div>

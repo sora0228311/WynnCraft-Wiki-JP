@@ -356,6 +356,64 @@ def main():
                         r.scroll_into_view_if_needed();shot('compatibility')
                     run_case('checklist-bulk',checklist_bulk)
                     run_case('checklist-compatibility',checklist_compatibility)
+                    def backup_restore(p,c,shot):
+                        fixture(p);r=p.locator('#c06-hub')
+                        a='wynnwiki:exploration:manual:v1';b='wynnwiki:discovery:found:v1';q='wynnwiki:quest:/WynnCraft-Wiki-JP/e2e-fixture/:e2e-a:1'
+                        p.evaluate("(ks)=>{localStorage.setItem(ks[0],'[\"old\"]');localStorage.setItem(ks[1],'[\"other\"]');localStorage.setItem('unrelated-c06','keep')}",[a,b]);p.reload()
+                        def upload(entries,version=1):
+                            r.get_by_label('進捗バックアップJSON').set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps({'format':'wynnwiki-progress','version':version,'entries':entries}).encode()})
+                        def restore(accept=True):
+                            p.once('dialog',lambda d:d.accept() if accept else d.dismiss());r.get_by_role('button',name='JSONを取り込む（既存と統合）').click()
+                        upload({a:['c06-manual'],b:['c06-found'],q:['1','2']});restore(False)
+                        expect(r.get_by_role('checkbox',name='架空訪問 を達成済みにする')).not_to_be_checked()
+                        restore();expect(r).to_contain_text('進捗を統合しました。')
+                        expect(r.get_by_role('checkbox',name='架空訪問 を達成済みにする')).to_be_checked()
+                        expect(p.locator('[data-quest=e2e-a] input:checked')).to_have_count(2)
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",a)==['old','c06-manual']
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",b)==['other','c06-found']
+                        with p.expect_download() as d:r.get_by_role('button',name='JSONエクスポート').click()
+                        data=json.loads(d.value.path().read_text(encoding='utf-8'))
+                        assert data['version']==1 and data['entries'][q]==['1','2'] and 'unrelated-c06' not in data['entries']
+                        upload({a:['bad']},2);r.get_by_role('button',name='JSONを取り込む（既存と統合）').click();expect(r).to_contain_text('バージョン')
+                        upload({'unrelated-c06':['bad']});r.get_by_role('button',name='JSONを取り込む（既存と統合）').click();expect(r).to_contain_text('保存キー')
+                        r.get_by_label('進捗バックアップJSON').set_input_files({'name':'large.json','mimeType':'application/json','buffer':b'x'*2000001})
+                        r.get_by_role('button',name='JSONを取り込む（既存と統合）').click();expect(r).to_contain_text('容量')
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='統合台帳の手動進捗を一括リセット').click()
+                        expect(r).to_contain_text('対象の手動進捗をリセットしました。')
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",a)==['old']
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",b)==['other']
+                        assert p.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",q)==['1','2']
+                        assert p.evaluate("localStorage.getItem('unrelated-c06')")=='keep'
+                        r.scroll_into_view_if_needed();shot('restore')
+                    def restore_failure(p,c,shot):
+                        fixture(p);r=p.locator('#c06-hub');a='wynnwiki:exploration:manual:v1';b='wynnwiki:discovery:found:v1'
+                        p.evaluate("(k)=>localStorage.setItem(k,'[\"old\", \"old\"]')",a)
+                        p.evaluate("""(k)=>{const old=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('test quota','QuotaExceededError');return old.call(this,key,value)}}""",b)
+                        r.get_by_label('進捗バックアップJSON').set_input_files({'name':'quota.json','mimeType':'application/json','buffer':json.dumps({'format':'wynnwiki-progress','version':1,'entries':{a:['new'],b:['new']}}).encode()})
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='JSONを取り込む（既存と統合）').click();expect(r).to_contain_text('巻き戻しました')
+                        assert p.evaluate("(k)=>localStorage.getItem(k)",a)=='["old", "old"]'
+                        assert p.evaluate("(k)=>localStorage.getItem(k)",b) is None
+                        p.reload();p.evaluate("(k)=>localStorage.setItem(k,'{bad')",b)
+                        p.once('dialog',lambda d:d.accept());r.get_by_label('進捗バックアップJSON').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':json.dumps({'format':'wynnwiki-progress','version':1,'entries':{a:['new'],b:['new']}}).encode()})
+                        r.get_by_role('button',name='JSONを取り込む（既存と統合）').click();expect(r).to_contain_text('元の保存データを変更していません')
+                        assert p.evaluate("(k)=>localStorage.getItem(k)",a)=='["old", "old"]'
+                        assert p.evaluate("(k)=>localStorage.getItem(k)",b)=='{bad'
+                        r.scroll_into_view_if_needed();shot('rollback')
+                    def storage_tabs(p,c,shot):
+                        fixture(p);other=c.new_page();other.goto(base+'e2e-fixture/')
+                        q='wynnwiki:quest:/WynnCraft-Wiki-JP/e2e-fixture/:e2e-a:1'
+                        assert p.evaluate("!!navigator.locks")
+                        # Real cooperative writer requests across two tabs; both mutations must survive.
+                        p.evaluate("(k)=>{window.c06pending=WikiStorage.transact(localStorage,[[k,old=>[...old,'1']]])}",q)
+                        other.evaluate("(k)=>WikiStorage.transact(localStorage,[[k,old=>[...old,'2']]])",q)
+                        p.evaluate("window.c06pending")
+                        expect(p.locator('[data-quest=e2e-a] input:checked')).to_have_count(2)
+                        expect(other.locator('[data-quest=e2e-a] input:checked')).to_have_count(2)
+                        other.close()
+                        p.reload();expect(p.locator('[data-quest=e2e-a] input:checked')).to_have_count(2)
+                    run_case('backup-restore',backup_restore)
+                    run_case('restore-failure',restore_failure)
+                    run_case('storage-tabs',storage_tabs)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -367,5 +425,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':17,'failed':0,'total':17} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':20,'failed':0,'total':20} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

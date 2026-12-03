@@ -8,9 +8,10 @@ function initQuestSpoilers(){
   const key="wynnwiki:spoilers:"+location.pathname;
   let storageOK=true;
   let states={};
+  const valid=x=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.values(x).every(v=>typeof v==="boolean");
   try {
     const saved=JSON.parse(localStorage.getItem(key)||"{}");
-    if(saved&&typeof saved==="object"&&!Array.isArray(saved))states=saved;
+    if(valid(saved))states=saved;else storageOK=false;
   }catch{storageOK=false;}
   blocks.forEach(block=>{block.open=states[block.id]===true;});
   const panel=document.createElement("div");panel.className="quest-spoiler-controls";
@@ -21,7 +22,7 @@ function initQuestSpoilers(){
   const warning=root.querySelector(".quest-spoiler-notice");
   if(warning)warning.after(panel);else blocks[0].before(panel);
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(blocks.map(b=>[b.id,b.open]))));storageOK=true;}catch{storageOK=false;}
+    try{if(!storageOK)throw Error();const current=JSON.parse(localStorage.getItem(key)||"{}");if(!valid(current))throw Error();localStorage.setItem(key,JSON.stringify({...current,...Object.fromEntries(blocks.map(b=>[b.id,b.open]))}));}catch{storageOK=false;}
     note.textContent=storageOK?"表示設定はこのページ・ブラウザに保存されます。":"表示設定を保存できません。このページ内でのみ切り替えられます。";
   }
   blocks.forEach(block=>block.addEventListener("toggle",save));
