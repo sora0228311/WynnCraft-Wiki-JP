@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {canonical} from './database-review.mjs';
 import {displayName} from './translations.mjs';
+import WynnBuilder from '../../docs/javascripts/wynnbuilder.js';
 
 const ROOT=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -96,8 +97,7 @@ function val(v,from,ctx){
 function safeWynnBuilder(r){
  const f=r.facts.wynnBuilderUrl;
  if(f?.state!=='known')return;
- let u;try{u=new URL(f.value);}catch{throw Error('Invalid WynnBuilder URL: '+r.id);}
- ensure(u.protocol==='https:'&&!u.username&&!u.password,'Unsafe WynnBuilder URL: '+r.id);
+ ensure(WynnBuilder.buildURL(f.value)!==null,'Unsafe WynnBuilder URL: '+r.id);
 }
 function sourceText(s){return md(s.id)+'：'+md(s.title)+'（'+md(s.kind)+'）'+(s.url?' '+md(s.url):'')+(s.retrievedAt?'／取得 '+md(s.retrievedAt):'');}
 function detail(r,k,path,ctx,block=false){
