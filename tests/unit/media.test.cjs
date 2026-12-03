@@ -1,0 +1,12 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict");
+const {questImageURL:url,questImageZoom:zoom}=require("../../docs/javascripts/quest-images.js");
+const {questSpoilerParse:parse,questSpoilerMerge:merge}=require("../../docs/javascripts/quest-spoilers.js");
+const base="https://example.test/wiki/quests/a/";
+for(const [input,expected] of [["../image.svg","https://example.test/wiki/quests/image.svg"],["/a.png","https://example.test/a.png"],["https://example.test/a.png","https://example.test/a.png"],["//other.test/a",null],["javascript:alert(1)",null],["data:image/png;base64,AA",null],["http://example.test/a",null],["https://a:b@example.test/a",null],["",null],[null,null]])test("image URL "+input,()=>assert.equal(url(input,base),expected));
+for(const [s,d,expected] of [[1,.5,1.5],[1,-.5,1],[4,.5,4],[3.5,.5,4],[2,-.5,1.5],[NaN,1,1],[1,Infinity,1]])test("zoom "+s+" "+d,()=>assert.equal(zoom(s,d),expected));
+for(const raw of ["","null","[]","true","1","{bad","{\"a\":1}","{\"a\":null}","{\"a\":{}}"])test("invalid saved state "+raw,()=>{assert.equal(parse(raw),null);assert.equal(merge(raw,[["a",true]]),null);});
+test("absent state is empty",()=>assert.equal(Object.keys(parse(null)).length,0));
+test("boolean map round trip",()=>assert.equal(merge('{"a":true,"old":true}',[["a",false],["new",true]]),'{"a":false,"old":true,"new":true}'));
+test("prototype names are own data only",()=>{const data=parse('{"__proto__":true,"constructor":false}');assert.equal(Object.getPrototypeOf(data),null);assert.equal(data.__proto__,true);assert.equal(data.constructor,false);assert.equal(data.toString,undefined);assert.equal(merge(null,[["__proto__",true]]),'{"__proto__":true}');});
+test("invalid updates do not alter stored map",()=>assert.equal(merge('{"a":false}',[["a","true"],["",true],[null,true]]),'{"a":false}'));
