@@ -26,7 +26,7 @@ C08PUBLICCONTROLXYZ
 
 <figure><a class="quest-image" href="../assets/e2e-test.svg"><img src="../assets/e2e-test.svg" alt="架空攻略画像" width="160" height="90"></a><figcaption>架空図（テスト専用）</figcaption></figure>
 
-<a class="wynnbuilder-link" href="https://example.invalid/builder#synthetic">架空ビルド</a>
+<a class="wynnbuilder-link" href="https://wynnbuilder.github.io/builder/#C09Synthetic_+-">架空ビルド</a>
 
 ## 鑑定・周回
 
@@ -123,3 +123,10 @@ C08PUBLICCONTROLXYZ
 <figure id="c08-broken"><a class="quest-image" href="../assets/c08-missing.svg"><img src="../assets/c08-missing.svg" alt="架空欠落画像"></a></figure>
 
 <figure id="c08-missing-alt"><a class="quest-image" href="../assets/e2e-test.svg"><img src="../assets/e2e-test.svg"></a></figure>
+
+
+<div id="c09-links">
+<a class="wynnbuilder-link" href="https://example.invalid/builder/#C09Synthetic">架空不正リンク</a>
+<a class="wynnbuilder-link" href="https://wynnbuilder.github.io/builder/#C09Missing" data-verification="broken">架空参照切れ</a>
+<a class="wynnbuilder-link" href="https://hppeng-wynn.github.io/builder?v=8#C09Legacy_+-" data-verification="unverified">架空未確認リンク</a>
+</div>
