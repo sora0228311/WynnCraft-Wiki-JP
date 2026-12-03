@@ -72,3 +72,7 @@ backup-restore、restore-failure、storage-tabs、discovery-and-restartを追加
 ## C-07追加
 
 copy-verified、copy-mobileを追加。23/23、画像45枚。実クリップボード読戻し、架空座標・構文、模擬権限拒否・APIなし、タッチ操作を検証。詳細は[座標・コマンドコピー共通処理](../unit/copy-policy.md)。
+
+## C-08追加
+
+media-desktop、media-mobileを追加し25/25合格、画像49枚。100～400%倍率、リセット、ESC・フォーカス、欠落画像・alt、個別ヒントと解答、保存再読込・破損値保護、タッチ44px、生成索引の秘密語3件除外と安全な対照語の残存を検証。PC1440×900・モバイル390×844の模擬Chromium。実機・タブレット・横画面・Firefox/WebKit・C-08固有の保存拒否/容量検証は未実施。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47223590034。
