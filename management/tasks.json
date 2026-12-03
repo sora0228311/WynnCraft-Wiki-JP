@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.114.0",
+  "wikiVersion": "ver.0.115.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1533,7 +1533,7 @@
       "title": "探索マップ・統合検索の整備",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "登録済み座標データを使用し、地形図と座標図を区別して検索・進捗・表示を検証する。",
       "completionCriteria": "登録済み座標データを使用し、地形図と座標図を区別して検索・進捗・表示を検証する。",
       "dependencies": [
@@ -1546,28 +1546,68 @@
         "探索仕様"
       ],
       "relatedPaths": [
+        "docs/javascripts/exploration-core.js",
         "docs/javascripts/exploration-hub.js",
-        "docs/exploration/map.md"
+        "docs/exploration/map.md",
+        "mkdocs.yml",
+        "docs/stylesheets/extra.css",
+        "templates/exploration-map.md",
+        "tests/unit/exploration.test.cjs",
+        "tests/run-unit.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/prepare_site.py",
+        "tests/e2e/run_e2e.py",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "探索台帳・座標・進捗対象検証、検索・経路・ネタバレ・操作・保存互換を改善。",
+      "verificationStatus": "新規58・全785、B-06統合36、E2E29/29、画像61、検索索引・厳格ビルド合格。初回ラベル特定失敗を修正。実ゲーム座標・地形・実データ整合未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.115.0",
+      "relatedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
+      "evidence": [
+        {
+          "path": "tests/unit/exploration.test.cjs",
+          "version": "ver.0.115.0",
+          "note": "58追加、全785・14群合格"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.115.0",
+          "note": "29/29、画像61、生成索引、厳格ビルド、アーカイブ15786283488: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010; 検証コミット f245e6e6777c196d20824f1457bd6e1cadab9c73"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-10実施指示"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "修正待ち",
+          "reason": "初回E2E28/29・地域選択欄ラベル特定タイムアウト"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "修正待ち",
+          "to": "完了",
+          "reason": "明示ラベル修正、全テスト合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010"
         }
       ],
       "releaseScope": "必須"
@@ -3271,5 +3311,46 @@
     "physicalDeviceVerified": false,
     "realBuildVerified": false,
     "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+  },
+  "explorationVerification": {
+    "status": "完了（架空台帳による機能検証）",
+    "core": "docs/javascripts/exploration-core.js",
+    "hub": "docs/javascripts/exploration-hub.js",
+    "guide": "templates/exploration-map.md",
+    "test": "tests/unit/exploration.test.cjs",
+    "maxRecords": 2000,
+    "coordinatePlotOnly": true,
+    "confirmedCoordinatesOnly": true,
+    "legacyProgressKeysPreserved": true,
+    "backupVersion": 1,
+    "searchIndexFixtureVerified": true,
+    "newUnitChecks": 58,
+    "unitChecks": 785,
+    "unitSuites": 14,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 29,
+    "e2ePassed": 29,
+    "screenshots": 61,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "initialFailure": {
+      "runId": 47231075457,
+      "e2ePassed": 28,
+      "e2eTotal": 29,
+      "reason": "地域選択欄のアクセシブル名の特定でタイムアウト。各操作欄に明示aria-labelを追加して解消。"
+    },
+    "verifiedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
+    "artifactId": 15786283488,
+    "physicalDeviceVerified": false,
+    "realGameCoordinatesVerified": false,
+    "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
   }
 }
