@@ -149,6 +149,7 @@ extra_javascript:
   - javascripts/build-radar.js
   - javascripts/leveling-charts.js
   - javascripts/quest-catalogue.js
+  - javascripts/checklist-core.js
   - javascripts/quest-progress.js
   - javascripts/quest-images.js
   - javascripts/quest-spoilers.js

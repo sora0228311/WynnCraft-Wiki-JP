@@ -242,3 +242,7 @@
 .md-typeset .wiki-chart-swatch { font-weight:700; }
 .md-typeset .leveling-chart-bar { background:var(--wiki-chart-series-1); }
 @media (max-width:480px) { .md-typeset .wiki-chart-axis-list { columns:1; } }
+
+/* C-05: checklist bulk controls wrap on narrow screens. */
+.md-typeset .quest-progress-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
+.md-typeset .quest-progress-actions .md-button:disabled { opacity:.5; cursor:default; }

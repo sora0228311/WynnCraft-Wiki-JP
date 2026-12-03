@@ -62,3 +62,6 @@
 ギミック・パズルの詳細攻略は `templates/quest-puzzles.md` の共通書式を適用する。
 
 クエストボスの詳細攻略は `templates/quest-boss.md` の共通書式を適用する。
+
+
+共通の入力規則・一括操作・旧進捗保護は [チェックリスト共通書式](checklist.md) を参照。data-quest と data-revision は必須。同じページ内の同一組合せは使用しない。

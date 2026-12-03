@@ -11,7 +11,8 @@ const suites=[
  {id:"C01-search",file:"tests/search/test_search.cjs"},
  {id:"C02-comparison",file:"tests/comparison/test_comparison.cjs"},
  {id:"C03-charts",file:"tests/unit/charts.test.cjs",native:true},
- {id:"C04-calculation",file:"tests/unit/calculation-core.test.cjs",native:true}
+ {id:"C04-calculation",file:"tests/unit/calculation-core.test.cjs",native:true},
+ {id:"C05-checklist",file:"tests/unit/checklist.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}
