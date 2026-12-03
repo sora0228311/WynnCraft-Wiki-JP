@@ -73,7 +73,7 @@ def main():
         check('item and quest catalogue blocks added',all('B06 BEGIN catalogue' in changes[f'docs/{k}/index.md']['content'] for k in ['items','quests','professions','exploration','guilds']))
         check('navigation generated in existing categories','B06 BEGIN classes' in changes['mkdocs.yml']['content'] and 'B06 BEGIN quests' in changes['mkdocs.yml']['content'])
         wpath=next(k for k in changes if '/weapons/' in k and not k.endswith('/index.md'));w=changes[wpath]['content']
-        check('zero false range and unknown distinct','0（' in w and 'いいえ' in w and '0 ～ 2' in w and '未確認' in w)
+        check('zero false range and unknown distinct','0 level（' in w and 'いいえ' in w and '0 ～ 2' in w and '未確認' in w)
         check('bilingual reference translation and source displayed','参考訳' in w and 'Synthetic' in w and 'fixture-source' in w and '情報確認日' in w)
         check('HTML/Markdown payload escaped','<script>' not in w and '&#60;script&#62;' in w and '[bad](javascript:' not in w)
         check('related links resolve to selected article','archer/index.md' in w and 'other-items/' in w)
