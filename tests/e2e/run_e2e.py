@@ -309,6 +309,53 @@ def main():
                         fill(r,[('ギルドXP合計','1e308')]);value(r,'1時間あたりギルドXP','未算出')
                         r.scroll_into_view_if_needed();shot('guild')
                     run_case('calculator-inputs',calculator_inputs)
+                    def checklist_bulk(p,c,shot):
+                        fixture(p)
+                        for kind in ['preparation','exploration','equipment','guild']:
+                            r=p.locator('#c05-'+kind)
+                            expect(r.get_by_role('status')).to_contain_text('0 / 3（0.0%）')
+                            r.locator('input').first.check();expect(r.get_by_role('status')).to_contain_text('1 / 3（33.3%）')
+                            r.get_by_role('button',name='すべて選択').click();expect(r.get_by_role('status')).to_contain_text('3 / 3（100.0%）')
+                            expect(r.locator('input:checked')).to_have_count(3)
+                        p.reload()
+                        for kind in ['preparation','exploration','equipment','guild']:expect(p.locator('#c05-'+kind+' input:checked')).to_have_count(3)
+                        r=p.locator('#c05-preparation')
+                        p.once('dialog',lambda d:d.dismiss());r.get_by_role('button',name='すべて解除').click();expect(r.locator('input:checked')).to_have_count(3)
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='すべて解除').click();expect(r.get_by_role('status')).to_contain_text('0 / 3')
+                        expect(p.locator('#c05-equipment input:checked')).to_have_count(3)
+                        r=p.locator('#c05-guild');r.locator('input').first.uncheck();expect(r.get_by_role('status')).to_contain_text('2 / 3')
+                        p.goto(base);p.goto(base+'e2e-fixture/');expect(p.locator('#c05-guild input:checked')).to_have_count(2)
+                        r.scroll_into_view_if_needed();shot('bulk')
+                    def checklist_compatibility(p,c,shot):
+                        fixture(p)
+                        p.evaluate("""()=>{const k=s=>'wynnwiki:quest:'+location.pathname+':'+s;localStorage.setItem(k('c05-revision:1'),'["same","old-hidden"]');localStorage.setItem(k('c05-duplicate:1'),'["a"]');localStorage.setItem(k('c05-partial:1'),'["a","old-hidden","a"]');localStorage.setItem(k('c05-equipment:1'),'{bad');localStorage.setItem('unrelated-test-key','keep');}""")
+                        p.reload()
+                        expect(p.locator('#c05-old input')).to_be_checked();expect(p.locator('#c05-new input')).not_to_be_checked()
+                        p.locator('#c05-new input').check();expect(p.locator('#c05-old input')).to_be_checked()
+                        for id in ['c05-duplicate1','c05-duplicate2','c05-missing','c05-empty']:
+                            expect(p.locator('#'+id+' input')).to_have_count(0)
+                        expect(p.locator('#c05-duplicate1 [role=status]')).to_contain_text('重複')
+                        expect(p.locator('#c05-missing [role=status]')).to_contain_text('固有ID')
+                        expect(p.locator('#c05-empty [role=status]')).to_contain_text('対象なし')
+                        r=p.locator('#c05-partial');expect(r.locator('input')).to_have_count(2);expect(r).to_contain_text('重複 1 件・欠落または不正 1 件')
+                        expect(r.get_by_role('status')).to_contain_text('1 / 2')
+                        r.get_by_role('button',name='すべて選択').click()
+                        p.once('dialog',lambda d:d.accept());r.get_by_role('button',name='攻略進捗をリセット').click()
+                        assert p.evaluate("JSON.parse(localStorage.getItem('wynnwiki:quest:'+location.pathname+':c05-partial:1'))")==['old-hidden']
+                        r=p.locator('#c05-equipment');r.locator('input').first.check();expect(r.get_by_role('status')).to_contain_text('1 / 3')
+                        expect(r).to_contain_text('元の保存データを保護')
+                        assert p.evaluate("localStorage.getItem('wynnwiki:quest:'+location.pathname+':c05-equipment:1')")=='{bad'
+                        assert p.evaluate("localStorage.getItem('wynnwiki:quest:'+location.pathname+':c05-duplicate:1')")=='["a"]'
+                        assert p.evaluate("localStorage.getItem('unrelated-test-key')")=='keep'
+                        assert p.evaluate("JSON.parse(localStorage.getItem('wynnwiki:quest:'+location.pathname+':c05-revision:1'))")==['same','old-hidden']
+                        # Real storage event in a second tab and scoped merge.
+                        other=c.new_page();other.goto(base+'e2e-fixture/');other.locator('#c05-exploration input').first.check()
+                        expect(p.locator('#c05-exploration input').first).to_be_checked()
+                        p.locator('#c05-exploration input').nth(1).check()
+                        expect(other.locator('#c05-exploration input:checked')).to_have_count(2);other.close()
+                        r.scroll_into_view_if_needed();shot('compatibility')
+                    run_case('checklist-bulk',checklist_bulk)
+                    run_case('checklist-compatibility',checklist_compatibility)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -320,5 +367,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':15,'failed':0,'total':15} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':17,'failed':0,'total':17} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

@@ -57,3 +57,8 @@ localhostの一時HTTPサーバー、ランダムポート、/WynnCraft-Wiki-JP/
 ## C-04追加
 
 calculator-inputsシナリオ追加、15/15合格、スクリーンショット30枚。対象計算機の代表操作と異常入力を確認。[計算機共通入力・検証](../unit/calculation-policy.md)参照。
+
+
+## C-05追加
+
+checklist-bulk/checklist-compatibilityシナリオ追加、17/17合格、画像34枚。5用途の共通書式、旧改訂、破損保存、他キー、別タブを検証。完全同時書込の原子性・容量・復元は未検証。詳細: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197。

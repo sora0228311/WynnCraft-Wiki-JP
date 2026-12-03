@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.109.0",
+  "wikiVersion": "ver.0.110.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
+  "baselineCommit": "99ddefa9e410983aeb732fe2864fc9f1ba66825e",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
-      "method": "GitHub recursive tree 317 files; C-04新規3ファイル加算"
+      "commit": "99ddefa9e410983aeb732fe2864fc9f1ba66825e",
+      "method": "GitHub recursive tree 320 files; C-05新規3ファイル加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47064233345",
+      "commit": "99ddefa9e410983aeb732fe2864fc9f1ba66825e",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47071526804",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -61,6 +61,11 @@
     "c04Verification": {
       "commit": "2d1e0d2119844ea7f6d3593b21035c1cac524986",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47070902780",
+      "conclusion": "success"
+    },
+    "c05Verification": {
+      "commit": "4e3f8c72f88ff93346cf921a3a12dc1d545ae44c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197",
       "conclusion": "success"
     }
   },
@@ -291,12 +296,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 17,
+      "numerator": 18,
       "denominator": 50,
-      "percent": 34
+      "percent": 36
     },
     "statusCounts": {
-      "未着手": 33,
+      "未着手": 32,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -307,7 +312,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 17,
+      "完了": 18,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -378,12 +383,12 @@
         "total": 11,
         "excluded": 0,
         "completion": {
-          "numerator": 4,
+          "numerator": 5,
           "denominator": 11,
-          "percent": 36.4
+          "percent": 45.5
         },
         "statusCounts": {
-          "未着手": 7,
+          "未着手": 6,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -394,7 +399,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 4,
+          "完了": 5,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -534,18 +539,19 @@
       "C-02",
       "C-03",
       "C-04",
+      "C-05",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "C-05",
+    "nextRecommendedTaskId": "C-06",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 320,
+    "repositoryFiles": 323,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
-    "templates": 67,
-    "javascriptFiles": 33,
+    "templates": 68,
+    "javascriptFiles": 34,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -749,6 +755,40 @@
       "physicalDeviceVerified": false,
       "realGameDataVerified": false,
       "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
+    },
+    "checklistVerification": {
+      "status": "完了（既存チェックリスト共通化・架空データ検証）",
+      "core": "docs/javascripts/checklist-core.js",
+      "guide": "templates/checklist.md",
+      "test": "tests/unit/checklist.test.cjs",
+      "uses": [
+        "クエスト",
+        "攻略準備",
+        "探索ルート",
+        "装備準備",
+        "ギルド育成"
+      ],
+      "legacyKeyPreserved": true,
+      "legacyArrayPreserved": true,
+      "revisionIsolation": true,
+      "unknownIdsPreserved": true,
+      "corruptStoragePreserved": true,
+      "newUnitChecks": 44,
+      "unitChecks": 546,
+      "unitSuites": 9,
+      "e2eScenarios": 17,
+      "e2ePassed": 17,
+      "screenshots": 34,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "4e3f8c72f88ff93346cf921a3a12dc1d545ae44c",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197",
+      "artifactId": 15703639846,
+      "physicalDeviceVerified": false,
+      "realUserDataTested": false,
+      "remaining": "C-06保存・復元・容量・同時更新の限界と移行検証"
     }
   },
   "articles": {
@@ -1052,8 +1092,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "89ef5d8a1262d25a6e3ad5b957882f36731cdf6b",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47064233345",
+      "commit": "99ddefa9e410983aeb732fe2864fc9f1ba66825e",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47071526804",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1163,6 +1203,40 @@
       "physicalDeviceVerified": false,
       "realGameDataVerified": false,
       "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
+    },
+    "checklistVerification": {
+      "status": "完了（既存チェックリスト共通化・架空データ検証）",
+      "core": "docs/javascripts/checklist-core.js",
+      "guide": "templates/checklist.md",
+      "test": "tests/unit/checklist.test.cjs",
+      "uses": [
+        "クエスト",
+        "攻略準備",
+        "探索ルート",
+        "装備準備",
+        "ギルド育成"
+      ],
+      "legacyKeyPreserved": true,
+      "legacyArrayPreserved": true,
+      "revisionIsolation": true,
+      "unknownIdsPreserved": true,
+      "corruptStoragePreserved": true,
+      "newUnitChecks": 44,
+      "unitChecks": 546,
+      "unitSuites": 9,
+      "e2eScenarios": 17,
+      "e2ePassed": 17,
+      "screenshots": 34,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "4e3f8c72f88ff93346cf921a3a12dc1d545ae44c",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197",
+      "artifactId": 15703639846,
+      "physicalDeviceVerified": false,
+      "realUserDataTested": false,
+      "remaining": "C-06保存・復元・容量・同時更新の限界と移行検証"
     }
   },
   "automation": {
@@ -1205,9 +1279,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 17,
+      "numerator": 18,
       "denominator": 41,
-      "percent": 41.5
+      "percent": 43.9
     },
     "optionalTaskCompletion": {
       "numerator": 0,

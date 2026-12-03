@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.109.0",
+  "wikiVersion": "ver.0.110.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -1143,7 +1143,7 @@
       "title": "攻略チェックリストの共通化",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "クエスト等の進捗ID・改訂・選択・リセットの共通動作を検証する。",
       "completionCriteria": "クエスト等の進捗ID・改訂・選択・リセットの共通動作を検証する。",
       "dependencies": [
@@ -1153,27 +1153,61 @@
         "11-10 G"
       ],
       "relatedPaths": [
-        "docs/javascripts/quest-progress.js"
+        "docs/javascripts/quest-progress.js",
+        "docs/javascripts/checklist-core.js",
+        "mkdocs.yml",
+        "tests/run-unit.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "docs/stylesheets/extra.css",
+        "templates/quest-steps.md",
+        "templates/checklist.md",
+        "tests/unit/checklist.test.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37 / jsdom 26.1.0",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "共通チェックリスト・保存互換・ID/改訂検証・一括操作を実装。",
+      "verificationStatus": "新規44・全546、E2E17/17、画像34、検索120・比較84・厳格ビルド合格。実データ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.110.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "templates/checklist.md",
+          "version": "ver.0.110.0",
+          "note": "5用途共通書式・保存互換・改訂・操作規則"
+        },
+        {
+          "path": "tests/unit/checklist.test.cjs",
+          "version": "ver.0.110.0",
+          "note": "44追加・全546、E2E17/17、画像34、アーカイブ15703639846: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197; 検証コミット 4e3f8c72f88ff93346cf921a3a12dc1d545ae44c"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-05実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "共通チェックリスト・単体・実ブラウザ・回帰・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197"
         }
       ],
       "releaseScope": "必須"
@@ -2926,5 +2960,39 @@
     "physicalDeviceVerified": false,
     "realGameDataVerified": false,
     "unverifiedGameFormulas": "SP・DPS・属性・HP/EHP・Crafted性能・ゲーム固有XP閾値・確率計算等は保留"
+  },
+  "checklistVerification": {
+    "status": "完了（既存チェックリスト共通化・架空データ検証）",
+    "core": "docs/javascripts/checklist-core.js",
+    "guide": "templates/checklist.md",
+    "test": "tests/unit/checklist.test.cjs",
+    "uses": [
+      "クエスト",
+      "攻略準備",
+      "探索ルート",
+      "装備準備",
+      "ギルド育成"
+    ],
+    "legacyKeyPreserved": true,
+    "legacyArrayPreserved": true,
+    "revisionIsolation": true,
+    "unknownIdsPreserved": true,
+    "corruptStoragePreserved": true,
+    "newUnitChecks": 44,
+    "unitChecks": 546,
+    "unitSuites": 9,
+    "e2eScenarios": 17,
+    "e2ePassed": 17,
+    "screenshots": 34,
+    "c01RegressionChecks": 120,
+    "c02RegressionChecks": 84,
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "4e3f8c72f88ff93346cf921a3a12dc1d545ae44c",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076048197",
+    "artifactId": 15703639846,
+    "physicalDeviceVerified": false,
+    "realUserDataTested": false,
+    "remaining": "C-06保存・復元・容量・同時更新の限界と移行検証"
   }
 }

@@ -74,3 +74,27 @@
 <div class="exploration-travel-calculator"></div>
 
 <div id="c04-guild" class="endgame-efficiency-calculator" data-kind="guild-raid"></div>
+
+## C-05 共通チェックリスト（架空）
+
+<div id="c05-preparation" class="quest-progress" data-quest="c05-preparation" data-revision="1" data-progress-label="架空preparation"><ol><li data-step="a">架空A</li><li data-step="b">架空B</li><li data-step="c">架空C</li></ol></div>
+
+<div id="c05-exploration" class="quest-progress" data-quest="c05-exploration" data-revision="1" data-progress-label="架空exploration"><ol><li data-step="a">架空A</li><li data-step="b">架空B</li><li data-step="c">架空C</li></ol></div>
+
+<div id="c05-equipment" class="quest-progress" data-quest="c05-equipment" data-revision="1" data-progress-label="架空equipment"><ol><li data-step="a">架空A</li><li data-step="b">架空B</li><li data-step="c">架空C</li></ol></div>
+
+<div id="c05-guild" class="quest-progress" data-quest="c05-guild" data-revision="1" data-progress-label="架空guild"><ol><li data-step="a">架空A</li><li data-step="b">架空B</li><li data-step="c">架空C</li></ol></div>
+
+<div id="c05-old" class="quest-progress" data-quest="c05-revision" data-revision="1"><ol><li data-step="same">旧版</li></ol></div>
+
+<div id="c05-new" class="quest-progress" data-quest="c05-revision" data-revision="2"><ol><li data-step="same">新版</li></ol></div>
+
+<div id="c05-duplicate1" class="quest-progress" data-quest="c05-duplicate" data-revision="1"><ol><li data-step="a">重複1</li></ol></div>
+
+<div id="c05-duplicate2" class="quest-progress" data-quest="c05-duplicate" data-revision="1"><ol><li data-step="b">重複2</li></ol></div>
+
+<div id="c05-missing" class="quest-progress"><ol><li data-step="a">リストID欠落</li></ol></div>
+
+<div id="c05-empty" class="quest-progress" data-quest="c05-empty" data-revision="1"><ol><li>手順IDなし</li></ol></div>
+
+<div id="c05-partial" class="quest-progress" data-quest="c05-partial" data-revision="1"><ol><li data-step="a">手順A</li><li data-step="a">重複A</li><li>欠落</li><li data-step="b">手順B</li></ol></div>
