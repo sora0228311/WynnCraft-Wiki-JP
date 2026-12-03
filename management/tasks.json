@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.103.0",
+  "wikiVersion": "ver.0.104.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -821,7 +821,7 @@
       "title": "検索・絞り込み機能の共通化",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存検索コードを比較し、日英名・複数条件・空データ・未確認値を扱う共通処理を検証する。",
       "completionCriteria": "既存検索コードを比較し、日英名・複数条件・空データ・未確認値を扱う共通処理を検証する。",
       "dependencies": [
@@ -833,27 +833,66 @@
       ],
       "relatedPaths": [
         "docs/javascripts/item-catalogue.js",
-        "docs/javascripts/quest-catalogue.js"
+        "docs/javascripts/quest-catalogue.js",
+        "docs/javascripts/endgame-catalogue.js",
+        "docs/javascripts/gathering-catalogue.js",
+        "docs/javascripts/profession-materials.js",
+        "docs/javascripts/exploration-catalogue.js",
+        "docs/javascripts/exploration-hub.js",
+        "docs/javascripts/guild-reference.js",
+        "docs/javascripts/market-tools.js",
+        "docs/javascripts/identification-tools.js",
+        "docs/javascripts/endgame-rewards.js",
+        "docs/javascripts/search-core.js",
+        "docs/javascripts/public-search.js",
+        "mkdocs.yml",
+        "tests/data/test_publication.py",
+        "tests/search/test_search.cjs",
+        "docs/index.md",
+        "data/search-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / Python 3.12 / jsdom 26.1.0 / MkDocs",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "実装済み（既存11本共通化・40種別の横断検索）",
+      "verificationStatus": "共通ロジック・実HTMLのDOM検証120チェック、B-06実生成JSON4チェック、B-06回帰33・B-05回帰78、厳格ビルド合格。実ブラウザ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.104.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "data/search-policy.md",
+          "version": "ver.0.104.0",
+          "note": "共通検索仕様・既存互換性・運用手順"
+        },
+        {
+          "path": "tests/search/test_search.cjs",
+          "version": "ver.0.104.0",
+          "note": "120＋4チェック合格: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47036760805; 検証コミット be2f802d8cd32fa935f865c646f616786c79a231"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-01実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "共通検索・11本の既存DOM・公開JSON契約の検証合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47036760805"
         }
       ],
       "releaseScope": "必須"
@@ -2562,5 +2601,26 @@
     "status": "完了（架空データで生成・保護・承認ステージを検証）",
     "gameDataVerified": false,
     "automaticPublication": false
+  },
+  "commonSearch": {
+    "status": "完了（架空データ・DOM検証済み）",
+    "policyPath": "data/search-policy.md",
+    "corePath": "docs/javascripts/search-core.js",
+    "uiPath": "docs/javascripts/public-search.js",
+    "testPath": "tests/search/test_search.cjs",
+    "legacyScripts": 11,
+    "datasetTypes": 40,
+    "facetCount": 14,
+    "sortModes": 6,
+    "pageSize": 50,
+    "logicAndDomChecksPassed": 120,
+    "projectionContractChecksPassed": 4,
+    "b06IntegrationCasesPassed": 33,
+    "b05RegressionCasesPassed": 78,
+    "strictBuildPassed": true,
+    "verifiedCommit": "be2f802d8cd32fa935f865c646f616786c79a231",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47036760805",
+    "realBrowserVerified": false,
+    "realGameDataVerified": false
   }
 }

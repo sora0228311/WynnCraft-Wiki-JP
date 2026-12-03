@@ -1,8 +1,8 @@
 /* Filter verified profession materials and ingredients; no assumed game data. */
 function initProfessionMaterials(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim(),tags=s=>String(s??"").split("、").map(v=>v.trim()).filter(Boolean),collator=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
- const int=s=>/^\d+$/.test(String(s??"").trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
+ const norm=WikiSearch.normalize,tags=WikiSearch.tags,collator=WikiSearch.collator;
+ const int=WikiSearch.integer;
  const obj=s=>{try{const v=JSON.parse(s||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}};
  const finite=v=>typeof v==="number"&&Number.isFinite(v)?v:null;
  document.querySelectorAll(".profession-material-catalogue").forEach(root=>{
@@ -34,8 +34,8 @@ function initProfessionMaterials(){
    const ev=r=>Object.hasOwn(effects(r),effect.value)?finite(effects(r)[effect.value]):null;
    const value=r=>sort.value==="effect"?ev(r):sort.value.startsWith("price")?price(r):sort.value==="rating"?rating(r):int(cell(r,1));
    rows.sort((a,b)=>{const byName=collator.compare(a.cells[0]?.dataset.yomi||cell(a,0),b.cells[0]?.dataset.yomi||cell(b,0));if(sort.value==="name")return byName;const x=value(a),y=value(b);if(x===null||y===null)return x===y?byName:x===null?1:-1;return (["effect","price-desc","rating"].includes(sort.value)?y-x:x-y)||byName;});
-   let n=0;rows.forEach(r=>{const level=int(cell(r,1)),v=ev(r),c=price(r);r.hidden=invalid||!norm(cell(r,0)+" "+(r.cells[0]?.dataset.yomi||"")).includes(norm(q.value))||(l!==null&&(level===null||level<l))||(h!==null&&(level===null||level>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value))||(effect.value!==""&&v===null)||(T!==null&&(v===null||v<T))||(priceType.value!==""&&cell(r,10)!==priceType.value)||(group.value!==""&&cell(r,12)!==group.value)||(p!==null&&(c===null||c<p))||(P!==null&&(c===null||c>P))||(["effect","price","price-desc","rating"].includes(sort.value)&&value(r)===null);if(!r.hidden)n++;body.append(r);});
-   status.textContent=invalid?"入力範囲を確認してください。":rows.length?n+" / "+rows.length+" 件":"確認済みデータは登録準備中です。";
+   let n=0;rows.forEach(r=>{const level=int(cell(r,1)),v=ev(r),c=price(r);r.hidden=invalid||!WikiSearch.matchRow(r,[0],q.value)||(l!==null&&(level===null||level<l))||(h!==null&&(level===null||level>h))||!WikiSearch.matchFacets(r,facets,cell)||(effect.value!==""&&v===null)||(T!==null&&(v===null||v<T))||(priceType.value!==""&&cell(r,10)!==priceType.value)||(group.value!==""&&cell(r,12)!==group.value)||(p!==null&&(c===null||c<p))||(P!==null&&(c===null||c>P))||(["effect","price","price-desc","rating"].includes(sort.value)&&value(r)===null);if(!r.hidden)n++;body.append(r);});
+   status.textContent=invalid?"入力範囲を確認してください。":WikiSearch.countText(n,rows.length,"確認済みデータは登録準備中です。");
   }
   controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);reset.addEventListener("click",()=>{[q,lo,hi,pl,ph,threshold,effect,priceType,group,...facets.map(x=>x[1])].forEach(e=>e.value="");sort.value="level";refresh();});refresh();
  });

@@ -15,8 +15,8 @@ function rewardPlan(rows,quantity,minutes){
 }
 function initEndgameRewards(){
  const make=(t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;return e;};
- const norm=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
- const tags=s=>s.split("、").map(x=>x.trim()).filter(Boolean);
+ const norm=WikiSearch.normalize;
+ const tags=WikiSearch.tags;
  const integer=s=>/^\d+$/.test(String(s).trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
  const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
  function field(label,type,min,initial=""){
@@ -38,8 +38,8 @@ function initEndgameRewards(){
    const l=integer(lo.value),h=integer(hi.value),invalid=(lo.value!==""&&l===null)||(hi.value!==""&&h===null)||(l!==null&&h!==null&&l>h);
    const level=r=>integer(cell(r,2));const rating=r=>{const v=integer(r.cells[9]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
    rows.sort((a,b)=>{const byName=cell(a,0).localeCompare(cell(b,0),"ja");if(sort.value==="name")return byName;const x=sort.value==="rating"?rating(a):level(a),y=sort.value==="rating"?rating(b):level(b);if(x===null||y===null)return x===y?byName:x===null?1:-1;return (sort.value==="rating"?y-x:x-y)||byName;});
-   let n=0;rows.forEach(r=>{const lv=level(r);r.hidden=invalid||!norm(cell(r,0)).includes(norm(q.value))||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!facets.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value));if(!r.hidden)n++;body.append(r);});
-   status.textContent=invalid?"レベル範囲を確認してください。":rows.length?n+" / "+rows.length+" 件":"確認済み交換品は登録準備中です。";
+   let n=0;rows.forEach(r=>{const lv=level(r);r.hidden=invalid||!WikiSearch.matchRow(r,[0],q.value)||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!WikiSearch.matchFacets(r,facets,cell);if(!r.hidden)n++;body.append(r);});
+   status.textContent=invalid?"レベル範囲を確認してください。":WikiSearch.countText(n,rows.length,"確認済み交換品は登録準備中です。");
   }
   panel.addEventListener("input",refresh);panel.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";facets.forEach(([,s])=>s.value="");sort.value="lv";refresh();});refresh();
  });

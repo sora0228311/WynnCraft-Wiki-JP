@@ -139,6 +139,8 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra.css
 extra_javascript:
+  - javascripts/search-core.js
+  - javascripts/public-search.js
   - javascripts/wynnbuilder.js
   - javascripts/build-radar.js
   - javascripts/leveling-charts.js

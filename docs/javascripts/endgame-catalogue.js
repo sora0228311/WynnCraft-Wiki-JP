@@ -1,9 +1,9 @@
 /* Search verified combat content; no assumptions about availability or requirements. */
 function initEndgameCatalogue(){
- const norm=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
- const tags=s=>String(s||"").split("、").map(x=>x.trim()).filter(Boolean);
- const num=s=>/^\d+$/.test(String(s).trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
- const collator=new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
+ const norm=WikiSearch.normalize;
+ const tags=WikiSearch.tags;
+ const num=WikiSearch.integer;
+ const collator=WikiSearch.collator;
  document.querySelectorAll(".endgame-catalogue").forEach(root=>{
   if(root.dataset.ready)return;
   const body=root.querySelector("tbody");if(!body)return;root.dataset.ready="1";
@@ -34,10 +34,10 @@ function initEndgameCatalogue(){
    let n=0;rows.forEach(r=>{
     const lv=num(cell(r,0)),min=num(r.cells[7]?.dataset.minPlayers),max=num(r.cells[7]?.dataset.maxPlayers),unlimited=r.cells[7]?.dataset.noMax==="true";
     const fits=p===null||(min!==null&&p>=min&&(max!==null?p<=max:unlimited));
-    r.hidden=invalid||!norm(cell(r,1)+" "+cell(r,2)+" "+(r.cells[2]?.dataset.yomi||"")).includes(q)||!(l===null||lv!==null&&lv>=l)||!(h===null||lv!==null&&lv<=h)||!fits||!filters.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value));
+    r.hidden=invalid||!WikiSearch.matchRow(r,[1,2],q)||!(l===null||lv!==null&&lv>=l)||!(h===null||lv!==null&&lv<=h)||!fits||!WikiSearch.matchFacets(r,filters,cell);
     if(!r.hidden)n++;body.append(r);
    });
-   count.textContent=invalid?"検索条件の数値を確認してください。":rows.length?n+" / "+rows.length+" 件":"コンテンツ情報は登録準備中です。";
+   count.textContent=invalid?"検索条件の数値を確認してください。":WikiSearch.countText(n,rows.length,"コンテンツ情報は登録準備中です。");
   }
   controls.addEventListener("input",refresh);controls.addEventListener("change",refresh);
   reset.addEventListener("click",()=>{query.value=lo.value=hi.value=players.value="";filters.forEach(([,s])=>s.value="");sort.value="lv";refresh();});refresh();

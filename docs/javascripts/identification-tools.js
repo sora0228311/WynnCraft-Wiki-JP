@@ -13,11 +13,11 @@ function initIdentificationTools(){
     const filter=document.createElement("select");filter.setAttribute("aria-label","ステータスの種類");
     const option=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;filter.append(o);};
     option("","すべての種類");[...new Set(rows.map(r=>r.cells[2]?.textContent.trim()).filter(Boolean))].sort().forEach(v=>option(v,v));
-    const controls=document.createElement("div");controls.className="id-controls";controls.append(query,filter);
+    const controls=document.createElement("div");controls.className="id-controls";controls.append(query,filter);const reset=document.createElement("button");reset.type="button";reset.className="md-button";reset.textContent="絞り込みを解除";controls.append(reset);
     const count=document.createElement("p");count.setAttribute("role","status");root.prepend(controls,count);root.dataset.ready="1";
-    const norm=s=>s.normalize("NFKC").toLowerCase().trim();
-    const refresh=()=>{let n=0;rows.forEach(r=>{const name=[r.cells[0]?.textContent||"",r.cells[1]?.textContent||""].join(" ");r.hidden=!(norm(name).includes(norm(query.value))&&(!filter.value||r.cells[2]?.textContent.trim()===filter.value));if(!r.hidden)n++;});count.textContent=rows.length?n+" / "+rows.length+" 件":"ステータス情報は登録準備中です。";};
-    query.addEventListener("input",refresh);filter.addEventListener("change",refresh);refresh();
+    const norm=WikiSearch.normalize;
+    const refresh=()=>{let n=0;rows.forEach(r=>{const name=[r.cells[0]?.textContent||"",r.cells[1]?.textContent||""].join(" ");r.hidden=!(WikiSearch.matchRow(r,[0,1],query.value)&&(!filter.value||r.cells[2]?.textContent.trim()===filter.value));if(!r.hidden)n++;});count.textContent=WikiSearch.countText(n,rows.length,"ステータス情報は登録準備中です。");};
+    query.addEventListener("input",refresh);filter.addEventListener("change",refresh);reset.addEventListener("click",()=>{query.value=filter.value="";refresh();});refresh();
   });
   document.querySelectorAll(".id-roll-calculator").forEach(root=>{
     if(root.dataset.ready)return;root.dataset.ready="1";

@@ -1,9 +1,9 @@
 /* Quest catalogue: filters and sorting for registered, verified entries. */
 function initQuestCatalogue() {
-  const norm = s => String(s || "").normalize("NFKC").toLocaleLowerCase("ja").trim();
-  const tags = s => String(s || "").split("、").map(v=>v.trim()).filter(Boolean);
-  const collator = new Intl.Collator("ja",{numeric:true,sensitivity:"base"});
-  const number = s => /^\d+$/.test(String(s).trim()) ? Number(s) : null;
+  const norm=WikiSearch.normalize;
+  const tags=WikiSearch.tags;
+  const collator = WikiSearch.collator;
+  const number=WikiSearch.integer;
   document.querySelectorAll(".quest-catalogue").forEach(root => {
     if (root.dataset.ready) return;
     const table = root.querySelector("table"), body = table?.tBodies[0];
@@ -49,6 +49,7 @@ function initQuestCatalogue() {
     root.prepend(controls,count);
     function refresh(){
       const needle=norm(query.value), lo=min.value===""?null:Number(min.value), hi=max.value===""?null:Number(max.value);
+      const invalid=WikiSearch.invalidRange(min,max);
       const order=sort.value;
       const textKey=r=>order==="ja"?(r.cells[2]?.dataset.yomi || cell(r,2)):cell(r,({en:1,region:3,series:4,type:5})[order]??1);
       rows.sort((a,b)=>{
@@ -66,12 +67,12 @@ function initQuestCatalogue() {
       let visible=0;
       rows.forEach(r=>{
         const lv=number(cell(r,0));
-        const ok=(!needle||norm(cell(r,1)+" "+cell(r,2)+" "+(r.cells[2]?.dataset.yomi||"")).includes(needle))
+        const ok=!invalid&&(!needle||WikiSearch.matchRow(r,[1,2],needle))
           &&(lo===null||(lv!==null&&lv>=lo))&&(hi===null||(lv!==null&&lv<=hi))
-          &&filters.every(([i,s])=>!s.value||tags(cell(r,i)).includes(s.value));
+          &&WikiSearch.matchFacets(r,filters,cell);
         r.hidden=!ok;if(ok)visible++;body.append(r);
       });
-      count.textContent=rows.length?visible+" / "+rows.length+" 件":"クエスト情報は登録準備中です。";
+      count.textContent=invalid?"必要レベルの範囲を確認してください。":WikiSearch.countText(visible,rows.length,"クエスト情報は登録準備中です。");
     }
     controls.addEventListener("input",refresh);
     controls.addEventListener("change",refresh);

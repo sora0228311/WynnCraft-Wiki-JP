@@ -3,7 +3,7 @@ function initMarketTools(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
  const integer=s=>/^\d+$/.test(String(s).trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
  const stamp=s=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(s)?Date.parse(s):NaN;
- const norm=s=>String(s).normalize("NFKC").toLowerCase().trim();
+ const norm=WikiSearch.normalize;
  function input(label,type,min){const l=make("label",label),e=make("input");e.type=type;if(type==="number"){e.min=String(min??0);e.step="1";}l.append(e);return [l,e];}
  function select(label,options){const l=make("label",label),s=make("select");options.forEach(([v,t])=>{const o=make("option",t);o.value=v;s.append(o);});l.append(s);return [l,s];}
  document.querySelectorAll(".emerald-converter").forEach(root=>{
@@ -19,16 +19,16 @@ function initMarketTools(){
   const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"",price=r=>integer(cell(r,3));
   rows.forEach(r=>{const t=stamp(cell(r,4));const status=price(r)===null||!Number.isFinite(t)||t>Date.now()||!["出品","成約"].includes(cell(r,2))||!cell(r,5)||cell(r,5)==="未確認"?"未確認":Date.now()-t>=30*86400000?"古い相場":"観測値（最新保証なし）";if(r.cells[6])r.cells[6].textContent=status;});
   const panel=make("div");panel.className="crafted-fields";
-  const [ql,q]=input("アイテム名","search"),[ll,lo]=input("価格下限（E）","number",0),[hl,hi]=input("価格上限（E）","number",0),[kl,kind]=select("価格区分",[["","すべて"],["出品","出品"],["成約","成約"]]),[sl,sort]=select("並べ替え",[["date","調査日時：新しい順"],["asc","価格：低い順"],["desc","価格：高い順"]]);panel.append(ql,ll,hl,kl,sl);
+  const [ql,q]=input("アイテム名","search"),[ll,lo]=input("価格下限（E）","number",0),[hl,hi]=input("価格上限（E）","number",0),[kl,kind]=select("価格区分",[["","すべて"],["出品","出品"],["成約","成約"]]),[sl,sort]=select("並べ替え",[["date","調査日時：新しい順"],["asc","価格：低い順"],["desc","価格：高い順"]]);panel.append(ql,ll,hl,kl,sl);const reset=make("button","絞り込みを解除");reset.type="button";reset.className="md-button";panel.append(reset);
   const count=make("p");count.setAttribute("role","status");root.prepend(panel,count);
   function refresh(){
    const a=integer(lo.value),b=integer(hi.value);let n=0;
    const invalid=(lo.value!==""&&a===null)||(hi.value!==""&&b===null)||(a!==null&&b!==null&&a>b);
    rows.sort((x,y)=>{if(sort.value==="date")return (stamp(cell(y,4))||0)-(stamp(cell(x,4))||0);const p=price(x),r=price(y);return p===null?r===null?0:1:r===null?-1:sort.value==="asc"?p-r:r-p;});
-   rows.forEach(r=>{const p=price(r);r.hidden=invalid||!norm(cell(r,0)).includes(norm(q.value))||!!kind.value&&cell(r,2)!==kind.value||(a!==null&&(p===null||p<a))||(b!==null&&(p===null||p>b));if(!r.hidden)n++;body.append(r);});
-   count.textContent=invalid?"価格範囲を確認してください。":rows.length?n+" / "+rows.length+" 件":"確認済み相場は登録準備中です。";
+   rows.forEach(r=>{const p=price(r);r.hidden=invalid||!WikiSearch.matchRow(r,[0],q.value)||!!kind.value&&cell(r,2)!==kind.value||(a!==null&&(p===null||p<a))||(b!==null&&(p===null||p>b));if(!r.hidden)n++;body.append(r);});
+   count.textContent=invalid?"価格範囲を確認してください。":WikiSearch.countText(n,rows.length,"確認済み相場は登録準備中です。");
   }
-  panel.addEventListener("input",refresh);panel.addEventListener("change",refresh);refresh();
+  panel.addEventListener("input",refresh);panel.addEventListener("change",refresh);reset.addEventListener("click",()=>{q.value=lo.value=hi.value=kind.value="";sort.value="date";refresh();});refresh();
  });
  document.querySelectorAll(".market-history").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
