@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.113.0",
+  "wikiVersion": "ver.0.114.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1452,7 +1452,7 @@
       "title": "WynnBuilder連携の検証・改善",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "確認済み接続先・ビルド内容・リンクコピーを検証し、不適切なURLを扱わない。",
       "completionCriteria": "確認済み接続先・ビルド内容・リンクコピーを検証し、不適切なURLを扱わない。",
       "dependencies": [
@@ -1463,27 +1463,66 @@
         "11-10 I"
       ],
       "relatedPaths": [
-        "docs/javascripts/wynnbuilder.js"
+        "docs/javascripts/wynnbuilder.js",
+        "scripts/data/wiki-publication.mjs",
+        "mkdocs.yml",
+        "docs/stylesheets/extra.css",
+        "templates/wynnbuilder.md",
+        "tests/unit/wynnbuilder.test.cjs",
+        "tests/run-unit.cjs",
+        "tests/data/test_publication.py",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "共有URL検証・コピー・無効状態・B-06公開ゲート・編集者確認書式を改善。",
+      "verificationStatus": "新規51・全727、B-06統合36、E2E27/27、画像55、厳格ビルド合格。実ビルド未登録のため実構成・条件・性能・個別リンク読込未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.114.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/wynnbuilder.test.cjs",
+          "version": "ver.0.114.0",
+          "note": "51追加、全727・13群合格"
+        },
+        {
+          "path": "tests/data/test_publication.py",
+          "version": "ver.0.114.0",
+          "note": "B-06統合36、不正URL4追加"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.114.0",
+          "note": "27/27、画像55、厳格ビルド、アーカイブ15786265421: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921; 検証コミット 9515e4c5c7412b4eaea6f890a9a2a7001eb08b9c"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-09実施指示"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "URL検証・コピー・B-06公開ゲート、単体・統合・E2E・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921"
         }
       ],
       "releaseScope": "必須"
@@ -3198,5 +3237,39 @@
     "physicalDeviceVerified": false,
     "realUserDataTested": false,
     "limitations": "タブレット・横画面・Firefox/WebKit・実機・全画像目視・実記事のネタバレ意味判定・C-08固有の保存拒否/容量試験は未実施。公開HTMLの秘匿や複数タブの原子性は保証しない。"
+  },
+  "wynnBuilderVerification": {
+    "status": "完了（URL検証・架空ビルド検証）",
+    "core": "docs/javascripts/wynnbuilder.js",
+    "publicationGate": "scripts/data/wiki-publication.mjs",
+    "guide": "templates/wynnbuilder.md",
+    "test": "tests/unit/wynnbuilder.test.cjs",
+    "allowedHosts": [
+      "wynnbuilder.github.io",
+      "hppeng-wynn.github.io"
+    ],
+    "newUnitChecks": 51,
+    "unitChecks": 727,
+    "unitSuites": 13,
+    "b06IntegrationChecks": 36,
+    "b06NewInvalidUrlChecks": 4,
+    "e2eScenarios": 27,
+    "e2ePassed": 27,
+    "screenshots": 55,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "9515e4c5c7412b4eaea6f890a9a2a7001eb08b9c",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921",
+    "artifactId": 15786265421,
+    "physicalDeviceVerified": false,
+    "realBuildVerified": false,
+    "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }
