@@ -1,6 +1,6 @@
 /* Recipe planning: arithmetic and editable layout only, no game stat assumptions. */
 function recipeStockPlan(count,fee,rows){
- const safe=n=>Number.isSafeInteger(n)&&n>=0;
+ const safe=WikiCalc.integer;
  if(!safe(count)||count<1||!rows.length)return null;
  const feeTotal=safe(fee)&&safe(count*fee)?count*fee:null;
  let gross=feeTotal,purchase=feeTotal;
@@ -15,8 +15,8 @@ function recipeStockPlan(count,fee,rows){
 }
 function initProfessionRecipes(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const read=e=>e.value.trim()!==""&&e.checkValidity()?Number(e.value):null;
- const fmt=n=>n===null?"未算出":n.toLocaleString("ja-JP");
+ const read=WikiCalc.read;
+ const fmt=n=>WikiCalc.format(n,0);
  function number(parent,label,min,value=""){const l=make("label",label),e=make("input");e.type="number";e.min=String(min);e.step="1";e.value=value;l.append(e);parent.append(l);return e;}
  function btn(t){const e=make("button",t);e.type="button";e.className="md-button";return e;}
  document.querySelectorAll(".profession-recipe-stock").forEach(root=>{
@@ -37,7 +37,7 @@ function initProfessionRecipes(){
   const panel=make("div");panel.className="crafted-fields";const nr=number(panel,"行数（任意の書式）",1),nc=number(panel,"列数（任意の書式）",1);nr.max=nc.max="8";
   const generate=btn("配置案を作成"),output=make("div"),status=make("p");status.setAttribute("role","status");panel.append(generate);root.append(panel,status,output);
   generate.addEventListener("click",()=>{
-   const r=read(nr),c=read(nc);if(!Number.isInteger(r)||!Number.isInteger(c)||r<1||r>8||c<1||c>8){status.textContent="行・列を1～8の整数で指定してください。";return;}
+   const r=read(nr),c=read(nc);if(!Number.isInteger(r)||!Number.isInteger(c)||r<1||r>8||c<1||c>8){output.replaceChildren();status.textContent="行・列を1～8の整数で指定してください。";return;}
    output.replaceChildren();status.textContent="任意の配置書式です。ゲーム内の枠数・性能・有効性は判定しません。";
    ["A","B"].forEach(k=>{output.append(make("h4","配置案 "+k));const wrap=make("div");wrap.className="gathering-table-scroll";const table=make("table");for(let i=1;i<=r;i++){const tr=make("tr");for(let j=1;j<=c;j++){const td=make("td"),e=make("input");e.type="text";e.placeholder="空き／材料名";e.setAttribute("aria-label","配置案"+k+" "+i+"行"+j+"列");td.append(e);tr.append(td);}table.append(tr);}wrap.append(table);output.append(wrap);});
   });

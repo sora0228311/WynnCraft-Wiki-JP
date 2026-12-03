@@ -18,7 +18,7 @@ function initEndgameRewards(){
  const norm=WikiSearch.normalize;
  const tags=WikiSearch.tags;
  const integer=s=>/^\d+$/.test(String(s).trim())&&Number.isSafeInteger(Number(s))?Number(s):null;
- const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
+ const fmt=WikiCalc.format;
  function field(label,type,min,initial=""){
   const l=make("label",label),e=make("input");e.type=type;e.value=initial;if(type==="number"){e.min=String(min);e.step="1";}l.append(e);return [l,e];
  }
@@ -50,8 +50,8 @@ function initEndgameRewards(){
   const list=make("div"),add=make("button","必要素材を追加"),status=make("p");add.type="button";add.className="md-button";status.setAttribute("role","status");root.append(panel,list,add,status);
   const rows=[];
   function refresh(){
-   const m=time.value.trim()!==""&&time.checkValidity()?Number(time.value):null;
-   const result=rewardPlan(rows.map(r=>({need:integer(r.need.value),owned:integer(r.owned.value),yieldPerRun:integer(r.yield.value)})),integer(qty.value),m);
+   const m=WikiCalc.read(time);
+   const result=rewardPlan(rows.map(r=>({need:WikiCalc.read(r.need),owned:WikiCalc.read(r.owned),yieldPerRun:WikiCalc.read(r.yield)})),WikiCalc.read(qty),m);
    rows.forEach((r,i)=>{const d=result?.details[i];r.out.textContent=d&&d.total!==null?"必要総数 "+fmt(d.total)+"個 ／ 残り "+fmt(d.left)+"個 ／ "+(d.runs===null?"周回数未確定":fmt(d.runs)+"周"):"必要数・所持数を入力してください。";});
    status.textContent=!result?"交換回数と必要素材を確認してください。":result.runs===null?"必要成功周回数：計算不可（入力条件を確認）":"必要成功周回数："+fmt(result.runs)+"周 ／ 推定時間："+(result.minutes===null?"未入力":fmt(result.minutes)+"分");
   }

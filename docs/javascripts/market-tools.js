@@ -11,7 +11,7 @@ function initMarketTools(){
   const panel=make("div");panel.className="crafted-fields";
   const [al,amount]=input("数量","number",0),[ul,unit]=select("通貨",[["1","E"],["64","EB"],["4096","LE"]]);amount.value="1";
   const out=make("p");out.setAttribute("role","status");panel.append(al,ul);root.append(panel,out);
-  const refresh=()=>{const n=integer(amount.value),e=n===null?null:n*Number(unit.value);out.textContent=e===null||!Number.isSafeInteger(e)?"有効な整数を入力してください。":e.toLocaleString("ja-JP")+" E ＝ "+Math.floor(e/4096)+" LE "+Math.floor(e%4096/64)+" EB "+(e%64)+" E";};
+  const refresh=()=>{const r=WikiCalc.currencyPlan(WikiCalc.read(amount),Number(unit.value));out.textContent=!r?"有効な整数を入力してください。":WikiCalc.format(r.e,0)+" E ＝ "+r.le+" LE "+r.eb+" EB "+r.remainder+" E";};
   panel.addEventListener("input",refresh);panel.addEventListener("change",refresh);refresh();
  });
  document.querySelectorAll(".market-catalogue").forEach(root=>{

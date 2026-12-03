@@ -6,7 +6,7 @@ function initCraftedTools(){
   function numberField(label,min,initial=""){
     const l=make("label",label),e=make("input");e.type="number";e.min=String(min);e.step="1";e.value=initial;l.append(e);return [l,e];
   }
-  function read(e){if(e.value.trim()===""||!e.checkValidity())return null;const n=Number(e.value);return Number.isSafeInteger(n)?n:null;}
+  const read=WikiCalc.read;
   document.querySelectorAll(".crafted-recipe-catalogue").forEach(root=>{
     if(root.dataset.ready)return;root.dataset.ready="1";
     const rows=Array.from(root.querySelectorAll("tbody tr"));
@@ -37,12 +37,9 @@ function initCraftedTools(){
     const result=make("p");result.setAttribute("role","status");root.append(head,list,add,result);
     const rows=[];
     function refresh(){
-      const count=read(qty),extra=read(fee);let total=extra===null||count===null?null:extra*count,missing=false,overflow=false;
-      rows.forEach(r=>{const n=read(r.num),p=read(r.price),required=count===null||n===null?null:count*n;
-        if(required!==null&&!Number.isSafeInteger(required)){overflow=true;r.out.textContent="計算範囲外";}else r.out.textContent=required===null?"必要数：未入力":"必要数："+required.toLocaleString("ja-JP")+"個";
-        if(required===null||p===null){missing=true;}else if(total!==null)total+=required*p;
-      });
-      result.textContent=count===null?"作成回数を確認してください。":!rows.length?"材料を追加してください。":overflow||total!==null&&!Number.isSafeInteger(total)?"計算範囲外です。":missing||total===null?"合計費用：未入力・無効な値があります。":"合計費用："+total.toLocaleString("ja-JP")+" Emerald";
+      const count=read(qty),plan=WikiCalc.craftedPlan(count,read(fee),rows.map(r=>({need:read(r.num),price:read(r.price)})));
+      rows.forEach((r,i)=>{const d=plan?.details[i];r.out.textContent=d?.overflow?"計算範囲外":d?.quantity==null?"必要数：未入力":"必要数："+WikiCalc.format(d.quantity,0)+"個";});
+      result.textContent=count===null?"作成回数を確認してください。":!rows.length?"材料を追加してください。":plan?.overflow?"計算範囲外です。":plan?.total==null?"合計費用：未入力・無効な値があります。":"合計費用："+WikiCalc.format(plan.total,0)+" Emerald";
     }
     function addRow(){
       const row=make("div");row.className="crafted-fields";

@@ -1,14 +1,14 @@
 /* Travel estimates based on entered measured values; no game defaults. */
 function explorationTravelEstimate(v){
- const nonneg=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0,integer=x=>Number.isSafeInteger(x)&&x>=0;
+ const nonneg=WikiCalc.nonnegative,integer=WikiCalc.integer;
  const count=integer(v.count)&&v.count>0?v.count:null;
- const finite=x=>Number.isFinite(x)?x:null;
+ const finite=WikiCalc.finite;
  const trip=v.mode==="measured"?(nonneg(v.measured)?v.measured:null):v.mode==="distance"&&nonneg(v.distance)&&nonneg(v.speed)&&v.speed>0&&nonneg(v.extra)?finite(v.distance/v.speed+v.extra):null;
  return {trip,totalSeconds:trip!==null&&count!==null?finite(trip*count):null,cost:count!==null&&integer(v.initial)&&integer(v.fee)&&integer(v.initial+v.fee*count)?v.initial+v.fee*count:null,items:count!==null&&integer(v.items)&&integer(v.items*count)?v.items*count:null};
 }
 function initExplorationTravel(){
  const make=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
- const fmt=n=>n===null?"未算出":n.toLocaleString("ja-JP",{maximumFractionDigits:2});
+ const fmt=WikiCalc.format;
  document.querySelectorAll(".exploration-travel-calculator").forEach(root=>{
   if(root.dataset.ready)return;root.dataset.ready="1";
   const panel=make("div");panel.className="crafted-fields";const inputs={},labels={};
@@ -18,7 +18,7 @@ function initExplorationTravel(){
   const status=make("p");status.setAttribute("role","status");const out=make("div");root.append(panel,status,out);
   function refresh(){
    ["distance","speed","extra","measured"].forEach(k=>{const hidden=mode.value==="measured"?k!=="measured":k==="measured";labels[k].hidden=hidden;inputs[k].disabled=hidden;});
-   const v=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value.trim()!==""&&e.checkValidity()?Number(e.value):null]));v.mode=mode.value;
+   const v=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,WikiCalc.read(e)]));v.mode=mode.value;
    const r=explorationTravelEstimate(v);status.textContent="同一経路・条件の参考値です。ゲーム内の制限や移動速度補正は自動判定しません。";
    const table=make("table");[["1回の所要時間（秒）",r.trip],["合計所要時間（分）",r.totalSeconds===null?null:r.totalSeconds/60],["合計費用（E）",r.cost],["同一消費アイテムの合計個数",r.items]].forEach(([k,n])=>{const tr=make("tr"),th=make("th",k);th.scope="row";tr.append(th,make("td",fmt(n)));table.append(tr);});out.replaceChildren(table);
   }

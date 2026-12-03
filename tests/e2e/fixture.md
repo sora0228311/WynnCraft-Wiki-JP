@@ -48,3 +48,29 @@
 <div id="chart-levels" class="leveling-comparison"><table><tbody><tr><td>1</td><td>架空実測</td><td>1,000</td><td>0</td><td>実測</td></tr><tr><td>2</td><td>架空推定</td><td>0</td><td>10</td><td>推定</td></tr><tr><td>3</td><td>架空未確認</td><td>未確認</td><td>-1</td><td>実測</td></tr><tr><td>4</td><td>架空不正</td><td>1,2</td><td>20</td><td>未確認</td></tr></tbody></table></div>
 
 <div id="chart-mixed" class="leveling-comparison"><table><tbody><tr data-comparison-group="A"><td>1</td><td>架空条件A</td><td>100</td><td>10</td><td>実測</td></tr><tr data-comparison-group="B"><td>2</td><td>架空条件B</td><td>200</td><td>20</td><td>実測</td></tr></tbody></table></div>
+
+## C-04 架空計算機
+
+<div class="powder-upgrade-calculator"></div>
+
+<div class="crafted-cost-calculator"></div>
+
+<div class="emerald-converter"></div>
+
+<div class="endgame-reward-calculator"></div>
+
+<div class="profession-level-calculator"></div>
+
+<div class="profession-recipe-stock"></div>
+
+<div class="profession-recipe-layout"></div>
+
+<div class="profession-boost-calculator"></div>
+
+<div class="profession-money-calculator"></div>
+
+<div class="profession-efficiency-calculator"></div>
+
+<div class="exploration-travel-calculator"></div>
+
+<div id="c04-guild" class="endgame-efficiency-calculator" data-kind="guild-raid"></div>
