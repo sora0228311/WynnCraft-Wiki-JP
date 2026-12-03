@@ -14,7 +14,13 @@
 
 <span class="quest-coords">invalid coordinate</span>
 
-<details class="quest-spoiler" id="test-spoiler"><summary>架空ネタバレ</summary><p id="test-target">架空の非表示内容</p></details>
+<details class="quest-spoiler" id="test-spoiler" data-search-exclude><summary>架空ネタバレ</summary><p id="test-target">架空の非表示内容 C08SECRETANSWERXYZ</p></details>
+
+C08PUBLICCONTROLXYZ
+
+<details class="quest-spoiler" id="c08-hint" data-search-exclude><summary>架空ヒント</summary><p>C08SECRETHINTXYZ</p></details>
+
+<details class="quest-spoiler" id="c08-answer" data-search-exclude><summary>架空解答</summary><p>C08SECRETSECONDXYZ</p></details>
 
 <a href="#test-target">隠れた手順へ移動</a>
 
@@ -112,3 +118,8 @@
 <div id="c07-commands" class="guild-reference" data-kind="commands"><table><tbody><tr id="c07-command" ><td><code class="guild-command">/fixture  &lt;arg&gt; 日本語</code></td><td>架空用途</td><td>架空条件</td><td>架空注意</td><td>架空出典・2026-12-03・fixture</td></tr><tr id="c07-bad-command" ><td><code class="guild-command">/fixture&#10;/other</code></td><td>架空用途</td><td>架空条件</td><td>架空注意</td><td>架空出典</td></tr><tr id="c07-unknown-command" ><td><code class="guild-command">/fixture</code></td><td>架空用途</td><td>架空条件</td><td>架空注意</td><td>未確認</td></tr><tr id="c07-marked-command" data-verification="unverified"><td><code class="guild-command">/fixture</code></td><td>架空用途</td><td>架空条件</td><td>架空注意</td><td>架空出典</td></tr><tr id="c07-control-command" ><td><code class="guild-command">/fixture&#8203;x</code></td><td>架空用途</td><td>架空条件</td><td>架空注意</td><td>架空出典</td></tr></tbody></table></div>
 
 <div id="c07-map" class="exploration-hub"><script type="application/json">[{"id":"c07-valid","name":"架空座標地点","x":-15,"y":0,"z":27,"type":"架空","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture"},{"id":"c07-missing","name":"架空Y欠落地点","x":1,"z":2,"type":"架空","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture"},{"id":"c07-unknown","name":"架空未確認地点","x":1,"y":2,"z":3,"verificationStatus":"unverified","type":"架空","region":"架空地域","source":"テスト","checkedAt":"2026-12-03","gameVersion":"fixture"}]</script></div>
+
+
+<figure id="c08-broken"><a class="quest-image" href="../assets/c08-missing.svg"><img src="../assets/c08-missing.svg" alt="架空欠落画像"></a></figure>
+
+<figure id="c08-missing-alt"><a class="quest-image" href="../assets/e2e-test.svg"><img src="../assets/e2e-test.svg"></a></figure>
