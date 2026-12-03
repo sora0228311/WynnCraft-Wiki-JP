@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.111.0",
+  "wikiVersion": "ver.0.112.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-03",
   "datePrecision": "day (JST)",
-  "baselineCommit": "051d662225142a7209863bee597b219e0a7b94db",
+  "baselineCommit": "af2113989eeeff29a576b5e08172d48f87d55cf8",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "051d662225142a7209863bee597b219e0a7b94db",
-      "method": "GitHub recursive tree 323 files; C-06新規3ファイル加算"
+      "commit": "af2113989eeeff29a576b5e08172d48f87d55cf8",
+      "method": "GitHub recursive tree 326 files; C-07新規3ファイル加算"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "051d662225142a7209863bee597b219e0a7b94db",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076618743",
+      "commit": "af2113989eeeff29a576b5e08172d48f87d55cf8",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47092095839",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -71,6 +71,11 @@
     "c06Verification": {
       "commit": "faa669244b1835110657035fe1a11a6101197c45",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47091409943",
+      "conclusion": "success"
+    },
+    "c07Verification": {
+      "commit": "109aa980e212463c6b226192aad8bc7ddf655b12",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978",
       "conclusion": "success"
     }
   },
@@ -301,12 +306,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 19,
+      "numerator": 20,
       "denominator": 50,
-      "percent": 38
+      "percent": 40
     },
     "statusCounts": {
-      "未着手": 31,
+      "未着手": 30,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -317,7 +322,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 19,
+      "完了": 20,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -388,12 +393,12 @@
         "total": 11,
         "excluded": 0,
         "completion": {
-          "numerator": 6,
+          "numerator": 7,
           "denominator": 11,
-          "percent": 54.5
+          "percent": 63.6
         },
         "statusCounts": {
-          "未着手": 5,
+          "未着手": 4,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -404,7 +409,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 6,
+          "完了": 7,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -546,18 +551,19 @@
       "C-04",
       "C-05",
       "C-06",
+      "C-07",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "C-07",
+    "nextRecommendedTaskId": "C-08",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 326,
+    "repositoryFiles": 329,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 35,
+    "javascriptFiles": 36,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -831,6 +837,32 @@
       "physicalDeviceVerified": false,
       "realUserDataTested": false,
       "limitations": "localStorageの完全原子性・強制終了・非協調書込み・巻き戻し失敗時の完全復旧は保証しない"
+    },
+    "copyVerification": {
+      "status": "完了（既存書式維持・架空値検証）",
+      "core": "docs/javascripts/copy-core.js",
+      "guide": "tests/unit/copy-policy.md",
+      "test": "tests/unit/copy.test.cjs",
+      "coordinateOrder": "X Y Z",
+      "horizontalLimit": 30000000,
+      "safeIntegers": true,
+      "editorialVerificationRequired": true,
+      "commandAutoExecution": false,
+      "newUnitChecks": 52,
+      "unitChecks": 646,
+      "unitSuites": 11,
+      "e2eScenarios": 23,
+      "e2ePassed": 23,
+      "screenshots": 45,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "109aa980e212463c6b226192aad8bc7ddf655b12",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978",
+      "artifactId": 15713038758,
+      "physicalDeviceVerified": false,
+      "realGameDataVerified": false
     }
   },
   "articles": {
@@ -1134,8 +1166,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "051d662225142a7209863bee597b219e0a7b94db",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47076618743",
+      "commit": "af2113989eeeff29a576b5e08172d48f87d55cf8",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47092095839",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1315,6 +1347,32 @@
       "physicalDeviceVerified": false,
       "realUserDataTested": false,
       "limitations": "localStorageの完全原子性・強制終了・非協調書込み・巻き戻し失敗時の完全復旧は保証しない"
+    },
+    "copyVerification": {
+      "status": "完了（既存書式維持・架空値検証）",
+      "core": "docs/javascripts/copy-core.js",
+      "guide": "tests/unit/copy-policy.md",
+      "test": "tests/unit/copy.test.cjs",
+      "coordinateOrder": "X Y Z",
+      "horizontalLimit": 30000000,
+      "safeIntegers": true,
+      "editorialVerificationRequired": true,
+      "commandAutoExecution": false,
+      "newUnitChecks": 52,
+      "unitChecks": 646,
+      "unitSuites": 11,
+      "e2eScenarios": 23,
+      "e2ePassed": 23,
+      "screenshots": 45,
+      "c01RegressionChecks": 120,
+      "c02RegressionChecks": 84,
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "109aa980e212463c6b226192aad8bc7ddf655b12",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978",
+      "artifactId": 15713038758,
+      "physicalDeviceVerified": false,
+      "realGameDataVerified": false
     }
   },
   "automation": {
@@ -1357,9 +1415,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 19,
+      "numerator": 20,
       "denominator": 41,
-      "percent": 46.3
+      "percent": 48.8
     },
     "optionalTaskCompletion": {
       "numerator": 0,

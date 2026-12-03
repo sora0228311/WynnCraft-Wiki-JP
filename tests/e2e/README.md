@@ -67,3 +67,8 @@ checklist-bulk/checklist-compatibilityシナリオ追加、17/17合格、画像3
 ## C-06追加
 
 backup-restore、restore-failure、storage-tabs、discovery-and-restartを追加。21/21、画像41枚。実ダウンロード/アップロード、模擬QuotaExceededError、永続プロファイル終了/再起動を確認。詳細は[ブラウザ保存・復元の共通処理](../unit/storage-policy.md)。
+
+
+## C-07追加
+
+copy-verified、copy-mobileを追加。23/23、画像45枚。実クリップボード読戻し、架空座標・構文、模擬権限拒否・APIなし、タッチ操作を検証。詳細は[座標・コマンドコピー共通処理](../unit/copy-policy.md)。

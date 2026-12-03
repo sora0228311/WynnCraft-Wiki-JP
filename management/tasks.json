@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.111.0",
+  "wikiVersion": "ver.0.112.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-03",
   "datePrecision": "day (JST)",
@@ -1298,7 +1298,7 @@
       "title": "座標・コマンドコピー機能の検証",
       "type": "検証",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "確認済み値とコピー内容、権限拒否時の表示を確認する。",
       "completionCriteria": "確認済み値とコピー内容、権限拒否時の表示を確認する。",
       "dependencies": [
@@ -1309,27 +1309,64 @@
       ],
       "relatedPaths": [
         "docs/javascripts/quest-progress.js",
-        "docs/javascripts/guild-reference.js"
+        "docs/javascripts/guild-reference.js",
+        "docs/javascripts/exploration-hub.js",
+        "docs/javascripts/copy-core.js",
+        "mkdocs.yml",
+        "tests/run-unit.cjs",
+        "tests/search/test_search.cjs",
+        "tests/unit/copy.test.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "templates/quest-media.md",
+        "templates/guild-basics.md",
+        "docs/stylesheets/extra.css",
+        "tests/unit/copy-policy.md",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37 / jsdom 26.1.0",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "座標・コマンド・クリップボード検証を共通化。",
+      "verificationStatus": "新規52・全646、E2E23/23、画像45、検索120・比較84・厳格ビルド合格。実機・実ゲーム値未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.112.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/copy-policy.md",
+          "version": "ver.0.112.0",
+          "note": "入力規則・確認済み掲載・コピー制限・再現手順"
+        },
+        {
+          "path": "tests/unit/copy.test.cjs",
+          "version": "ver.0.112.0",
+          "note": "52追加・全646、E2E23/23、画像45、アーカイブ15713038758: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978; 検証コミット 109aa980e212463c6b226192aad8bc7ddf655b12"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-07実施指示"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "座標・コマンドコピー共通処理、単体・実ブラウザ・回帰・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978"
         }
       ],
       "releaseScope": "必須"
@@ -3066,5 +3103,31 @@
     "physicalDeviceVerified": false,
     "realUserDataTested": false,
     "limitations": "localStorageの完全原子性・強制終了・非協調書込み・巻き戻し失敗時の完全復旧は保証しない"
+  },
+  "copyVerification": {
+    "status": "完了（既存書式維持・架空値検証）",
+    "core": "docs/javascripts/copy-core.js",
+    "guide": "tests/unit/copy-policy.md",
+    "test": "tests/unit/copy.test.cjs",
+    "coordinateOrder": "X Y Z",
+    "horizontalLimit": 30000000,
+    "safeIntegers": true,
+    "editorialVerificationRequired": true,
+    "commandAutoExecution": false,
+    "newUnitChecks": 52,
+    "unitChecks": 646,
+    "unitSuites": 11,
+    "e2eScenarios": 23,
+    "e2ePassed": 23,
+    "screenshots": 45,
+    "c01RegressionChecks": 120,
+    "c02RegressionChecks": 84,
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "109aa980e212463c6b226192aad8bc7ddf655b12",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47094821978",
+    "artifactId": 15713038758,
+    "physicalDeviceVerified": false,
+    "realGameDataVerified": false
   }
 }

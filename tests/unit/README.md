@@ -31,7 +31,8 @@ Windowsでは利用環境に応じたリポジトリ外の絶対パスを用い�
 | C04-calculation | 66 | 共通入力・Powder・通貨・Crafted・報酬等 |
 | C05-checklist | 44 | ID・改訂・集計・保存互換・一括操作 |
 | C06-storage | 48 | 保存形式・制限・復元・巻き戻し・競合 |
-| 合計 | 594 | 10群 |
+| C07-copy | 52 | 座標・コマンド・確認状態・コピー |
+| 合計 | 646 | 11群 |
 
 F-01の新規テストはwikiRollPercent、endgameEfficiency、professionLevelPlan、recipeStockPlan、professionBoostEstimate、professionMoneyPlan、professionEfficiency、explorationTravelEstimate。正常系、異常系、境界値、0/未確認の区別、負数、不正型、除算、オーバーフロー、整数範囲、入力非変更を検証する。
 
@@ -71,3 +72,8 @@ report.jsonには開始/終了UTC、Node版、OS・アーキテクチャ、Git�
 ## C-06追加
 
 [ブラウザ保存・復元の共通処理](storage-policy.md)参照。10群594チェック合格。巻き戻し失敗・競合を含む架空データの保存試験。
+
+
+## C-07追加
+
+[座標・コマンドコピー共通処理](copy-policy.md)参照。11群646チェック合格。

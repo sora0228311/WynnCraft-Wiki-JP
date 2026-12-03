@@ -26,11 +26,12 @@ function initGuildReference(){
   const reset=make("button","検索を解除");reset.type="button";reset.className="md-button";controls.append(reset);
   const status=make("p");status.setAttribute("role","status");root.prepend(controls,status);
   if(root.dataset.kind==="commands")rows.forEach(row=>{
-   const code=row.cells[0]?.querySelector("code.guild-command"),value=code?.textContent.trim();
-   if(!value||!value.startsWith("/")||/[\r\n]/.test(value))return;
+   const code=row.cells[0]?.querySelector("code.guild-command");if(!code)return;
+   const getValue=()=>WikiCopy.command(code.textContent,WikiCopy.sourceStatus(code),row.cells[4]?.textContent);
+   const value=getValue();if(value===null)return;
    const b=make("button","コマンドをコピー");b.type="button";b.className="md-button";b.setAttribute("aria-label",value+" をコピー");
-   const msg=make("span");msg.setAttribute("role","status");
-   b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(value);msg.textContent=" コピーしました。引数・使用条件を確認してください。";}catch{msg.textContent=" コピーできません。構文を選択してコピーしてください。";}});
+   const msg=make("span");msg.className="quest-copy-status";
+   WikiCopy.bind(b,msg,getValue,"command");
    code.after(b,msg);
   });
   function refresh(){const q=norm(search.value);let n=0;const cap=budget?numeric(budget.value):null,invalid=budget&&budget.value!==""&&(cap===null||!budget.checkValidity()),lv=raidLevel?numeric(raidLevel.value):null,invalidLevel=raidLevel&&raidLevel.value!==""&&(lv===null||!Number.isInteger(lv)||!raidLevel.checkValidity());

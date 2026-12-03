@@ -246,3 +246,10 @@
 /* C-05: checklist bulk controls wrap on narrow screens. */
 .md-typeset .quest-progress-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
 .md-typeset .quest-progress-actions .md-button:disabled { opacity:.5; cursor:default; }
+
+/* C-07: keyboard and touch-friendly copy actions. */
+.md-typeset .quest-coordinate-copy { min-height: 2rem; }
+.md-typeset .quest-coordinate-copy:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.md-typeset .quest-coordinate-copy:disabled { opacity:.6; cursor:wait; }
+.md-typeset .quest-copy-status { overflow-wrap:anywhere; }
+@media (pointer:coarse) { .md-typeset .quest-coordinate-copy { min-height:44px; } }
