@@ -80,3 +80,7 @@ media-desktop、media-mobileを追加し25/25合格、画像49枚。100～400%�
 ## C-09追加
 
 builder-desktop、builder-touchを追加し27/27合格、画像55枚。架空共有URLのコピー読戻し、旧ホスト、無効リンク、クリック時再検証、模擬拒否・APIなし、キー操作、44pxタッチ領域、390×844/768×1024/844×390の表示を検証。B-06統合36件合格。外部の実ビルドへ遷移して成立を確認する試験ではない。実機・Firefox/WebKitは未実施。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47228740921。
+
+## C-10追加
+
+exploration-desktop、exploration-touchを追加。初回28/29は地域選択欄のラベル特定失敗、明示aria-labelを追加し29/29合格、画像61枚。架空台帳で座標・検索絞り込み・進捗互換・破損値保護・キーボード・タッチ・非表示地点のルート/凡例/詳細・生成索引の秘密語除外を検証。実ゲーム座標・地形・実機・Firefox/WebKitは未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010。
