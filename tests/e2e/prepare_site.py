@@ -1,0 +1,63 @@
+"""Build an isolated production-like site using real B-06 stage; no published data writes."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'tests/data'))
+from test_publication import read, write, fact, run
+
+def digest_tree():
+    # Hash checked-in site/data/config trees. Do not include the external test output.
+    paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
+    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
+
+def prepare(tmp):
+    repo=tmp/'repo';repo.mkdir()
+    for d in ['data','scripts','docs','management','tests']:
+        shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
+    shutil.copy2(ROOT/'mkdocs.yml',repo/'mkdocs.yml')
+    # Never mix synthetic data with an existing published manifest. Fail safely and
+    # adapt the fixture builder to a clean test snapshot once real data is registered.
+    manifest=read(repo/'management/publication-manifest.json')
+    if any(manifest[k] for k in ('records','files','blocks','recordMeta')):
+        raise RuntimeError('F-02 fixture requires an empty publication manifest; use a clean test baseline')
+    for p in (repo/'data/datasets').glob('*.json'):
+        d=read(p);d['records']=[];write(p,d)
+    fixture=read(repo/'tests/data/common.fixture.json')['records'][0]
+    ids=[]
+    def record(k,i,english,japanese,fields,**extra):
+        p=repo/f'data/datasets/{k}.json';d=read(p)
+        schema=read(repo/f'data/schemas/categories/{k}.schema.json')['allOf'][1]['properties']['records']['items']['properties']['facts']
+        r=copy.deepcopy(fixture)
+        rid=k+':00000000-0000-4000-8000-'+str(i).zfill(12)
+        r.update(id=rid,origin='api',approval=dict(status='approved',approvedOn='2026-12-03',evidence='E2E synthetic only'),gameVersion=dict(status='known',value='fixture-version'),verificationStatus='verified',lifecycle='current')
+        r['names'].update(english=english,japanese=japanese,japaneseStatus='reference',reading='かくう'+str(i),aliases=['alias-'+str(i)])
+        r['sources'][0].update(kind='official_site',title='E2E synthetic evidence',url='https://example.invalid/e2e',locator='E2E_PRIVATE_TOKEN')
+        r['facts']={field:fact(schema['properties'][field]['properties']['valueType']['const']) for field in schema['required']}
+        r['facts'].update(fields);r.update(extra)
+        d.update(datasetRevision=1,updatedAt='2026-12-03T00:00:00Z',records=[*d['records'],r]);write(p,d)
+        ids.append(rid);return rid
+    c=record('classes',1,'Synthetic class','架空職業',{'weaponType':fact('text','Bow')})
+    for i,value in enumerate([0,10,10,20,30,40],2):
+        record('weapons',i,f'Synthetic weapon {i}',f'架空武器{i}',{'weaponType':fact('text','Bow'),'classes':fact('list',[dict(datasetType='classes',id=c)]),'requiredLevel':fact('integer',value,'Lv' if i!=7 else 'level'),'rarity':fact('text','Mythic'),'powderSlots':fact('integer',0,'個')})
+    record('quests',8,'Synthetic quest','架空クエスト',{'spoiler':fact('boolean',True),'steps':fact('list',[dict(stepId='1',description='E2E_SECRET_SPOILER_TOKEN',coordinate=dict(x=1,y=2,z=3),spoiler=True)])})
+    # Test-only article and picture exist solely in the disposable copy.
+    doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
+    (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
+    cfg=repo/'mkdocs.yml';s=cfg.read_text(encoding='utf-8');s=s.replace('  - ホーム: index.md\n','  - ホーム: index.md\n  - E2E TEST ONLY: e2e-fixture.md\n',1);cfg.write_text(s,encoding='utf-8')
+    selection=tmp/'selection.json';plan=tmp/'plan.json';approval=tmp/'approval.json'
+    write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
+    p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
+    staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
+    assert result['ok'] and result['strictBuild'] and result['records']==8,result
+    site=staged/'site'
+    projection=read(site/'assets/data/b06-records.json')
+    assert len(projection['records'])==8
+    assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
+    assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
+    assert (site/'e2e-fixture/index.html').is_file()
+    return site,projection
