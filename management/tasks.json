@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.112.0",
+  "wikiVersion": "ver.0.113.0",
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
   "sourceOfSpecifications": "AGENTS.md",
   "baselineCommit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -1377,7 +1377,7 @@
       "title": "画像拡大・ネタバレ防止機能の検証",
       "type": "検証",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "画像参照・開閉状態・ネタバレ初期非表示を確認する。",
       "completionCriteria": "画像参照・開閉状態・ネタバレ初期非表示を確認する。",
       "dependencies": [
@@ -1388,27 +1388,60 @@
       ],
       "relatedPaths": [
         "docs/javascripts/quest-images.js",
-        "docs/javascripts/quest-spoilers.js"
+        "docs/javascripts/quest-spoilers.js",
+        "docs/stylesheets/extra.css",
+        "templates/quest-media.md",
+        "templates/quest-spoilers.md",
+        "tests/unit/media.test.cjs",
+        "tests/run-unit.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/fixture.md",
+        "tests/e2e/prepare_site.py",
+        "tests/e2e/run_e2e.py",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-03",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "画像倍率・失敗表示・キーボード/タッチ操作、ネタバレ既定非表示・個別/一括・保存保護を改善。",
+      "verificationStatus": "新規30・全676、E2E25/25、画像49、生成索引・厳格ビルド合格。実機・他ブラウザ・タブレット・保存容量の個別試験は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
+      "relatedVersion": "ver.0.113.0",
       "relatedCommit": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "tests/unit/media.test.cjs",
+          "version": "ver.0.113.0",
+          "note": "30追加、全676・12群合格"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.113.0",
+          "note": "25/25、画像49、索引・厳格ビルド、アーカイブ15781228816: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47223590034; 検証コミット 8bdb7f1500e4394141598db92d7d6db1c9c79ede"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-03",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-08実施指示"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "画像・ネタバレ改修、単体・実ブラウザ・生成索引・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47223590034"
         }
       ],
       "releaseScope": "必須"
@@ -3129,5 +3162,41 @@
     "artifactId": 15713038758,
     "physicalDeviceVerified": false,
     "realGameDataVerified": false
+  },
+  "mediaVerification": {
+    "status": "完了（既存書式維持・隔離検証）",
+    "scripts": [
+      "docs/javascripts/quest-images.js",
+      "docs/javascripts/quest-spoilers.js"
+    ],
+    "test": "tests/unit/media.test.cjs",
+    "zoomPercent": [
+      100,
+      400
+    ],
+    "zoomStepPercent": 50,
+    "legacySpoilerKeyPreserved": true,
+    "legacyBooleanMapPreserved": true,
+    "spoilersExcludedFromProgressBackup": true,
+    "searchIndexFixtureVerified": true,
+    "newUnitChecks": 30,
+    "unitChecks": 676,
+    "unitSuites": 12,
+    "e2eScenarios": 25,
+    "e2ePassed": 25,
+    "screenshots": 49,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "8bdb7f1500e4394141598db92d7d6db1c9c79ede",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47223590034",
+    "artifactId": 15781228816,
+    "physicalDeviceVerified": false,
+    "realUserDataTested": false,
+    "limitations": "タブレット・横画面・Firefox/WebKit・実機・全画像目視・実記事のネタバレ意味判定・C-08固有の保存拒否/容量試験は未実施。公開HTMLの秘匿や複数タブの原子性は保証しない。"
   }
 }
