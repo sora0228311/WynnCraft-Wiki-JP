@@ -1,0 +1,78 @@
+{
+  "purpose": "test_fixture",
+  "description": "Synthetic arithmetic inputs only; not Wynncraft data or verified game formulas.",
+  "combat": {
+    "attempts": 4,
+    "successes": 3,
+    "totalMinutes": 40,
+    "successMinutes": 24,
+    "xp": 800,
+    "revenue": 400,
+    "entry": 40,
+    "consumables": 20,
+    "other": 0,
+    "items": 12,
+    "plannedMinutes": 30
+  },
+  "level": {
+    "current": 2,
+    "target": 4,
+    "start": 100,
+    "next": 200,
+    "goal": 350,
+    "progress": 20,
+    "xp": 50,
+    "minutes": 2,
+    "fee": 3
+  },
+  "materials": [
+    {
+      "count": 2,
+      "price": 4
+    },
+    {
+      "count": 1,
+      "price": 7
+    }
+  ],
+  "stock": [
+    {
+      "need": 2,
+      "owned": 3,
+      "price": 5
+    },
+    {
+      "need": 1,
+      "owned": 10,
+      "price": 7
+    }
+  ],
+  "money": {
+    "quantity": 10,
+    "price": 20,
+    "rate": 5,
+    "cost": 100,
+    "minutes": 30,
+    "target": 280,
+    "balance": 100,
+    "investment": 90
+  },
+  "efficiency": {
+    "active": 20,
+    "extra": 10,
+    "xp": 300,
+    "actions": 12,
+    "items": 24,
+    "cost": 60
+  },
+  "travel": {
+    "mode": "distance",
+    "distance": 300,
+    "speed": 5,
+    "extra": 10,
+    "count": 3,
+    "initial": 20,
+    "fee": 2,
+    "items": 4
+  }
+}
