@@ -253,3 +253,19 @@
 .md-typeset .quest-coordinate-copy:disabled { opacity:.6; cursor:wait; }
 .md-typeset .quest-copy-status { overflow-wrap:anywhere; }
 @media (pointer:coarse) { .md-typeset .quest-coordinate-copy { min-height:44px; } }
+
+/* C-08: responsive media controls and keyboard focus. */
+.quest-image-dialog { box-sizing: border-box; width: min(92vw, 64rem); }
+.quest-image-controls { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: center; }
+.quest-image-viewport { overflow: auto; max-height: 70vh; margin: .5rem 0; text-align: start; }
+.quest-image-viewport img { height: auto; object-fit: contain; margin: 0; }
+.quest-image-dialog [hidden], .md-typeset .quest-image-note[hidden] { display: none !important; }
+.quest-image-dialog button:disabled { opacity: .5; cursor: default; }
+.quest-image-dialog :focus-visible, .md-typeset .quest-image:focus-visible,
+.md-typeset .quest-spoiler-controls button:focus-visible, .md-typeset .quest-spoiler summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.md-typeset .quest-image-note { display: block; font-size: .7rem; overflow-wrap: anywhere; }
+.quest-image-dialog p { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .quest-image-dialog button, .md-typeset .quest-spoiler-controls button { min-height: 44px; min-width: 44px; }
+  .md-typeset .quest-spoiler summary { min-height: 44px; }
+}
