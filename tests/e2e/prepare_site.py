@@ -15,8 +15,8 @@ def digest_tree():
     paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 
-def prepare(tmp, equipment=False, endgame=False, professions=False):
-    assert sum((equipment,endgame,professions))<=1
+def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=False):
+    assert sum((equipment,endgame,professions,exploration))<=1
     repo=tmp/'repo';repo.mkdir()
     for d in ['data','scripts','docs','management','tests']:
         shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
@@ -87,6 +87,32 @@ def prepare(tmp, equipment=False, endgame=False, professions=False):
             record('gathering-tools',i,'D07SYNTH Tool '+str(i),'架空D07 道具'+str(i),dict(profession=fact('reference',gref),toolType=fact('text','fixture'),requiredLevel=fact('integer',lv,'level'),tier=fact('integer',1,'無単位')))
         record('experience',39,'D07SYNTH Profession XP','架空D07 生活XP',dict(experienceType=fact('text','profession'),profession=fact('reference',gref),level=fact('integer',10,'level'),requiredXp=fact('integer',50,'XP'),cumulativeXp=fact('integer',100,'XP')))
         record('experience',40,'D07SYNTH Combat XP','架空D07 戦闘XP',dict(experienceType=fact('text','combat'),level=fact('integer',10,'level'),requiredXp=fact('integer',50,'XP'),cumulativeXp=fact('integer',100,'XP')))
+    if exploration:
+        rid=record('regions-towns',41,'D08SYNTH Region','架空D08 地域',dict(placeType=fact('text','region'),province=fact('text','D08SYNTH Province'),requiredLevel=fact('integer',10,'level')))
+        rr=dict(datasetType='regions-towns',id=rid)
+        record('regions-towns',42,'D08SYNTH Town','架空D08 街',dict(placeType=fact('text','town'),province=fact('text','D08SYNTH Province'),parentRegion=fact('reference',rr),requiredLevel=fact('integer',20,'level')))
+        record('transportation',43,'D08SYNTH Transport','架空D08 移動',dict(transportType=fact('text','fixture'),requiredLevel=fact('integer',0,'level'),regions=fact('list',[rr]),cost=fact('integer',0,'emerald')))
+        record('discoveries',44,'D08SYNTH Discovery','架空D08 発見',dict(discoveryType=fact('text','fixture'),region=fact('reference',rr),requiredLevel=fact('integer',10,'level'),story=fact('text','D08SECRETXYZ')))
+        record('secret-discoveries',45,'D08SYNTH Secret Name','架空D08 秘密名',dict(region=fact('reference',rr),spoiler=fact('boolean',True),steps=fact('list',[dict(stepId='1',description='D08SECRETXYZ',spoiler=True)])))
+        record('loot-chests',46,'D08SYNTH Chest','架空D08 宝箱',dict(chestType=fact('text','fixture'),tier=fact('integer',1,'無単位'),region=fact('reference',rr)))
+        record('lootruns',47,'D08SYNTH Lootrun','架空D08 Lootrun',dict(region=fact('reference',rr),requiredLevel=fact('integer',20,'level')))
+        record('world-events',48,'D08SYNTH Event','架空D08 イベント',dict(eventType=fact('text','fixture'),region=fact('reference',rr),requiredLevel=fact('integer',20,'level')))
+        # Existing C-10 layout and stable progress keys on the real exploration map page, isolated copy only.
+        m=repo/'docs/exploration/map.md';mt=m.read_text(encoding='utf-8')
+        fixture=(ROOT/'tests/e2e/fixture.md').read_text(encoding='utf-8')
+        raw=fixture.split('<div id="c10-hub" class="exploration-hub" data-search-exclude><script type="application/json">',1)[1].split('</script>',1)[0]
+        raw=raw.replace('c10-','d08-').replace('C10SECRET','D08SECRET')
+        m.write_text(mt.replace('<script type="application/json">[]</script>','<script type="application/json">'+raw+'</script>'),encoding='utf-8')
+        d=repo/'docs/exploration/discoveries.md';dt=d.read_text(encoding='utf-8')
+        row='<tr data-discovery-id="d08-found" data-discovery-region="架空南"><td>20</td><td>D08SYNTH Discovery ledger</td><td>通常</td><td>架空南</td><td>未確認</td><td>探索</td><td>未評価</td><td>未確認</td><td>fixture only</td><td>経験値</td><td data-xp="0">0</td><td>未評価</td><td>未評価</td><td></td></tr>'
+        d.write_text(dt.replace('<tbody></tbody>','<tbody>'+row+'</tbody>',1),encoding='utf-8')
+        t=repo/'docs/exploration/travel.md';tt=t.read_text(encoding='utf-8')
+        row='<tr><td>0</td><td>D08SYNTH Direction</td><td>架空移動</td><td>架空地域</td><td>未確認</td><td>移動</td><td>未評価</td><td>架空条件</td><td>fixture only</td><td>Alpha</td><td>Beta</td><td>0</td><td>一方向のみ</td></tr>'
+        pos=tt.index('data-kind="travel"');tt=tt[:pos]+tt[pos:].replace('<tbody></tbody>','<tbody>'+row+'</tbody>',1)
+        t.write_text(tt,encoding='utf-8')
+        r=repo/'docs/exploration/routes.md';rt=r.read_text(encoding='utf-8')
+        rows='<tr><td>0</td><td>D08SYNTH Route</td><td>架空</td><td>架空地域</td><td>未確認</td><td>探索</td><td>未評価</td><td>未確認</td><td>fixture only</td><td>経験値</td><td data-minutes="10">10</td><td>未評価</td></tr><tr><td>0</td><td>D08SYNTH Unknown time</td><td>架空</td><td>架空地域</td><td>未確認</td><td>探索</td><td>未評価</td><td>未確認</td><td>fixture only</td><td>経験値</td><td>未確認</td><td>未評価</td></tr>'
+        r.write_text(rt.replace('<tbody></tbody>','<tbody>'+rows+'</tbody>',1),encoding='utf-8')
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
@@ -105,10 +131,10 @@ def prepare(tmp, equipment=False, endgame=False, professions=False):
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
     staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
-    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment or professions else 12 if endgame else 8),result
+    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment or professions else 16 if exploration else 12 if endgame else 8),result
     site=staged/'site'
     projection=read(site/'assets/data/b06-records.json')
-    assert len(projection['records'])==(18 if equipment or professions else 12 if endgame else 8)
+    assert len(projection['records'])==(18 if equipment or professions else 16 if exploration else 12 if endgame else 8)
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
     html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')
@@ -125,4 +151,9 @@ def prepare(tmp, equipment=False, endgame=False, professions=False):
         assert 'd06secretxyz' not in index.lower()
         assert 'd06publiccontrolxyz' in index.lower()
         assert 'D06SECRETXYZ' in (site/'endgame/d06-raid/index.html').read_text(encoding='utf-8')
+    if exploration:
+        assert 'D08SECRETXYZ' not in json.dumps(projection)
+        assert 'd08secretmarkerxyz' not in index.lower()
+        assert 'd08secretxyz' not in index.lower()
+        assert 'D08SECRETMARKERXYZ' in (site/'exploration/map/index.html').read_text(encoding='utf-8')
     return site,projection
