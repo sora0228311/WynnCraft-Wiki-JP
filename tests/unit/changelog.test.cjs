@@ -39,3 +39,5 @@ test("real history and home latest five",()=>{
  const latest=home.split("## 最新の更新履歴")[1].split("## ")[0].split("\n").filter(l=>/^\| \d{4}年/.test(l));
  assert.equal(latest.length,5);for(let i=0;i<5;i++){assert.ok(current[i].tasks.length);assert.ok(latest[i].includes(current[i].tasks[0]));const [y,m,d]=current[i].date.split("-");assert.ok(latest[i].includes(y+"年"+Number(m)+"月"+Number(d)+"日"));}
 });
+
+test("explicit operations task ID",()=>{const x=C.prepare([{title:"2026年12月4日 — ver.0.126.0",body:"運営・自動化工程 E-01：API調査\n参照 E-02",kind:"機能追加",category:"運営・自動化"}]);assert.deepEqual(x.rows[0].tasks,["E-01"]);assert.equal(C.query(x.rows,{task:"E-01"}).rows.length,1);assert.equal(C.query(x.rows,{task:"E-02"}).rows.length,0);});
