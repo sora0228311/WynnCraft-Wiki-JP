@@ -15,8 +15,8 @@ def digest_tree():
     paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 
-def prepare(tmp, equipment=False, endgame=False):
-    assert not (equipment and endgame)
+def prepare(tmp, equipment=False, endgame=False, professions=False):
+    assert sum((equipment,endgame,professions))<=1
     repo=tmp/'repo';repo.mkdir()
     for d in ['data','scripts','docs','management','tests']:
         shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
@@ -75,6 +75,18 @@ def prepare(tmp, equipment=False, endgame=False):
             article=(ROOT/'tests/e2e/d06-guide.md').read_text(encoding='utf-8').replace('D06_KIND',kind).replace('D06_ID','d06-'+slug)
             (repo/f'docs/endgame/d06-{slug}.md').write_text(article,encoding='utf-8')
         ei.write_text(et.replace(marker,'<tbody>'+''.join(rows)+'</tbody>',1),encoding='utf-8')
+    if professions:
+        g=record('professions',31,'D07SYNTH Gather','架空D07 採集',dict(professionType=fact('text','gathering'),maxLevel=fact('integer',40,'level')))
+        cr=record('professions',32,'D07SYNTH Craft','架空D07 製作',dict(professionType=fact('text','crafting'),maxLevel=fact('integer',40,'level')))
+        gref=dict(datasetType='professions',id=g);cref=dict(datasetType='professions',id=cr)
+        record('gathering-spots',33,'D07SYNTH Spot','架空D07 採集場所',dict(profession=fact('reference',gref),requiredLevel=fact('integer',10,'level')))
+        record('materials-ingredients',34,'D07SYNTH Material','架空D07 素材',dict(materialType=fact('text','material'),requiredLevel=fact('integer',10,'level'),tier=fact('integer',1,'無単位'),professions=fact('list',[gref,cref])))
+        record('materials-ingredients',35,'D07SYNTH Ingredient','架空D07 Ingredient',dict(materialType=fact('text','ingredient'),requiredLevel=fact('integer',20,'level'),tier=fact('integer',2,'無単位'),professions=fact('list',[cref])))
+        record('crafting-recipes',36,'D07SYNTH Recipe','架空D07 レシピ',dict(profession=fact('reference',cref),requiredLevel=fact('integer',20,'level'),outputType=fact('text','fixture')))
+        for i,lv in [(37,10),(38,20)]:
+            record('gathering-tools',i,'D07SYNTH Tool '+str(i),'架空D07 道具'+str(i),dict(profession=fact('reference',gref),toolType=fact('text','fixture'),requiredLevel=fact('integer',lv,'level'),tier=fact('integer',1,'無単位')))
+        record('experience',39,'D07SYNTH Profession XP','架空D07 生活XP',dict(experienceType=fact('text','profession'),profession=fact('reference',gref),level=fact('integer',10,'level'),requiredXp=fact('integer',50,'XP'),cumulativeXp=fact('integer',100,'XP')))
+        record('experience',40,'D07SYNTH Combat XP','架空D07 戦闘XP',dict(experienceType=fact('text','combat'),level=fact('integer',10,'level'),requiredXp=fact('integer',50,'XP'),cumulativeXp=fact('integer',100,'XP')))
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
@@ -93,10 +105,10 @@ def prepare(tmp, equipment=False, endgame=False):
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
     staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
-    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment else 12 if endgame else 8),result
+    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment or professions else 12 if endgame else 8),result
     site=staged/'site'
     projection=read(site/'assets/data/b06-records.json')
-    assert len(projection['records'])==(18 if equipment else 12 if endgame else 8)
+    assert len(projection['records'])==(18 if equipment or professions else 12 if endgame else 8)
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
     html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')
