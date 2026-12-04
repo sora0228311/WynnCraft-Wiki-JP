@@ -34,7 +34,7 @@ function init(){
   const reset=el("button","検索条件をリセット");reset.type="button";reset.className="md-button";controls.append(reset);
   const retry=el("button","再読み込み");retry.type="button";retry.className="md-button";retry.hidden=true;controls.append(retry);
   const prev=el("button","前へ"),next=el("button","次へ"),pageLabel=el("span");for(const b of [prev,next]){b.type="button";b.className="md-button";}paging.append(prev,pageLabel,next);paging.hidden=true;
-  const scope=root.dataset.wikiSearchType||"";
+  const scope=(root.dataset.wikiSearchType||"").split(",").filter(Boolean);
   let records=[],kind="loading",page=0;
   const controlsList=[q,lo,hi,...Object.values(selects),sort,reset];
   function fill(){for(const [k,s] of Object.entries(selects)){const old=s.value;s.replaceChildren();for(const v of [{value:"",label:"すべて"},...S.options(records,k)]){const o=el("option",v.label);o.value=v.value;s.append(o);}if([...s.options].some(o=>o.value===old))s.value=old;s.disabled=kind!=="ready"||s.options.length===1;}}
@@ -60,7 +60,7 @@ function init(){
   controls.addEventListener("input",refresh);controls.addEventListener("change",event=>{if(event.target.tagName==="SELECT")refresh();});
   reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";Object.values(selects).forEach(s=>s.value="");sort.value="en";refresh();});
   prev.addEventListener("click",()=>{page--;render();});next.addEventListener("click",()=>{page++;render();});
-  async function start(){kind="loading";controlsList.forEach(e=>e.disabled=true);retry.hidden=true;render();const data=await load();if(!root.isConnected)return;kind=scope&&!Object.hasOwn(S.config.types,scope)?"error":data.kind;records=scope?data.records.filter(r=>r.datasetType===scope):data.records;controlsList.forEach(e=>e.disabled=kind!=="ready");retry.hidden=kind==="ready";fill();refresh();}
+  async function start(){kind="loading";controlsList.forEach(e=>e.disabled=true);retry.hidden=true;render();const data=await load();if(!root.isConnected)return;kind=scope.some(k=>!Object.hasOwn(S.config.types,k))?"error":data.kind;records=scope.length?data.records.filter(r=>scope.includes(r.datasetType)):data.records;controlsList.forEach(e=>e.disabled=kind!=="ready");retry.hidden=kind==="ready";fill();refresh();}
   retry.addEventListener("click",()=>{request=null;start();});start();
  });
 }

@@ -22,7 +22,8 @@ const suites=[
  {id:"D01-guide",file:"tests/unit/guide-topics.test.cjs",native:true},
  {id:"D02-builds",file:"tests/unit/class-builds.test.cjs",native:true},
  {id:"D03-leveling",file:"tests/unit/leveling-tools.test.cjs",native:true},
- {id:"D04-quests",file:"tests/unit/quest-integration.test.cjs",native:true}
+ {id:"D04-quests",file:"tests/unit/quest-integration.test.cjs",native:true},
+ {id:"D05-items",file:"tests/unit/item-cost-tools.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}

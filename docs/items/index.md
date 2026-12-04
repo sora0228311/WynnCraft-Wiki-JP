@@ -2,6 +2,14 @@
 
 武器、防具、アクセサリー、Powderなどを掲載予定です。
 
+## 承認済み装備・アイテムの統合検索と比較
+
+公式確認済み情報・根拠付き参考情報・未確認情報を区別します。下記はB-06で公開承認された記録のみを検索・比較します。武器、防具、アクセサリー、Mythic、セット装備、Powder、Tome（トーム）・Aspect（アスペクト）、Crafted装備、その他アイテム、相場の分類を対象とします。未登録の種類は表示されません。同一種別・ゲーム版・確認済み比較条件の最大4件で比較し、未確認値は0としません。個別装備の詳細絞り込みは後続の一覧を使用します。
+
+<div data-wiki-search data-wiki-search-type="weapons,armour,accessories,mythic-items,item-sets,powders,tomes-aspects,crafted-items,other-items,market-prices"></div>
+
+<div data-wiki-compare data-wiki-compare-type="weapons,armour,accessories,mythic-items,item-sets,powders,tomes-aspects,crafted-items,other-items,market-prices"></div>
+
 ## アイテム一覧
 
 必要レベル順を基本に、英語名・日本語名、レアリティ、職業、属性、攻撃速度、入手方法、用途、鑑定ステータスなどで絞り込めます。必要スキルポイントは各能力の必要値の上限を指定し、鑑定値は確認済みの取得可能上限を使用します。個別アイテムの実際の鑑定値・ビルド全体の装備可否とは異なります。現在はアイテム情報の登録準備中です。
@@ -381,7 +389,9 @@
 
 ### 再鑑定費用の比較
 
-確認済みの費用・条件を調査後に掲載します。
+現行の再鑑定費用・回数制限・確率は確認後に掲載します。下記は各回の確認済み費用（E）を入力して合計する参考計算です。空欄は0とせず、回数や費用倍率、成功確率を自動推定しません。
+
+<div class="d05-reroll-calculator"></div>
 
 参考：[公式WikiのIdentifications](https://wynncraft.wiki.gg/wiki/Identifying)、[公式の旧Item API仕様](https://github.com/Wynncraft/WynncraftAPI/blob/master/Item-API/README.md)。現行仕様の再確認が必要です。
 
@@ -615,6 +625,12 @@
 1 EB = 64 E、1 LE = 64 EB = 4096 E（[公式Wikiの略語一覧](https://wynncraft.wiki.gg/wiki/Acronyms)、2026年12月2日参照）。
 
 <div class="emerald-converter"></div>
+
+### 市場価格・取引利益の参考計算機
+
+同一条件の商品について、個数、購入・売却単価、手数料合計、追加費用合計をEで入力します。全数売却した場合の参考値であり、成約価格やゲームの手数料を予測しません。無料の場合のみ明示的に0を入力します。未売却在庫は利益に含めないでください。
+
+<div class="d05-trade-calculator"></div>
 
 ### アイテム別参考相場一覧（登録準備中）
 

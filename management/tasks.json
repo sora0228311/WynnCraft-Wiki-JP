@@ -2039,7 +2039,7 @@
       "title": "装備・アイテム計算機の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
       "completionCriteria": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
       "dependencies": [
@@ -2052,17 +2052,20 @@
         "装備・アイテム仕様"
       ],
       "relatedPaths": [
-        "docs/items/index.md"
+        "docs/items/index.md",
+        "docs/javascripts/item-cost-tools.js",
+        "tests/unit/item-cost-tools.test.cjs",
+        "tests/e2e/run_e2e.py"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "検証ブランチで統合検索・比較と再鑑定・取引費用の参考計算を追加。既存計算機を再利用。",
+      "verificationStatus": "検証未完了",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2073,6 +2076,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "D-05実施指示、D-04公開確認。検証ブランチで実装・試験。"
         }
       ],
       "releaseScope": "必須"
