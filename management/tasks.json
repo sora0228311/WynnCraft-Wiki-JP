@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.121.0",
+  "wikiVersion": "ver.0.122.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -2123,7 +2123,7 @@
       "title": "ダンジョン・レイド独自機能の整備",
       "type": "改善",
       "priority": "中",
-      "status": "作業中",
+      "status": "完了",
       "purpose": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
       "completionCriteria": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
       "dependencies": [
@@ -2139,21 +2139,42 @@
         "docs/endgame/index.md",
         "docs/guilds/raids.md",
         "docs/javascripts/endgame-rules.js",
-        "tests/unit/endgame-rules.test.cjs"
+        "docs/javascripts/endgame-catalogue.js",
+        "docs/javascripts/endgame-rewards.js",
+        "tests/unit/endgame-rules.test.cjs",
+        "tests/e2e/d06_endgame.py",
+        "tests/e2e/d06-guide.md",
+        "tests/e2e/prepare_site.py",
+        "tests/run-unit.cjs",
+        "templates/dungeon-walkthrough.md",
+        "templates/raid-walkthrough.md",
+        "templates/guild-raids.md",
+        "mkdocs.yml"
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-04",
-      "completedAt": null,
+      "completedAt": "2026-12-04",
       "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "検索導線、参加人数条件検査、準備進捗、同条件周回参考比較を検証ブランチで整備。",
-      "verificationStatus": "検証待ち",
+      "implementationStatus": "公開検索・人数条件検査・準備進捗・攻略共通機能連携・同条件参考比較を整備。既存報酬・周回計算を維持。",
+      "verificationStatus": "新規37・全1074、B-06統合36、E2E41/41、D-05追加4画面・D-06追加4画面、厳格ビルド・本番混入検査合格。実ゲーム情報・全詳細仕様の逐項再監査は未確認。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.122.0",
+      "relatedCommit": "5b4458a716c93bff178b09aba595d8bb196302fa",
+      "evidence": [
+        {
+          "path": "tests/unit/endgame-rules.test.cjs",
+          "version": "ver.0.122.0",
+          "note": "新規37、全1074・21群合格"
+        },
+        {
+          "path": "tests/e2e/d06_endgame.py",
+          "version": "ver.0.122.0",
+          "note": "E2E41/41、D-05・D-06追加各4画面幅、厳格ビルド・本番混入検査合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47287078128、アーカイブ15818193811"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -2166,6 +2187,12 @@
           "from": "未着手",
           "to": "作業中",
           "reason": "D-06実施指示、D-05公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第1回全CI合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47287078128"
         }
       ],
       "releaseScope": "必須"
@@ -3849,5 +3876,43 @@
       }
     ],
     "limitations": "実装済み検索・比較基盤と入力値の参考計算を検証。実装対象の全詳細仕様の逐項再監査、実ゲームデータ・鑑定確率・ゲーム固有計算式・実相場は未確認。Mythicは元装備への参照索引、セットは登録済み条件に限定。追加E2Eは種別選択・単独比較表示・職業/Aspect絞り込み・4画面幅を検証し、全種別の多件数性能差比較や全計算機の個別再検証を証明するものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+  },
+  "endgameVerification": {
+    "status": "完了（攻略連携・検索・周回参考比較基盤）",
+    "core": "docs/javascripts/endgame-rules.js",
+    "test": "tests/unit/endgame-rules.test.cjs",
+    "fixture": "tests/e2e/d06_endgame.py",
+    "fixtureRecords": 12,
+    "additionalRecords": 4,
+    "curatedFixtureRows": 4,
+    "originalHistoryCount": 121,
+    "historyCount": 122,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "fixtureProductionExcluded": true,
+    "productionScanPassed": true,
+    "newUnitChecks": 37,
+    "unitChecks": 1074,
+    "unitSuites": 21,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 41,
+    "e2ePassed": 41,
+    "d05RegressionViewportChecks": 4,
+    "additionalViewportChecks": 4,
+    "screenshots": 96,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "5b4458a716c93bff178b09aba595d8bb196302fa",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47287078128",
+    "artifactId": 15818193811,
+    "artifactSHA256": "0aba4579b4047ce6c9959036ca24b162d20dca37c03243a9fed87fc162597d1f",
+    "limitations": "実ゲームのコンテンツ・参加資格・報酬・確率・性能・攻略手順・全詳細仕様の逐項再監査は未確認。B-06の既存ネタバレ除外を維持し名称・種別検索と編集者登録の詳細一覧を分離。詳細一覧への自動同期・個別記事の実データ登録は未実装。比較条件の一致は利用者確認であり自動認定ではない。D-06 E2Eは架空記事・検索・人数条件・準備/手順進捗・参考比較を検証し、既存報酬/周回計算機の全入力・個別Guild Raid報酬の全機能を再検証したものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }
