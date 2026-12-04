@@ -57,7 +57,7 @@ def prepare(tmp, equipment=False):
             record('tomes-aspects',i,'D05SYNTH '+kind,'架空D05 '+kind,dict(itemType=fact('text',kind),classes=fact('list',[cref]),requiredLevel=fact('integer',30,'level')))
         record('crafted-items',16,'D05SYNTH Crafted','架空D05 Crafted',dict(itemType=fact('text','Bow'),requiredLevel=fact('integer',25,'level')))
         record('other-items',17,'D05SYNTH Other','架空D05 その他',dict(itemType=fact('text','fixture')))
-        record('market-prices',18,'D05SYNTH Market','架空D05 相場',dict(item=fact('reference',wref),observedAt=fact('text','2026-12-03T00:00:00Z'),priceType=fact('text','listing'),medianPrice=fact('number',15,'E')))
+        record('market-prices',18,'D05SYNTH Market','架空D05 相場',dict(item=fact('reference',wref),observedAt=fact('text','2026-12-03T00:00:00Z'),priceType=fact('text','listing'),medianPrice=fact('number',15,'emerald')))
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')

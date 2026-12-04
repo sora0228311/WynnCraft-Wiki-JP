@@ -12,9 +12,10 @@ def main():
     baseline=digest_tree()
     with tempfile.TemporaryDirectory(prefix='d05-types-') as td:
         site,projection=prepare(Path(td),equipment=True)
-        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
+        webroot=Path(td)/'http';webroot.mkdir();(webroot/'WynnCraft-Wiki-JP').symlink_to(site,target_is_directory=True)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(webroot)))
         thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-        base=f'http://127.0.0.1:{server.server_port}/'
+        base=f'http://127.0.0.1:{server.server_port}/WynnCraft-Wiki-JP/'
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch()
