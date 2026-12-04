@@ -108,3 +108,7 @@ class-builds.test.cjsで42件追加、17群919チェック合格。職業5・ア
 ## D-03追加
 
 leveling-tools.test.cjsで42件追加、18群961チェック合格。147項目、残りXP・XP/h・推定時間・連続区間、同条件順位・同率・計測区分、架空狩場の範囲・出典付き座標を検証。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466。
+
+## D-04追加
+
+quest-integration.test.cjsで32件追加、19群993チェック合格。241項目の一致、優先度書式・数値順、架空記事隔離、アンカー・分岐ID・ネタバレ・座標書式検査。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565。

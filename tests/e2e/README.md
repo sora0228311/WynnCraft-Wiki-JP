@@ -100,3 +100,7 @@ class-build-desktop、class-build-touchを追加。初回33/35は職業選択欄
 ## D-03追加
 
 leveling-desktop、leveling-touchを追加。37/37合格、画像86枚。公開狩場空状態、架空入力の2区間計算、条件確認前後・計測区分混在の比較とグラフ、準備チェック保存・再読み込み、タッチ3画面幅を検証。実登録データ・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466。
+
+## D-04追加
+
+quest-integrated-desktop、quest-integrated-touchを追加。初回37/39は画像ダイアログ指定競合、再検証38/39はヒント復元検査失敗。名前指定・実localStorage保存確認後再読込で39/39合格、画像92枚。架空一覧から個別記事への遷移、進捗分岐・保存・リセット、座標、画像拡大、ネタバレ、生成検索索引、本番ビルド混入防止、タッチ3画面幅を検証。実登録データ・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.119.0",
+  "wikiVersion": "ver.0.120.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1955,7 +1955,7 @@
       "title": "クエスト攻略機能の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "個別攻略用の検索・手順・画像・進捗の連携をテスト用データで確認する。",
       "completionCriteria": "個別攻略用の検索・手順・画像・進捗の連携をテスト用データで確認する。",
       "dependencies": [
@@ -1969,27 +1969,66 @@
         "クエスト攻略仕様"
       ],
       "relatedPaths": [
-        "docs/quests/index.md"
+        "docs/javascripts/quest-catalogue.js",
+        "docs/quests/index.md",
+        "templates/quest-catalogue.md",
+        "templates/quest-guide.md",
+        "tests/e2e/d04-quest.md",
+        "tests/e2e/prepare_site.py",
+        "tests/e2e/run_e2e.py",
+        "tests/run-unit.cjs",
+        "tests/unit/quest-integration.test.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "241項目保持、検索・優先度・個別攻略・分岐進捗・座標・画像・ネタバレ連携を架空記事で整備。本番混入防止。",
+      "verificationStatus": "新規32・全993、B-06統合36、E2E39/39、画像92、厳格ビルド・本番混入検査合格。実クエスト・実機未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.120.0",
+      "relatedCommit": "c42fe95f3663c5012e3a3700edc3d70142612387",
+      "evidence": [
+        {
+          "path": "tests/unit/quest-integration.test.cjs",
+          "version": "ver.0.120.0",
+          "note": "32追加、全993・19群合格、241項目・優先度・架空記事隔離・アンカー等を検証"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.120.0",
+          "note": "39/39、画像92、厳格ビルド、隔離元不変、本番混入検査：https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565; アーカイブ15802037329"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のD-04実施指示、D-03公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "修正待ち",
+          "reason": "初回E2E37/39、再検証38/39。ダイアログ対象指定・ヒント保存確認後再読込を修正"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "修正待ち",
+          "to": "完了",
+          "reason": "単体・統合・E2E・厳格ビルド・本番混入検査合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565"
         }
       ],
       "releaseScope": "必須"
@@ -3665,5 +3704,54 @@
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466",
     "artifactId": 15793044174,
     "limitations": "実ゲームXP表、効率による育成区分、狩場・装備・ブースト倍率・重複・共有仕様は未調査未登録。専用XP装備一覧・ルート/ブースト/パーティー実データは未整備、関連既存記事へ案内。比較条件は利用者が確認、入力値は参考値で非保存。狩場のブラウザ検証は公開台帳空状態、座標・絞り込みは架空単体データ。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
+  },
+  "questIntegrationVerification": {
+    "status": "完了（クエスト攻略連携基盤）",
+    "specTopics": 241,
+    "topicCounts": [
+      25,
+      34,
+      28,
+      31,
+      29,
+      40,
+      32,
+      22
+    ],
+    "originalArticleTextPreserved": true,
+    "originalHistoryCount": 119,
+    "historyCount": 120,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "core": "docs/javascripts/quest-catalogue.js",
+    "test": "tests/unit/quest-integration.test.cjs",
+    "fixture": "tests/e2e/d04-quest.md",
+    "fixtureProductionExcluded": true,
+    "productionScanPassed": true,
+    "newUnitChecks": 32,
+    "unitChecks": 993,
+    "unitSuites": 19,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 39,
+    "e2ePassed": 39,
+    "screenshots": 92,
+    "browser": "Chromium 141.0.7390.37",
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "c42fe95f3663c5012e3a3700edc3d70142612387",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565",
+    "artifactId": 15802037329,
+    "artifactSHA256": "9e7efb31b6b0312cc52977e6181e214822192455726e39ac779381b3487b2495",
+    "priorFailures": [
+      {
+        "runId": 47249697808,
+        "reason": "E2E37/39、検索と画像拡大のdialog特定競合。名前で厳密に選択するよう修正。"
+      },
+      {
+        "runId": 47251381025,
+        "reason": "E2E38/39、ヒント開閉保存後の再読込検証失敗。実際のlocalStorage保存を確認してから再読込するよう修正。"
+      }
+    ],
+    "limitations": "実クエスト・NPC・座標・報酬・攻略手順・実画像は未登録。架空記事で共通機能を検証、報酬量比較はC-02再利用でD-04固有の実報酬比較未検証。分類根拠・記事と一覧の整合・重大なネタバレの意味判定は編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
   }
 }
