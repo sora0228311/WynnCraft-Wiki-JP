@@ -92,3 +92,7 @@ wynnbuilder.test.cjsで51件追加、13群727チェック合格。共有URLの�
 ## C-10追加
 
 exploration.test.cjsで58件追加、14群785チェック合格。台帳・座標・進捗対象の重複・異常値・ルート連続性・表示位置を検証。B-06統合36件も合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010。
+
+## C-11追加
+
+changelog.test.cjsで56件追加、15群841チェック合格。3桁版・日付・明示分類・複合条件・異常/重複履歴・原本とトップ最新5件を検証。B-06統合36件も合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238。
