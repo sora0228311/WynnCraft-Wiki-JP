@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.129.0",
+  "wikiVersion": "ver.0.130.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-05",
   "datePrecision": "day (JST)",
-  "baselineCommit": "98a5a7b17d504ef285996fdc526e3df387a9cb31",
+  "baselineCommit": "98f703a2c305d6d91796d004ad3f9a331c6cb029",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "98a5a7b17d504ef285996fdc526e3df387a9cb31",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47329089957",
+      "commit": "98f703a2c305d6d91796d004ad3f9a331c6cb029",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47386172810",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -161,6 +161,11 @@
     "f03Verification": {
       "commit": "1c9f09562dd698a275893f74b420abeedf70b546",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47330216652",
+      "conclusion": "success"
+    },
+    "e04Verification": {
+      "commit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502",
       "conclusion": "success"
     }
   },
@@ -391,12 +396,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 37,
+      "numerator": 38,
       "denominator": 50,
-      "percent": 74
+      "percent": 76
     },
     "statusCounts": {
-      "未着手": 13,
+      "未着手": 12,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -407,7 +412,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 37,
+      "完了": 38,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -536,12 +541,12 @@
         "total": 8,
         "excluded": 0,
         "completion": {
-          "numerator": 3,
+          "numerator": 4,
           "denominator": 8,
-          "percent": 37.5
+          "percent": 50
         },
         "statusCounts": {
-          "未着手": 5,
+          "未着手": 4,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -552,7 +557,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 3,
+          "完了": 4,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -653,15 +658,16 @@
       "E-01",
       "E-02",
       "E-03",
+      "E-04",
       "F-01",
       "F-02",
       "F-03"
     ],
-    "nextRecommendedTaskId": "E-04",
+    "nextRecommendedTaskId": "E-05",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 376,
+    "repositoryFiles": 380,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -1635,6 +1641,18 @@
       "originalHistoryCount": 128,
       "historyCount": 129,
       "limitations": "外部リンク・アンカー・画像利用許諾の実在/妥当性、全テンプレート必須見出し網羅、ゲーム内攻略成立・計算式・実数値、自由記述の矛盾・機密検出、著作権・誤訳・原文照合、数値と手動記事の意味照合、実ゲーム版の特定、全254仕様項目の個別検査、実機・Firefox/WebKit・全画像目視は未実施。既存DBは空で実データ品質の保証なし。B-06再計画は既存管理対象のみで未登録記事の意味照合ではない。許諾・出典の真偽は人の確認が必要。今回の機能反映は未確認攻略内容の承認や正式リリースを意味しない。E-01の規約・再配布確認未完了につき外部自動取得・定期実行・再配布は禁止。"
+    },
+    "articleDraftVerification": {
+      "status": "完了（非公開記事候補生成基盤）",
+      "templates": 68,
+      "integrationTests": 4,
+      "unconfirmed": 242,
+      "publicationChanges": 0,
+      "strictBuildPassed": true,
+      "productionScanPassed": true,
+      "verifiedCommit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502",
+      "limitations": "全176仕様の個別実装、実ゲーム情報・許諾の真正性、意味的マージ・自動翻訳・画像等の生成・実機検証は未実施。候補の自動公開・書き込み・外部取得・定期実行は禁止。"
     }
   },
   "articles": {
@@ -1938,8 +1956,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "98a5a7b17d504ef285996fdc526e3df387a9cb31",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47329089957",
+      "commit": "98f703a2c305d6d91796d004ad3f9a331c6cb029",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47386172810",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -2815,6 +2833,18 @@
       "originalHistoryCount": 128,
       "historyCount": 129,
       "limitations": "外部リンク・アンカー・画像利用許諾の実在/妥当性、全テンプレート必須見出し網羅、ゲーム内攻略成立・計算式・実数値、自由記述の矛盾・機密検出、著作権・誤訳・原文照合、数値と手動記事の意味照合、実ゲーム版の特定、全254仕様項目の個別検査、実機・Firefox/WebKit・全画像目視は未実施。既存DBは空で実データ品質の保証なし。B-06再計画は既存管理対象のみで未登録記事の意味照合ではない。許諾・出典の真偽は人の確認が必要。今回の機能反映は未確認攻略内容の承認や正式リリースを意味しない。E-01の規約・再配布確認未完了につき外部自動取得・定期実行・再配布は禁止。"
+    },
+    "articleDraftVerification": {
+      "status": "完了（非公開記事候補生成基盤）",
+      "templates": 68,
+      "integrationTests": 4,
+      "unconfirmed": 242,
+      "publicationChanges": 0,
+      "strictBuildPassed": true,
+      "productionScanPassed": true,
+      "verifiedCommit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502",
+      "limitations": "全176仕様の個別実装、実ゲーム情報・許諾の真正性、意味的マージ・自動翻訳・画像等の生成・実機検証は未実施。候補の自動公開・書き込み・外部取得・定期実行は禁止。"
     }
   },
   "automation": {
@@ -2867,9 +2897,9 @@
       "percent": 33.3
     },
     "postReleaseTaskCompletion": {
-      "numerator": 0,
+      "numerator": 1,
       "denominator": 6,
-      "percent": 0
+      "percent": 16.7
     },
     "articleScope": {
       "scope": "主要記事",

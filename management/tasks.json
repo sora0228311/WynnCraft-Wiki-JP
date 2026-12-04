@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.129.0",
+  "wikiVersion": "ver.0.130.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
@@ -2659,7 +2659,7 @@
       "title": "記事生成・更新候補作成機能",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存テンプレートから承認前の下書き・差分候補を作成する。",
       "completionCriteria": "既存テンプレートから承認前の下書き・差分候補を作成する。",
       "dependencies": [
@@ -2671,27 +2671,53 @@
         "11-3"
       ],
       "relatedPaths": [
-        "templates/"
+        "scripts/data/article-drafts.mjs",
+        "management/article-draft-policy.md",
+        "tests/unit/article-drafts.test.cjs",
+        "tests/data/test_article_drafts.py"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-05",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Node.js 22 / Python 3.12 / Chromium",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "68テンプレート構造、非公開下書き・追記・独立改訂案・差分と品質検査連携。",
+      "verificationStatus": "第2回CI全ステップ成功。68テンプレート構造、タイトル正規化重複、非公開新規・追記・独立改訂候補、一括生成、既存本文・SHA256保護、B-05/B-06・E-02/E-03・F-03連携、厳格ビルド・本番混入防止合格。未確認242件・公開差分0件を維持。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.130.0",
+      "relatedCommit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
+      "evidence": [
+        {
+          "path": "tests/data/test_article_drafts.py",
+          "version": "ver.0.130.0",
+          "note": "第2回CI全ステップ成功。68テンプレート構造、タイトル正規化重複、非公開新規・追記・独立改訂候補、一括生成、既存本文・SHA256保護、B-05/B-06・E-02/E-03・F-03連携、厳格ビルド・本番混入防止合格。未確認242件・公開差分0件を維持。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502"
+        },
+        {
+          "path": "tests/unit/article-drafts.test.cjs",
+          "version": "ver.0.130.0",
+          "note": "全68テンプレートと正規化重複・保護検証"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-04実施指示、F-03公開成功"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第2回CI全ステップ成功。68テンプレート構造、タイトル正規化重複、非公開新規・追記・独立改訂候補、一括生成、既存本文・SHA256保護、B-05/B-06・E-02/E-03・F-03連携、厳格ビルド・本番混入防止合格。未確認242件・公開差分0件を維持。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502"
         }
       ],
       "releaseScope": "リリース後"
@@ -4429,5 +4455,17 @@
     "originalHistoryCount": 128,
     "historyCount": 129,
     "limitations": "外部リンク・アンカー・画像利用許諾の実在/妥当性、全テンプレート必須見出し網羅、ゲーム内攻略成立・計算式・実数値、自由記述の矛盾・機密検出、著作権・誤訳・原文照合、数値と手動記事の意味照合、実ゲーム版の特定、全254仕様項目の個別検査、実機・Firefox/WebKit・全画像目視は未実施。既存DBは空で実データ品質の保証なし。B-06再計画は既存管理対象のみで未登録記事の意味照合ではない。許諾・出典の真偽は人の確認が必要。今回の機能反映は未確認攻略内容の承認や正式リリースを意味しない。E-01の規約・再配布確認未完了につき外部自動取得・定期実行・再配布は禁止。"
+  },
+  "articleDraftVerification": {
+    "status": "完了（非公開記事候補生成基盤）",
+    "templates": 68,
+    "integrationTests": 4,
+    "unconfirmed": 242,
+    "publicationChanges": 0,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "verifiedCommit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502",
+    "limitations": "全176仕様の個別実装、実ゲーム情報・許諾の真正性、意味的マージ・自動翻訳・画像等の生成・実機検証は未実施。候補の自動公開・書き込み・外部取得・定期実行は禁止。"
   }
 }
