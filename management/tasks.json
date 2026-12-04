@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.115.0",
+  "wikiVersion": "ver.0.116.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1618,7 +1618,7 @@
       "title": "更新履歴の検索・絞り込み機能",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存の更新履歴を維持し、バージョン・日付・分類で検索・絞り込み可能にする。",
       "completionCriteria": "既存の更新履歴を維持し、バージョン・日付・分類で検索・絞り込み可能にする。",
       "dependencies": [
@@ -1628,27 +1628,67 @@
         "11-8 G"
       ],
       "relatedPaths": [
-        "docs/changelog.md"
+        "docs/changelog.md",
+        "docs/index.md",
+        "docs/javascripts/changelog-core.js",
+        "docs/javascripts/changelog.js",
+        "docs/stylesheets/extra.css",
+        "mkdocs.yml",
+        "tests/unit/changelog.test.cjs",
+        "tests/run-unit.cjs",
+        "tests/e2e/fixture.md",
+        "tests/e2e/run_e2e.py",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Playwright 1.56.0 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "既存履歴原文保持・検索・絞り込み・分類・並べ替え・詳細開閉・操作性を実装。",
+      "verificationStatus": "新規56・全841、B-06統合36、E2E31/31、画像68、厳格ビルド合格。既存115件の保護確認。実機・他ブラウザ未実施。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.116.0",
+      "relatedCommit": "19e15f8335c38d92c268d406ad4cad145aa350fa",
+      "evidence": [
+        {
+          "path": "tests/unit/changelog.test.cjs",
+          "version": "ver.0.116.0",
+          "note": "56追加、全841・15群合格"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.116.0",
+          "note": "31/31、画像68、厳格ビルド、アーカイブ15790634284: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238; 検証コミット 19e15f8335c38d92c268d406ad4cad145aa350fa"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のC-11実施指示"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "修正待ち",
+          "reason": "初回CIのE2E構文エラー・再実行登録遅延"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "修正待ち",
+          "to": "完了",
+          "reason": "構文修正、全テスト合格、原文保護確認 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238"
         }
       ],
       "releaseScope": "任意"
@@ -3352,5 +3392,45 @@
     "physicalDeviceVerified": false,
     "realGameCoordinatesVerified": false,
     "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
+  },
+  "changelogVerification": {
+    "status": "完了（既存履歴保護・検索機能検証）",
+    "core": "docs/javascripts/changelog-core.js",
+    "ui": "docs/javascripts/changelog.js",
+    "test": "tests/unit/changelog.test.cjs",
+    "originalHistoryCount": 115,
+    "historyCount": 116,
+    "originalHistoryPreserved": true,
+    "explicitClassificationOnly": true,
+    "latestFiveChecked": true,
+    "newUnitChecks": 56,
+    "unitChecks": 841,
+    "unitSuites": 15,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 31,
+    "e2ePassed": 31,
+    "screenshots": 68,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "initialFailure": {
+      "runId": 47234574731,
+      "reason": "E2E Python正規表現の構文エラー・重複挿入。修正後再検証合格。"
+    },
+    "verifiedCommit": "19e15f8335c38d92c268d406ad4cad145aa350fa",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238",
+    "artifactId": 15790634284,
+    "temporaryPr": {
+      "number": 1,
+      "closed": true,
+      "merged": false
+    },
+    "limitations": "過去の分類は未記録のまま維持。CI実行登録遅延の根本原因未特定。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }
