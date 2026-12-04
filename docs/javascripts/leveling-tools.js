@@ -39,7 +39,7 @@ function coordinate(r){
  const f=r?.facts?.location,v=known(r,"location");
  // Require explicit source and date on the fact, not just a valid-looking coordinate.
  if(r?.spoilerExcluded||r?.verificationStatus!=="verified"||r?.lifecycle!=="current"||r?.gameVersion?.status!=="known"||!K.evidence(r.gameVersion.value)||!v||!f)return null;
- if(!Array.isArray(f.sourceIds)||!f.sourceIds.some(id=>r.sources?.some(s=>s.id===id&&K.evidence(s.title)))||!K.evidence(f.checkedAt))return null;
+ if(!["official","measured","manual"].includes(f.basis)||!Array.isArray(f.sourceIds)||!f.sourceIds.some(id=>r.sources?.some(s=>s.id===id&&K.evidence(s.title)))||!K.evidence(f.verifiedOn))return null;
  return K.xyz(v.x,v.y,v.z);
 }
 const api={remaining,rate,minutes,plan,compare,band,spots,coordinate};

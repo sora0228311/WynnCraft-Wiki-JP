@@ -14,7 +14,7 @@ test("tie",()=>A.deepEqual(L.compare([rows[0],{...rows[0],name:"B"}],"fixture",t
 test("mixed basis",()=>A.equal(L.compare([rows[0],{...rows[1],kind:"推定"}],"fixture",true,600).eligible,false));
 test("missing condition",()=>A.equal(L.compare(rows,"",true,600).eligible,false));
 test("unconfirmed condition",()=>A.equal(L.compare(rows,"fixture",false,600).eligible,false));
-const fact=value=>({state:"known",value}),spot={id:"spot",datasetType:"leveling-spots",names:{english:"Synthetic spot",japanese:"架空狩場",aliases:[]},verificationStatus:"verified",lifecycle:"current",gameVersion:{status:"known",value:"fixture"},sources:[{id:"s",title:"fixture"}],facts:{levelBand:fact({min:5,max:15}),location:{...fact({x:-1,y:0,z:2}),sourceIds:["s"],checkedAt:"2026-12-04"}}};
+const fact=value=>({state:"known",value}),spot={id:"spot",datasetType:"leveling-spots",names:{english:"Synthetic spot",japanese:"架空狩場",aliases:[]},verificationStatus:"verified",lifecycle:"current",gameVersion:{status:"known",value:"fixture"},sources:[{id:"s",title:"fixture"}],facts:{levelBand:fact({min:5,max:15}),location:{...fact({x:-1,y:0,z:2}),sourceIds:["s"],verifiedOn:"2026-12-04",basis:"measured"}}};
 test("range overlap",()=>A.equal(L.spots([spot],"架空",15,20).length,1));
 test("outside range",()=>A.equal(L.spots([spot],"",16,20).length,0));
 test("inverted range",()=>A.equal(L.spots([spot],"",20,10).length,0));
