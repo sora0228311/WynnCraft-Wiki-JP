@@ -183,12 +183,20 @@ def convert(batch,existing,root=ROOT):
                 need(exact(pair,('target','fact')) and isinstance(pair['target'],str),'FIELD_MAPPING')
                 key=pair['target'];need(key in fdefs['properties'] and key not in fieldseen,'UNKNOWN_OR_DUPLICATE_FIELD');fieldseen.add(key)
                 fs[key]=fact(pair['fact'],fdefs['properties'][key]['properties']['valueType']['const'],key,{'kind':s['kind'],'verifiedOn':raw['source']['verifiedOn']})
+            # Identity/observation fields required to be known cannot be fabricated.
+            for key,definition in fdefs['properties'].items():
+                if definition.get('properties',{}).get('state',{}).get('const')=='known':
+                    need(fs.get(key,{}).get('state')=='known','REQUIRED_KNOWN_FIELD')
             # No automatic translation application. A matching approved dictionary entry is a review flag only.
             match=any(r['facts'].get('category',{}).get('value')==k and norm(r['names']['english'])==norm(raw['english']) for r in dictionary)
             version=lambda v:dict(status='known' if v is not None else 'unknown',value=v)
             stamp=s['retrievedAt']
             record=dict(id=rid,revision=1,names=dict(english=raw['english'],englishStatus='known',japanese=None,japaneseStatus='untranslated',reading=None,aliases=aliases),gameVersion=version(gv),minecraftVersion=version(mv),createdAt=stamp,updatedAt=stamp,verifiedOn=raw['source']['verifiedOn'],verificationStatus='partial',lifecycle='unknown',origin='api' if s['kind']=='official_api' else 'manual',approval=dict(status='unapproved',approvedOn=None,evidence=None),sources=[s],facts=fs,references=[],protectedFields=[],tags=tags)
-            ds=dict(schemaVersion='1.0.0',datasetType=k,datasetRevision=0,updatedAt=stamp,purpose='test_fixture' if fixture else 'game_data',records=[record])
+            # The existing game_data schema deliberately requires approval. Validate
+            # only the candidate's structural shape with a temporary test_fixture wrapper.
+            # This wrapper is never emitted, persisted, or passed to publication.
+            # Keep the original source kind and unapproved status unchanged.
+            ds=dict(schemaVersion='1.0.0',datasetType=k,datasetRevision=0,updatedAt=stamp,purpose='test_fixture',records=[record])
             validator=Draft202012Validator(schema,registry=registry,format_checker=CHECKER)
             need(validator.is_valid(ds),'SCHEMA_REJECTED')
             seen.add(rid);seen_names.update(keys)

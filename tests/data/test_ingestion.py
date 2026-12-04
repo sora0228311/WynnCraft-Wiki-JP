@@ -19,6 +19,10 @@ def record(k='weapons',i=1):
     r=dict(datasetType=k,id=f'{k}:00000000-0000-4000-8000-{i:012d}',english=f'E02SYNTH {k} {i}',gameVersion=None,minecraftVersion=None,source=dict(kind='test_fixture',title='Synthetic only',url='https://example.invalid/e02',retrievedAt='2026-12-04T09:00:00Z',verifiedOn='2026-12-04',permission='review_allowed',permissionEvidence='synthetic permission only',reliability='primary',publishedOn=None,updatedOn=None,conditions=None),fields=[])
     if k=='translations':
         r['fields']=[field('category','classes'),field('context','synthetic context')]
+    if k in ('mythic-items','market-prices'):
+        r['fields']=[field('item',dict(datasetType='weapons',id='weapons:00000000-0000-4000-8000-000000000004'))]
+    if k=='market-prices':
+        r['fields'] += [field('observedAt','2026-12-04T08:00:00Z'),field('priceType','listing')]
     return r
 def field(k,v,unit=None,basis='manual'):
     return dict(target=k,fact=dict(state='known',value=v,unit=unit,basis=basis))
@@ -39,6 +43,12 @@ class TestIngestion(unittest.TestCase):
                 self.assertTrue(r['ok'],r)
                 self.assertFalse(r['publicationAllowed'])
                 self.assertEqual(r['candidates'][0]['record']['approval']['status'],'unapproved')
+    def test_required_identity_and_observation(self):
+        for k in ('mythic-items','market-prices','translations'):
+            r=record(k);r['fields']=[]
+            self.expect_code(report(r),'REQUIRED_KNOWN_FIELD')
+        r=record('market-prices');r['fields'][-1]=field('priceType','unknown')
+        self.expect_code(report(r),'SCHEMA_REJECTED')
     def test_zeros(self):
         r=record();r['fields']=[field('requiredLevel',0,'level'),field('tradeable',False),dict(target='rarity',fact=dict(state='unknown')),dict(target='attackSpeed',fact=dict(state='not_applicable'))]
         p=report(r);self.assertTrue(p['ok'],p);f=p['candidates'][0]['record']['facts']
@@ -86,7 +96,19 @@ class TestIngestion(unittest.TestCase):
     def test_duplicate_json(self):
         with self.assertRaises(M.Reject):M.strict_load('{"a":1,"a":2}')
     def test_manual_draft(self):
-        r=record();r['source']['kind']='official_site';r['source']['reliability']='official';p=M.convert(dict(mode='manual_review',records=[r]),baseline());self.assertTrue(p['ok'],p);self.assertFalse(p['publicationAllowed']);self.assertEqual(p['candidates'][0]['record']['approval']['status'],'unapproved')
+        r=record();r['source']['kind']='official_site';r['source']['reliability']='official'
+        p=M.convert(dict(mode='manual_review',records=[r]),baseline())
+        self.assertTrue(p['ok'],p);self.assertFalse(p['publicationAllowed'])
+        candidate=p['candidates'][0]['record']
+        self.assertEqual(candidate['approval']['status'],'unapproved')
+        self.assertEqual(candidate['sources'][0]['kind'],'official_site')
+        self.assertNotIn('purpose',p['candidates'][0])
+        # Actual game_data validation must reject even a structurally valid draft.
+        ds=baseline()
+        d=next(x for x in ds if x['datasetType']=='weapons')
+        d['records']=[candidate];d['updatedAt']='2026-12-04T09:00:00Z'
+        v=subprocess.run([sys.executable,str(ROOT/'scripts/data/validate-structure.py')],input=json.dumps(ds),text=True,capture_output=True,cwd=ROOT,timeout=120)
+        self.assertNotEqual(v.returncode,0);self.assertFalse(json.loads(v.stdout)['ok'])
     def test_real_cli_and_structure(self):
         before=state_hash()
         rs=[record(k,i+1) for i,k in enumerate(TYPES)]
