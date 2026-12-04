@@ -84,7 +84,7 @@ export function createCandidate({item,record,type,template,labels,route,old,mani
  const newMode=item.mode==='new';
  need(newMode?old===null&&item.expectedHash===null:typeof old==='string'&&item.expectedHash===hash(old),'BASE_HASH_OR_EXISTENCE');
  const title=norm(displayName(record.names)),english=norm(record.names.english);
- if(newMode)need(!existingTitles.some(t=>norm(t)===title||norm(t)===english||norm(t).startsWith(english+'（')),'DUPLICATE_TITLE');
+ if(newMode)need(!existingTitles.some(t=>norm(t)===title||norm(t)===english||(english!==''&&(norm(t).startsWith(english+'(')||norm(t).startsWith(english+' (')))),'DUPLICATE_TITLE');
  const d=draftBody(record,template,item.mapping,labels);
  // Partial update is append-only. Rewrite is an independent alternative, never a replacement.
  const body=item.mode==='partial'?old+'\n\n## 追加調査候補（未承認・編集用）\n\n'+d.body.replace(/^# /m,'### ').replace(/^#{2,6} /gm,m=>'#'.repeat(Math.min(6,m.length+1))+' '):d.body;
