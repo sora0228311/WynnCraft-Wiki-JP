@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.124.0",
+  "wikiVersion": "ver.0.125.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -2367,7 +2367,7 @@
       "title": "ギルド独自機能・専用計算機の整備",
       "type": "改善",
       "priority": "中",
-      "status": "作業中",
+      "status": "完了",
       "purpose": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
       "completionCriteria": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
       "dependencies": [
@@ -2381,23 +2381,45 @@
       ],
       "relatedPaths": [
         "docs/guilds/index.md",
+        "docs/guilds/basics.md",
+        "docs/guilds/war-basics.md",
+        "docs/guilds/war-guide.md",
+        "docs/guilds/raids.md",
         "docs/guilds/rewards.md",
         "docs/javascripts/guild-calculations.js",
-        "tests/unit/guild-calculations.test.cjs"
+        "docs/javascripts/guild-reference.js",
+        "docs/javascripts/search-core.js",
+        "docs/javascripts/public-search.js",
+        "tests/unit/guild-calculations.test.cjs",
+        "tests/e2e/d09_guild.py",
+        "tests/e2e/prepare_site.py",
+        "tests/run-unit.cjs",
+        "mkdocs.yml"
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-04",
-      "completedAt": null,
+      "completedAt": "2026-12-04",
       "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "承認済みギルド検索・報酬参照絞り込み・準備チェック・専用XP目標/寄付参考計算・資源収益比較を検証ブランチで整備。",
-      "verificationStatus": "検証待ち",
+      "implementationStatus": "承認済みギルド検索・報酬参照絞り込み・準備チェック・専用XP目標/寄付参考計算・資源収益比較を整備。既存Guild Raid維持。",
+      "verificationStatus": "新規57・全1226、B-06統合36、E2E41/41、D-05～D-09各4画面、厳格ビルド・本番混入検査合格。実ゲームデータ・全詳細仕様の逐項再監査は未確認。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.125.0",
+      "relatedCommit": "1825e73ea9857fca3d8f3c51f6f4eb632fccf682",
+      "evidence": [
+        {
+          "path": "tests/unit/guild-calculations.test.cjs",
+          "version": "ver.0.125.0",
+          "note": "新規57、全1226・24群合格"
+        },
+        {
+          "path": "tests/e2e/d09_guild.py",
+          "version": "ver.0.125.0",
+          "note": "E2E41/41、D-05～D-09各4画面幅、厳格ビルド・本番混入検査合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47304903440、アーカイブ15826876018"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -2410,6 +2432,12 @@
           "from": "未着手",
           "to": "作業中",
           "reason": "D-09実施指示、D-08公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第1回全CI合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47304903440"
         }
       ],
       "releaseScope": "必須"
@@ -4038,5 +4066,45 @@
     "artifactId": 15819753756,
     "artifactSHA256": "b9d15778b82cd3785bc99d1c5ae15dc1f6894428b60c1f674f4f404ec48352ac",
     "limitations": "実ゲームデータ・現行XP表・性能・確率・市場価格・ゲーム固有計算式は未確認。全確定仕様の逐項再監査は未完了。承認済み生活スキル参照で経験値を絞り込み、検索結果の計算機自動入力は未実装。比較条件の一致は利用者確認方式。既存計算機の代表ケースをE2E検証したが全入力・全採集/製作個別ページ・全ゲーム性能計算の検証を意味しない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+  },
+  "guildVerification": {
+    "status": "完了（ギルド検索・育成参考計算・資源収益比較基盤）",
+    "core": "docs/javascripts/guild-calculations.js",
+    "test": "tests/unit/guild-calculations.test.cjs",
+    "fixture": "tests/e2e/d09_guild.py",
+    "fixtureRecords": 13,
+    "additionalRecords": 5,
+    "originalHistoryCount": 124,
+    "historyCount": 125,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "fixtureProductionExcluded": true,
+    "productionScanPassed": true,
+    "newUnitChecks": 57,
+    "unitChecks": 1226,
+    "unitSuites": 24,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 41,
+    "e2ePassed": 41,
+    "d05RegressionViewportChecks": 4,
+    "d06RegressionViewportChecks": 4,
+    "d07RegressionViewportChecks": 4,
+    "d08RegressionViewportChecks": 4,
+    "additionalViewportChecks": 4,
+    "screenshots": 96,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "1825e73ea9857fca3d8f3c51f6f4eb632fccf682",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47304903440",
+    "artifactId": 15826876018,
+    "artifactSHA256": "441da9ca29ff37c204f19fa3b6eb8ad3e732e67d42cb0a5fcce17827383bdc0c",
+    "limitations": "実ゲームのギルド・領土・XP表・報酬・確率・所有状況・正式寄付式は未確認。自動レベル換算、資源生産・輸送のゲーム固有式、条件別ランキング/グラフ、個人貢献記録の保存/リセット、効率順並べ替えは未実装。比較条件・受取先・資源単位の一致は利用者確認方式。XP配分は仮定の割合での参考値で、ゲーム内丸め・補正・制限を再現しない。全603掲載項目の逐項再監査・実ゲームデータ登録・実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }
