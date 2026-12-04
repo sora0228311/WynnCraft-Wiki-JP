@@ -15,7 +15,8 @@ def digest_tree():
     paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 
-def prepare(tmp, equipment=False):
+def prepare(tmp, equipment=False, endgame=False):
+    assert not (equipment and endgame)
     repo=tmp/'repo';repo.mkdir()
     for d in ['data','scripts','docs','management','tests']:
         shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
@@ -58,6 +59,22 @@ def prepare(tmp, equipment=False):
         record('crafted-items',16,'D05SYNTH Crafted','架空D05 Crafted',dict(itemType=fact('text','Bow'),requiredLevel=fact('integer',25,'level')))
         record('other-items',17,'D05SYNTH Other','架空D05 その他',dict(itemType=fact('text','fixture')))
         record('market-prices',18,'D05SYNTH Market','架空D05 相場',dict(item=fact('reference',wref),observedAt=fact('text','2026-12-03T00:00:00Z'),priceType=fact('text','listing'),medianPrice=fact('number',15,'emerald')))
+    if endgame:
+        d06ids=[]
+        for i,kind in enumerate(('dungeons','raids','guild-raids'),21):
+            d06ids.append(record(kind,i,'D06SYNTH '+kind,'架空D06 '+kind,dict(requiredLevel=fact('integer',20,'level'),playerCount=fact('range',dict(min=2,max=4,base=None),'person'),steps=fact('list',[dict(stepId='1',description='D06SECRETXYZ',spoiler=True)]))))
+        record('rewards-drops',24,'D06SYNTH Reward','架空D06 報酬',dict(rewardType=fact('text','fixture'),sources=fact('list',[dict(datasetType=k,id=rid) for k,rid in zip(('dungeons','raids','guild-raids'),d06ids)]),xp=fact('integer',0,'XP'),emeralds=fact('integer',0,'emerald'),random=fact('boolean',False)))
+        # Legacy curated catalogue remains separate from the spoiler-filtered B-06 projection.
+        ei=repo/'docs/endgame/index.md';et=ei.read_text(encoding='utf-8')
+        marker='<tbody></tbody>'
+        rows=[]
+        for kind,level,minimum,maximum in [('Dungeon',10,1,2),('Raid',20,2,4),('Guild Raid',30,4,4),('Unknown',40,None,None)]:
+            attr='' if minimum is None else f' data-min-players="{minimum}" data-max-players="{maximum}"'
+            slug=kind.lower().replace(' ','-')
+            rows.append(f'<tr><td>{level}</td><td><a href="d06-{slug}/">D06SYNTH {kind}</a></td><td>架空{kind}</td><td>{kind}</td><td>未確認</td><td>架空地域</td><td data-difficulty="2">★★☆☆☆</td><td{attr}>架空条件</td><td data-minutes="10">10分</td><td>架空解放</td><td>未確認</td><td>架空報酬</td><td>架空目的</td></tr>')
+            article=(ROOT/'tests/e2e/d06-guide.md').read_text(encoding='utf-8').replace('D06_KIND',kind).replace('D06_ID','d06-'+slug)
+            (repo/f'docs/endgame/d06-{slug}.md').write_text(article,encoding='utf-8')
+        ei.write_text(et.replace(marker,'<tbody>'+''.join(rows)+'</tbody>',1),encoding='utf-8')
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
@@ -70,14 +87,16 @@ def prepare(tmp, equipment=False):
     rows='<tr><td>20</td><td><a href="d04-test/">Synthetic D04 Quest</a></td><td data-yomi="あ">架空D04</td><td>架空地域A</td><td>架空シリーズ</td><td>架空種類</td><td>重要装備を入手できるクエスト</td><td>経験値、金銭</td><td>架空難易度</td><td>短時間</td><td>複数人必須</td><td>前提あり</td><td>★★★★☆</td></tr>\n<tr><td>5</td><td>Synthetic D04 Control</td><td data-yomi="い">架空対照</td><td>架空地域B</td><td>なし</td><td>架空種類</td><td>未確認</td><td>未確認</td><td>未確認</td><td>未確認</td><td>ソロ可</td><td>未確認</td><td>未評価</td></tr>'
     qindex.write_text(qtext.replace(marker,'      <tbody>\n'+rows+'\n      </tbody>'),encoding='utf-8')
     cfg=repo/'mkdocs.yml';s=cfg.read_text(encoding='utf-8');s=s.replace('  - ホーム: index.md\n','  - ホーム: index.md\n  - E2E TEST ONLY: e2e-fixture.md\n  - D04 TEST ONLY: quests/d04-test.md\n',1);cfg.write_text(s,encoding='utf-8')
+    if endgame:
+        cfg.write_text(s.replace('  - ホーム: index.md\n','  - ホーム: index.md\n'+''.join(f'  - D06 TEST {k}: endgame/d06-{k}.md\n' for k in ('dungeon','raid','guild-raid','unknown')),1),encoding='utf-8')
     selection=tmp/'selection.json';plan=tmp/'plan.json';approval=tmp/'approval.json'
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
     staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
-    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment else 8),result
+    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment else 12 if endgame else 8),result
     site=staged/'site'
     projection=read(site/'assets/data/b06-records.json')
-    assert len(projection['records'])==(18 if equipment else 8)
+    assert len(projection['records'])==(18 if equipment else 12 if endgame else 8)
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
     html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')
@@ -89,4 +108,9 @@ def prepare(tmp, equipment=False):
     for token in ('D04SECRETSTEPXYZ','D04SECRETROUTEXYZ','D04SECRETHINTXYZ','D04SECRETANSWERXYZ','D04SECRETBOSSXYZ','D04SECRETREWARDXYZ'):
         assert token in d04 and token.lower() not in index.lower(),token
     assert 'd04publiccontrolxyz' in index.lower()
+    if endgame:
+        assert 'D06SECRETXYZ' not in json.dumps(projection)
+        assert 'd06secretxyz' not in index.lower()
+        assert 'd06publiccontrolxyz' in index.lower()
+        assert 'D06SECRETXYZ' in (site/'endgame/d06-raid/index.html').read_text(encoding='utf-8')
     return site,projection
