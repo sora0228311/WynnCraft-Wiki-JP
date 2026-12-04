@@ -1,0 +1,12 @@
+"use strict";
+const {test}=require("node:test"),A=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),Q=require("../../docs/javascripts/quest-catalogue.js");
+const root=path.resolve(__dirname,"../.."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),ag=read("AGENTS.md"),md=read("docs/quests/index.md"),fixture=read("tests/e2e/d04-quest.md");
+for(const [a,b,n] of [["クエストの分類・検索方法","分類・検索方法",25],["クエストページの共通構成","クエストページの共通構成",34],["攻略手順の掲載方法","攻略手順の掲載方法",28],["座標・画像・マップの掲載方法","座標・画像・マップの掲載方法",31],["ギミック・パズルの解説","ギミック・パズルの解説",29],["クエストボスの攻略","クエストボスの攻略",40],["報酬・重要クエストの整理","報酬・重要クエストの整理",32],["ネタバレ対策","ネタバレ対策",22]])test(a,()=>{const expected=ag.split("### "+a+"（決定済み）")[1].split(/\n### |\n## /)[0].match(/^- .+$/gm);const actual=md.split("## "+b+"\n")[1].split(/\n## /)[0].match(/^- .+$/gm);A.equal(expected.length,n);A.deepEqual(actual,expected);});
+for(const [v,n] of [["★☆☆☆☆",1],["★★☆☆☆",2],["★★★☆☆",3],["★★★★☆",4],["★★★★★",5],["未評価",null],["☆☆☆☆☆",null],["★★★★",null],["★★★★★★",null],["★☆★★★",null],[null,null],["★★★★★ ",null]])test("priority "+v,()=>A.equal(Q.questPriority(v),n));
+for(const [a,b,d,w] of [[1,2,false,-1],[1,2,true,1],[null,2,false,1],[null,2,true,1],[2,null,false,-1],[null,null,true,0]])test("order "+[a,b,d],()=>A.equal(Q.questLevelOrder(a,b,d),w));
+test("isolated fixture absent from production docs",()=>A.equal(fs.existsSync(path.join(root,"docs/quests/d04-test.md")),false));
+test("isolated fixture absent from production nav",()=>A.ok(!read("mkdocs.yml").includes("d04-test.md")));
+test("all four step links resolve uniquely",()=>{const ids=[...fixture.matchAll(/ id="([^"]+)"/g)].map(x=>x[1]);A.equal(new Set(ids).size,ids.length);for(const [,id] of fixture.matchAll(/href="#([^"]+)"/g))A.equal(ids.filter(x=>x===id).length,1);});
+test("branch identifiers distinct",()=>A.deepEqual([...fixture.matchAll(/data-quest="([^"]+)"/g)].map(x=>x[1]),["d04-main","d04-branch-a","d04-branch-b"]));
+test("all spoilers initially closed and excluded",()=>{const tags=[...fixture.matchAll(/<details\b[^>]+>/g)].map(x=>x[0]);A.equal(tags.length,8);A.ok(tags.every(t=>t.includes("data-search-exclude")&&!/\bopen\b/.test(t)));});
+test("known and unknown coordinates distinguished",()=>{A.ok(fixture.includes('data-verification="verified">-20 0 30'));A.ok(fixture.includes('data-verification="unverified">1 2 3'));});

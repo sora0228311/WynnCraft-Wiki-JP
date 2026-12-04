@@ -48,7 +48,15 @@ def prepare(tmp):
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
-    cfg=repo/'mkdocs.yml';s=cfg.read_text(encoding='utf-8');s=s.replace('  - ホーム: index.md\n','  - ホーム: index.md\n  - E2E TEST ONLY: e2e-fixture.md\n',1);cfg.write_text(s,encoding='utf-8')
+    # D-04: populate the legacy catalogue and a complete guide ONLY in the disposable copy.
+    shutil.copy2(ROOT/'tests/e2e/d04-quest.md',repo/'docs/quests/d04-test.md')
+    qindex=repo/'docs/quests/index.md'
+    qtext=qindex.read_text(encoding='utf-8')
+    marker='      <tbody>\n      </tbody>'
+    assert qtext.count(marker)==1
+    rows='<tr><td>20</td><td><a href="d04-test/">Synthetic D04 Quest</a></td><td data-yomi="あ">架空D04</td><td>架空地域A</td><td>架空シリーズ</td><td>架空種類</td><td>重要装備を入手できるクエスト</td><td>経験値、金銭</td><td>架空難易度</td><td>短時間</td><td>複数人必須</td><td>前提あり</td><td>★★★★☆</td></tr>\n<tr><td>5</td><td>Synthetic D04 Control</td><td data-yomi="い">架空対照</td><td>架空地域B</td><td>なし</td><td>架空種類</td><td>未確認</td><td>未確認</td><td>未確認</td><td>未確認</td><td>ソロ可</td><td>未確認</td><td>未評価</td></tr>'
+    qindex.write_text(qtext.replace(marker,'      <tbody>\n'+rows+'\n      </tbody>'),encoding='utf-8')
+    cfg=repo/'mkdocs.yml';s=cfg.read_text(encoding='utf-8');s=s.replace('  - ホーム: index.md\n','  - ホーム: index.md\n  - E2E TEST ONLY: e2e-fixture.md\n  - D04 TEST ONLY: quests/d04-test.md\n',1);cfg.write_text(s,encoding='utf-8')
     selection=tmp/'selection.json';plan=tmp/'plan.json';approval=tmp/'approval.json'
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
@@ -64,4 +72,8 @@ def prepare(tmp):
     for token in ('C08SECRETANSWERXYZ','C08SECRETHINTXYZ','C08SECRETSECONDXYZ','C10SECRETMARKERXYZ','C10SECRETREGIONXYZ','C10SECRETTYPEXYZ'):
         assert token in html and token.lower() not in index.lower(), token
     assert 'c08publiccontrolxyz' in index.lower(), 'safe text must remain searchable'
+    d04=(site/'quests/d04-test/index.html').read_text(encoding='utf-8')
+    for token in ('D04SECRETSTEPXYZ','D04SECRETROUTEXYZ','D04SECRETHINTXYZ','D04SECRETANSWERXYZ','D04SECRETBOSSXYZ','D04SECRETREWARDXYZ'):
+        assert token in d04 and token.lower() not in index.lower(),token
+    assert 'd04publiccontrolxyz' in index.lower()
     return site,projection

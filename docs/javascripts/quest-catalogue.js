@@ -1,4 +1,10 @@
 /* Quest catalogue: filters and sorting for registered, verified entries. */
+/* D-04: only the exact five-symbol rating format is eligible. */
+function questPriority(raw){
+  if(typeof raw!=="string"||!/^(?:★{1,5}☆{0,4})$/.test(raw)||raw.length!==5)return null;
+  return (raw.match(/★/g)||[]).length;
+}
+function questLevelOrder(a,b,desc=false){return a===null||b===null?a===b?0:a===null?1:-1:desc?b-a:a-b;}
 function initQuestCatalogue() {
   const norm=WikiSearch.normalize;
   const tags=WikiSearch.tags;
@@ -11,14 +17,14 @@ function initQuestCatalogue() {
     root.dataset.ready="1";
     const rows = Array.from(body.rows);
     const cell = (r,i) => r.cells[i]?.textContent.trim() || "";
-    rows.forEach(r=>{const priority=cell(r,12);if(/^★★★★[★☆]$/.test(priority)){const mark=document.createElement("span");mark.className="quest-important";mark.textContent="★ 重要";r.cells[1]?.append(" ",mark);}});
+    rows.forEach(r=>{const priority=cell(r,12);if((questPriority(priority)??0)>=4){const mark=document.createElement("span");mark.className="quest-important";mark.textContent="★ 重要";r.cells[1]?.append(" ",mark);}});
     const controls = document.createElement("div");
     controls.className="quest-controls";
     const add = (name,control) => {
       const label=document.createElement("label");
       const title=document.createElement("span");
       title.textContent=name;
-      label.append(title,control);
+      control.setAttribute("aria-label",name);label.append(title,control);
       controls.append(label);
       return control;
     };
@@ -51,18 +57,18 @@ function initQuestCatalogue() {
       const needle=norm(query.value), lo=min.value===""?null:Number(min.value), hi=max.value===""?null:Number(max.value);
       const invalid=WikiSearch.invalidRange(min,max);
       const order=sort.value;
-      const textKey=r=>order==="ja"?(r.cells[2]?.dataset.yomi || cell(r,2)):cell(r,({en:1,region:3,series:4,type:5})[order]??1);
+      const textKey=r=>order==="ja"?(r.cells[2]?.dataset.yomi || ""):cell(r,({en:1,region:3,series:4,type:5})[order]??1);
       rows.sort((a,b)=>{
         if(order==="priority"){
-          const score=r=>(cell(r,12).match(/★/g)||[]).length;
-          return score(b)-score(a)||(number(cell(a,0))??Infinity)-(number(cell(b,0))??Infinity)||collator.compare(cell(a,1),cell(b,1));
+          const score=r=>questPriority(cell(r,12));
+          return questLevelOrder(score(a),score(b),true)||questLevelOrder(number(cell(a,0)),number(cell(b,0)))||collator.compare(cell(a,1),cell(b,1));
         }
         if(order==="level"||order==="level-desc"){
           const x=number(cell(a,0)),y=number(cell(b,0));
           if(x===null||y===null) return x===y?collator.compare(cell(a,1),cell(b,1)):x===null?1:-1;
           return (order==="level-desc"?y-x:x-y)||collator.compare(cell(a,1),cell(b,1));
         }
-        return collator.compare(textKey(a),textKey(b))||collator.compare(cell(a,1),cell(b,1));
+        return WikiSearch.compareText(textKey(a),textKey(b))||collator.compare(cell(a,1),cell(b,1));
       });
       let visible=0;
       rows.forEach(r=>{
@@ -80,5 +86,8 @@ function initQuestCatalogue() {
     refresh();
   });
 }
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initQuestCatalogue);
-else initQuestCatalogue();
+if(typeof module==="object"&&module.exports)module.exports={questPriority,questLevelOrder};
+if(typeof document!=="undefined"){
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initQuestCatalogue);
+ else initQuestCatalogue();
+}
