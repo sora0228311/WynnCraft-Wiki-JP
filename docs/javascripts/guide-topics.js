@@ -48,6 +48,7 @@ function init(){
   const controls=el("div");controls.className="quest-controls guide-topic-controls";
   const label=el("label","掲載予定項目を検索（日英・参考キーワード）"),input=el("input");input.type="search";input.setAttribute("aria-label","掲載予定項目を検索");label.append(input);
   const reset=el("button","項目検索をリセット");reset.type="button";reset.className="md-button";controls.append(label,reset);marker.prepend(controls);
+  for(const g of groups)g.list.classList.add('guide-topic-list');
   for(const {li,label} of items){const en=keyword(label);if(en){const span=el("span","（参考検索語："+en+"）");span.className="guide-topic-alias";li.append(span);}}
   function render(){let count=0;for(const g of groups){let n=0;for(const row of g.rows){const yes=matches(row.label,input.value);row.li.hidden=!yes;if(yes){count++;n++;}}g.list.hidden=n===0;}status.textContent=count+" / "+items.length+" 項目（掲載予定）"+(count?"":"・該当なし");}
   input.addEventListener("input",render);reset.addEventListener("click",()=>{input.value="";render();input.focus();});render();

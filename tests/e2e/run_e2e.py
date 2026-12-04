@@ -718,8 +718,8 @@ def main():
                             r.get_by_role('button',name='項目検索をリセット').focus();p.keyboard.press('Enter')
                             expect(r.get_by_role('status')).to_have_text(f'{total} / {total} 項目（掲載予定）')
                             if slug=='basic-systems':
-                                q.fill('SP');expect(r.get_by_role('status')).to_have_text('1 / 16 項目（掲載予定）')
-                                assert p.locator('[data-wiki-search-type="translations"]').count()==1
+                                q.fill('skill points');expect(r.get_by_role('status')).to_have_text('1 / 16 項目（掲載予定）')
+                                expect(p.locator('[data-wiki-search-type="translations"]').get_by_role('status')).to_have_text('0 / 0 件（公開済みデータは未登録）')
                             checks=p.locator('.quest-progress');expect(checks.get_by_role('checkbox')).to_have_count(4)
                             expect(checks.get_by_role('status')).to_contain_text('0 / 4')
                             checks.get_by_role('checkbox').first.check()
