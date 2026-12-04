@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.128.0",
+  "wikiVersion": "ver.0.129.0",
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
   "sourceOfSpecifications": "AGENTS.md",
   "baselineCommit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -3008,7 +3008,7 @@
       "title": "データ・記事品質検査機能",
       "type": "新規",
       "priority": "高",
-      "status": "作業中",
+      "status": "完了",
       "purpose": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
       "completionCriteria": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
       "dependencies": [
@@ -3028,17 +3028,28 @@
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-04",
-      "completedAt": null,
-      "updatedAt": "2026-12-04",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "40種別・記事・履歴・公開候補の読み取り専用品質検査、E02/E03連携。",
-      "verificationStatus": "検証待ち",
+      "implementationStatus": "全40種別・記事・履歴・B-06公開差分・E-02/E-03候補の読み取り専用品質検査基盤。",
+      "verificationStatus": "第1回全27群1292（新規12）、F-03統合4、E-02回帰19、E-03/B-06統合、E2E41/41、追加20画面、厳格ビルド・本番混入防止合格。既存品質検査は79ページ・40種別・データ0、未確認242、全体hold。実ゲーム情報・全254項目の個別確認は未完了。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.129.0",
+      "relatedCommit": "1c9f09562dd698a275893f74b420abeedf70b546",
+      "evidence": [
+        {
+          "path": "tests/unit/quality-audit.test.cjs",
+          "version": "ver.0.129.0",
+          "note": "新規12、全1292・27群"
+        },
+        {
+          "path": "tests/data/test_quality.py",
+          "version": "ver.0.129.0",
+          "note": "統合4件、既存79ページ・40種別・未確認242・公開差分0、元不変、E2E41/41、厳格ビルド・混入防止合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47330216652、アーカイブ15839398013"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -3051,6 +3062,12 @@
           "from": "未着手",
           "to": "作業中",
           "reason": "F-03実施指示、E-04依存関係"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第1回全CI合格（検査基盤完了、情報品質全体はhold） https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47330216652"
         }
       ],
       "releaseScope": "必須"
@@ -4347,5 +4364,70 @@
     "originalHistoryCount": 127,
     "historyCount": 128,
     "limitations": "実ゲーム情報・実バージョンの確定、外部情報の自動取得、公式発表と適用の自動照合、記事本文・画像・計算機・WynnBuilder・MOD・進捗IDの完全依存解析、自動修正・旧情報警告表示・通知・保存、許諾・取得範囲の真正性確認、全172仕様項目の個別実装/再監査、実機・Firefox/WebKit・全画像目視は未実施。優先度は暫定規則、数値差は同一型・単位・根拠の安全整数のみ（浮動小数は前後値のみ）、版相違は旧仕様確定ではない。全40種別を含むスナップショットの統合検証であり各種別の全フィールド変更を個別網羅したものではない。実記事紐付けはmanifest空のため架空の紐付け試験のみ。E-01規約正規URL再照合・再配布許諾未確認につき自動取得・定期実行・再配布は禁止。"
+  },
+  "qualityAuditVerification": {
+    "status": "完了（読み取り専用品質検査基盤）",
+    "core": "scripts/data/quality-audit.mjs",
+    "articleScanner": "scripts/data/quality-articles.py",
+    "policy": "management/quality-policy.md",
+    "test": "tests/unit/quality-audit.test.cjs",
+    "integration": "tests/data/test_quality.py",
+    "newUnitChecks": 12,
+    "unitChecks": 1292,
+    "unitSuites": 27,
+    "qualityIntegrationTests": 4,
+    "e02RegressionTests": 19,
+    "e03IntegrationPassed": true,
+    "b06IntegrationPassed": true,
+    "e2eScenarios": 41,
+    "e2ePassed": 41,
+    "additionalViewportChecks": 20,
+    "screenshots": 96,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "baseline": {
+      "scope": "検証コミットの読み取り専用品質検査（2026-12-04T12:01:28Z、JST 21:01:28）",
+      "datasetTypes": 40,
+      "records": 0,
+      "articlePages": 79,
+      "publicationChanges": 0,
+      "exit": 0,
+      "totals": {
+        "error": 0,
+        "warning": 0,
+        "unconfirmed": 242,
+        "hold": 0
+      },
+      "reviewStatus": "hold",
+      "publicationAllowed": false,
+      "codes": [
+        "ANCHOR_REVIEW",
+        "ARTICLE_DATE_MISSING",
+        "ARTICLE_GAME_VERSION_MISSING",
+        "ARTICLE_REVIEW_REQUIRED",
+        "ARTICLE_SOURCE_MISSING",
+        "ARTICLE_VERIFIED_DATE_MISSING",
+        "EXTERNAL_LINK_OR_LICENSE_REVIEW",
+        "NO_GAME_RECORDS"
+      ],
+      "note": "指摘の合計であり記事件数ではない。分類別件数・指摘対象一覧はCIログに未記録。個別hold指摘0件でも全体は未確認242件のためhold。空DBを品質確認済みとみなさない。"
+    },
+    "verifiedCommit": "1c9f09562dd698a275893f74b420abeedf70b546",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47330216652",
+    "artifactId": 15839398013,
+    "artifactSHA256": "fd3fa03388b16c78d5c3e010438282c19288a8760edb59a5dcaeeaae55580903",
+    "originalHistoryCount": 128,
+    "historyCount": 129,
+    "limitations": "外部リンク・アンカー・画像利用許諾の実在/妥当性、全テンプレート必須見出し網羅、ゲーム内攻略成立・計算式・実数値、自由記述の矛盾・機密検出、著作権・誤訳・原文照合、数値と手動記事の意味照合、実ゲーム版の特定、全254仕様項目の個別検査、実機・Firefox/WebKit・全画像目視は未実施。既存DBは空で実データ品質の保証なし。B-06再計画は既存管理対象のみで未登録記事の意味照合ではない。許諾・出典の真偽は人の確認が必要。今回の機能反映は未確認攻略内容の承認や正式リリースを意味しない。E-01の規約・再配布確認未完了につき外部自動取得・定期実行・再配布は禁止。"
   }
 }
