@@ -2592,7 +2592,7 @@
       "title": "ゲームアップデート差分検出機能",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
       "completionCriteria": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
       "dependencies": [
@@ -2601,16 +2601,21 @@
       "specificationRefs": [
         "11-4"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/update-impact.mjs",
+        "management/update-impact-policy.md",
+        "tests/unit/update-impact.test.cjs",
+        "tests/data/test_update_impact.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "全40種別の比較候補、B-05保護、B-06既存記事紐付け、逆参照影響レポートを整備。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2621,6 +2626,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-03実施指示、E-02公開確認"
         }
       ],
       "releaseScope": "リリース後"
