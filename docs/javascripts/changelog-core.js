@@ -11,7 +11,8 @@ function compare(a,b){for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]<b[i]?-1:1;
 function tier(a,b){if(!b)return "unknown";if(a[0]-b[0]===1&&a[1]===0&&a[2]===0)return "major";if(a[0]===b[0]&&a[1]-b[1]===1&&a[2]===0)return "minor";if(a[0]===b[0]&&a[1]===b[1]&&a[2]-b[2]===1)return "patch";return "unknown";}
 function prepare(raw){
  const parsed=[],bad=[],counts=new Map();
- raw.forEach((r,i)=>{const h=heading(r.title);if(!h||typeof r.body!=="string"||!r.body.trim()){bad.push(i);return;}
+ if(!Array.isArray(raw))return {rows:[],bad:[]};
+ raw.forEach((r,i)=>{if(!r||typeof r!=="object"){bad.push(i);return;}const h=heading(r.title);if(!h||typeof r.body!=="string"||!r.body.trim()){bad.push(i);return;}
  const tasks=[...new Set([...r.body.matchAll(/(?:^|\n)\s*機能実装工程\s+([A-G]-\d{2})(?=[：:\s])/g)].map(m=>m[1]))];
  parsed.push({...h,index:i,body:r.body,tasks,kind:kinds.includes(r.kind)?r.kind:"unknown",category:categories.includes(r.category)?r.category:"unknown",phase:h.parts[0]===0?"pre":"release"});counts.set(h.version,(counts.get(h.version)||0)+1);
  });
@@ -21,7 +22,7 @@ function prepare(raw){
 }
 function query(rows,c={}){
  const from=c.from||"",to=c.to||"",v=c.version||"";
- const invalid=(from&&!date(from))||(to&&!date(to))||(from&&to&&from>to)||(v&&!/^(?:ver\.)?\d+(?:\.\d+){0,2}$/.test(v));
+ const invalid=(from&&!date(from))||(to&&!date(to))||(from&&to&&from>to)||(v&&(!/^(?:ver\.)?(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,2}$/.test(v)||!v.replace(/^ver\./,"").split(".").every(n=>Number.isSafeInteger(Number(n)))));
  if(invalid)return {invalid:true,rows:[]};
  const terms=v.replace(/^ver\./,"").split(".");
  const list=rows.filter(r=>(!v||terms.every((s,i)=>String(r.parts[i])===s))&&(!from||r.date>=from)&&(!to||r.date<=to)&&(!c.kind||r.kind===c.kind)&&(!c.category||r.category===c.category)&&(!c.task||r.tasks.includes(c.task))&&(!c.phase||r.phase===c.phase)&&(!c.tier||r.tier===c.tier)&&S.matchesTerms([r.version,r.date,r.body,...r.tasks],c.q||""));
