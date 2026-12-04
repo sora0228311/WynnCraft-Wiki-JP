@@ -15,7 +15,7 @@ def digest_tree():
     paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 
-def prepare(tmp):
+def prepare(tmp, equipment=False):
     repo=tmp/'repo';repo.mkdir()
     for d in ['data','scripts','docs','management','tests']:
         shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
@@ -45,6 +45,19 @@ def prepare(tmp):
     for i,value in enumerate([0,10,10,20,30,40],2):
         record('weapons',i,f'Synthetic weapon {i}',f'架空武器{i}',{'weaponType':fact('text','Bow'),'classes':fact('list',[dict(datasetType='classes',id=c)]),'requiredLevel':fact('integer',value,'level'),'rarity':fact('text','Mythic'),'powderSlots':fact('integer',0,'個')})
     record('quests',8,'Synthetic quest','架空クエスト',{'spoiler':fact('boolean',True),'steps':fact('list',[dict(stepId='1',description='E2E_SECRET_SPOILER_TOKEN',coordinate=dict(x=1,y=2,z=3),spoiler=True)])})
+    if equipment:
+        cref=dict(datasetType='classes',id=c)
+        wref=dict(datasetType='weapons',id=ids[1])
+        for i,kind in enumerate(('armour','accessories'),9):
+            record(kind,i,'D05SYNTH '+kind,'架空D05 '+kind,dict(slot=fact('text','Helmet' if kind=='armour' else 'Ring'),classes=fact('list',[cref]),requiredLevel=fact('integer',20,'level'),health=fact('integer',0,'HP')))
+        record('mythic-items',11,'D05SYNTH Mythic','架空D05 Mythic',dict(item=fact('reference',wref)))
+        record('item-sets',12,'D05SYNTH Set','架空D05 セット',dict())
+        record('powders',13,'D05SYNTH Powder','架空D05 Powder',dict(element=fact('text','Earth'),tier=fact('integer',2,'無単位')))
+        for i,kind in enumerate(('Tome','Aspect'),14):
+            record('tomes-aspects',i,'D05SYNTH '+kind,'架空D05 '+kind,dict(itemType=fact('text',kind),classes=fact('list',[cref]),requiredLevel=fact('integer',30,'level')))
+        record('crafted-items',16,'D05SYNTH Crafted','架空D05 Crafted',dict(itemType=fact('text','Bow'),requiredLevel=fact('integer',25,'level')))
+        record('other-items',17,'D05SYNTH Other','架空D05 その他',dict(itemType=fact('text','fixture')))
+        record('market-prices',18,'D05SYNTH Market','架空D05 相場',dict(item=fact('reference',wref),observedAt=fact('text','2026-12-03T00:00:00Z'),priceType=fact('text','listing'),medianPrice=fact('number',15,'E')))
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
@@ -61,10 +74,10 @@ def prepare(tmp):
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
     staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
-    assert result['ok'] and result['strictBuild'] and result['records']==8,result
+    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment else 8),result
     site=staged/'site'
     projection=read(site/'assets/data/b06-records.json')
-    assert len(projection['records'])==8
+    assert len(projection['records'])==(18 if equipment else 8)
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
     html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')

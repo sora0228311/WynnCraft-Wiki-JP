@@ -102,13 +102,13 @@ function facetValues(r,key,index){
  for(const k of facetFields[key])if(owns(r.facts,k)){const f=fact(r,k);if(f.state==="known")add(f.value);}
  return out;
 }
-function options(records,key){
- const idx=new Map(records.map(r=>[r.id,r])),values=new Map();
+function options(records,key,referenceRecords=records){
+ const idx=new Map(referenceRecords.map(r=>[r.id,r])),values=new Map();
  for(const r of records)for(const v of facetValues(r,key,idx))if(!values.has(v.value))values.set(v.value,v);
  return [...values.values()].sort((a,b)=>collator.compare(a.label,b.label)||collator.compare(a.value,b.value));
 }
-function search(records,criteria={}){
- const index=new Map(records.map(r=>[r.id,r])),lo=criteria.minLevel??null,hi=criteria.maxLevel??null;
+function search(records,criteria={},referenceRecords=records){
+ const index=new Map(referenceRecords.map(r=>[r.id,r])),lo=criteria.minLevel??null,hi=criteria.maxLevel??null;
  const invalid=(lo!==null&&integer(lo)===null)||(hi!==null&&integer(hi)===null)||(lo!==null&&hi!==null&&Number(lo)>Number(hi));
  const filters=object(criteria.filters)?criteria.filters:{};
  if(invalid)return {rows:[],total:records.length,count:0,invalid:true};

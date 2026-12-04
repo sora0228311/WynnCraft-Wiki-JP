@@ -21,6 +21,7 @@ jobs:
       - run: python tests/data/test_publication.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/d05-browser"
+      - run: python tests/e2e/d05_equipment.py
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/d05-build"
       - name: Verify production excludes synthetic data
         run: |
@@ -33,7 +34,7 @@ jobs:
           for p in site.rglob('*'):
               if p.is_file() and p.suffix in {'.html','.json'}:
                   text=p.read_text(encoding='utf-8')
-                  assert not any(x in text for x in ('Synthetic weapon','Synthetic D04 Quest','E2E_SECRET_SPOILER_TOKEN','D04SECRETSTEPXYZ')), str(p)
+                  assert not any(x in text for x in ('Synthetic weapon','Synthetic D04 Quest','E2E_SECRET_SPOILER_TOKEN','D04SECRETSTEPXYZ','D05SYNTH')), str(p)
           PY
       - uses: actions/upload-artifact@v4
         if: always()

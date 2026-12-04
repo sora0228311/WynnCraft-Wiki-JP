@@ -35,14 +35,14 @@ function init(){
   const retry=el("button","再読み込み");retry.type="button";retry.className="md-button";retry.hidden=true;controls.append(retry);
   const prev=el("button","前へ"),next=el("button","次へ"),pageLabel=el("span");for(const b of [prev,next]){b.type="button";b.className="md-button";}paging.append(prev,pageLabel,next);paging.hidden=true;
   const scope=(root.dataset.wikiSearchType||"").split(",").filter(Boolean);
-  let records=[],kind="loading",page=0;
+  let records=[],referenceRecords=[],kind="loading",page=0;
   const controlsList=[q,lo,hi,...Object.values(selects),sort,reset];
-  function fill(){for(const [k,s] of Object.entries(selects)){const old=s.value;s.replaceChildren();for(const v of [{value:"",label:"すべて"},...S.options(records,k)]){const o=el("option",v.label);o.value=v.value;s.append(o);}if([...s.options].some(o=>o.value===old))s.value=old;s.disabled=kind!=="ready"||s.options.length===1;}}
+  function fill(){for(const [k,s] of Object.entries(selects)){const old=s.value;s.replaceChildren();for(const v of [{value:"",label:"すべて"},...S.options(records,k,referenceRecords)]){const o=el("option",v.label);o.value=v.value;s.append(o);}if([...s.options].some(o=>o.value===old))s.value=old;s.disabled=kind!=="ready"||s.options.length===1;}}
   function render(){
    results.replaceChildren();paging.hidden=true;
    if(kind!=="ready"){status.textContent=kind==="loading"?"公開用データを読み込み中です。":kind==="missing"?"公開用JSONが未生成または見つかりません。登録準備中の場合があります。": "公開用データの読み込み・形式確認に失敗しました。再読み込みしてください。";return;}
    const invalid=[lo,hi].some(e=>e.validity.badInput||!e.checkValidity());
-   const out=S.search(records,{query:q.value,minLevel:lo.value===""?null:lo.value,maxLevel:hi.value===""?null:hi.value,filters:Object.fromEntries(Object.entries(selects).map(([k,s])=>[k,s.value])),sort:sort.value});
+   const out=S.search(records,{query:q.value,minLevel:lo.value===""?null:lo.value,maxLevel:hi.value===""?null:hi.value,filters:Object.fromEntries(Object.entries(selects).map(([k,s])=>[k,s.value])),sort:sort.value},referenceRecords);
    if(invalid||out.invalid){status.textContent="レベルの数値・範囲を確認してください。";return;}
    status.textContent=out.total?out.count+" / "+out.total+" 件"+(out.count===0?"（該当なし）":""):"0 / 0 件（公開済みデータは未登録）";
    if(!out.count)return;
@@ -60,7 +60,7 @@ function init(){
   controls.addEventListener("input",refresh);controls.addEventListener("change",event=>{if(event.target.tagName==="SELECT")refresh();});
   reset.addEventListener("click",()=>{q.value=lo.value=hi.value="";Object.values(selects).forEach(s=>s.value="");sort.value="en";refresh();});
   prev.addEventListener("click",()=>{page--;render();});next.addEventListener("click",()=>{page++;render();});
-  async function start(){kind="loading";controlsList.forEach(e=>e.disabled=true);retry.hidden=true;render();const data=await load();if(!root.isConnected)return;kind=scope.some(k=>!Object.hasOwn(S.config.types,k))?"error":data.kind;records=scope.length?data.records.filter(r=>scope.includes(r.datasetType)):data.records;controlsList.forEach(e=>e.disabled=kind!=="ready");retry.hidden=kind==="ready";fill();refresh();}
+  async function start(){kind="loading";controlsList.forEach(e=>e.disabled=true);retry.hidden=true;render();const data=await load();if(!root.isConnected)return;kind=scope.some(k=>!Object.hasOwn(S.config.types,k))?"error":data.kind;referenceRecords=data.records;records=scope.length?data.records.filter(r=>scope.includes(r.datasetType)):data.records;controlsList.forEach(e=>e.disabled=kind!=="ready");retry.hidden=kind==="ready";fill();refresh();}
   retry.addEventListener("click",()=>{request=null;start();});start();
  });
 }
