@@ -32,3 +32,4 @@ jobs:
             ${{ runner.temp }}/c11-unit
             ${{ runner.temp }}/c11-browser
           if-no-files-found: warn
+# Manual CI trigger
