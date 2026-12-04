@@ -318,3 +318,10 @@
 @media (pointer: coarse) {
   .md-typeset .guide-topic-controls input, .md-typeset .guide-topic-controls button { min-height: 44px; }
 }
+
+/* D-02: class build catalogue */
+.md-typeset .class-build-results { overflow-wrap: anywhere; }
+.md-typeset .class-build-controls :focus-visible, .md-typeset .class-build-results summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (pointer: coarse) {
+  .md-typeset .class-build-controls input:not([type=checkbox]), .md-typeset .class-build-controls select, .md-typeset .class-build-controls button, .md-typeset .class-build-results summary { min-height: 44px; }
+}

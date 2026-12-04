@@ -148,6 +148,7 @@ extra_javascript:
   - javascripts/calculation-core.js
   - javascripts/public-comparison.js
   - javascripts/public-search.js
+  - javascripts/class-builds.js
   - javascripts/build-radar.js
   - javascripts/leveling-charts.js
   - javascripts/quest-catalogue.js

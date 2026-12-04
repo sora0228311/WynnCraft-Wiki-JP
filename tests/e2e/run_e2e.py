@@ -741,6 +741,39 @@ def main():
                             shot('touch-'+str(size['width']))
                     run_case('guide-desktop',guide_desktop)
                     run_case('guide-touch',guide_touch,True)
+                    def class_build_desktop(p,c,shot):
+                        assert p.goto(base+'classes/',wait_until='domcontentloaded').status==200
+                        r=p.locator('[data-class-catalogue="builds"]')
+                        expect(r.get_by_role('status')).to_have_text('0 / 0 件（公開済みデータは未登録）')
+                        expect(r.get_by_label('育成区分').locator('option')).to_have_count(7)
+                        expect(r.get_by_label('用途').locator('option')).to_have_count(19)
+                        r.get_by_label('職業',exact=True).select_option('Archer')
+                        expect(r.get_by_label('アーキタイプ',exact=True).locator('option')).to_have_count(4)
+                        r.get_by_role('button',name='検索条件をリセット').click()
+                        expect(r.get_by_label('職業',exact=True)).to_have_value('')
+                        expect(p.locator('[data-wiki-compare-type="builds"]').get_by_role('status')).to_have_text('0 件（公開済みデータは未登録）')
+                        assert p.goto(base+'classes/archer/boltslinger/',wait_until='domcontentloaded').status==200
+                        for kind in ['builds','abilities']:
+                            q=p.locator('[data-class-catalogue="'+kind+'"]')
+                            expect(q.get_by_role('status')).to_have_text('0 / 0 件（公開済みデータは未登録）')
+                            expect(q.get_by_label('職業',exact=True)).to_have_value('Archer')
+                            expect(q.get_by_label('アーキタイプ',exact=True)).to_have_value('Boltslinger')
+                            expect(q.get_by_label('職業',exact=True)).to_be_disabled()
+                        shot('class-page')
+                    def class_build_touch(p,c,shot):
+                        assert p.goto(base+'classes/warrior/fallen/',wait_until='domcontentloaded').status==200
+                        r=p.locator('[data-class-catalogue="builds"]')
+                        for size in [{'width':390,'height':844},{'width':768,'height':1024},{'width':844,'height':390}]:
+                            p.set_viewport_size(size)
+                            r.get_by_label('育成区分').select_option('Lv.1～30')
+                            b=r.get_by_role('button',name='検索条件をリセット');b.tap()
+                            expect(r.get_by_label('育成区分')).to_have_value('')
+                            expect(r.get_by_label('職業',exact=True)).to_have_value('Warrior')
+                            assert b.evaluate('(e)=>e.getBoundingClientRect().height>=44')
+                            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            shot('touch-'+str(size['width']))
+                    run_case('class-build-desktop',class_build_desktop)
+                    run_case('class-build-touch',class_build_touch,True)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -752,5 +785,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':33,'failed':0,'total':33} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':35,'failed':0,'total':35} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())
