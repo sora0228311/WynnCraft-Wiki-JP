@@ -9,7 +9,7 @@ const known=(r,k)=>r?.facts?.[k]?.state==="known"?r.facts[k].value:null;
 const ver=r=>r?.gameVersion?.status==="known"&&typeof r.gameVersion.value==="string"&&r.gameVersion.value.trim()?r.gameVersion.value:null;
 const current=r=>r?.verificationStatus==="verified"&&r.lifecycle==="current"&&!!ver(r);
 const label=b=>"Lv."+b[0]+"～"+b[1];
-function lookup(index,v,type){if(!v||v.datasetType!==type)return null;const r=index.get(v.id);return r?.datasetType===type&&!r.spoilerExcluded?r:null;}
+function lookup(index,v,type){if(!v||typeof type!=="string"||v.datasetType!==type||typeof v.id!=="string")return null;const r=index.get(v.id);return r&&r.datasetType===type&&!r.spoilerExcluded?r:null;}
 function named(rows,type,name){const found=rows.filter(r=>r.datasetType===type&&!r.spoilerExcluded&&r.names.english===name);return found.length===1?found[0]:null;}
 function band(r){const b=known(r,"levelBand");return config.bands.find(x=>b?.min===x[0]&&b?.max===x[1])||null;}
 function mythic(r,index){const e=known(r,"equipment");return Array.isArray(e)&&e.some(v=>{const w=lookup(index,v,"weapons");return current(w)&&ver(w)===ver(r)&&S.normalize(known(w,"rarity"))==="mythic";});}
@@ -51,7 +51,8 @@ function audit(r,index){
  for(const a of ab){const x=lookup(index,a,"abilities");if(!check(x,"アビリティ"))continue;const rc=lookup(index,known(x,"class"),"classes");if(!rc||!cl)miss("アビリティ職業未確認");else if(rc.id!==cl.id)bad("アビリティ職業不一致");
  const pre=known(x,"prerequisites");if(!Array.isArray(pre))miss("前提アビリティ未確認");else for(const p of pre){if(!lookup(index,p,"abilities"))miss("前提参照未確認");else if(!ids.has(p.id))bad("前提アビリティが構成にない");}
  }}
- if(!known(r,"skillPoints"))miss("SP配分未確認");
+ const sp=known(r,"skillPoints");if(!sp||typeof sp!=="object"||Array.isArray(sp)||!Object.keys(sp).length||Object.values(sp).some(f=>f?.state!=="known"||!Number.isSafeInteger(f.value)||f.value<0))miss("SP配分未確認");
+ if(!Array.isArray(ab)||!ab.length||ab.some(a=>{const n=known(lookup(index,a,"abilities"),"abilityPoints");return !Number.isSafeInteger(n)||n<0;}))miss("必要AP未確認");
  return {state:issues.length?"不一致あり":unknown.length?"確認不足":"限定参照検査で不一致なし",issues,unknown,gameVerified:false};
 }
 const api={config,known,select,band,mythic,audit};
@@ -81,8 +82,9 @@ function init(){for(const box of document.querySelectorAll("[data-class-catalogu
  d.append(el("summary",S.nameLabel(r.names)),el("p",(ver(r)||"対応ゲーム版未確認")+"／"+S.verificationLabels[r.verificationStatus]+"／"+S.lifecycleLabels[r.lifecycle]),link);
  if(type==="builds"){const x=audit(r,index),u=el("ul");d.append(el("p","限定参照検査："+x.state+"。ゲーム内成立は未確認。"));for(const s of [...x.issues,...x.unknown])u.append(el("li",s));d.append(u);
  for(const key of ["equipment","abilities"]){const values=known(r,key),list=el("ul");for(const v of Array.isArray(values)?values:[]){const item=lookup(index,v,v?.datasetType);list.append(el("li",item?S.nameLabel(item.names):"公開参照未確認"));}d.append(el("p",key==="equipment"?"装備参照":"アビリティ参照"),list);}
- d.append(el("p","SP/AP・評価理由・レーダー・WynnBuilderは個別記事で確認。参照検査だけで成立とは判定しません。"));
- }results.append(d);}
+ const sp=known(r,"skillPoints"),spList=el("ul");if(sp&&typeof sp==="object"&&!Array.isArray(sp))for(const [k,f] of Object.entries(sp))spList.append(el("li",k+"："+(f?.state==="known"&&Number.isSafeInteger(f.value)&&f.value>=0?String(f.value):"未確認")));if(!spList.children.length)spList.append(el("li","未確認"));d.append(el("p","登録済みSP配分（実際の装備可能性は別途確認）"),spList);
+ d.append(el("p","評価理由・レーダー・WynnBuilder・AP配分成立は個別記事で確認。参照検査だけで成立とは判定しません。"));
+ }else{const list=el("ul");for(const [key,name] of [["abilityType","種類"],["effect","効果"],["abilityPoints","必要AP"],["manaCost","Mana消費"],["cooldown","クールダウン"],["duration","効果時間"]]){const f=r.facts[key],v=known(r,key);list.append(el("li",name+"："+(typeof v==="string"&&v.trim()?v:typeof v==="number"&&Number.isFinite(v)&&v>=0?String(v)+(f?.unit?" "+f.unit:"（単位未確認）"):"未確認")));}const pre=known(r,"prerequisites");list.append(el("li","前提アビリティ："+(Array.isArray(pre)?pre.length?pre.map(v=>{const x=lookup(index,v,"abilities");return x?S.nameLabel(x.names):"公開参照未確認";}).join("、"):"登録上なし":"未確認")));d.append(list);}results.append(d);}
  if(selected.length>50)results.append(el("p","先頭50件を表示。条件を絞ってください。"));
  }
  c.addEventListener("change",()=>{archetypes();render();});controls.addEventListener("input",render);controls.addEventListener("change",render);

@@ -21,3 +21,5 @@ test("level above band",()=>{let i=new Map(idx);i.set("w",{...w,facts:{...w.fact
 test("version mismatch",()=>{let i=new Map(idx);i.set("w",{...w,gameVersion:{status:"known",value:"other"}});A.ok(B.audit(b,i).issues.some(s=>s.includes("対応版不一致")));});
 test("duplicate weapon slot",()=>A.ok(B.audit({...b,facts:{...b.facts,equipment:fact([ref("weapons","w"),ref("weapons","w")])}},idx).issues.some(s=>s.includes("枠数超過"))));
 test("missing prerequisite",()=>{let i=new Map(idx);i.set("other",{...ab,id:"other"});i.set("ab",{...ab,facts:{...ab.facts,prerequisites:fact([ref("abilities","other")])}});A.ok(B.audit(b,i).issues.some(s=>s.includes("前提アビリティ")));});
+
+test("missing SP and AP facts remain unknown",()=>{const x=B.audit(b,idx);A.ok(x.unknown.includes("SP配分未確認"));A.ok(x.unknown.includes("必要AP未確認"));});
