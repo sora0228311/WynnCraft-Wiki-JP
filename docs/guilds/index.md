@@ -2,6 +2,14 @@
 
 ギルドに所属するプレイヤー向けの基本情報・メリット・Guild War攻略・Guild Raid・育成情報を掲載予定です。
 
+## 承認済みギルド・Guild War・Guild Raid検索
+
+日英名称・固有ID・確認済みギルドタグで検索します。戦闘系のネタバレ対象は公開索引で許可された名称のみを表示し、参加条件や報酬は確認済み個別記事を参照します。現在の所属・所有状況をリアルタイムで示すものではありません。
+
+<div data-wiki-search data-wiki-search-type="guilds,guild-wars,guild-raids"></div>
+
+[領土・Guild War](war-basics.md) ／ [ギルド育成・報酬計算](rewards.md)
+
 ## ギルドカテゴリー（全7項目）
 
 <div class="wiki-category-grid" markdown="1">

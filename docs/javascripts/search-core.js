@@ -102,6 +102,10 @@ function facetValues(r,key,index){
  for(const k of facetFields[key])if(owns(r.facts,k)){const f=fact(r,k);if(f.state==="known")add(f.value);}
  return out;
 }
+function guildReward(r,index){
+ if(r?.datasetType!=="rewards-drops"||r.spoilerExcluded||r.facts?.sources?.state!=="known"||!Array.isArray(r.facts.sources.value))return false;
+ return r.facts.sources.value.some(v=>object(v)&&["guilds","guild-wars","guild-raids"].includes(v.datasetType)&&index.get(v.id)?.datasetType===v.datasetType);
+}
 function options(records,key,referenceRecords=records){
  const idx=new Map(referenceRecords.map(r=>[r.id,r])),values=new Map();
  for(const r of records)for(const v of facetValues(r,key,idx))if(!values.has(v.value))values.set(v.value,v);
@@ -113,7 +117,7 @@ function search(records,criteria={},referenceRecords=records){
  const filters=object(criteria.filters)?criteria.filters:{};
  if(invalid)return {rows:[],total:records.length,count:0,invalid:true};
  const rows=records.filter(r=>{
-  if(!matchesTerms([r.id,r.names.english,r.names.japanese,r.names.reading,...r.names.aliases],criteria.query))return false;
+  if(!matchesTerms([r.id,r.names.english,r.names.japanese,r.names.reading,...r.names.aliases,r.datasetType==="guilds"&&fact(r,"guildTag").state==="known"?fact(r,"guildTag").value:""],criteria.query))return false;
   const v=level(r).value;
   if((lo!==null&&(v===null||v<Number(lo)))||(hi!==null&&(v===null||v>Number(hi))))return false;
   return Object.entries(filters).every(([key,selected])=>{
@@ -130,7 +134,7 @@ function search(records,criteria={},referenceRecords=records){
  });
  return {rows,total:records.length,count:rows.length,invalid:false};
 }
-const api=Object.freeze({normalize,tags,number,integer,compareNumber,compareText,collator,countText,rowText,matchRow,matchFacets,invalidRange,matchesTerms,loadProjection,articleURL,articleOK,search,options,level,nameLabel,facetLabels,stateLabels,verificationLabels,lifecycleLabels,config});
+const api=Object.freeze({normalize,tags,number,integer,compareNumber,compareText,collator,countText,rowText,matchRow,matchFacets,invalidRange,matchesTerms,loadProjection,articleURL,articleOK,search,options,guildReward,level,nameLabel,facetLabels,stateLabels,verificationLabels,lifecycleLabels,config});
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.WikiSearch=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

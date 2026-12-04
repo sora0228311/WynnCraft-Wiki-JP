@@ -163,3 +163,5 @@
 - [職業・ビルド](../classes/index.md)
 
 [ギルドのトップへ](index.md)
+
+[ギルドXP・資源・個人純利益の同条件参考比較](rewards.md)

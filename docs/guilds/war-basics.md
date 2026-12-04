@@ -1,10 +1,16 @@
 # Guild Warの基本システム
 
-**最終更新日：** 2026年12月2日  
+**最終更新日：** 2026年12月4日  
 **対応Wynncraftゲームバージョン：** 未確認
 
 !!! note "掲載仕様決定・実データ準備中"
     参加条件・領土・Guild Tower・防衛設定・戦闘ルール・報酬は現行仕様を確認後に掲載します。
+
+## 承認済みGuild War検索
+
+名称のみの公開索引です。領土は下の編集者確認済み一覧を参照してください。所在地・所有状況・防衛設定を推測しません。
+
+<div data-wiki-search data-wiki-search-type="guild-wars"></div>
 
 ## 領土一覧（登録準備中）
 
@@ -30,7 +36,9 @@
 
 ## 参加前チェックリスト・戦闘の流れ
 
-現行仕様と準備条件の確認後、参加手順・流れの図解・手動チェックリストを登録します。進捗はブラウザ保存のみです。
+現行仕様と準備条件の確認後、参加手順・流れの図解を登録します。以下は手動の準備確認で、参加資格・ゲーム内進捗を判定しません。
+
+<div class="quest-progress" data-quest="guild-war-preparation" data-revision="1"><ol><li data-step="conditions">参加条件・権限を確認</li><li data-step="territory">領土・防衛設定・確認時点を確認</li><li data-step="gear">装備・役割・消耗品を確認</li><li data-step="cost">費用・報酬・失敗時の対応を確認</li></ol></div>
 
 ## 掲載項目（全76項目）
 

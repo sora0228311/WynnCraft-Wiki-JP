@@ -2367,7 +2367,7 @@
       "title": "ギルド独自機能・専用計算機の整備",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
       "completionCriteria": "Guild War・Guild Raid・育成・報酬の独自機能を確認済み仕様に沿って整備する。",
       "dependencies": [
@@ -2380,17 +2380,20 @@
         "ギルド仕様"
       ],
       "relatedPaths": [
-        "docs/guilds/index.md"
+        "docs/guilds/index.md",
+        "docs/guilds/rewards.md",
+        "docs/javascripts/guild-calculations.js",
+        "tests/unit/guild-calculations.test.cjs"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "承認済みギルド検索・報酬参照絞り込み・準備チェック・専用XP目標/寄付参考計算・資源収益比較を検証ブランチで整備。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2401,6 +2404,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "D-09実施指示、D-08公開確認"
         }
       ],
       "releaseScope": "必須"
