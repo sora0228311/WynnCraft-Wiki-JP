@@ -140,6 +140,8 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - javascripts/search-core.js
+  - javascripts/changelog-core.js
+  - javascripts/changelog.js
   - javascripts/comparison-core.js
   - javascripts/chart-core.js
   - javascripts/calculation-core.js
