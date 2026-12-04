@@ -66,7 +66,7 @@ function init(){for(const box of document.querySelectorAll("[data-class-catalogu
  const type=box.dataset.classCatalogue,cf=box.dataset.className||"",af=box.dataset.archetypeName||"";
  const el=(t,v)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=v;return n;};
  const controls=el("div"),status=el("p"),results=el("div");controls.className="quest-controls class-build-controls";status.setAttribute("role","status");results.className="class-build-results";box.append(controls,status,results);
- function field(n,e){const l=el("label",n);l.append(e);controls.append(l);return e;}
+ function field(n,e){const l=el("label",n);e.setAttribute("aria-label",n);l.append(e);controls.append(l);return e;}
  function options(e,vals,old=""){e.replaceChildren();for(const v of ["",...vals]){const o=el("option",v||"すべて");o.value=v;e.append(o);}if(vals.includes(old))e.value=old;}
  const q=field("名称（日英）・固有ID",el("input"));q.type="search";
  const c=field("職業",el("select")),a=field("アーキタイプ",el("select"));options(c,config.classes.map(x=>x[0]),cf);c.disabled=!!cf;
