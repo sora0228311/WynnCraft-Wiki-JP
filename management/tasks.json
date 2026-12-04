@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.127.0",
+  "wikiVersion": "ver.0.128.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -2592,7 +2592,7 @@
       "title": "ゲームアップデート差分検出機能",
       "type": "新規",
       "priority": "中",
-      "status": "作業中",
+      "status": "完了",
       "purpose": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
       "completionCriteria": "取得結果の差分と影響記事候補を記録し、未確認の変更を公開しない。",
       "dependencies": [
@@ -2609,17 +2609,28 @@
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-04",
-      "completedAt": null,
+      "completedAt": "2026-12-04",
       "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "全40種別の比較候補、B-05保護、B-06既存記事紐付け、逆参照影響レポートを整備。",
-      "verificationStatus": "検証待ち",
+      "implementationStatus": "オフライン更新差分・影響レポート、全40種別比較、B-05保護、B-06 manifest、取得不完全時停止、暫定優先度を整備。",
+      "verificationStatus": "第1回全26群1280（新規22）、E-02回帰19、E-03実CLI統合1、B-06統合、E2E41/41、追加20画面、厳格ビルド・本番混入防止合格。実データ・全詳細依存解析は未実施。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.128.0",
+      "relatedCommit": "658af3780136d074db2eb1739df77214e8095682",
+      "evidence": [
+        {
+          "path": "tests/unit/update-impact.test.cjs",
+          "version": "ver.0.128.0",
+          "note": "新規22、全1280・26群"
+        },
+        {
+          "path": "tests/data/test_update_impact.py",
+          "version": "ver.0.128.0",
+          "note": "架空40種別・実CLI・B-05保留・元不変、E2E41/41、厳格ビルド・混入防止合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47311709321、アーカイブ15828808367"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -2632,6 +2643,12 @@
           "from": "未着手",
           "to": "作業中",
           "reason": "E-03実施指示、E-02公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第1回全CI合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47311709321"
         }
       ],
       "releaseScope": "リリース後"
@@ -4279,5 +4296,43 @@
     "originalHistoryCount": 126,
     "historyCount": 127,
     "limitations": "外部情報自動取得・生API自動分類・自動翻訳・任意単位換算・既存レコード自動統合・同名異義語自動確定・自由記述内の個人情報自動検出・利用許諾真正性確認・実ゲームデータ登録・全詳細仕様逐項照合は未実施。入力済み信頼性・許諾・名称・分類・出典は人の確認が必要。参照先全体整合性・差分・正式承認は後段B-05、公開はB-06。実機・Firefox/WebKit・全画像目視は未実施。E-01の規約正規URL再照合・再配布許諾未確認のため自動取得・定期実行・再配布は禁止。"
+  },
+  "updateImpactVerification": {
+    "status": "完了（オフライン差分・影響候補レポート基盤）",
+    "core": "scripts/data/update-impact.mjs",
+    "policy": "management/update-impact-policy.md",
+    "test": "tests/unit/update-impact.test.cjs",
+    "integration": "tests/data/test_update_impact.py",
+    "datasetTypes": 40,
+    "fixtureRecords": 40,
+    "newUnitChecks": 22,
+    "unitChecks": 1280,
+    "unitSuites": 26,
+    "e02RegressionTests": 19,
+    "e03IntegrationTests": 1,
+    "b06IntegrationPassed": true,
+    "e2eScenarios": 41,
+    "e2ePassed": 41,
+    "additionalViewportChecks": 20,
+    "screenshots": 96,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "verifiedCommit": "658af3780136d074db2eb1739df77214e8095682",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47311709321",
+    "artifactId": 15828808367,
+    "artifactSHA256": "6d81b7e6c5775ec041c524c28ab0f31cacb61ed1bbd0a20974b3e325f6bf2a60",
+    "originalHistoryCount": 127,
+    "historyCount": 128,
+    "limitations": "実ゲーム情報・実バージョンの確定、外部情報の自動取得、公式発表と適用の自動照合、記事本文・画像・計算機・WynnBuilder・MOD・進捗IDの完全依存解析、自動修正・旧情報警告表示・通知・保存、許諾・取得範囲の真正性確認、全172仕様項目の個別実装/再監査、実機・Firefox/WebKit・全画像目視は未実施。優先度は暫定規則、数値差は同一型・単位・根拠の安全整数のみ（浮動小数は前後値のみ）、版相違は旧仕様確定ではない。全40種別を含むスナップショットの統合検証であり各種別の全フィールド変更を個別網羅したものではない。実記事紐付けはmanifest空のため架空の紐付け試験のみ。E-01規約正規URL再照合・再配布許諾未確認につき自動取得・定期実行・再配布は禁止。"
   }
 }
