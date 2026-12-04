@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.123.0",
+  "wikiVersion": "ver.0.124.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-04",
   "datePrecision": "day (JST)",
-  "baselineCommit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
+  "baselineCommit": "2364b980927f2995714ee2d4bc568f11fb98e71f",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47288361442",
+      "commit": "2364b980927f2995714ee2d4bc568f11fb98e71f",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47301879479",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -131,6 +131,11 @@
     "d07Verification": {
       "commit": "c80f152196ba764b79214cd80b5bee256cce02c5",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47290542085",
+      "conclusion": "success"
+    },
+    "d08Verification": {
+      "commit": "5c61e4dd9f68012a9f9cee9b442e0cdc20b9fe95",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47302609188",
       "conclusion": "success"
     }
   },
@@ -361,12 +366,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 31,
+      "numerator": 32,
       "denominator": 50,
-      "percent": 62
+      "percent": 64
     },
     "statusCounts": {
-      "未着手": 19,
+      "未着手": 18,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -377,7 +382,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 31,
+      "完了": 32,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -477,12 +482,12 @@
         "total": 9,
         "excluded": 0,
         "completion": {
-          "numerator": 7,
+          "numerator": 8,
           "denominator": 9,
-          "percent": 77.8
+          "percent": 88.9
         },
         "statusCounts": {
-          "未着手": 2,
+          "未着手": 1,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -493,7 +498,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 7,
+          "完了": 8,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -618,18 +623,19 @@
       "D-05",
       "D-06",
       "D-07",
+      "D-08",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "D-08",
+    "nextRecommendedTaskId": "D-09",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 354,
+    "repositoryFiles": 357,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 45,
+    "javascriptFiles": 46,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -1001,24 +1007,29 @@
       "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     },
     "explorationVerification": {
-      "status": "完了（架空台帳による機能検証）",
-      "core": "docs/javascripts/exploration-core.js",
-      "hub": "docs/javascripts/exploration-hub.js",
-      "guide": "templates/exploration-map.md",
-      "test": "tests/unit/exploration.test.cjs",
-      "maxRecords": 2000,
-      "coordinatePlotOnly": true,
-      "confirmedCoordinatesOnly": true,
-      "legacyProgressKeysPreserved": true,
-      "backupVersion": 1,
-      "searchIndexFixtureVerified": true,
-      "newUnitChecks": 58,
-      "unitChecks": 785,
-      "unitSuites": 14,
+      "status": "完了（探索検索・座標進捗連携・参考比較基盤）",
+      "core": "docs/javascripts/exploration-compare.js",
+      "test": "tests/unit/exploration-compare.test.cjs",
+      "fixture": "tests/e2e/d08_exploration.py",
+      "fixtureRecords": 16,
+      "additionalRecords": 8,
+      "originalHistoryCount": 123,
+      "historyCount": 124,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 44,
+      "unitChecks": 1169,
+      "unitSuites": 23,
       "b06IntegrationChecks": 36,
-      "e2eScenarios": 29,
-      "e2ePassed": 29,
-      "screenshots": 61,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "d05RegressionViewportChecks": 4,
+      "d06RegressionViewportChecks": 4,
+      "d07RegressionViewportChecks": 4,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
       "browser": "Chromium 141.0.7390.37",
       "viewports": [
         "1440x900",
@@ -1028,18 +1039,11 @@
       ],
       "sourceUnchanged": true,
       "strictBuildPassed": true,
-      "initialFailure": {
-        "runId": 47231075457,
-        "e2ePassed": 28,
-        "e2eTotal": 29,
-        "reason": "地域選択欄のアクセシブル名の特定でタイムアウト。各操作欄に明示aria-labelを追加して解消。"
-      },
-      "verifiedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
-      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
-      "artifactId": 15786283488,
-      "physicalDeviceVerified": false,
-      "realGameCoordinatesVerified": false,
-      "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
+      "verifiedCommit": "5c61e4dd9f68012a9f9cee9b442e0cdc20b9fe95",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47302609188",
+      "artifactId": 15825960162,
+      "artifactSHA256": "04fedd079282830d88c042d6d605b22be104e7785b8831763455663fccd076dd",
+      "limitations": "実ゲーム地点・現行報酬・確率・開催状態・ゲーム固有計算式は未確認。公式マップ連携・全詳細仕様の逐項再監査は未完了。B-06公開承認済み名称検索と編集者登録の座標・方向・進捗台帳は分離し、自動同期は未実装。Secret Discoveryの名称検索は専用ページの初期閉鎖折りたたみでありアクセス制御ではない。既存のB-06公開索引には承認済み名称が含まれ、全サイト検索で名称が絶対に表示されないことを保証しない。比較条件の一致は利用者確認方式。D-08 E2Eは代表ケースの検証であり全個別攻略・全計算機の入力・実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     },
     "changelogVerification": {
       "status": "完了（既存履歴保護・検索機能検証）",
@@ -1663,8 +1667,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47288361442",
+      "commit": "2364b980927f2995714ee2d4bc568f11fb98e71f",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47301879479",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1942,24 +1946,29 @@
       "limitations": "実ビルド登録0件。装備・SP・AP・ゲーム版・性能・リンク先の個別読込と参照切れの自動判定は未検証・編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     },
     "explorationVerification": {
-      "status": "完了（架空台帳による機能検証）",
-      "core": "docs/javascripts/exploration-core.js",
-      "hub": "docs/javascripts/exploration-hub.js",
-      "guide": "templates/exploration-map.md",
-      "test": "tests/unit/exploration.test.cjs",
-      "maxRecords": 2000,
-      "coordinatePlotOnly": true,
-      "confirmedCoordinatesOnly": true,
-      "legacyProgressKeysPreserved": true,
-      "backupVersion": 1,
-      "searchIndexFixtureVerified": true,
-      "newUnitChecks": 58,
-      "unitChecks": 785,
-      "unitSuites": 14,
+      "status": "完了（探索検索・座標進捗連携・参考比較基盤）",
+      "core": "docs/javascripts/exploration-compare.js",
+      "test": "tests/unit/exploration-compare.test.cjs",
+      "fixture": "tests/e2e/d08_exploration.py",
+      "fixtureRecords": 16,
+      "additionalRecords": 8,
+      "originalHistoryCount": 123,
+      "historyCount": 124,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 44,
+      "unitChecks": 1169,
+      "unitSuites": 23,
       "b06IntegrationChecks": 36,
-      "e2eScenarios": 29,
-      "e2ePassed": 29,
-      "screenshots": 61,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "d05RegressionViewportChecks": 4,
+      "d06RegressionViewportChecks": 4,
+      "d07RegressionViewportChecks": 4,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
       "browser": "Chromium 141.0.7390.37",
       "viewports": [
         "1440x900",
@@ -1969,18 +1978,11 @@
       ],
       "sourceUnchanged": true,
       "strictBuildPassed": true,
-      "initialFailure": {
-        "runId": 47231075457,
-        "e2ePassed": 28,
-        "e2eTotal": 29,
-        "reason": "地域選択欄のアクセシブル名の特定でタイムアウト。各操作欄に明示aria-labelを追加して解消。"
-      },
-      "verifiedCommit": "f245e6e6777c196d20824f1457bd6e1cadab9c73",
-      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010",
-      "artifactId": 15786283488,
-      "physicalDeviceVerified": false,
-      "realGameCoordinatesVerified": false,
-      "limitations": "実データ未登録。実ゲーム座標・地形画像・地図許諾・B-06からの自動登録・専用ドラッグ/ピンチは未実装または未検証。台帳の整合性・全手順IDの照合は編集時に確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。公開HTMLの秘匿は保証しない。"
+      "verifiedCommit": "5c61e4dd9f68012a9f9cee9b442e0cdc20b9fe95",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47302609188",
+      "artifactId": 15825960162,
+      "artifactSHA256": "04fedd079282830d88c042d6d605b22be104e7785b8831763455663fccd076dd",
+      "limitations": "実ゲーム地点・現行報酬・確率・開催状態・ゲーム固有計算式は未確認。公式マップ連携・全詳細仕様の逐項再監査は未完了。B-06公開承認済み名称検索と編集者登録の座標・方向・進捗台帳は分離し、自動同期は未実装。Secret Discoveryの名称検索は専用ページの初期閉鎖折りたたみでありアクセス制御ではない。既存のB-06公開索引には承認済み名称が含まれ、全サイト検索で名称が絶対に表示されないことを保証しない。比較条件の一致は利用者確認方式。D-08 E2Eは代表ケースの検証であり全個別攻略・全計算機の入力・実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     },
     "changelogVerification": {
       "status": "完了（既存履歴保護・検索機能検証）",
@@ -2343,9 +2345,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 30,
+      "numerator": 31,
       "denominator": 41,
-      "percent": 73.2
+      "percent": 75.6
     },
     "optionalTaskCompletion": {
       "numerator": 1,
