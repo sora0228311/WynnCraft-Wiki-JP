@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.116.0",
+  "wikiVersion": "ver.0.117.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1699,7 +1699,7 @@
       "title": "初心者ガイドの表示・攻略支援整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存記事と仕様に沿って攻略支援・表示を整備し、動作確認する。",
       "completionCriteria": "既存記事と仕様に沿って攻略支援・表示を整備し、動作確認する。",
       "dependencies": [
@@ -1711,27 +1711,64 @@
         "初心者ガイド仕様"
       ],
       "relatedPaths": [
-        "docs/guide/index.md"
+        "docs/guide/index.md",
+        "docs/guide/basic-systems.md",
+        "docs/guide/early-game.md",
+        "docs/guide/settings.md",
+        "docs/guide/money-making.md",
+        "docs/guide/returning-players.md",
+        "docs/javascripts/guide-topics.js",
+        "docs/javascripts/public-search.js",
+        "docs/stylesheets/extra.css",
+        "mkdocs.yml",
+        "tests/unit/guide-topics.test.cjs",
+        "tests/run-unit.cjs",
+        "tests/e2e/run_e2e.py",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "5記事88項目保持、項目検索・メタデータ・準備チェック20項目・翻訳用語検索・計算機連携を実装。攻略本文は別工程。",
+      "verificationStatus": "新規36・全877、B-06統合36、E2E33/33、画像74、厳格ビルド合格。実ゲーム情報・実用語・実機未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.117.0",
+      "relatedCommit": "d80cc011689dc37917fafb4f63b1ceab9ed91d83",
+      "evidence": [
+        {
+          "path": "tests/unit/guide-topics.test.cjs",
+          "version": "ver.0.117.0",
+          "note": "36追加、全877・16群合格、確定88項目保持"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.117.0",
+          "note": "33/33、画像74、厳格ビルド、隔離元不変: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758; アーカイブ15792511883"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のD-01実施指示、C-11公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "単体・統合・E2E・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758"
         }
       ],
       "releaseScope": "必須"
@@ -3432,5 +3469,41 @@
       "merged": false
     },
     "limitations": "過去の分類は未記録のまま維持。CI実行登録遅延の根本原因未特定。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+  },
+  "beginnerGuideVerification": {
+    "status": "完了（表示・攻略支援基盤）",
+    "articles": 5,
+    "approvedTopics": 88,
+    "topicCounts": {
+      "basicSystems": 16,
+      "earlyGame": 13,
+      "settings": 17,
+      "moneyMaking": 20,
+      "returningPlayers": 22
+    },
+    "preparationChecklistItems": 20,
+    "originalArticleLinesPreserved": true,
+    "originalHistoryCount": 116,
+    "legacyStoragePreserved": true,
+    "newUnitChecks": 36,
+    "unitChecks": 877,
+    "unitSuites": 16,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 33,
+    "e2ePassed": 33,
+    "screenshots": 74,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "d80cc011689dc37917fafb4f63b1ceab9ed91d83",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758",
+    "artifactId": 15792511883,
+    "limitations": "攻略本文・ゲーム版・具体的数値・推奨設定・座標・コマンド・画像・実翻訳用語データは未確認・未登録。参考英語検索語は公式訳でない。用語の空データ表示を確認したが登録済み実用語の表示未検証。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }

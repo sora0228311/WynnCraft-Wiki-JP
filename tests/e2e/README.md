@@ -88,3 +88,7 @@ exploration-desktop、exploration-touchを追加。初回28/29は地域選択欄
 ## C-11追加
 
 changelog-desktop、changelog-touchを追加。初回はPython構文エラー、修正後31/31合格、画像68枚。実履歴115件と架空分類・不正/重複履歴、複合検索・詳細開閉・アンカー復帰・キー操作・タッチ画面を検証。実機・Firefox/WebKit未実施。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238。
+
+## D-01追加
+
+guide-desktop、guide-touchを追加。33/33合格、画像74枚。5記事の検索・リセット・各4準備チェック・再読み込み・翻訳用語空データ・金策計算機入力欄、PC・タッチ3画面幅を検証。実ゲームデータ・実用語・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758。

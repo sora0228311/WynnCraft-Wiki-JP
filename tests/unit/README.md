@@ -96,3 +96,7 @@ exploration.test.cjsで58件追加、14群785チェック合格。台帳・座�
 ## C-11追加
 
 changelog.test.cjsで56件追加、15群841チェック合格。3桁版・日付・明示分類・複合条件・異常/重複履歴・原本とトップ最新5件を検証。B-06統合36件も合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238。
+
+## D-01追加
+
+guide-topics.test.cjsで36件追加、16群877チェック合格。確定88項目の一致・記事メタデータ・準備チェックID・リンク存在・日英参考語検索・件数検査。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758。

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.116.0",
+  "wikiVersion": "ver.0.117.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-04",
   "datePrecision": "day (JST)",
-  "baselineCommit": "9972485c38d83bb1dcb66fbab0fd8568242a1254",
+  "baselineCommit": "a694d95caba84f21c0f073c519952b3d663e0d86",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "9972485c38d83bb1dcb66fbab0fd8568242a1254",
-      "method": "C-10記録333ファイルに共通JS2・単体テスト1の3ファイルを加算。検証専用CIは除外。"
+      "commit": "a694d95caba84f21c0f073c519952b3d663e0d86",
+      "method": "C-11記録336ファイルに共通JS1・単体テスト1を加算。検証専用CIは除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "9972485c38d83bb1dcb66fbab0fd8568242a1254",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47232376826",
+      "commit": "a694d95caba84f21c0f073c519952b3d663e0d86",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47242218662",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -96,6 +96,11 @@
     "c11Verification": {
       "commit": "19e15f8335c38d92c268d406ad4cad145aa350fa",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238",
+      "conclusion": "success"
+    },
+    "d01Verification": {
+      "commit": "d80cc011689dc37917fafb4f63b1ceab9ed91d83",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758",
       "conclusion": "success"
     }
   },
@@ -326,12 +331,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 24,
+      "numerator": 25,
       "denominator": 50,
-      "percent": 48
+      "percent": 50
     },
     "statusCounts": {
-      "未着手": 26,
+      "未着手": 25,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -342,7 +347,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 24,
+      "完了": 25,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -442,12 +447,12 @@
         "total": 9,
         "excluded": 0,
         "completion": {
-          "numerator": 0,
+          "numerator": 1,
           "denominator": 9,
-          "percent": 0
+          "percent": 11.1
         },
         "statusCounts": {
-          "未着手": 9,
+          "未着手": 8,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -458,7 +463,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 0,
+          "完了": 1,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -576,18 +581,19 @@
       "C-09",
       "C-10",
       "C-11",
+      "D-01",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "D-01",
+    "nextRecommendedTaskId": "D-02",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 336,
+    "repositoryFiles": 338,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 39,
+    "javascriptFiles": 40,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -1038,6 +1044,42 @@
         "merged": false
       },
       "limitations": "過去の分類は未記録のまま維持。CI実行登録遅延の根本原因未特定。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "beginnerGuideVerification": {
+      "status": "完了（表示・攻略支援基盤）",
+      "articles": 5,
+      "approvedTopics": 88,
+      "topicCounts": {
+        "basicSystems": 16,
+        "earlyGame": 13,
+        "settings": 17,
+        "moneyMaking": 20,
+        "returningPlayers": 22
+      },
+      "preparationChecklistItems": 20,
+      "originalArticleLinesPreserved": true,
+      "originalHistoryCount": 116,
+      "legacyStoragePreserved": true,
+      "newUnitChecks": 36,
+      "unitChecks": 877,
+      "unitSuites": 16,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 33,
+      "e2ePassed": 33,
+      "screenshots": 74,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "d80cc011689dc37917fafb4f63b1ceab9ed91d83",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758",
+      "artifactId": 15792511883,
+      "limitations": "攻略本文・ゲーム版・具体的数値・推奨設定・座標・コマンド・画像・実翻訳用語データは未確認・未登録。参考英語検索語は公式訳でない。用語の空データ表示を確認したが登録済み実用語の表示未検証。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "articles": {
@@ -1341,8 +1383,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "9972485c38d83bb1dcb66fbab0fd8568242a1254",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47232376826",
+      "commit": "a694d95caba84f21c0f073c519952b3d663e0d86",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47242218662",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -1699,6 +1741,42 @@
         "merged": false
       },
       "limitations": "過去の分類は未記録のまま維持。CI実行登録遅延の根本原因未特定。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "beginnerGuideVerification": {
+      "status": "完了（表示・攻略支援基盤）",
+      "articles": 5,
+      "approvedTopics": 88,
+      "topicCounts": {
+        "basicSystems": 16,
+        "earlyGame": 13,
+        "settings": 17,
+        "moneyMaking": 20,
+        "returningPlayers": 22
+      },
+      "preparationChecklistItems": 20,
+      "originalArticleLinesPreserved": true,
+      "originalHistoryCount": 116,
+      "legacyStoragePreserved": true,
+      "newUnitChecks": 36,
+      "unitChecks": 877,
+      "unitSuites": 16,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 33,
+      "e2ePassed": 33,
+      "screenshots": 74,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "d80cc011689dc37917fafb4f63b1ceab9ed91d83",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758",
+      "artifactId": 15792511883,
+      "limitations": "攻略本文・ゲーム版・具体的数値・推奨設定・座標・コマンド・画像・実翻訳用語データは未確認・未登録。参考英語検索語は公式訳でない。用語の空データ表示を確認したが登録済み実用語の表示未検証。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "automation": {
@@ -1741,9 +1819,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 23,
+      "numerator": 24,
       "denominator": 41,
-      "percent": 56.1
+      "percent": 58.5
     },
     "optionalTaskCompletion": {
       "numerator": 1,
