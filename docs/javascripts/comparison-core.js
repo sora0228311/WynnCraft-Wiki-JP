@@ -61,7 +61,7 @@ const contexts={
  weapons:["weaponType","classes"],armour:["slot","classes"],accessories:["slot","classes"],"other-items":["itemType"],
  "tomes-aspects":["itemType","classes"],powders:["element"],"gathering-tools":["profession","toolType"],"materials-ingredients":["materialType","professions"],
  "crafting-recipes":["profession","outputType"],professions:["professionType"],
- "mythic-items":["item"],"item-sets":["members","activationConditions"],"crafted-items":["itemType","profession","recipe"],"market-prices":["item","priceType","conditions","observedAt"]
+ "mythic-items":["item"],"item-sets":["members","activationConditions"],"crafted-items":["itemType","profession","recipe"],"market-prices":["item","priceType","conditions","observedAt"],"regions-towns":["placeType","province"],"transportation":["transportType","regions"],"loot-chests":["chestType","region"]
 };
 const labels={requiredLevel:"必要レベル",recommendedLevel:"推奨レベル",level:"レベル",maxLevel:"最大レベル",powderSlots:"Powderスロット",health:"HP",xp:"経験値",emeralds:"エメラルド",tier:"Tier（等級）",durability:"耐久度",outputCount:"完成個数",xpPerHour:"経験値/時",goldPerHour:"収益/時",durationMinutes:"所要時間",dropRate:"ドロップ率",baseDps:"基礎DPS",meleeDps:"通常攻撃DPS",medianPrice:"中央値",meanPrice:"平均価格",sampleCount:"標本数",cost:"費用",entryCost:"参加費用",difficulty:"難易度",soloRating:"ソロ適性",partyRating:"PT適性"};
 const containers={metrics:"性能",ratings:"評価",contentRatings:"コンテンツ評価",damage:"ダメージ",identifications:"鑑定",skillRequirements:"必要SP",elementalDefense:"属性防御",spellDamage:"スペルダメージ",skillPoints:"SP",skillBonuses:"SP補正",effects:"効果",bonuses:"ボーナス"};

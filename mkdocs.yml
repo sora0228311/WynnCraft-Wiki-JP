@@ -181,6 +181,7 @@ extra_javascript:
   - javascripts/profession-compare.js
   - javascripts/exploration-catalogue.js
   - javascripts/exploration-travel.js
+  - javascripts/exploration-compare.js
   - javascripts/exploration-core.js
   - javascripts/exploration-hub.js
   - javascripts/guild-reference.js

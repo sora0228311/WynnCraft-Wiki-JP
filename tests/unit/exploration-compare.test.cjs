@@ -1,0 +1,18 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),{metrics,compare}=require("../../docs/javascripts/exploration-compare.js");
+const a={minutes:30,xp:100,items:20,targets:3,revenue:200,cost:50,reward:"repeat",basis:"measured"},b={...a,xp:150,revenue:250};
+test("rates",()=>assert.deepEqual(metrics(a),{xp:200,items:40,targets:6,revenue:400,cost:100,net:300}));
+test("same condition",()=>assert.deepEqual(compare(a,b,"fixture",true).difference,{xp:100,items:0,targets:0,revenue:100,cost:0,net:100}));
+for(const v of [null,0,-1,Infinity,NaN,"30"])test("invalid time "+String(v),()=>assert.equal(metrics({...a,minutes:v}),null));
+for(const k of ["targets","items","xp","revenue","cost"])for(const v of [null,-1,1.5,Infinity,Number.MAX_SAFE_INTEGER+1])test("invalid "+k+String(v),()=>assert.equal(metrics({...a,[k]:v})[k],null));
+test("loss",()=>assert.equal(metrics({...a,revenue:0}).net,-100));
+test("zero",()=>assert.equal(metrics({...a,revenue:0,cost:0}).net,0));
+test("unknown net",()=>assert.equal(metrics({...a,cost:null}).net,null));
+test("overflow rate",()=>assert.equal(metrics({...a,minutes:Number.MIN_VALUE}).xp,null));
+test("unconfirmed",()=>assert.equal(compare(a,b,"fixture",false),null));
+test("blank conditions",()=>assert.equal(compare(a,b," ",true),null));
+test("mixed rewards",()=>assert.equal(compare(a,{...b,reward:"first"},"fixture",true),null));
+test("mixed basis",()=>assert.equal(compare(a,{...b,basis:"estimated"},"fixture",true),null));
+test("unknown basis",()=>assert.equal(compare({...a,basis:""},b,"fixture",true),null));
+test("missing metric",()=>assert.equal(compare(a,{...b,items:null},"fixture",true).difference.items,null));
+test("no mutation",()=>{const before=JSON.stringify([a,b]);compare(a,b,"fixture",true);assert.equal(JSON.stringify([a,b]),before);});

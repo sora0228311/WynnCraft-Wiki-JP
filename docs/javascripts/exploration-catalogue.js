@@ -8,7 +8,7 @@ function initExplorationCatalogue(){
   const body=root.querySelector("tbody");if(root.dataset.ready||!body)return;root.dataset.ready="1";
   const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"";
   const controls=make("div");controls.className="quest-controls";
-  function field(t,e){const l=make("label"),s=make("span",t);l.append(s,e);controls.append(l);return e;}
+  function field(t,e){e.setAttribute("aria-label",t);const l=make("label"),s=make("span",t);l.append(s,e);controls.append(l);return e;}
   function input(t,type){const e=make("input");e.type=type;if(type==="number"){e.min="0";e.step="1";}return field(t,e);}
   function select(t,opts){const e=make("select");opts.forEach(([v,s])=>{const o=make("option",s);o.value=v;e.append(o);});return field(t,e);}
   const q=input("名称（日英）","search"),lo=input("必要レベル下限","number"),hi=input("必要レベル上限","number");
@@ -45,11 +45,11 @@ function initExplorationCatalogue(){
    resetFound.disabled=!eligible.length;resetFound.addEventListener("click",()=>{if(!window.confirm("発見済みチェックをリセットしますか？"))return;const scope=new Set(eligible.map(r=>r.dataset.discoveryId));update(old=>old.filter(id=>!scope.has(id)));});renderProgress();
   }
   function refresh(){
-   const l=num(lo.value),h=num(hi.value),invalid=[lo,hi].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(l!==null&&h!==null&&l>h);
+   const l=num(lo.value),h=num(hi.value),invalid=[lo,hi].some(e=>e.validity.badInput||(e.value!==""&&(!e.checkValidity()||num(e.value)===null)))||(l!==null&&h!==null&&l>h);
    const name=r=>r.cells[1]?.dataset.yomi||cell(r,1),rating=r=>{const v=num(r.cells[6]?.dataset.rating);return v!==null&&v>=1&&v<=5?v:null;};
    rows.sort((a,b)=>{const tie=cmp.compare(name(a),name(b));if(sort.value==="name")return tie;if(sort.value==="region")return cmp.compare(cell(a,3),cell(b,3))||tie;const score=r=>sort.value==="rating"?rating(r):sort.value==="xp"?xp(r):sort.value==="minutes"?minutes(r):sort.value==="difficulty"?grade(r,eventArea?13:11,"difficulty"):sort.value==="priority"?grade(r,eventArea?14:12,"priority"):num(cell(r,0));const x=score(a),y=score(b);if(x===null||y===null)return x===y?tie:x===null?1:-1;return (["asc","difficulty","minutes"].includes(sort.value)?x-y:y-x)||tie;});
-   const xl=xpMin?num(xpMin.value):null,xh=xpMax?num(xpMax.value):null,xInvalid=discovery&&([xpMin,xpMax].some(e=>e.value!==""&&(!e.checkValidity()||num(e.value)===null))||(xl!==null&&xh!==null&&xl>xh));
-   const maxTime=timeMax&&timeMax.value!==""?Number(timeMax.value):null,timeInvalid=timeMax!==null&&maxTime!==null&&(!timeMax.checkValidity()||!Number.isFinite(maxTime)||maxTime<0);
+   const xl=xpMin?num(xpMin.value):null,xh=xpMax?num(xpMax.value):null,xInvalid=discovery&&([xpMin,xpMax].some(e=>e.validity.badInput||(e.value!==""&&(!e.checkValidity()||num(e.value)===null)))||(xl!==null&&xh!==null&&xl>xh));
+   const maxTime=timeMax&&timeMax.value!==""?Number(timeMax.value):null,timeInvalid=timeMax!==null&&(timeMax.validity.badInput||(maxTime!==null&&(!timeMax.checkValidity()||!Number.isFinite(maxTime)||maxTime<0)));
    let count=0;rows.forEach(r=>{const lv=num(cell(r,0));r.hidden=invalid||!WikiSearch.matchRow(r,[1],q.value)||(l!==null&&(lv===null||lv<l))||(h!==null&&(lv===null||lv>h))||!WikiSearch.matchFacets(r,facets,cell)||(facility!==null&&facility.value!==""&&!tags(cell(r,9)).includes(facility.value))||(npc!==null&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(npc.value)));if(travel&&(!norm(cell(r,9)).includes(norm(departure.value))||!norm(cell(r,10)).includes(norm(destination.value))))r.hidden=true;if(discovery&&(xInvalid||(reward.value&&!tags(cell(r,9)).includes(reward.value))||(xl!==null&&(xp(r)===null||xp(r)<xl))||(xh!==null&&(xp(r)===null||xp(r)>xh))))r.hidden=true;if(lootrunEffect&&!norm(cell(r,9)+" "+cell(r,10)).includes(norm(effectQuery.value)))r.hidden=true;if(route&&(timeInvalid||(maxTime!==null&&(minutes(r)===null||minutes(r)>maxTime))))r.hidden=true;if(!r.hidden)count++;body.append(r);});
    status.textContent=timeInvalid?"所要時間の範囲を確認してください。":invalid||xInvalid?"必要レベル・XPの範囲を確認してください。":WikiSearch.countText(count,rows.length,"確認済み探索データは登録準備中です。");
   }

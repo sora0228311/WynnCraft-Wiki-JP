@@ -25,7 +25,8 @@ const suites=[
  {id:"D04-quests",file:"tests/unit/quest-integration.test.cjs",native:true},
  {id:"D05-items",file:"tests/unit/item-cost-tools.test.cjs",native:true},
  {id:"D06-endgame",file:"tests/unit/endgame-rules.test.cjs",native:true},
- {id:"D07-professions",file:"tests/unit/profession-compare.test.cjs",native:true}
+ {id:"D07-professions",file:"tests/unit/profession-compare.test.cjs",native:true},
+ {id:"D08-exploration",file:"tests/unit/exploration-compare.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}

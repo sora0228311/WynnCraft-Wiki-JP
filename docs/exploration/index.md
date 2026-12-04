@@ -24,6 +24,14 @@
 
 アイコンは識別用の絵文字です。分類はWikiの編集上の区分とし、正式名称・ゲーム仕様は記事制作時に確認します。
 
+## 承認済み探索コンテンツ検索
+
+公開承認済みの地域・街・移動手段・通常Discovery・Loot Chest・Lootrun・ワールドイベントを検索できます。ネタバレ対象種別はB-06の公開索引で許可された名称のみを表示し、詳細条件・座標・報酬は個別記事で確認してください。Secret Discoveryはこの横断欄に含めず、専用ページから明示的に開きます。
+
+<div data-wiki-search data-wiki-search-type="regions-towns,transportation,discoveries,loot-chests,lootruns,world-events"></div>
+
+[Secret Discoveryの検索（ネタバレ注意）](secret-discoveries.md) ／ [探索ルートの検索・効率比較](routes.md) ／ [座標図・進捗](map.md)
+
 ## 探索一覧（登録準備中）
 
 ネタバレのない確認済み情報を登録後、必要レベル・地域・分類・目的などで検索できます。

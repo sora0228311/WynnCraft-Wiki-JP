@@ -1,10 +1,16 @@
 # 🔍 Secret Discoveries
 
-**最終更新日：** 2026年12月2日  
+**最終更新日：** 2026年12月4日  
 **対応Wynncraftゲームバージョン：** 未確認
 
 !!! note "記事準備中"
     現行ゲームの名称・条件・座標・報酬は確認後に登録します。
+
+## 承認済みSecret Discovery検索
+
+名称自体がネタバレになる可能性があります。以下は初期状態では閉じています。公開承認済みの名称のみを検索し、詳細手順・座標・解答は公開索引から除外します。
+
+<details class="quest-spoiler" id="d08-secret-search" data-search-exclude><summary>Secret Discoveryの名称検索を開く（ネタバレ注意）</summary><div data-wiki-search data-wiki-search-type="secret-discoveries"></div></details>
 
 ## Secret Discoveries一覧
 

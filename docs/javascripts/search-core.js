@@ -67,9 +67,9 @@ function loadProjection(raw){
  return records;
 }
 const facetFields={
- profession:["profession","professions"],class:["class","classes"],archetype:["archetypes","recommendedArchetypes"],itemKind:["weaponType","slot","itemType","materialType","toolType"],rarity:["rarity"],element:["element"],contentKind:["questType","discoveryType","eventType","raidType","bossType","warType","chestType","transportType","professionType","abilityType","placeType"],region:["region","regions","parentRegion","territory"]
+ profession:["profession","professions"],class:["class","classes"],archetype:["archetypes","recommendedArchetypes"],itemKind:["weaponType","slot","itemType","materialType","toolType"],rarity:["rarity"],element:["element"],contentKind:["questType","discoveryType","eventType","raidType","bossType","warType","chestType","transportType","professionType","abilityType","placeType"],region:["region","regions","parentRegion","territory"],province:["province"]
 };
-const facetLabels={category:"攻略カテゴリー",datasetType:"データ種別",profession:"生活スキル",class:"職業",archetype:"アーキタイプ",itemKind:"アイテム種類",rarity:"レアリティ",element:"属性",contentKind:"コンテンツ種類",region:"地域",tag:"タグ",verification:"確認状態",lifecycle:"情報区分",translation:"訳区分",levelState:"レベルの確認状態"};
+const facetLabels={category:"攻略カテゴリー",datasetType:"データ種別",profession:"生活スキル",class:"職業",archetype:"アーキタイプ",itemKind:"アイテム種類",rarity:"レアリティ",element:"属性",contentKind:"コンテンツ種類",region:"地域",province:"地方",tag:"タグ",verification:"確認状態",lifecycle:"情報区分",translation:"訳区分",levelState:"レベルの確認状態"};
 const missing=Object.freeze({state:"unregistered",value:null});
 function fact(r,k){return owns(r.facts,k)?r.facts[k]:missing;}
 function level(r){
