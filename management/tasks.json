@@ -2516,7 +2516,7 @@
       "title": "攻略情報収集・変換処理の構築",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "出典・確認日・バージョンを記録する取得・変換処理を実装する。",
       "completionCriteria": "出典・確認日・バージョンを記録する取得・変換処理を実装する。",
       "dependencies": [
@@ -2527,16 +2527,20 @@
         "11-2",
         "11-5 D"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/ingest-candidates.py",
+        "management/ingestion-policy.md",
+        "tests/data/test_ingestion.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "オフライン未承認候補変換、出典/許諾/型/単位/重複/スキーマ検証を整備。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2547,6 +2551,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-02実施指示、E-01公開確認"
         }
       ],
       "releaseScope": "任意"
