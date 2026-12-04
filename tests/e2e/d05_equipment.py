@@ -25,9 +25,12 @@ def main():
                     p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
                     assert p.goto(base+'items/',wait_until='domcontentloaded').status==200
                     s=p.locator('[data-wiki-search]');r=p.locator('[data-wiki-compare]')
+                    expect(r.get_by_role('status')).to_contain_text('同一条件')
+                    p.set_default_timeout(10000)
                     expect(s.get_by_role('status')).to_have_text('16 / 16 件')
                     sf=s.get_by_label('データ種別',exact=True)
                     for kind,n in [('weapons',6),('armour',1),('accessories',1),('mythic-items',1),('item-sets',1),('powders',1),('tomes-aspects',2),('crafted-items',1),('other-items',1),('market-prices',1)]:
+                        print('D05 case',width,height,kind,flush=True)
                         sf.select_option(kind)
                         expect(s.get_by_role('status')).to_have_text(f'{n} / 16 件')
                         r.get_by_label('データ種別',exact=True).select_option(kind)

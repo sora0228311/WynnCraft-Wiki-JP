@@ -23,7 +23,7 @@ function init(){
   const controls=el("div"),status=el("p","公開用データを読み込み中です。"),results=el("div"),paging=el("div");
   controls.className="quest-controls";status.setAttribute("role","status");status.setAttribute("aria-live","polite");results.className="gathering-table-scroll";
   root.append(controls,status,results,paging);
-  function field(label,node){const l=el("label"),s=el("span",label);l.append(s,node);controls.append(l);return node;}
+  function field(label,node){node.setAttribute("aria-label",label);const l=el("label"),s=el("span",label);l.append(s,node);controls.append(l);return node;}
   const q=el("input");q.type="search";q.placeholder="英語名・日本語名・読み・別名・ID";field("名称・固有ID",q);
   function numberField(t){const e=el("input");e.type="number";e.min="0";e.step="1";return field(t,e);}
   const lo=numberField("必要／登録レベル下限"),hi=numberField("必要／登録レベル上限");

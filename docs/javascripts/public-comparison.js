@@ -11,7 +11,7 @@ function init(){document.querySelectorAll("[data-wiki-compare]").forEach(root=>{
  const el=(t,v)=>{const e=document.createElement(t);if(v!==undefined)e.textContent=v;return e;};
  const controls=el("div"),status=el("p"),choices=el("div"),output=el("div"),ranking=el("div");controls.className="quest-controls";status.setAttribute("role","status");status.setAttribute("aria-live","polite");output.className="equipment-table-scroll";
  root.append(controls,status,choices,output,ranking);
- function field(label,e){const l=el("label",label);l.append(e);controls.append(l);return e;}
+ function field(label,e){e.setAttribute("aria-label",label);const l=el("label",label);l.append(e);controls.append(l);return e;}
  const type=field("データ種別",el("select")),group=field("比較条件（同一種別・ゲーム版）",el("select")),metric=field("ランキング指標",el("select")),direction=field("順位の方向",el("select"));
  const query=field("比較対象検索",el("input"));query.type="search";
  function opts(s,values,keep=true){const old=s.value;s.replaceChildren();for(const [v,l] of values){const o=el("option",l);o.value=v;s.append(o);}if(keep&&values.some(([v])=>v===old))s.value=old;}
