@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.118.0",
+  "wikiVersion": "ver.0.119.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1881,7 +1881,7 @@
       "title": "レベリング計算・比較機能の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "経験値・育成時間・効率の検証済み計算と比較を整備する。",
       "completionCriteria": "経験値・育成時間・効率の検証済み計算と比較を整備する。",
       "dependencies": [
@@ -1893,27 +1893,58 @@
         "レベリング仕様"
       ],
       "relatedPaths": [
-        "docs/leveling/index.md"
+        "docs/javascripts/leveling-tools.js",
+        "docs/leveling/index.md",
+        "docs/stylesheets/extra.css",
+        "mkdocs.yml",
+        "tests/e2e/run_e2e.py",
+        "tests/run-unit.cjs",
+        "tests/unit/leveling-tools.test.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "147項目保持、狩場/XP検索、座標、参考計算・条件付き比較・グラフ・準備チェックを整備。実データは別途確認。",
+      "verificationStatus": "新規42・全961、B-06統合36、E2E37/37、画像86、厳格ビルド合格。実データ・実機未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.119.0",
+      "relatedCommit": "a15fd0673cb4f8a35457eb67047475922257495f",
+      "evidence": [
+        {
+          "path": "tests/unit/leveling-tools.test.cjs",
+          "version": "ver.0.119.0",
+          "note": "42追加、全961・18群合格、147項目・数値・区間・順位・架空座標検証"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.119.0",
+          "note": "37/37、画像86、厳格ビルド、隔離元不変：https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466; アーカイブ15793044174"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のD-03実施指示、D-02公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "単体・統合・E2E・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466"
         }
       ],
       "releaseScope": "必須"
@@ -3599,5 +3630,40 @@
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199",
     "artifactId": 15795025810,
     "limitations": "実ゲームの装備成立、SP補正・AP上限・装備順・排他・Powder条件・WynnBuilder構成一致は未検証。実データ未登録、D-02 E2Eは空のビルド・アビリティ台帳と操作、参照検査は架空の単体データ。個別記事の実評価・レーダー・共有URLは別工程。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
+  },
+  "levelingVerification": {
+    "status": "完了（参考計算・比較・検索基盤）",
+    "specTopics": 147,
+    "topicCounts": [
+      20,
+      29,
+      26,
+      24,
+      24,
+      24
+    ],
+    "originalArticleTextPreserved": true,
+    "originalHistoryCount": 118,
+    "historyCount": 119,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "core": "docs/javascripts/leveling-tools.js",
+    "test": "tests/unit/leveling-tools.test.cjs",
+    "preparationSteps": 4,
+    "maxReferenceIntervals": 10,
+    "newUnitChecks": 42,
+    "unitChecks": 961,
+    "unitSuites": 18,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 37,
+    "e2ePassed": 37,
+    "screenshots": 86,
+    "browser": "Chromium 141.0.7390.37",
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "a15fd0673cb4f8a35457eb67047475922257495f",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466",
+    "artifactId": 15793044174,
+    "limitations": "実ゲームXP表、効率による育成区分、狩場・装備・ブースト倍率・重複・共有仕様は未調査未登録。専用XP装備一覧・ルート/ブースト/パーティー実データは未整備、関連既存記事へ案内。比較条件は利用者が確認、入力値は参考値で非保存。狩場のブラウザ検証は公開台帳空状態、座標・絞り込みは架空単体データ。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
   }
 }

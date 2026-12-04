@@ -96,3 +96,7 @@ guide-desktop、guide-touchを追加。33/33合格、画像74枚。5記事の検
 ## D-02追加
 
 class-build-desktop、class-build-touchを追加。初回33/35は職業選択欄のラベル特定失敗、明示aria-labelを追加し35/35合格、画像80枚。空の公開ビルド/アビリティ台帳、所属固定・区分/用途・リセット・比較空状態・タッチ3画面幅を検証。実ビルド・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199。
+
+## D-03追加
+
+leveling-desktop、leveling-touchを追加。37/37合格、画像86枚。公開狩場空状態、架空入力の2区間計算、条件確認前後・計測区分混在の比較とグラフ、準備チェック保存・再読み込み、タッチ3画面幅を検証。実登録データ・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466。

@@ -104,3 +104,7 @@ guide-topics.test.cjsで36件追加、16群877チェック合格。確定88項�
 ## D-02追加
 
 class-builds.test.cjsで42件追加、17群919チェック合格。職業5・アーキタイプ15の確定見出し、6育成区分・18用途、架空参照の絞り込み・Mythic・部位・版・必要レベル・前提・SP/AP不足を検証。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199。
+
+## D-03追加
+
+leveling-tools.test.cjsで42件追加、18群961チェック合格。147項目、残りXP・XP/h・推定時間・連続区間、同条件順位・同率・計測区分、架空狩場の範囲・出典付き座標を検証。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248116466。
