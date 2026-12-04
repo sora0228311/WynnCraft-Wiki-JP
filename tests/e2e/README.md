@@ -84,3 +84,7 @@ builder-desktop、builder-touchを追加し27/27合格、画像55枚。架空共
 ## C-10追加
 
 exploration-desktop、exploration-touchを追加。初回28/29は地域選択欄のラベル特定失敗、明示aria-labelを追加し29/29合格、画像61枚。架空台帳で座標・検索絞り込み・進捗互換・破損値保護・キーボード・タッチ・非表示地点のルート/凡例/詳細・生成索引の秘密語除外を検証。実ゲーム座標・地形・実機・Firefox/WebKitは未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47231774010。
+
+## C-11追加
+
+changelog-desktop、changelog-touchを追加。初回はPython構文エラー、修正後31/31合格、画像68枚。実履歴115件と架空分類・不正/重複履歴、複合検索・詳細開閉・アンカー復帰・キー操作・タッチ画面を検証。実機・Firefox/WebKit未実施。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47240661238。
