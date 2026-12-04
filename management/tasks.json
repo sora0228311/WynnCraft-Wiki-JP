@@ -2123,7 +2123,7 @@
       "title": "ダンジョン・レイド独自機能の整備",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
       "completionCriteria": "攻略手順・報酬・周回効率・比較を整備し、検証する。",
       "dependencies": [
@@ -2136,17 +2136,20 @@
         "ダンジョン・レイド仕様"
       ],
       "relatedPaths": [
-        "docs/endgame/index.md"
+        "docs/endgame/index.md",
+        "docs/guilds/raids.md",
+        "docs/javascripts/endgame-rules.js",
+        "tests/unit/endgame-rules.test.cjs"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "検索導線、参加人数条件検査、準備進捗、同条件周回参考比較を検証ブランチで整備。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2157,6 +2160,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "D-06実施指示、D-05公開確認"
         }
       ],
       "releaseScope": "必須"

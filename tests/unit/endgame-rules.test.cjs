@@ -1,0 +1,18 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),{partyMatches,metrics,compare}=require("../../docs/javascripts/endgame-rules.js");
+for(const [p,min,max,u,want] of [[null,null,null,false,true],[1,1,4,false,true],[4,1,4,false,true],[5,1,4,false,false],[0,1,4,false,false],[2,null,4,false,false],[2,3,1,false,false],[2,1,null,false,false],[2,1,null,true,true],[2,1,4,true,false],[1,0,4,false,false],[1.5,1,4,false,false],[2,1,0,false,false],[2,1,Infinity,false,false]])test("party "+JSON.stringify([p,min,max,u]),()=>assert.equal(partyMatches(p,min,max,u),want));
+const a={attempts:4,successes:3,minutes:40,xp:800,revenue:400,entry:20,consumables:30,other:10,basis:"measured"},b={...a,successes:4,revenue:500};const context={conditions:"fixture only"};
+test("rates all attempts",()=>assert.deepEqual(metrics(a),{successRate:75,clears:4.5,xp:1200,net:510}));
+test("same condition differences",()=>assert.deepEqual(compare(a,b,context,true).difference,{successRate:25,clears:1.5,xp:0,net:150}));
+test("zero clear and loss",()=>assert.deepEqual(metrics({...a,successes:0,xp:0,revenue:0}),{successRate:0,clears:0,xp:0,net:-90}));
+for(const [k,v] of [["attempts",0],["attempts",1.1],["successes",5],["successes",-1],["minutes",0],["minutes",Infinity],["minutes",null]])test("invalid "+k+String(v),()=>assert.equal(metrics({...a,[k]:v}),null));
+for(const k of ["entry","other","consumables","revenue"])test("missing "+k,()=>assert.equal(metrics({...a,[k]:null}).net,null));
+test("safe cost overflow",()=>assert.equal(metrics({...a,entry:Number.MAX_SAFE_INTEGER}).net,null));
+test("missing xp",()=>assert.equal(metrics({...a,xp:null}).xp,null));
+test("zero xp",()=>assert.equal(metrics({...a,xp:0}).xp,0));
+test("unknown condition",()=>assert.equal(compare(a,b,{},true),null));
+test("unconfirmed condition",()=>assert.equal(compare(a,b,context,false),null));
+test("mixed basis",()=>assert.equal(compare(a,{...b,basis:"estimated"},context,true),null));
+test("missing basis",()=>assert.equal(compare({...a,basis:""},b,context,true),null));
+test("null difference",()=>assert.equal(compare(a,{...b,xp:null},context,true).difference.xp,null));
+test("no mutation",()=>{const before=JSON.stringify([a,b]);compare(a,b,context,true);assert.equal(JSON.stringify([a,b]),before);});

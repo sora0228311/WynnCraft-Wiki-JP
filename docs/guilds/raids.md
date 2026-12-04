@@ -1,10 +1,16 @@
 # Guild Raid（ギルドレイド）
 
-**最終更新日：** 2026年12月2日  
+**最終更新日：** 2026年12月4日  
 **対応Wynncraftゲームバージョン：** 未確認
 
 !!! note "掲載仕様決定・実データ準備中"
     Guild Raidの実在・種類・参加条件・通常レイドとの差分・報酬は現行仕様を確認後に登録します。
+
+## 承認済みGuild Raid検索
+
+名称・固有IDを検索します。ネタバレを除外した公開用索引のため、参加条件・レベル・報酬は確認済み個別記事を参照してください。
+
+<div data-wiki-search data-wiki-search-type="guild-raids"></div>
 
 ## Guild Raid一覧
 
@@ -37,6 +43,12 @@
 ## 個別攻略・準備チェック
 
 確認済みレイドの個別記事、座標、攻略手順、手動チェック、WynnBuilderリンク、ネタバレの折りたたみを登録後に掲載します。
+
+以下は参加前の手動チェックであり、ゲーム内の参加資格・進捗を判定しません。
+
+<div class="quest-progress" data-quest="guild-raid-preparation" data-revision="1"><ol><li data-step="conditions">参加・解放条件と人数を確認</li><li data-step="gear">装備・消耗品・役割を確認</li><li data-step="route">攻略手順・失敗時の対応を確認</li><li data-step="rewards">通常報酬・費用・受取条件を確認</li></ol></div>
+
+[同条件の周回効率・純利益比較](../endgame/index.md#d06-run-comparison)
 
 ## 掲載項目（全84項目）
 

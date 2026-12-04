@@ -9,7 +9,7 @@ function initEndgameCatalogue(){
   const body=root.querySelector("tbody");if(!body)return;root.dataset.ready="1";
   const rows=Array.from(body.rows),cell=(r,i)=>r.cells[i]?.textContent.trim()||"";
   const controls=document.createElement("div");controls.className="quest-controls";
-  function add(name,el){const label=document.createElement("label"),title=document.createElement("span");title.textContent=name;label.append(title,el);controls.append(label);return el;}
+  function add(name,el){el.setAttribute("aria-label",name);const label=document.createElement("label"),title=document.createElement("span");title.textContent=name;label.append(title,el);controls.append(label);return el;}
   function input(name,type,min=0){const el=document.createElement("input");el.type=type;if(type==="number"){el.min=String(min);el.step="1";}el.placeholder=type==="search"?"英語名・日本語名":"指定なし";return add(name,el);}
   function select(name,options){const el=document.createElement("select");options.forEach(([v,t])=>{const op=document.createElement("option");op.value=v;op.textContent=t;el.append(op);});return add(name,el);}
   const query=input("コンテンツ名","search"),lo=input("必要レベル下限","number"),hi=input("必要レベル上限","number"),players=input("攻略予定人数","number",1);
@@ -21,7 +21,7 @@ function initEndgameCatalogue(){
   function compare(a,b,desc=false){if(a===null||b===null)return a===b?0:a===null?1:-1;return desc?b-a:a-b;}
   function refresh(){
    const l=num(lo.value),h=num(hi.value),p=num(players.value),q=norm(query.value);
-   const invalid=[lo,hi,players].some(el=>el.value!==""&&(!el.checkValidity()||num(el.value)===null))||(l!==null&&h!==null&&l>h);
+   const invalid=[lo,hi,players].some(el=>el.validity.badInput||(el.value!==""&&(!el.checkValidity()||num(el.value)===null)))||(l!==null&&h!==null&&l>h);
    rows.sort((a,b)=>{
     let c=0;
     if(sort.value==="lv"||sort.value==="lv-desc")c=compare(num(cell(a,0)),num(cell(b,0)),sort.value==="lv-desc");
@@ -33,7 +33,7 @@ function initEndgameCatalogue(){
    });
    let n=0;rows.forEach(r=>{
     const lv=num(cell(r,0)),min=num(r.cells[7]?.dataset.minPlayers),max=num(r.cells[7]?.dataset.maxPlayers),unlimited=r.cells[7]?.dataset.noMax==="true";
-    const fits=p===null||(min!==null&&p>=min&&(max!==null?p<=max:unlimited));
+    const fits=WikiEndgame.partyMatches(p,min,max,unlimited);
     r.hidden=invalid||!WikiSearch.matchRow(r,[1,2],q)||!(l===null||lv!==null&&lv>=l)||!(h===null||lv!==null&&lv<=h)||!fits||!WikiSearch.matchFacets(r,filters,cell);
     if(!r.hidden)n++;body.append(r);
    });

@@ -167,6 +167,7 @@ extra_javascript:
   - javascripts/market-tools.js
   - javascripts/item-cost-tools.js
   - javascripts/equipment-comparison.js
+  - javascripts/endgame-rules.js
   - javascripts/endgame-catalogue.js
   - javascripts/endgame-rewards.js
   - javascripts/endgame-efficiency.js

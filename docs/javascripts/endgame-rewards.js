@@ -1,6 +1,6 @@
 /* Exchange catalogue and input-based reward planning. */
 function rewardPlan(rows,quantity,minutes){
- if(!Number.isSafeInteger(quantity)||quantity<1||!rows.length)return null;
+ if(!Number.isSafeInteger(quantity)||quantity<1||!Array.isArray(rows)||!rows.length||rows.some(r=>!r||typeof r!=="object"))return null;
  let runs=0,known=true,overflow=false;
  const details=rows.map(({need,owned,yieldPerRun})=>{
   if(!Number.isSafeInteger(need)||need<1||!Number.isSafeInteger(owned)||owned<0||!Number.isSafeInteger(need*quantity)){known=false;return {total:null,left:null,runs:null};}
