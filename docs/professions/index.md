@@ -4,6 +4,18 @@
 
 - [生活スキルの基本システム](basics.md)
 
+## 承認済み生活スキル・採集場所・素材・レシピ・道具の検索
+
+公開承認済み記録のみを日英名称・固有ID・生活スキル・必要レベル・種別で検索します。未確認値は0と区別し、未登録の種別は表示されません。条件・座標・材料は個別記事で確認してください。
+
+<div data-wiki-search data-wiki-search-type="professions,gathering-spots,materials-ingredients,crafting-recipes,gathering-tools"></div>
+
+## 承認済み生活スキル関連データの比較
+
+同一種別・ゲーム版・確認済み条件の最大4件を比較します。条件不足の場合は単独表示となり、異なる根拠・単位の値を順位付けしません。
+
+<div data-wiki-compare data-wiki-compare-type="professions,gathering-spots,materials-ingredients,crafting-recipes,gathering-tools"></div>
+
 ## 採集スキル
 
 <div class="wiki-category-grid" markdown="1">

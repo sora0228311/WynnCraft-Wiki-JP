@@ -1,7 +1,7 @@
 /* Recipe planning: arithmetic and editable layout only, no game stat assumptions. */
 function recipeStockPlan(count,fee,rows){
  const safe=WikiCalc.integer;
- if(!safe(count)||count<1||!rows.length)return null;
+ if(!safe(count)||count<1||!Array.isArray(rows)||!rows.length||rows.some(r=>!r||typeof r!=="object"))return null;
  const feeTotal=safe(fee)&&safe(count*fee)?count*fee:null;
  let gross=feeTotal,purchase=feeTotal;
  const details=rows.map(r=>{
@@ -24,9 +24,9 @@ function initProfessionRecipes(){
   const panel=make("div");panel.className="crafted-fields";const count=number(panel,"作成回数",1,"1"),fee=number(panel,"1回の追加費用（E）",0);
   const list=make("div"),add=btn("材料を追加"),status=make("p");status.setAttribute("role","status");root.append(panel,list,add,status);const rows=[];
   function refresh(){
-   const keys=rows.map(r=>r.name.value.normalize("NFKC").trim().toLowerCase()),duplicate=keys.some((k,i)=>k&&keys.indexOf(k)!==i);
+   const keys=rows.map(r=>r.name.value.normalize("NFKC").trim().replace(/\s+/gu," ").toLowerCase()),duplicate=keys.some((k,i)=>k&&keys.indexOf(k)!==i);
    const r=recipeStockPlan(read(count),read(fee),rows.map(x=>({need:read(x.need),owned:read(x.owned),price:read(x.price)})));
-   rows.forEach((x,i)=>{const d=r?.details[i];x.out.textContent=d?"必要総数 "+fmt(d.total)+" 個 ／ 不足 "+fmt(d.short)+" 個":"必要数：未算出";});
+   rows.forEach((x,i)=>{const d=duplicate?null:r?.details[i];x.out.textContent=d?"必要総数 "+fmt(d.total)+" 個 ／ 不足 "+fmt(d.short)+" 個":"必要数：未算出";});
    status.textContent=duplicate?"同じ素材・品質の行を合算してください。":!r?"作成回数と材料を確認してください。":"全量購入相当費用 "+fmt(r.gross)+" E ／ 不足分購入支出 "+fmt(r.purchase)+" E";
   }
   function addRow(){const el=make("div");el.className="crafted-fields";const name=make("input");name.placeholder="素材名・Tier（同じものは1行に集約）";name.setAttribute("aria-label","素材名・Tier");el.append(name);const need=number(el,"1回の必要個数",1),owned=number(el,"所持個数",0),price=number(el,"単価（E）",0),out=make("span"),del=btn("削除");el.append(out,del);const x={name,need,owned,price,out};rows.push(x);list.append(el);del.addEventListener("click",()=>{rows.splice(rows.indexOf(x),1);el.remove();refresh();});refresh();}

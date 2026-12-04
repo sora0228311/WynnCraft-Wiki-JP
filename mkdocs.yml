@@ -178,6 +178,7 @@ extra_javascript:
   - javascripts/profession-recipes.js
   - javascripts/profession-money.js
   - javascripts/profession-efficiency.js
+  - javascripts/profession-compare.js
   - javascripts/exploration-catalogue.js
   - javascripts/exploration-travel.js
   - javascripts/exploration-core.js

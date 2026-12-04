@@ -2203,7 +2203,7 @@
       "title": "生活スキル計算・検索機能の整備",
       "type": "改善",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "採集・製作・経験値・素材・レシピ・収益機能の連携を検証する。",
       "completionCriteria": "採集・製作・経験値・素材・レシピ・収益機能の連携を検証する。",
       "dependencies": [
@@ -2215,17 +2215,20 @@
         "生活スキル仕様"
       ],
       "relatedPaths": [
-        "docs/professions/index.md"
+        "docs/professions/index.md",
+        "docs/professions/efficiency.md",
+        "docs/javascripts/profession-compare.js",
+        "tests/unit/profession-compare.test.cjs"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "承認済み生活スキル関連検索・職種参照絞り込み・同条件比較・在庫計算の異常入力保護を検証ブランチで整備。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2236,6 +2239,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "D-07実施指示、D-06公開確認"
         }
       ],
       "releaseScope": "必須"
