@@ -3008,7 +3008,7 @@
       "title": "データ・記事品質検査機能",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
       "completionCriteria": "スキーマ、必須項目、出典、異常値、参照・矛盾を検査する。",
       "dependencies": [
@@ -3018,16 +3018,23 @@
       "specificationRefs": [
         "11-6 N"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/quality-audit.mjs",
+        "scripts/data/quality-articles.py",
+        "scripts/data/wiki-publication.mjs",
+        "management/quality-policy.md",
+        "tests/unit/quality-audit.test.cjs",
+        "tests/data/test_quality.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "40種別・記事・履歴・公開候補の読み取り専用品質検査、E02/E03連携。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3038,6 +3045,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-03実施指示、E-04依存関係"
         }
       ],
       "releaseScope": "必須"

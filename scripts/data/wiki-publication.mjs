@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,existsSync,lstatSync,readdirSync,realpathSync,mkdirSync,mkdtempSync,cpSync,renameSync,rmSync} from 'node:fs';
 import {resolve,join,dirname,relative,isAbsolute,sep,posix} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {canonical} from './database-review.mjs';
@@ -289,4 +289,5 @@ function main(){
  else if(cmd==='stage'&&args.length===3){const wrapper=read(outside(args[0])),approval=read(outside(args[1]));ensure(wrapper.planDigest===digest(wrapper.plan),'Plan file corrupted');console.log(json(stage(wrapper.plan,approval,args[2])));}
  else throw Error('Usage: plan <external-selection.json> | stage <external-plan.json> <external-approval.json> <external-new-dir>');
 }
-try{main();}catch(e){console.error(e.message);process.exitCode=1;}
+export {plan as planPublication};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{main();}catch(e){console.error(e.message);process.exitCode=1;}}
