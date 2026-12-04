@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.122.0",
+  "wikiVersion": "ver.0.123.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-04",
   "datePrecision": "day (JST)",
-  "baselineCommit": "9c1444917cc540d1a594730358857ec77ce795c9",
+  "baselineCommit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "9c1444917cc540d1a594730358857ec77ce795c9",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47280311369",
+      "commit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47288361442",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -126,6 +126,11 @@
     "d06Verification": {
       "commit": "5b4458a716c93bff178b09aba595d8bb196302fa",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47287078128",
+      "conclusion": "success"
+    },
+    "d07Verification": {
+      "commit": "c80f152196ba764b79214cd80b5bee256cce02c5",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47290542085",
       "conclusion": "success"
     }
   },
@@ -356,12 +361,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 30,
+      "numerator": 31,
       "denominator": 50,
-      "percent": 60
+      "percent": 62
     },
     "statusCounts": {
-      "未着手": 20,
+      "未着手": 19,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -372,7 +377,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 30,
+      "完了": 31,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -472,12 +477,12 @@
         "total": 9,
         "excluded": 0,
         "completion": {
-          "numerator": 6,
+          "numerator": 7,
           "denominator": 9,
-          "percent": 66.7
+          "percent": 77.8
         },
         "statusCounts": {
-          "未着手": 3,
+          "未着手": 2,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -488,7 +493,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 6,
+          "完了": 7,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -612,18 +617,19 @@
       "D-04",
       "D-05",
       "D-06",
+      "D-07",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "D-07",
+    "nextRecommendedTaskId": "D-08",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 351,
+    "repositoryFiles": 354,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 44,
+    "javascriptFiles": 45,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -1315,6 +1321,45 @@
       "artifactId": 15818193811,
       "artifactSHA256": "0aba4579b4047ce6c9959036ca24b162d20dca37c03243a9fed87fc162597d1f",
       "limitations": "実ゲームのコンテンツ・参加資格・報酬・確率・性能・攻略手順・全詳細仕様の逐項再監査は未確認。B-06の既存ネタバレ除外を維持し名称・種別検索と編集者登録の詳細一覧を分離。詳細一覧への自動同期・個別記事の実データ登録は未実装。比較条件の一致は利用者確認であり自動認定ではない。D-06 E2Eは架空記事・検索・人数条件・準備/手順進捗・参考比較を検証し、既存報酬/周回計算機の全入力・個別Guild Raid報酬の全機能を再検証したものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "professionVerification": {
+      "status": "完了（生活スキル検索・計算連携・参考比較基盤）",
+      "core": "docs/javascripts/profession-compare.js",
+      "test": "tests/unit/profession-compare.test.cjs",
+      "fixture": "tests/e2e/d07_professions.py",
+      "fixtureRecords": 18,
+      "additionalRecords": 10,
+      "professionDatasetTypes": 5,
+      "originalHistoryCount": 122,
+      "historyCount": 123,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 51,
+      "unitChecks": 1125,
+      "unitSuites": 22,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "d05RegressionViewportChecks": 4,
+      "d06RegressionViewportChecks": 4,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "c80f152196ba764b79214cd80b5bee256cce02c5",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47290542085",
+      "artifactId": 15819753756,
+      "artifactSHA256": "b9d15778b82cd3785bc99d1c5ae15dc1f6894428b60c1f674f4f404ec48352ac",
+      "limitations": "実ゲームデータ・現行XP表・性能・確率・市場価格・ゲーム固有計算式は未確認。全確定仕様の逐項再監査は未完了。承認済み生活スキル参照で経験値を絞り込み、検索結果の計算機自動入力は未実装。比較条件の一致は利用者確認方式。既存計算機の代表ケースをE2E検証したが全入力・全採集/製作個別ページ・全ゲーム性能計算の検証を意味しない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "articles": {
@@ -1618,8 +1663,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "9c1444917cc540d1a594730358857ec77ce795c9",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47280311369",
+      "commit": "4adbc426e702c07fa4811f900e939b51f8c0cf09",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47288361442",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -2217,6 +2262,45 @@
       "artifactId": 15818193811,
       "artifactSHA256": "0aba4579b4047ce6c9959036ca24b162d20dca37c03243a9fed87fc162597d1f",
       "limitations": "実ゲームのコンテンツ・参加資格・報酬・確率・性能・攻略手順・全詳細仕様の逐項再監査は未確認。B-06の既存ネタバレ除外を維持し名称・種別検索と編集者登録の詳細一覧を分離。詳細一覧への自動同期・個別記事の実データ登録は未実装。比較条件の一致は利用者確認であり自動認定ではない。D-06 E2Eは架空記事・検索・人数条件・準備/手順進捗・参考比較を検証し、既存報酬/周回計算機の全入力・個別Guild Raid報酬の全機能を再検証したものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+    },
+    "professionVerification": {
+      "status": "完了（生活スキル検索・計算連携・参考比較基盤）",
+      "core": "docs/javascripts/profession-compare.js",
+      "test": "tests/unit/profession-compare.test.cjs",
+      "fixture": "tests/e2e/d07_professions.py",
+      "fixtureRecords": 18,
+      "additionalRecords": 10,
+      "professionDatasetTypes": 5,
+      "originalHistoryCount": 122,
+      "historyCount": 123,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 51,
+      "unitChecks": 1125,
+      "unitSuites": 22,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "d05RegressionViewportChecks": 4,
+      "d06RegressionViewportChecks": 4,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "c80f152196ba764b79214cd80b5bee256cce02c5",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47290542085",
+      "artifactId": 15819753756,
+      "artifactSHA256": "b9d15778b82cd3785bc99d1c5ae15dc1f6894428b60c1f674f4f404ec48352ac",
+      "limitations": "実ゲームデータ・現行XP表・性能・確率・市場価格・ゲーム固有計算式は未確認。全確定仕様の逐項再監査は未完了。承認済み生活スキル参照で経験値を絞り込み、検索結果の計算機自動入力は未実装。比較条件の一致は利用者確認方式。既存計算機の代表ケースをE2E検証したが全入力・全採集/製作個別ページ・全ゲーム性能計算の検証を意味しない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "automation": {
@@ -2259,9 +2343,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 29,
+      "numerator": 30,
       "denominator": 41,
-      "percent": 70.7
+      "percent": 73.2
     },
     "optionalTaskCompletion": {
       "numerator": 1,
