@@ -137,3 +137,44 @@ C08PUBLICCONTROLXYZ
 <div id="c10-invalid" class="exploration-hub" data-search-exclude><script type="application/json">{"records":[]}</script></div>
 
 <div id="c10-empty" class="exploration-hub" data-search-exclude><script type="application/json">[]</script></div>
+
+
+<div data-wiki-changelog></div>
+
+## 2026年12月4日 — ver.0.9.0
+
+<div data-changelog-kind="機能改善" data-changelog-category="共通機能"></div>
+
+- 機能実装工程 C-09：架空更新 [内部リンク](#c10-hub)。
+
+## 2026年12月5日 — ver.0.10.0
+
+- 機能実装工程 C-10：架空マップ。
+
+## 2026年12月5日 — ver.0.10.1
+
+<div data-changelog-kind="不具合修正" data-changelog-category="探索"></div>
+
+- 架空修正。
+
+## 2026年12月6日 — ver.1.0.0
+
+<div data-changelog-kind="正式リリース"></div>
+
+- 架空公開。
+
+## 2026年12月6日 — ver.1.1.0
+
+- 架空重複A。
+
+## 2026年12月6日 — ver.1.1.0
+
+- 架空重複B。
+
+## 2026年2月30日 — ver.1.2.0
+
+- 架空異常日付。
+
+## バージョンの付け方
+
+架空説明（検索対象外）。
