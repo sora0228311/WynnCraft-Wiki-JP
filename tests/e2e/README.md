@@ -92,3 +92,7 @@ changelog-desktop、changelog-touchを追加。初回はPython構文エラー、
 ## D-01追加
 
 guide-desktop、guide-touchを追加。33/33合格、画像74枚。5記事の検索・リセット・各4準備チェック・再読み込み・翻訳用語空データ・金策計算機入力欄、PC・タッチ3画面幅を検証。実ゲームデータ・実用語・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758。
+
+## D-02追加
+
+class-build-desktop、class-build-touchを追加。初回33/35は職業選択欄のラベル特定失敗、明示aria-labelを追加し35/35合格、画像80枚。空の公開ビルド/アビリティ台帳、所属固定・区分/用途・リセット・比較空状態・タッチ3画面幅を検証。実ビルド・実機・Firefox/WebKit未検証。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199。

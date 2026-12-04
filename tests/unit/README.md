@@ -100,3 +100,7 @@ changelog.test.cjsで56件追加、15群841チェック合格。3桁版・日付
 ## D-01追加
 
 guide-topics.test.cjsで36件追加、16群877チェック合格。確定88項目の一致・記事メタデータ・準備チェックID・リンク存在・日英参考語検索・件数検査。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758。
+
+## D-02追加
+
+class-builds.test.cjsで42件追加、17群919チェック合格。職業5・アーキタイプ15の確定見出し、6育成区分・18用途、架空参照の絞り込み・Mythic・部位・版・必要レベル・前提・SP/AP不足を検証。B-06統合36件合格。実行: https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199。

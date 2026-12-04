@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.117.0",
+  "wikiVersion": "ver.0.118.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -1779,7 +1779,7 @@
       "title": "職業・ビルド独自機能の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "5職業・15アーキタイプのビルド表示・評価・装備成立確認を整備する。",
       "completionCriteria": "5職業・15アーキタイプのビルド表示・評価・装備成立確認を整備する。",
       "dependencies": [
@@ -1792,27 +1792,85 @@
         "職業・ビルド仕様"
       ],
       "relatedPaths": [
-        "docs/classes/index.md"
+        "docs/classes/archer/boltslinger.md",
+        "docs/classes/archer/index.md",
+        "docs/classes/archer/sharpshooter.md",
+        "docs/classes/archer/trapper.md",
+        "docs/classes/assassin/acrobat.md",
+        "docs/classes/assassin/index.md",
+        "docs/classes/assassin/shadestepper.md",
+        "docs/classes/assassin/trickster.md",
+        "docs/classes/index.md",
+        "docs/classes/mage/arcanist.md",
+        "docs/classes/mage/index.md",
+        "docs/classes/mage/light-bender.md",
+        "docs/classes/mage/riftwalker.md",
+        "docs/classes/shaman/acolyte.md",
+        "docs/classes/shaman/index.md",
+        "docs/classes/shaman/ritualist.md",
+        "docs/classes/shaman/summoner.md",
+        "docs/classes/warrior/battle-monk.md",
+        "docs/classes/warrior/fallen.md",
+        "docs/classes/warrior/index.md",
+        "docs/classes/warrior/paladin.md",
+        "docs/javascripts/class-builds.js",
+        "docs/javascripts/public-comparison.js",
+        "docs/stylesheets/extra.css",
+        "mkdocs.yml",
+        "tests/e2e/run_e2e.py",
+        "tests/run-unit.cjs",
+        "tests/unit/class-builds.test.cjs",
+        "tests/unit/README.md",
+        "tests/e2e/README.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "5職業・15アーキタイプ維持、検索・絞り込み・限定参照検査・比較を整備。実ビルド成立は別途確認。",
+      "verificationStatus": "新規42・全919、B-06統合36、E2E35/35、画像80、厳格ビルド合格。実ビルド・実機・実登録データ未検証。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.118.0",
+      "relatedCommit": "ad9f5177eb6a5ce735a6043734d8893251ccea5f",
+      "evidence": [
+        {
+          "path": "tests/unit/class-builds.test.cjs",
+          "version": "ver.0.118.0",
+          "note": "42追加、全919・17群合格、20ページの確定見出し・架空参照検証"
+        },
+        {
+          "path": "tests/e2e/run_e2e.py",
+          "version": "ver.0.118.0",
+          "note": "35/35、画像80、厳格ビルド、隔離元不変：https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199; アーカイブ15795025810"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "運営者のD-02実施指示、D-01公開確認"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "修正待ち",
+          "reason": "初回E2Eで職業選択欄のラベル特定失敗2件"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "修正待ち",
+          "to": "完了",
+          "reason": "明示ラベル付与後の単体・統合・E2E・厳格ビルド合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199"
         }
       ],
       "releaseScope": "必須"
@@ -3505,5 +3563,41 @@
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47243116758",
     "artifactId": 15792511883,
     "limitations": "攻略本文・ゲーム版・具体的数値・推奨設定・座標・コマンド・画像・実翻訳用語データは未確認・未登録。参考英語検索語は公式訳でない。用語の空データ表示を確認したが登録済み実用語の表示未検証。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
+  },
+  "classBuildVerification": {
+    "status": "完了（表示基盤・限定参照検査）",
+    "classPages": 5,
+    "archetypePages": 15,
+    "classTopics": 11,
+    "archetypeTopics": 24,
+    "topicInstances": 415,
+    "levelBands": 6,
+    "purposes": 18,
+    "equipmentSlots": 9,
+    "originalArticleTextPreserved": true,
+    "originalHistoryCount": 117,
+    "historyCount": 118,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "core": "docs/javascripts/class-builds.js",
+    "test": "tests/unit/class-builds.test.cjs",
+    "newUnitChecks": 42,
+    "unitChecks": 919,
+    "unitSuites": 17,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 35,
+    "e2ePassed": 35,
+    "screenshots": 80,
+    "browser": "Chromium 141.0.7390.37",
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "initialFailure": {
+      "runId": 47245269055,
+      "reason": "職業選択欄のアクセシビリティラベル特定失敗2件。aria-label付与後に合格。"
+    },
+    "verifiedCommit": "ad9f5177eb6a5ce735a6043734d8893251ccea5f",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47246610199",
+    "artifactId": 15795025810,
+    "limitations": "実ゲームの装備成立、SP補正・AP上限・装備順・排他・Powder条件・WynnBuilder構成一致は未検証。実データ未登録、D-02 E2Eは空のビルド・アビリティ台帳と操作、参照検査は架空の単体データ。個別記事の実評価・レーダー・共有URLは別工程。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
   }
 }
