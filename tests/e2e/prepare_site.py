@@ -15,8 +15,8 @@ def digest_tree():
     paths=[ROOT/'mkdocs.yml',*(ROOT/'docs').rglob('*'),*(ROOT/'data').rglob('*'),*(ROOT/'management').rglob('*')]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 
-def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=False):
-    assert sum((equipment,endgame,professions,exploration))<=1
+def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=False, guilds=False):
+    assert sum((equipment,endgame,professions,exploration,guilds))<=1
     repo=tmp/'repo';repo.mkdir()
     for d in ['data','scripts','docs','management','tests']:
         shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
@@ -113,6 +113,16 @@ def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=
         r=repo/'docs/exploration/routes.md';rt=r.read_text(encoding='utf-8')
         rows='<tr><td>0</td><td>D08SYNTH Route</td><td>架空</td><td>架空地域</td><td>未確認</td><td>探索</td><td>未評価</td><td>未確認</td><td>fixture only</td><td>経験値</td><td data-minutes="10">10</td><td>未評価</td></tr><tr><td>0</td><td>D08SYNTH Unknown time</td><td>架空</td><td>架空地域</td><td>未確認</td><td>探索</td><td>未評価</td><td>未確認</td><td>fixture only</td><td>経験値</td><td>未確認</td><td>未評価</td></tr>'
         r.write_text(rt.replace('<tbody></tbody>','<tbody>'+rows+'</tbody>',1),encoding='utf-8')
+    if guilds:
+        gid=record('guilds',51,'D09SYNTH Guild','架空D09 ギルド',dict(guildTag=fact('text','D09TAGFIX'),requiredLevel=fact('integer',0,'level'),guildLevel=fact('integer',10,'level'),memberLimit=fact('integer',20,'person')))
+        gr=dict(datasetType='guilds',id=gid)
+        wid=record('guild-wars',52,'D09SYNTH War','架空D09 戦争',dict(requiredLevel=fact('integer',20,'level'),playerCount=fact('range',dict(min=2,max=4,base=None),'person'),steps=fact('list',[dict(stepId='1',description='D09SECRETXYZ',spoiler=True)])))
+        rid=record('guild-raids',53,'D09SYNTH Raid','架空D09 レイド',dict(requiredLevel=fact('integer',20,'level'),playerCount=fact('range',dict(min=2,max=4,base=None),'person')))
+        record('rewards-drops',54,'D09SYNTH Guild Reward','架空D09 ギルド報酬',dict(rewardType=fact('text','fixture'),sources=fact('list',[gr,dict(datasetType='guild-wars',id=wid),dict(datasetType='guild-raids',id=rid)]),xp=fact('integer',0,'XP'),emeralds=fact('integer',0,'emerald'),random=fact('boolean',False)))
+        record('rewards-drops',55,'D09SYNTH Non Guild Reward','架空D09 非ギルド報酬',dict(rewardType=fact('text','fixture'),sources=fact('list',[dict(datasetType='quests',id=ids[7])]),random=fact('boolean',False)))
+        w=repo/'docs/guilds/war-basics.md';wt=w.read_text(encoding='utf-8')
+        row='<tr><td>D09SYNTH Territory</td><td>架空北</td><td>架空領土</td><td>未確認</td><td>架空条件</td><td>確認時点のみ</td><td>fixture only</td></tr>'
+        w.write_text(wt.replace('<tbody></tbody>','<tbody>'+row+'</tbody>',1),encoding='utf-8')
     # Test-only article and picture exist solely in the disposable copy.
     doc=repo/'docs/e2e-fixture.md';shutil.copy2(ROOT/'tests/e2e/fixture.md',doc)
     (repo/'docs/assets/e2e-test.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#447766"/><text x="15" y="90" fill="white">E2E FIXTURE ONLY</text></svg>',encoding='utf-8')
@@ -131,10 +141,10 @@ def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=
     write(selection,dict(ids=ids,bindings={},date='2026-12-03',reason='F-02 isolated synthetic test',maxFiles=200))
     p=run(repo,'plan',selection);write(plan,p);write(approval,dict(planDigest=p['planDigest'],evidence='E2E synthetic only'))
     staged=tmp/'staged';result=run(repo,'stage',plan,approval,staged)
-    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment or professions else 16 if exploration else 12 if endgame else 8),result
+    assert result['ok'] and result['strictBuild'] and result['records']==(18 if equipment or professions else 16 if exploration else 13 if guilds else 12 if endgame else 8),result
     site=staged/'site'
     projection=read(site/'assets/data/b06-records.json')
-    assert len(projection['records'])==(18 if equipment or professions else 16 if exploration else 12 if endgame else 8)
+    assert len(projection['records'])==(18 if equipment or professions else 16 if exploration else 13 if guilds else 12 if endgame else 8)
     assert 'E2E_PRIVATE_TOKEN' not in json.dumps(projection) and 'E2E_SECRET_SPOILER_TOKEN' not in json.dumps(projection)
     assert 'E2E_SECRET_SPOILER_TOKEN' not in (site/'search/search_index.json').read_text(encoding='utf-8')
     html=(site/'e2e-fixture/index.html').read_text(encoding='utf-8')
@@ -156,4 +166,7 @@ def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=
         assert 'd08secretmarkerxyz' not in index.lower()
         assert 'd08secretxyz' not in index.lower()
         assert 'D08SECRETMARKERXYZ' in (site/'exploration/map/index.html').read_text(encoding='utf-8')
+    if guilds:
+        assert 'D09SECRETXYZ' not in json.dumps(projection)
+        assert 'd09secretxyz' not in index.lower()
     return site,projection
