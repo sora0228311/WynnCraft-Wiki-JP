@@ -9,16 +9,16 @@ function init(){
   const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
   // The marker is immediately before the first release heading. Stop at the policy section.
   const sections=[];
+  function headingText(h){const clone=h.cloneNode(true);clone.querySelectorAll(".headerlink").forEach(n=>n.remove());return clone.textContent.trim();}
   let cursor=root.nextElementSibling;
   while(cursor){
    if(cursor.tagName!=="H2"){cursor=cursor.nextElementSibling;continue;}
-   if(cursor.textContent.replace(/\s*¶\s*$/,"").trim()==="バージョンの付け方")break;
+   if(headingText(cursor)==="バージョンの付け方")break;
    const h=cursor,nodes=[h];cursor=h.nextElementSibling;
    while(cursor&&cursor.tagName!=="H2"){nodes.push(cursor);cursor=cursor.nextElementSibling;}
    const meta=nodes.filter(n=>n.hasAttribute("data-changelog-kind")||n.hasAttribute("data-changelog-category"));
    const body=nodes.slice(1).filter(n=>!meta.includes(n)).map(n=>n.tagName==="UL"||n.tagName==="OL"?Array.from(n.children).map(li=>li.textContent).join("\n"):n.textContent).join("\n");
-   const title=h.cloneNode(true);title.querySelectorAll(".headerlink").forEach(n=>n.remove());
-   sections.push({title:title.textContent,body,kind:meta.length===1?meta[0].dataset.changelogKind:null,category:meta.length===1?meta[0].dataset.changelogCategory:null,nodes});
+   sections.push({title:headingText(h),body,kind:meta.length===1?meta[0].dataset.changelogKind:null,category:meta.length===1?meta[0].dataset.changelogCategory:null,nodes});
   }
   const data=C.prepare(sections),controls=el("div"),status=el("p"),warning=el("p"),list=el("div");
   controls.className="quest-controls changelog-controls";status.setAttribute("role","status");status.setAttribute("aria-live","polite");list.className="changelog-results";warning.className="changelog-warning";
