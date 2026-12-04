@@ -7,10 +7,10 @@ T=importlib.util.module_from_spec(spec);spec.loader.exec_module(T)
 def digest(ds):
     p=subprocess.run(['node','--input-type=module','-e',"import {canonical} from './scripts/data/database-review.mjs';import {createHash} from 'node:crypto';import {readFileSync} from 'node:fs';console.log(createHash('sha256').update(canonical(JSON.parse(readFileSync(0,'utf8')))).digest('hex'))"],input=json.dumps(ds),text=True,capture_output=True,cwd=ROOT,check=True)
     return p.stdout.strip()
-def run(before,after,**overrides):
+def run(before,after,extra=None,**overrides):
     meta=dict(acquisitionStatus='complete',sameScopeConfirmed=True,source='E05SYNTH',reason='isolated review',maxChanges=100,baseDigest=digest(before))
     meta.update(overrides)
-    p=subprocess.run(['node',str(ROOT/'scripts/data/database-update-candidates.mjs')],input=json.dumps(dict(before=before,after=after,meta=meta)),text=True,capture_output=True,cwd=ROOT,env={**os.environ,'WIKI_PYTHON':sys.executable},timeout=180)
+    p=subprocess.run(['node',str(ROOT/'scripts/data/database-update-candidates.mjs')],input=json.dumps(dict(before=before,after=after,meta=meta,**(extra or {}))),text=True,capture_output=True,cwd=ROOT,env={**os.environ,'WIKI_PYTHON':sys.executable},timeout=180)
     return p.returncode,json.loads(p.stdout)
 class TestUpdateCandidates(unittest.TestCase):
     def test_review(self):
@@ -29,6 +29,10 @@ class TestUpdateCandidates(unittest.TestCase):
         code,p=run(before,after);self.assertEqual(code,0,p);self.assertEqual(len(p['byDataset']),40);self.assertEqual(p['counts']['changed'],1)
         self.assertIn('PROTECTED_CHANGE',p['blockers']);self.assertFalse(p['writeAllowed']);self.assertFalse(p['publicationAllowed']);self.assertEqual(p['reviewStatus'],'hold')
         self.assertEqual(p['candidates'][0]['kind'],'change')
+        spec=importlib.util.spec_from_file_location('impact',ROOT/'tests/data/test_update_impact.py');U=importlib.util.module_from_spec(spec);spec.loader.exec_module(U)
+        code,p=run(before,after,extra=dict(history=[],impactMeta=U.meta(),articleItems=None));self.assertEqual(code,0,p);self.assertEqual(len(p['history']),1);self.assertEqual(p['impact']['counts']['changed'],1)
+        code,q=run(before,after,extra=dict(history=p['history'],impactMeta=None,articleItems=None));self.assertEqual(code,0,q);self.assertEqual(q['history'],p['history'])
+        bad=copy.deepcopy(p['history']);bad[0]['digest']='bad';code,q=run(before,after,extra=dict(history=bad,impactMeta=None,articleItems=None));self.assertNotEqual(code,0);self.assertEqual(q['candidates'],[])
         for status in ('failed','partial','unknown'):
             code,p=run(before,[],acquisitionStatus=status);self.assertNotEqual(code,0);self.assertEqual(p['candidates'],[])
         code,p=run(before,[],sameScopeConfirmed=False);self.assertNotEqual(code,0);self.assertEqual(p['candidates'],[])
@@ -36,7 +40,8 @@ class TestUpdateCandidates(unittest.TestCase):
         self.assertEqual(hashes,T.state_hash())
     def test_new_and_missing(self):
         before=T.baseline()
-        for d in before:d['purpose']='test_fixture'
+        for d in before:
+            d['purpose']='test_fixture';d['datasetRevision']=1;d['updatedAt']='2026-12-04T09:00:00Z'
         after=copy.deepcopy(before)
         r=T.report(T.record());self.assertTrue(r['ok'],r)
         w=next(d for d in after if d['datasetType']=='weapons');w['records']=[r['candidates'][0]['record']];w['datasetRevision']+=1

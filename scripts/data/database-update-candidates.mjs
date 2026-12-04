@@ -8,7 +8,7 @@ import {canonical,makeReview} from './database-review.mjs';
 import {inspectRecords,summarize} from './quality-audit.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>JSON.parse(readFileSync(join(root,p),'utf8'));
-const hash=x=>createHash('sha256').update(canonical(x)).digest('hex');
+export const hash=x=>createHash('sha256').update(canonical(x)).digest('hex');
 const exact=(x,ks)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===[...ks].sort().join(',');
 const requireOK=(v,c)=>{if(!v)throw Error(c)};
 const text=x=>typeof x==='string'&&x.trim().length>0&&x.length<=500&&!/[\x00-\x1f]/.test(x);
@@ -30,6 +30,17 @@ export function projectReview(r, before, after, m, types){
  if(blockers.includes('LARGE_CHANGE'))return {...out,blockers,counts:r.counts};
  return {...out,blockers,counts:r.counts,candidates,byDataset:types.map(type=>({type,new:candidates.filter(c=>c.type===type&&c.kind==='new').length,change:candidates.filter(c=>c.type===type&&c.kind==='change').length,missing:candidates.filter(c=>c.type===type&&c.kind==='missing_candidate').length})),snapshotDigests:{before:hash(before),after:hash(after),review:hash(r)},datasetChanges:r.datasetChanges};
 }
+// History contains review fingerprints only, never an applied-data history.
+export function appendHistory(history, entry){
+ requireOK(Array.isArray(history)&&history.length<1000,'HISTORY_LIMIT');
+ let prev=null;const seen=new Set();
+ for(const h of history){
+  requireOK(exact(h,['previous','entry','digest'])&&h.previous===prev&&h.digest===hash({previous:h.previous,entry:h.entry})&&!seen.has(h.digest),'HISTORY_CORRUPT');
+  seen.add(h.digest);prev=h.digest;
+ }
+ if(history.some(h=>hash(h.entry)===hash(entry)))return history;
+ return [...history,{previous:prev,entry,digest:hash({previous:prev,entry})}];
+}
 function run(cmd,args,input,code){
  const p=spawnSync(cmd,args,{input:JSON.stringify(input),encoding:'utf8',timeout:180000,maxBuffer:32*1024*1024});
  requireOK(p.status===0,code);return JSON.parse(p.stdout);
@@ -39,7 +50,7 @@ function main(){
  const buf=Buffer.alloc(8*1024*1024+1);let n=0;while(n<buf.length){const k=readSync(0,buf,n,buf.length-n,null);if(!k)break;n+=k;}
  requireOK(n<buf.length,'INPUT_LIMIT');
  const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf.subarray(0,n)));
- requireOK(exact(x,['before','after','meta']),'INPUT');
+ requireOK(exact(x,['before','after','meta'])||exact(x,['before','after','meta','history','impactMeta','articleItems']),'INPUT');
  if(!acquisitionGate(x.meta)){console.log(JSON.stringify({...hold(),blockers:['ACQUISITION_OR_SCOPE_INCOMPLETE']}));process.exitCode=1;return;}
  const types=read('data/dataset-types.json').types.map(t=>t.key);
  const shape=ds=>Array.isArray(ds)&&ds.length===40&&new Set(ds.map(d=>d?.datasetType)).size===40&&ds.every(d=>types.includes(d?.datasetType)&&Array.isArray(d.records))&&ds.reduce((n,d)=>n+d.records.length,0)<=5000;
@@ -57,6 +68,23 @@ function main(){
  const required=Object.fromEntries(types.map(k=>[k,read('data/schemas/categories/'+k+'.schema.json').allOf[1].properties.records.items.properties.facts.required]));
  const quality=inspectRecords(x.after,types,b,required);
  out.quality=summarize(quality.issues,{records:x.after.reduce((n,d)=>n+d.records.length,0)});
+ if(Object.hasOwn(x,'history')&&!out.blockers.includes('LARGE_CHANGE')){
+  out.history=appendHistory(x.history,{snapshotDigests:out.snapshotDigests,counts:out.counts,blockers:out.blockers,source:x.meta.source,reason:x.meta.reason});
+  if(x.impactMeta!==null){
+   requireOK(x.impactMeta.acquisitionStatus===x.meta.acquisitionStatus&&x.impactMeta.sameScopeConfirmed===x.meta.sameScopeConfirmed&&x.impactMeta.maxChanges===x.meta.maxChanges,'IMPACT_SCOPE');
+   const impact=run(process.execPath,[join(root,'scripts/data/update-impact.mjs')],{before:x.before,after:x.after,meta:x.impactMeta},'E03_REJECTED');
+   requireOK(impact.publicationAllowed===false&&impact.snapshotDigests?.before===out.snapshotDigests.before&&impact.snapshotDigests?.after===out.snapshotDigests.after,'IMPACT_MISMATCH');
+   out.impact=impact;
+   if(x.articleItems!==null){
+    requireOK(Array.isArray(x.articleItems)&&x.articleItems.length>0&&x.articleItems.every(i=>out.candidates.some(c=>c.id===i.id&&c.kind==='change')),'ARTICLE_SCOPE');
+    // E04 reads only existing approved records; no candidate value is injected.
+    requireOK(x.before[0].purpose==='game_data','ARTICLE_LIVE_BASE_REQUIRED');
+    const drafts=run(process.execPath,[join(root,'scripts/data/article-drafts.mjs')],{ingestion:null,update:{before:x.before,after:x.after,meta:x.impactMeta},items:x.articleItems},'E04_REJECTED');
+    requireOK(drafts.publicationAllowed===false&&drafts.writeAllowed===false,'ARTICLE_HOLD');
+    out.articleReview={basis:'existing approved record only; changed values require human review',drafts};
+   }
+  }else requireOK(x.articleItems===null,'IMPACT_REQUIRED');
+ }
  }
  console.log(JSON.stringify(out));if(out.counts===null||out.blockers.includes('LARGE_CHANGE'))process.exitCode=1;
 }
