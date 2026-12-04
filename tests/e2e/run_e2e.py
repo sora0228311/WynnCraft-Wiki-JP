@@ -710,6 +710,37 @@ def main():
                             shot('touch-'+str(size['width']))
                     run_case('changelog-desktop',changelog_desktop)
                     run_case('changelog-touch',changelog_touch,True)
+                    def guide_desktop(p,c,shot):
+                        for slug,total in [('basic-systems',16),('early-game',13),('settings',17),('money-making',20),('returning-players',22)]:
+                            assert p.goto(base+'guide/'+slug+'/',wait_until='domcontentloaded').status==200
+                            r=p.locator('[data-guide-topics]');expect(r.get_by_role('status')).to_have_text(f'{total} / {total} 項目（掲載予定）')
+                            q=r.get_by_role('searchbox');q.fill('not-a-real-topic');expect(r.get_by_role('status')).to_contain_text('該当なし')
+                            r.get_by_role('button',name='項目検索をリセット').focus();p.keyboard.press('Enter')
+                            expect(r.get_by_role('status')).to_have_text(f'{total} / {total} 項目（掲載予定）')
+                            if slug=='basic-systems':
+                                q.fill('SP');expect(r.get_by_role('status')).to_have_text('1 / 16 項目（掲載予定）')
+                                assert p.locator('[data-wiki-search-type="translations"]').count()==1
+                            checks=p.locator('.quest-progress');expect(checks.get_by_role('checkbox')).to_have_count(4)
+                            expect(checks.get_by_role('status')).to_contain_text('0 / 4')
+                            checks.get_by_role('checkbox').first.check()
+                            expect(checks.get_by_role('status')).to_contain_text('1 / 4')
+                            p.reload();expect(checks.get_by_role('checkbox').first).to_be_checked()
+                            if slug=='money-making':
+                                expect(p.locator('.profession-money-calculator input')).to_have_count(8)
+                        shot('guide')
+                    def guide_touch(p,c,shot):
+                        assert p.goto(base+'guide/early-game/',wait_until='domcontentloaded').status==200
+                        r=p.locator('[data-guide-topics]')
+                        for size in [{'width':390,'height':844},{'width':768,'height':1024},{'width':844,'height':390}]:
+                            p.set_viewport_size(size);r.get_by_role('searchbox').fill('SP')
+                            expect(r.get_by_role('status')).to_have_text('1 / 13 項目（掲載予定）')
+                            b=r.get_by_role('button',name='項目検索をリセット');b.tap()
+                            expect(r.get_by_role('status')).to_have_text('13 / 13 項目（掲載予定）')
+                            assert b.evaluate('(e)=>e.getBoundingClientRect().height>=44')
+                            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            shot('touch-'+str(size['width']))
+                    run_case('guide-desktop',guide_desktop)
+                    run_case('guide-touch',guide_touch,True)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -721,5 +752,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':31,'failed':0,'total':31} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':33,'failed':0,'total':33} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

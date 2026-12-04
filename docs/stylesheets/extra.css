@@ -309,3 +309,12 @@
 @media (max-width: 30rem) {
   .md-typeset .changelog-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
 }
+
+/* D-01: topic search only; original Markdown remains readable without JS. */
+.md-typeset .guide-topic-alias { font-size: .75rem; }
+.md-typeset [data-guide-topics] { overflow-wrap: anywhere; }
+.md-typeset [data-guide-topics] :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.md-typeset li[hidden], .md-typeset ul[hidden] { display: none !important; }
+@media (pointer: coarse) {
+  .md-typeset .guide-topic-controls input, .md-typeset .guide-topic-controls button { min-height: 44px; }
+}

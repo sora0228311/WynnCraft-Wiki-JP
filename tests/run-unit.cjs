@@ -18,7 +18,8 @@ const suites=[
  {id:"C08-media",file:"tests/unit/media.test.cjs",native:true},
  {id:"C09-wynnbuilder",file:"tests/unit/wynnbuilder.test.cjs",native:true},
  {id:"C10-exploration",file:"tests/unit/exploration.test.cjs",native:true},
- {id:"C11-changelog",file:"tests/unit/changelog.test.cjs",native:true}
+ {id:"C11-changelog",file:"tests/unit/changelog.test.cjs",native:true},
+ {id:"D01-guide",file:"tests/unit/guide-topics.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}
