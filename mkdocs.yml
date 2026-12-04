@@ -155,6 +155,7 @@ extra_javascript:
   - javascripts/checklist-core.js
   - javascripts/storage-core.js
   - javascripts/copy-core.js
+  - javascripts/leveling-tools.js
   - javascripts/wynnbuilder.js
   - javascripts/quest-progress.js
   - javascripts/quest-images.js

@@ -20,7 +20,8 @@ const suites=[
  {id:"C10-exploration",file:"tests/unit/exploration.test.cjs",native:true},
  {id:"C11-changelog",file:"tests/unit/changelog.test.cjs",native:true},
  {id:"D01-guide",file:"tests/unit/guide-topics.test.cjs",native:true},
- {id:"D02-builds",file:"tests/unit/class-builds.test.cjs",native:true}
+ {id:"D02-builds",file:"tests/unit/class-builds.test.cjs",native:true},
+ {id:"D03-leveling",file:"tests/unit/leveling-tools.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}

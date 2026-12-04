@@ -774,6 +774,46 @@ def main():
                             shot('touch-'+str(size['width']))
                     run_case('class-build-desktop',class_build_desktop)
                     run_case('class-build-touch',class_build_touch,True)
+                    def leveling_desktop(p,c,shot):
+                        assert p.goto(base+'leveling/',wait_until='domcontentloaded').status==200
+                        spot=p.locator('[data-leveling-spots]');expect(spot.get_by_role('status')).to_have_text('0 / 0 件（公開済みデータは未登録）')
+                        calc=p.locator('[data-leveling-calculator]')
+                        for label,value in [('開始累積XP','0'),('目標累積XP','600'),('獲得XP（1人）','600'),('行動時間（分）','10'),('追加時間（分）','0')]:
+                            calc.get_by_label('区間1 '+label,exact=True).fill(value)
+                        expect(calc.get_by_role('status')).to_contain_text('推定育成時間（分）： 10')
+                        calc.get_by_role('button',name='区間を追加').click()
+                        for label,value in [('開始累積XP','600'),('目標累積XP','1200'),('獲得XP（1人）','300'),('行動時間（分）','10'),('追加時間（分）','0')]:
+                            calc.get_by_label('区間2 '+label,exact=True).fill(value)
+                        expect(calc.get_by_role('status')).to_contain_text('推定育成時間（分）： 30')
+                        comp=p.locator('[data-leveling-reference-comparison]')
+                        comp.get_by_label('共通計測条件',exact=True).fill('synthetic same conditions')
+                        comp.get_by_label('共通の残りXP',exact=True).fill('600')
+                        for name,xp in [('A','600'),('B','300')]:
+                            comp.get_by_label(name+' 計測区分',exact=True).select_option('実測')
+                            for label,value in [('獲得XP（1人）',xp),('行動時間（分）','10'),('追加時間（分）','0')]:
+                                comp.get_by_label(name+' '+label,exact=True).fill(value)
+                        expect(comp.get_by_role('status')).to_contain_text('順位対象外')
+                        comp.get_by_label('同等条件を確認',exact=True).check()
+                        expect(comp.get_by_role('status')).to_contain_text('参考順位')
+                        expect(comp.locator('svg.wiki-signed-bars')).to_have_count(2)
+                        comp.get_by_label('B 計測区分',exact=True).select_option('推定')
+                        expect(comp.locator('svg.wiki-signed-bars')).to_have_count(0)
+                        checks=p.locator('.quest-progress');checks.get_by_role('checkbox').first.check()
+                        expect(checks.get_by_role('status')).to_contain_text('1 / 4')
+                        p.reload();expect(checks.get_by_role('checkbox').first).to_be_checked()
+                        shot('leveling')
+                    def leveling_touch(p,c,shot):
+                        assert p.goto(base+'leveling/',wait_until='domcontentloaded').status==200
+                        calc=p.locator('[data-leveling-calculator]')
+                        for size in [{'width':390,'height':844},{'width':768,'height':1024},{'width':844,'height':390}]:
+                            p.set_viewport_size(size)
+                            b=calc.get_by_role('button',name='計算をリセット');b.tap()
+                            expect(calc.get_by_role('status')).to_contain_text('未算出')
+                            assert b.evaluate('(e)=>e.getBoundingClientRect().height>=44')
+                            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            shot('touch-'+str(size['width']))
+                    run_case('leveling-desktop',leveling_desktop)
+                    run_case('leveling-touch',leveling_touch,True)
                     browser.close()
             finally:
                 server.shutdown();server.server_close();worker.join(timeout=5)
@@ -785,5 +825,5 @@ def main():
         (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report['summary']),flush=True)
         print('browser:',report.get('browserVersion'),'source unchanged:',report['sourceUnchanged'],'screenshots:',sum(len(c['screenshots']) for c in report['cases']),flush=True)
-    return 0 if report['summary']=={'passed':35,'failed':0,'total':35} and report['sourceUnchanged'] and not report.get('setupError') else 1
+    return 0 if report['summary']=={'passed':37,'failed':0,'total':37} and report['sourceUnchanged'] and not report.get('setupError') else 1
 if __name__=='__main__':sys.exit(main())

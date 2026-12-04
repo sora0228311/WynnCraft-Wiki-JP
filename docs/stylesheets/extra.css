@@ -325,3 +325,11 @@
 @media (pointer: coarse) {
   .md-typeset .class-build-controls input:not([type=checkbox]), .md-typeset .class-build-controls select, .md-typeset .class-build-controls button, .md-typeset .class-build-results summary { min-height: 44px; }
 }
+
+/* D-03 reference inputs and spot lists */
+.md-typeset .leveling-tool-controls { min-width: 0; overflow-wrap: anywhere; }
+.md-typeset .leveling-tool-controls input { max-width: 100%; }
+.md-typeset [data-leveling-spots] details { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+ .md-typeset .leveling-tool-controls input:not([type=checkbox]), .md-typeset .leveling-tool-controls select, .md-typeset .leveling-tool-controls button { min-height: 44px; }
+}
