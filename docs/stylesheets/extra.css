@@ -294,3 +294,18 @@
 @media (max-width: 30rem) {
   .md-typeset .exploration-hub .quest-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
 }
+
+/* C-11: searchable history; native details and original headings. */
+.md-typeset [data-wiki-changelog] { min-width: 0; overflow-wrap: anywhere; }
+.md-typeset .changelog-entry[hidden] { display: none !important; }
+.md-typeset .changelog-entry { margin: 1.25rem 0; }
+.md-typeset .changelog-meta { font-size: .75rem; }
+.md-typeset .changelog-warning:empty { display: none; }
+.md-typeset [data-wiki-changelog] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.md-typeset .changelog-entry details { margin: .5rem 0; }
+@media (pointer: coarse) {
+  .md-typeset .changelog-controls input, .md-typeset .changelog-controls select, .md-typeset .changelog-controls button, .md-typeset .changelog-entry summary { min-height: 44px; }
+}
+@media (max-width: 30rem) {
+  .md-typeset .changelog-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+}
