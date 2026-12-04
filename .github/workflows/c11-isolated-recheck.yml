@@ -2,6 +2,8 @@ name: C-11 isolated changelog recheck
 on:
   push:
     branches: [c-11-changelog]
+  pull_request:
+    branches: [c-11-changelog]
 permissions:
   contents: read
 jobs:
