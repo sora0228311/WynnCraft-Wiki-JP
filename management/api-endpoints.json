@@ -414,5 +414,20 @@
       "status": "manual_or_unconfirmed",
       "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
     }
-  ]
+  ],
+  "liveProbe": {
+    "status": "ok",
+    "url": "https://api.wynncraft.com/v3/classes",
+    "checkedAt": "2026-12-04T09:33:10.715Z",
+    "httpStatus": 200,
+    "count": 5,
+    "cacheSeconds": 3600,
+    "requests": 1,
+    "retries": 0,
+    "authentication": "none",
+    "responseBodyLogged": false,
+    "scope": "anonymous fixed GET; metadata only",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47306881555",
+    "verifiedCommit": "a46779be8b0652f1a1eeddf9a1e6575c913f02e5"
+  }
 }
