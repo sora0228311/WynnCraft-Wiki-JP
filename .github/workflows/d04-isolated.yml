@@ -24,6 +24,23 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/d04-browser"
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/d04-build"
+      - name: Verify production build excludes synthetic quests
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          site=Path(os.environ['RUNNER_TEMP'])/'d04-build'
+          assert (site/'quests/index.html').is_file()
+          assert (site/'search/search_index.json').is_file()
+          assert not (site/'quests/d04-test').exists()
+          assert not (site/'e2e-fixture').exists()
+          tokens=('Synthetic D04 Quest','Synthetic D04 Control','D04PUBLICCONTROLXYZ','D04SECRETSTEPXYZ','D04SECRETROUTEXYZ','D04SECRETHINTXYZ','D04SECRETANSWERXYZ','D04SECRETBOSSXYZ','D04SECRETREWARDXYZ','E2E_SECRET_SPOILER_TOKEN')
+          for p in site.rglob('*'):
+              if p.is_file() and p.suffix in ('.html','.json','.xml','.js','.txt','.svg'):
+                  data=p.read_text(encoding='utf-8').lower()
+                  assert not any(t.lower() in data for t in tokens), str(p.relative_to(site))
+          print('PASS production site excludes D-04 and E2E synthetic content')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
