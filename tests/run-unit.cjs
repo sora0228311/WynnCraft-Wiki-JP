@@ -29,7 +29,8 @@ const suites=[
  {id:"D08-exploration",file:"tests/unit/exploration-compare.test.cjs",native:true},
  {id:"D09-guild",file:"tests/unit/guild-calculations.test.cjs",native:true},
  {id:"E01-api",file:"tests/unit/wynn-api.test.cjs",native:true},
- {id:"E03-impact",file:"tests/unit/update-impact.test.cjs",native:true}
+ {id:"E03-impact",file:"tests/unit/update-impact.test.cjs",native:true},
+ {id:"F03-quality",file:"tests/unit/quality-audit.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}
