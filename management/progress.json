@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.120.0",
+  "wikiVersion": "ver.0.121.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-04",
   "datePrecision": "day (JST)",
-  "baselineCommit": "fa157ebee3aeae0a3aa16da7b8ba55e6847dfb1a",
+  "baselineCommit": "6fdc89eb4815cc29a47396b9193332b354a0d6ef",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "fa157ebee3aeae0a3aa16da7b8ba55e6847dfb1a",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248843777",
+      "commit": "6fdc89eb4815cc29a47396b9193332b354a0d6ef",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47259636925",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -116,6 +116,11 @@
     "d04Verification": {
       "commit": "c42fe95f3663c5012e3a3700edc3d70142612387",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47251860565",
+      "conclusion": "success"
+    },
+    "d05Verification": {
+      "commit": "eac02ac77fde0c7b7a85a16045e13558e7da0da4",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939",
       "conclusion": "success"
     }
   },
@@ -346,12 +351,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 28,
+      "numerator": 29,
       "denominator": 50,
-      "percent": 56
+      "percent": 58
     },
     "statusCounts": {
-      "未着手": 22,
+      "未着手": 21,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -362,7 +367,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 28,
+      "完了": 29,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -462,12 +467,12 @@
         "total": 9,
         "excluded": 0,
         "completion": {
-          "numerator": 4,
+          "numerator": 5,
           "denominator": 9,
-          "percent": 44.4
+          "percent": 55.6
         },
         "statusCounts": {
-          "未着手": 5,
+          "未着手": 4,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -478,7 +483,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 4,
+          "完了": 5,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -600,18 +605,19 @@
       "D-02",
       "D-03",
       "D-04",
+      "D-05",
       "F-01",
       "F-02"
     ],
-    "nextRecommendedTaskId": "D-05",
+    "nextRecommendedTaskId": "D-06",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 344,
+    "repositoryFiles": 347,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
-    "javascriptFiles": 42,
+    "javascriptFiles": 43,
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
@@ -1218,6 +1224,53 @@
         }
       ],
       "limitations": "実クエスト・NPC・座標・報酬・攻略手順・実画像は未登録。架空記事で共通機能を検証、報酬量比較はC-02再利用でD-04固有の実報酬比較未検証。分類根拠・記事と一覧の整合・重大なネタバレの意味判定は編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
+    },
+    "itemVerification": {
+      "status": "完了（登録済み装備検索・比較・参考計算基盤）",
+      "core": "docs/javascripts/item-cost-tools.js",
+      "test": "tests/unit/item-cost-tools.test.cjs",
+      "fixture": "tests/e2e/d05_equipment.py",
+      "fixtureRecords": 18,
+      "equipmentRecords": 16,
+      "equipmentDatasetTypes": 10,
+      "originalHistoryCount": 120,
+      "historyCount": 121,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 44,
+      "unitChecks": 1037,
+      "unitSuites": 20,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "eac02ac77fde0c7b7a85a16045e13558e7da0da4",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939",
+      "artifactId": 15814374333,
+      "artifactSHA256": "a6575a6bef1bed0bc52999eb856067be439434cfc13337efbdc8003e38e816e0",
+      "priorFailures": [
+        {
+          "runId": 47278437752,
+          "reason": "架空相場値のUNIT_MISMATCH。内部単位emeraldへ修正。"
+        },
+        {
+          "runId": 47278874911,
+          "reason": "検索選択欄のアクセシブル名特定タイムアウト。明示aria-labelを追加。"
+        }
+      ],
+      "limitations": "実装済み検索・比較基盤と入力値の参考計算を検証。実装対象の全詳細仕様の逐項再監査、実ゲームデータ・鑑定確率・ゲーム固有計算式・実相場は未確認。Mythicは元装備への参照索引、セットは登録済み条件に限定。追加E2Eは種別選択・単独比較表示・職業/Aspect絞り込み・4画面幅を検証し、全種別の多件数性能差比較や全計算機の個別再検証を証明するものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "articles": {
@@ -1521,8 +1574,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "fa157ebee3aeae0a3aa16da7b8ba55e6847dfb1a",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47248843777",
+      "commit": "6fdc89eb4815cc29a47396b9193332b354a0d6ef",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47259636925",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -2035,6 +2088,53 @@
         }
       ],
       "limitations": "実クエスト・NPC・座標・報酬・攻略手順・実画像は未登録。架空記事で共通機能を検証、報酬量比較はC-02再利用でD-04固有の実報酬比較未検証。分類根拠・記事と一覧の整合・重大なネタバレの意味判定は編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
+    },
+    "itemVerification": {
+      "status": "完了（登録済み装備検索・比較・参考計算基盤）",
+      "core": "docs/javascripts/item-cost-tools.js",
+      "test": "tests/unit/item-cost-tools.test.cjs",
+      "fixture": "tests/e2e/d05_equipment.py",
+      "fixtureRecords": 18,
+      "equipmentRecords": 16,
+      "equipmentDatasetTypes": 10,
+      "originalHistoryCount": 120,
+      "historyCount": 121,
+      "gameDataUnchanged": true,
+      "storageFormatUnchanged": true,
+      "fixtureProductionExcluded": true,
+      "productionScanPassed": true,
+      "newUnitChecks": 44,
+      "unitChecks": 1037,
+      "unitSuites": 20,
+      "b06IntegrationChecks": 36,
+      "e2eScenarios": 41,
+      "e2ePassed": 41,
+      "additionalViewportChecks": 4,
+      "screenshots": 96,
+      "browser": "Chromium 141.0.7390.37",
+      "viewports": [
+        "1440x900",
+        "390x844",
+        "768x1024",
+        "844x390"
+      ],
+      "sourceUnchanged": true,
+      "strictBuildPassed": true,
+      "verifiedCommit": "eac02ac77fde0c7b7a85a16045e13558e7da0da4",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939",
+      "artifactId": 15814374333,
+      "artifactSHA256": "a6575a6bef1bed0bc52999eb856067be439434cfc13337efbdc8003e38e816e0",
+      "priorFailures": [
+        {
+          "runId": 47278437752,
+          "reason": "架空相場値のUNIT_MISMATCH。内部単位emeraldへ修正。"
+        },
+        {
+          "runId": 47278874911,
+          "reason": "検索選択欄のアクセシブル名特定タイムアウト。明示aria-labelを追加。"
+        }
+      ],
+      "limitations": "実装済み検索・比較基盤と入力値の参考計算を検証。実装対象の全詳細仕様の逐項再監査、実ゲームデータ・鑑定確率・ゲーム固有計算式・実相場は未確認。Mythicは元装備への参照索引、セットは登録済み条件に限定。追加E2Eは種別選択・単独比較表示・職業/Aspect絞り込み・4画面幅を検証し、全種別の多件数性能差比較や全計算機の個別再検証を証明するものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
     }
   },
   "automation": {
@@ -2077,9 +2177,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 27,
+      "numerator": 28,
       "denominator": 41,
-      "percent": 65.9
+      "percent": 68.3
     },
     "optionalTaskCompletion": {
       "numerator": 1,

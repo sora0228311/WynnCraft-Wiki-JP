@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.120.0",
+  "wikiVersion": "ver.0.121.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-04",
   "datePrecision": "day (JST)",
@@ -2039,7 +2039,7 @@
       "title": "装備・アイテム計算機の整備",
       "type": "改善",
       "priority": "高",
-      "status": "作業中",
+      "status": "完了",
       "purpose": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
       "completionCriteria": "鑑定・Powder・Crafted・市場計算を確認済み式と参考計算に区別して整備する。",
       "dependencies": [
@@ -2054,22 +2054,41 @@
       "relatedPaths": [
         "docs/items/index.md",
         "docs/javascripts/item-cost-tools.js",
+        "docs/javascripts/public-search.js",
+        "docs/javascripts/public-comparison.js",
+        "docs/javascripts/search-core.js",
+        "docs/javascripts/comparison-core.js",
         "tests/unit/item-cost-tools.test.cjs",
-        "tests/e2e/run_e2e.py"
+        "tests/e2e/run_e2e.py",
+        "tests/e2e/d05_equipment.py",
+        "tests/e2e/prepare_site.py",
+        "tests/run-unit.cjs",
+        "mkdocs.yml"
       ],
       "createdAt": "2026-12-02",
       "startedAt": "2026-12-04",
-      "completedAt": null,
+      "completedAt": "2026-12-04",
       "updatedAt": "2026-12-04",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium 141.0.7390.37",
       "requiresSeparateApproval": false,
-      "implementationStatus": "検証ブランチで統合検索・比較と再鑑定・取引費用の参考計算を追加。既存計算機を再利用。",
-      "verificationStatus": "検証未完了",
+      "implementationStatus": "装備10種別の検索・比較、参考再鑑定費用・取引利益計算。既存鑑定・Powder・Crafted・市場計算を維持。",
+      "verificationStatus": "新規44・全1037、B-06統合36、E2E41/41、追加4画面幅、厳格ビルド・本番混入検査合格。実ゲームデータ・全詳細仕様の逐項再監査は未確認。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.121.0",
+      "relatedCommit": "eac02ac77fde0c7b7a85a16045e13558e7da0da4",
+      "evidence": [
+        {
+          "path": "tests/unit/item-cost-tools.test.cjs",
+          "version": "ver.0.121.0",
+          "note": "新規44、全1037・20群合格"
+        },
+        {
+          "path": "tests/e2e/d05_equipment.py",
+          "version": "ver.0.121.0",
+          "note": "E2E41/41、追加18架空レコード・4画面幅、厳格ビルド・本番混入検査合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939、アーカイブ15814374333"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
@@ -2082,6 +2101,18 @@
           "from": "未着手",
           "to": "作業中",
           "reason": "D-05実施指示、D-04公開確認。検証ブランチで実装・試験。"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "作業中",
+          "to": "修正待ち",
+          "reason": "第2回通貨単位不一致、第3回選択欄名特定失敗を修正"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "修正待ち",
+          "to": "完了",
+          "reason": "第4回全CI合格 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939"
         }
       ],
       "releaseScope": "必須"
@@ -3762,5 +3793,52 @@
       }
     ],
     "limitations": "実クエスト・NPC・座標・報酬・攻略手順・実画像は未登録。架空記事で共通機能を検証、報酬量比較はC-02再利用でD-04固有の実報酬比較未検証。分類根拠・記事と一覧の整合・重大なネタバレの意味判定は編集者確認。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群未実施。"
+  },
+  "itemVerification": {
+    "status": "完了（登録済み装備検索・比較・参考計算基盤）",
+    "core": "docs/javascripts/item-cost-tools.js",
+    "test": "tests/unit/item-cost-tools.test.cjs",
+    "fixture": "tests/e2e/d05_equipment.py",
+    "fixtureRecords": 18,
+    "equipmentRecords": 16,
+    "equipmentDatasetTypes": 10,
+    "originalHistoryCount": 120,
+    "historyCount": 121,
+    "gameDataUnchanged": true,
+    "storageFormatUnchanged": true,
+    "fixtureProductionExcluded": true,
+    "productionScanPassed": true,
+    "newUnitChecks": 44,
+    "unitChecks": 1037,
+    "unitSuites": 20,
+    "b06IntegrationChecks": 36,
+    "e2eScenarios": 41,
+    "e2ePassed": 41,
+    "additionalViewportChecks": 4,
+    "screenshots": 96,
+    "browser": "Chromium 141.0.7390.37",
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "768x1024",
+      "844x390"
+    ],
+    "sourceUnchanged": true,
+    "strictBuildPassed": true,
+    "verifiedCommit": "eac02ac77fde0c7b7a85a16045e13558e7da0da4",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47279436939",
+    "artifactId": 15814374333,
+    "artifactSHA256": "a6575a6bef1bed0bc52999eb856067be439434cfc13337efbdc8003e38e816e0",
+    "priorFailures": [
+      {
+        "runId": 47278437752,
+        "reason": "架空相場値のUNIT_MISMATCH。内部単位emeraldへ修正。"
+      },
+      {
+        "runId": 47278874911,
+        "reason": "検索選択欄のアクセシブル名特定タイムアウト。明示aria-labelを追加。"
+      }
+    ],
+    "limitations": "実装済み検索・比較基盤と入力値の参考計算を検証。実装対象の全詳細仕様の逐項再監査、実ゲームデータ・鑑定確率・ゲーム固有計算式・実相場は未確認。Mythicは元装備への参照索引、セットは登録済み条件に限定。追加E2Eは種別選択・単独比較表示・職業/Aspect絞り込み・4画面幅を検証し、全種別の多件数性能差比較や全計算機の個別再検証を証明するものではない。実機・Firefox/WebKit・全画像目視・独立C-01/C-02 DOM群は未実施。"
   }
 }
