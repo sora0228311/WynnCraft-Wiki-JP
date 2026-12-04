@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-04",
+  "base": "https://api.wynncraft.com/v3",
+  "apiVersion": "v3",
+  "gameVersion": null,
+  "documentation": "https://docs.wynncraft.com/welcome",
+  "terms": {
+    "effective": "2026-05-18",
+    "source": "https://wynncraft-website.pages.dev/api-terms",
+    "canonical": "https://wynncraft.com/api-terms",
+    "canonicalReadable": false,
+    "redistribution": "unconfirmed; no raw publication"
+  },
+  "endpoints": [
+    {
+      "id": "class-list",
+      "route": "GET /classes",
+      "source": "https://docs.wynncraft.com/modules/classes/list-classes",
+      "shape": "class識別子別object",
+      "status": "実接続検証対象（1回のみ）"
+    },
+    {
+      "id": "ability-tree",
+      "route": "GET /ability/tree/:tree",
+      "source": "https://docs.wynncraft.com/modules/ability-aspect/get-ability-tree",
+      "shape": "archetypes/pages object",
+      "status": "文書のみ"
+    },
+    {
+      "id": "aspects",
+      "route": "GET /aspects/:tree",
+      "source": "https://docs.wynncraft.com/modules/ability-aspect/list-aspects",
+      "shape": "array",
+      "status": "文書のみ"
+    },
+    {
+      "id": "items",
+      "route": "GET /item/database",
+      "source": "https://docs.wynncraft.com/modules/item-recipe/list-items",
+      "shape": "controller/results array; page",
+      "status": "文書のみ。fullResult禁止"
+    },
+    {
+      "id": "sets",
+      "route": "GET item sets（正確なpath再確認要）",
+      "source": "https://docs.wynncraft.com/modules/item-recipe/list-item-sets",
+      "shape": "未検証",
+      "status": "文書のみ"
+    },
+    {
+      "id": "recipes",
+      "route": "GET /item/recipe/database",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "ページ分割候補",
+      "status": "文書のみ。全件取得禁止"
+    },
+    {
+      "id": "nodes",
+      "route": "GET /map/gathering-nodes",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "ノード位置等",
+      "status": "文書のみ"
+    },
+    {
+      "id": "quest-count",
+      "route": "GET /map/quests",
+      "source": "https://docs.wynncraft.com/modules/map/get-quest-count",
+      "shape": "quests integer",
+      "status": "文書のみ"
+    },
+    {
+      "id": "markers",
+      "route": "GET map markers（正確なpath再確認要）",
+      "source": "https://docs.wynncraft.com/modules/map/list-map-markers",
+      "shape": "未検証",
+      "status": "文書のみ"
+    },
+    {
+      "id": "camps",
+      "route": "GET /map/camps",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "Camp metadata/rewards",
+      "status": "文書のみ"
+    },
+    {
+      "id": "raids",
+      "route": "GET /map/raids",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "Raid metadata/rewards",
+      "status": "文書のみ"
+    },
+    {
+      "id": "loot-pools",
+      "route": "GET /map/loot-pools",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "name/internalName/type/rewards",
+      "status": "文書のみ"
+    },
+    {
+      "id": "events",
+      "route": "GET /map/world-events",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "schedule/requirements/location等",
+      "status": "文書のみ"
+    },
+    {
+      "id": "guild-list",
+      "route": "GET guild list（正確なpath再確認要）",
+      "source": "https://docs.wynncraft.com/modules/guild/list-guilds",
+      "shape": "未検証",
+      "status": "文書のみ。個人関連データ取得禁止"
+    },
+    {
+      "id": "territories",
+      "route": "GET /guild/list/territory",
+      "source": "https://docs.wynncraft.com/modules/guild/list-guild-territories",
+      "shape": "領土別情報",
+      "status": "文書のみ。所有・競技関連情報の自動追跡禁止"
+    },
+    {
+      "id": "news",
+      "route": "GET /publisher/articles/list/:article_type",
+      "source": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+      "shape": "記事一覧候補",
+      "status": "文書のみ"
+    }
+  ],
+  "mapping": [
+    {
+      "dataset": "classes",
+      "endpointIds": [
+        "class-list"
+      ],
+      "status": "candidate_only",
+      "note": "職業の概要のみ。詳細条件は別確認"
+    },
+    {
+      "dataset": "archetypes",
+      "endpointIds": [
+        "ability-tree"
+      ],
+      "status": "candidate_only",
+      "note": "アーキタイプ記述候補"
+    },
+    {
+      "dataset": "abilities",
+      "endpointIds": [
+        "ability-tree"
+      ],
+      "status": "candidate_only",
+      "note": "能力定義候補。ゲーム内挙動は別確認"
+    },
+    {
+      "dataset": "weapons",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "武器候補"
+    },
+    {
+      "dataset": "armour",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "防具候補"
+    },
+    {
+      "dataset": "accessories",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "アクセサリー候補"
+    },
+    {
+      "dataset": "other-items",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "その他アイテム候補"
+    },
+    {
+      "dataset": "mythic-items",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "tierの確認候補"
+    },
+    {
+      "dataset": "item-sets",
+      "endpointIds": [
+        "sets"
+      ],
+      "status": "candidate_only",
+      "note": "セット定義候補"
+    },
+    {
+      "dataset": "powders",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "tomes-aspects",
+      "endpointIds": [
+        "items",
+        "aspects"
+      ],
+      "status": "candidate_only",
+      "note": "Aspectおよびアイテム種別候補"
+    },
+    {
+      "dataset": "crafted-items",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "builds",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "leveling-spots",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "experience",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "quests",
+      "endpointIds": [
+        "quest-count"
+      ],
+      "status": "candidate_only",
+      "note": "総数のみ。個別攻略取得不可"
+    },
+    {
+      "dataset": "npcs",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "mobs",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "bosses",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "dungeons",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "raids",
+      "endpointIds": [
+        "raids"
+      ],
+      "status": "candidate_only",
+      "note": "マップ・報酬プレビュー候補"
+    },
+    {
+      "dataset": "rewards-drops",
+      "endpointIds": [
+        "loot-pools"
+      ],
+      "status": "candidate_only",
+      "note": "プレビューのみ。確率・個人受取保証なし"
+    },
+    {
+      "dataset": "professions",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "gathering-spots",
+      "endpointIds": [
+        "nodes"
+      ],
+      "status": "candidate_only",
+      "note": "ノード位置。狩場集約は別確認"
+    },
+    {
+      "dataset": "materials-ingredients",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "素材・Ingredient種別を別確認"
+    },
+    {
+      "dataset": "crafting-recipes",
+      "endpointIds": [
+        "recipes"
+      ],
+      "status": "candidate_only",
+      "note": "レシピ候補"
+    },
+    {
+      "dataset": "gathering-tools",
+      "endpointIds": [
+        "items"
+      ],
+      "status": "candidate_only",
+      "note": "道具種別を確認してから採用"
+    },
+    {
+      "dataset": "regions-towns",
+      "endpointIds": [
+        "markers"
+      ],
+      "status": "candidate_only",
+      "note": "マーカーと地域・街の意味対応を別確認"
+    },
+    {
+      "dataset": "transportation",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "discoveries",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "secret-discoveries",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "loot-chests",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "lootruns",
+      "endpointIds": [
+        "camps"
+      ],
+      "status": "candidate_only",
+      "note": "Camp情報候補。Lootrunとの対応を別確認"
+    },
+    {
+      "dataset": "world-events",
+      "endpointIds": [
+        "events"
+      ],
+      "status": "candidate_only",
+      "note": "公開イベント情報。schedule nullは不明"
+    },
+    {
+      "dataset": "guilds",
+      "endpointIds": [
+        "guild-list"
+      ],
+      "status": "candidate_only",
+      "note": "名称候補。メンバー情報取得・保存対象外"
+    },
+    {
+      "dataset": "guild-wars",
+      "endpointIds": [
+        "territories"
+      ],
+      "status": "candidate_only",
+      "note": "領土情報の候補。戦闘仕様は別確認"
+    },
+    {
+      "dataset": "guild-raids",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "market-prices",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    },
+    {
+      "dataset": "game-changes",
+      "endpointIds": [
+        "news"
+      ],
+      "status": "candidate_only",
+      "note": "公式記事の変更候補。版の確定は別確認"
+    },
+    {
+      "dataset": "translations",
+      "endpointIds": [],
+      "status": "manual_or_unconfirmed",
+      "note": "公式APIの直接対応未確認。手動調査。取得不可と断定しない"
+    }
+  ]
+}

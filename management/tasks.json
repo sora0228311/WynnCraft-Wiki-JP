@@ -2448,7 +2448,7 @@
       "title": "Wynncraft公式APIの調査・接続",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "利用規約、公開エンドポイント、レート制限を確認し、許可された範囲の接続を検証する。",
       "completionCriteria": "利用規約、公開エンドポイント、レート制限を確認し、許可された範囲の接続を検証する。",
       "dependencies": [
@@ -2457,16 +2457,21 @@
       "specificationRefs": [
         "11-5 C"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/api-research.md",
+        "management/api-endpoints.json",
+        "scripts/data/wynn-api.mjs",
+        "tests/unit/wynn-api.test.cjs"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-04",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "公式文書・API規約調査、全40種類候補対応、固定GET一回・非認証・本文非公開の疎通基盤",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2477,6 +2482,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-04",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-01実施指示、D-09公開確認"
         }
       ],
       "releaseScope": "任意"
