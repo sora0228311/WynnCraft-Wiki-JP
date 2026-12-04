@@ -2659,7 +2659,7 @@
       "title": "記事生成・更新候補作成機能",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "既存テンプレートから承認前の下書き・差分候補を作成する。",
       "completionCriteria": "既存テンプレートから承認前の下書き・差分候補を作成する。",
       "dependencies": [
@@ -2671,17 +2671,20 @@
         "11-3"
       ],
       "relatedPaths": [
-        "templates/"
+        "scripts/data/article-drafts.mjs",
+        "management/article-draft-policy.md",
+        "tests/unit/article-drafts.test.cjs",
+        "tests/data/test_article_drafts.py"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-05",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-05",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "68テンプレート構造、非公開下書き・追記・独立改訂案・差分と品質検査連携。",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2692,6 +2695,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-04実施指示、F-03公開成功"
         }
       ],
       "releaseScope": "リリース後"
