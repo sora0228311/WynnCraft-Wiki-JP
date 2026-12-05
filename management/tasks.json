@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.132.0",
+  "wikiVersion": "ver.0.133.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
@@ -2795,7 +2795,7 @@
       "title": "バージョン・更新履歴の自動管理",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
       "completionCriteria": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
       "dependencies": [
@@ -2808,27 +2808,48 @@
       "relatedPaths": [
         "AGENTS.md",
         "docs/index.md",
-        "docs/changelog.md"
+        "docs/changelog.md",
+        "scripts/data/version-candidates.mjs",
+        "tests/data/test_version_candidates.mjs",
+        "management/version-candidate-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-05",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "読み取り専用バージョン・更新履歴・分類・証跡照合候補基盤実装済み",
+      "verificationStatus": "第2回全36ステップ合格。単体29群1310件、B-06統合36件、E-06版計算・5ファイル候補・旧履歴保持・最新5件・元ファイル不変・分類候補・入力証跡照合・競合拒否、既存E2E・回帰・厳格ビルド・本番混入防止合格。既存履歴132件・欠落候補0件。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17042参照（内部16515、外部527）・指摘0件。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.133.0",
+      "relatedCommit": "5f6208c07d50dc365a892e682e34fc9caa3113f2",
+      "evidence": [
+        {
+          "path": "tests/data/test_version_candidates.mjs",
+          "version": "ver.0.133.0",
+          "note": "第2回全36ステップ合格。単体29群1310件、B-06統合36件、E-06版計算・5ファイル候補・旧履歴保持・最新5件・元ファイル不変・分類候補・入力証跡照合・競合拒否、既存E2E・回帰・厳格ビルド・本番混入防止合格。既存履歴132件・欠落候補0件。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17042参照（内部16515、外部527）・指摘0件。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47480732555"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-04公開成功後、E-06制作指示"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第2回全36ステップ合格。単体29群1310件、B-06統合36件、E-06版計算・5ファイル候補・旧履歴保持・最新5件・元ファイル不変・分類候補・入力証跡照合・競合拒否、既存E2E・回帰・厳格ビルド・本番混入防止合格。既存履歴132件・欠落候補0件。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17042参照（内部16515、外部527）・指摘0件。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47480732555"
         }
       ],
       "releaseScope": "リリース後"
@@ -4559,5 +4580,32 @@
     "verifiedCommit": "d67d4c84500c74fbe95f51e79f9e5d1509c7cb59",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47474202935",
     "limitations": "外部到達性・動画再生・動的JS参照の完全検査・実WynnBuilder構成・情報の真正性は未確認。外部通信・自動修正・自動公開は禁止。F-04の指摘0はF-03未確認の解消や全リンク正常の保証ではない。"
+  },
+  "versionCandidateVerification": {
+    "status": "完了（非公開版管理候補基盤）",
+    "historyEntriesBefore": 132,
+    "historicalGaps": 0,
+    "files": 5,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "publicationIntegrationChecks": 36,
+    "classificationPassed": true,
+    "evidenceConsistencyPassed": true,
+    "staleSnapshotRejected": true,
+    "sourceUnchanged": true,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "referencePages": 80,
+    "references": 17042,
+    "referenceIssues": 0,
+    "writeAllowed": false,
+    "publicationAllowed": false,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "verifiedCommit": "5f6208c07d50dc365a892e682e34fc9caa3113f2",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47480732555",
+    "limitations": "分類は明示変更種別マニフェストによるルール候補。証跡の真正性は別途GitHubの実コミット・公開runで照合し、実反映は承認後のexpected_sha付き非強制更新に限定。正式リリースは別承認。自動承認・自動書き込み・自動公開・定期実行・外部取得は禁止。公開サイトの実到達性は別途検証。"
   }
 }

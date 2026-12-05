@@ -1,0 +1,38 @@
+// E-06 real local snapshot, candidate and fail-closed regression; never write source.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {paths,snapshot,inspect,plan,nextVersion,classify,verifyEvidence} from '../../scripts/data/version-candidates.mjs';
+const files=Object.fromEntries(paths.map(p=>[p,readFileSync(new URL('../../'+p,import.meta.url),'utf8')]));
+const before=snapshot(files),state=inspect(files);
+const input={expectedHashes:before,tier:'minor',date:state.ordered[0].date,kind:'機能追加',category:'運営・自動化',taskId:'E-06',summary:'E06SYNTH isolated candidate',baseCommit:'a'.repeat(40),publishedVersion:state.version};
+assert.equal(nextVersion('ver.0.132.9','minor'),'ver.0.133.0');
+assert.equal(nextVersion('ver.0.132.9','patch'),'ver.0.132.10');
+assert.equal(nextVersion('ver.1.9.8','major'),'ver.2.0.0');
+assert.throws(()=>nextVersion('ver.0.132.0','major'),/FORMAL_RELEASE/);
+assert.throws(()=>nextVersion('ver.0.01.0','minor'),/VERSION/);
+assert.throws(()=>nextVersion('ver.1.9007199254740991.0','minor'),/OVERFLOW/);
+const p=plan(files,input);assert.equal(p.changes.length,5);assert.equal(p.writeAllowed,false);assert.equal(p.publicationAllowed,false);assert.equal(p.commitVerified,false);
+const after=Object.fromEntries(p.changes.map(x=>[x.path,x.after]));assert.equal(inspect(after).version,p.afterVersion);
+assert.equal(JSON.parse(after['management/tasks.json']).tasks.find(t=>t.id==='E-06').status,JSON.parse(files['management/tasks.json']).tasks.find(t=>t.id==='E-06').status);
+const old=files['docs/changelog.md'];assert.ok(after['docs/changelog.md'].endsWith(old.slice(old.indexOf('\n## ')+1)));
+assert.deepEqual(snapshot(files),before);
+assert.throws(()=>plan({...files,'AGENTS.md':files['AGENTS.md']+'\nmanual'},input),/STALE/);
+assert.throws(()=>plan(files,{...input,date:'2020-01-01'}),/DATE/);
+assert.throws(()=>plan(files,{...input,summary:'<script>'}),/SUMMARY/);
+assert.throws(()=>plan(files,{...input,kind:'正式リリース'}),/CLASSIFICATION/);
+assert.throws(()=>plan(files,{...input,taskId:'E-99'}),/TASK_ID/);
+assert.equal(plan(files,{...input,publishedVersion:null}).publicationStatus,'unconfirmed');
+assert.equal(plan(files,{...input,publishedVersion:'ver.0.1.0'}).publicationStatus,'reported_mismatch');
+assert.deepEqual(snapshot(Object.fromEntries(paths.map(p=>[p,readFileSync(new URL('../../'+p,import.meta.url),'utf8')]))),before);
+console.log('PASS E06 snapshot, tier, complete five-file candidate, history preservation, stale snapshot, source unchanged');
+
+const classification=classify([{path:'docs/example.md',type:'typo'},{path:'scripts/example.mjs',type:'feature'}]);
+assert.equal(classification.tier,'minor');assert.equal(classification.approvalRequired,true);
+assert.equal(classify([{path:'docs/example.md',type:'breaking'}]).tier,'major');
+assert.throws(()=>classify([{path:'../escape',type:'feature'}]),/CHANGE_MANIFEST/);
+const evidence={expectedBaseCommit:input.baseCommit,observedBaseCommit:input.baseCommit,observedHashes:before,publishedVersion:state.version,publicationCommit:input.baseCommit,publicationConclusion:'success'};
+assert.equal(verifyEvidence(files,p,evidence).requiresAtomicRefCheck,true);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,observedBaseCommit:'b'.repeat(40)}),/COMMIT_MISMATCH/);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,publicationConclusion:'failure'}),/PUBLICATION_MISMATCH/);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,observedHashes:{...before,'AGENTS.md':'0'.repeat(64)}}),/STALE/);
+console.log('PASS E06 classification and supplied publication evidence consistency / CAS required');
