@@ -31,7 +31,7 @@ def resolve(page,raw,files,prefix='/WynnCraft-Wiki-JP/'):
             target=posixpath.normpath(p[len(prefix):])
         else:target=posixpath.normpath(posixpath.join(posixpath.dirname(page),p))
         if target=='..' or target.startswith('../') or target.startswith('/'):return ('outside',None,None)
-        candidates=[target] if target in files else [posixpath.join(target,'index.html')]
+        candidates=[target] if target in files else [posixpath.normpath(posixpath.join(target,'index.html'))]
         for c in candidates:
             if c in files:return ('internal',c,fragment)
         folded={x.casefold() for x in files}

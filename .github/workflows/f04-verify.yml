@@ -38,7 +38,7 @@ jobs:
       - run: python tests/e2e/d09_guild.py
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/f04-build"
       - run: python tests/data/test_reference_audit.py
-      - run: python scripts/data/reference-audit.py "$RUNNER_TEMP/f04-build" > "$RUNNER_TEMP/f04-unit/reference-audit.json"
+      - run: python scripts/data/reference-audit.py "$RUNNER_TEMP/f04-build" | tee "$RUNNER_TEMP/f04-unit/reference-audit.json"
       - name: Verify production excludes synthetic data
         run: |
           python - <<'PY'

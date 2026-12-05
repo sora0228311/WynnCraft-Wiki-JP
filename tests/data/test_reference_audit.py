@@ -8,6 +8,8 @@ class TestReferences(unittest.TestCase):
     def test_resolution(self):
         files={'index.html','items/index.html','assets/A.png'}
         self.assertEqual(M.resolve('items/index.html','../#日本',files),('internal','index.html','日本'))
+        self.assertEqual(M.resolve('index.html','./',files),('internal','index.html',''))
+        self.assertEqual(M.resolve('items/index.html','/WynnCraft-Wiki-JP/#日本',files),('internal','index.html','日本'))
         self.assertEqual(M.resolve('index.html','items/',files),('internal','items/index.html',''))
         self.assertEqual(M.resolve('index.html','assets/a.png',files)[0],'case_mismatch')
         for url in ['javascript:alert(1)','https://a:b@example.invalid','//example.invalid','%00','a%5cb']:
