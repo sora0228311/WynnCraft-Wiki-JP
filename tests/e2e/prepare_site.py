@@ -17,17 +17,8 @@ def digest_tree():
 
 def prepare(tmp, equipment=False, endgame=False, professions=False, exploration=False, guilds=False):
     assert sum((equipment,endgame,professions,exploration,guilds))<=1
-    repo=tmp/'repo';repo.mkdir()
-    for d in ['data','scripts','docs','management','tests']:
-        shutil.copytree(ROOT/d,repo/d,ignore=shutil.ignore_patterns('__pycache__','node_modules','.pytest_cache'))
-    shutil.copy2(ROOT/'mkdocs.yml',repo/'mkdocs.yml')
-    # Never mix synthetic data with an existing published manifest. Fail safely and
-    # adapt the fixture builder to a clean test snapshot once real data is registered.
-    manifest=read(repo/'management/publication-manifest.json')
-    if any(manifest[k] for k in ('records','files','blocks','recordMeta')):
-        raise RuntimeError('F-02 fixture requires an empty publication manifest; use a clean test baseline')
-    for p in (repo/'data/datasets').glob('*.json'):
-        d=read(p);d['records']=[];write(p,d)
+    from isolated_fixture import clean_copy
+    repo=clean_copy(ROOT,tmp/'repo')
     fixture=read(repo/'tests/data/common.fixture.json')['records'][0]
     ids=[]
     def record(k,i,english,japanese,fields,**extra):

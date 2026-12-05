@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.133.0",
+  "wikiVersion": "ver.0.134.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
@@ -3214,7 +3214,7 @@
       "title": "GitHub Actions検証処理の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
       "completionCriteria": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
       "dependencies": [
@@ -3228,27 +3228,53 @@
         "11-10 P"
       ],
       "relatedPaths": [
-        ".github/workflows/pages.yml"
+        ".github/workflows/pages.yml",
+        ".github/workflows/wiki-checks.yml",
+        "scripts/data/ci-gate.py",
+        "tests/data/test_ci_gate.py",
+        "management/ci-gate-policy.md",
+        "tests/data/isolated_fixture.py",
+        "tests/data/test_publication.py",
+        "tests/e2e/prepare_site.py",
+        "tests/unit/quality-audit.test.cjs"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-05",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "共通CI・公開ゲート・検証成果物転送・隔離再構築実装済み",
+      "verificationStatus": "第3回5ジョブ成功・意図的skip1、共通CI全38ステップ合格。単体29群1310件、B-06統合39件（非空公開台帳の隔離コピー再構築・全40種DB初期化・元ファイル不変・改変拒否を含む）、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17045参照・指摘0件。検証済みtar SHA-256一致、正常模擬公開成功・異常模擬公開阻止。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.134.0",
+      "relatedCommit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
+      "evidence": [
+        {
+          "path": "tests/data/test_ci_gate.py",
+          "version": "ver.0.134.0",
+          "note": "第3回5ジョブ成功・意図的skip1、共通CI全38ステップ合格。単体29群1310件、B-06統合39件（非空公開台帳の隔離コピー再構築・全40種DB初期化・元ファイル不変・改変拒否を含む）、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17045参照・指摘0件。検証済みtar SHA-256一致、正常模擬公開成功・異常模擬公開阻止。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-06公開成功後、F-05制作指示"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第3回5ジョブ成功・意図的skip1、共通CI全38ステップ合格。単体29群1310件、B-06統合39件（非空公開台帳の隔離コピー再構築・全40種DB初期化・元ファイル不変・改変拒否を含む）、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件、エラー0、警告0、公開差分0を維持。F-04生成HTML80ページ・17045参照・指摘0件。検証済みtar SHA-256一致、正常模擬公開成功・異常模擬公開阻止。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833"
         }
       ],
       "releaseScope": "必須"
@@ -4607,5 +4633,35 @@
     "verifiedCommit": "5f6208c07d50dc365a892e682e34fc9caa3113f2",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47480732555",
     "limitations": "分類は明示変更種別マニフェストによるルール候補。証跡の真正性は別途GitHubの実コミット・公開runで照合し、実反映は承認後のexpected_sha付き非強制更新に限定。正式リリースは別承認。自動承認・自動書き込み・自動公開・定期実行・外部取得は禁止。公開サイトの実到達性は別途検証。"
+  },
+  "ciGateVerification": {
+    "status": "完了（共通CIと公開ゲート）",
+    "successfulJobs": 5,
+    "failedJobs": 0,
+    "intentionallySkippedJobs": 1,
+    "verificationSteps": 38,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "publicationIntegrationChecks": 39,
+    "datasetTypes": 40,
+    "populatedFixtureResetPassed": true,
+    "sourceUnchanged": true,
+    "modifiedSourceRejected": true,
+    "artifactHashMatched": true,
+    "mockDeploymentPassed": true,
+    "negativeDeploymentBlocked": true,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "referencePages": 80,
+    "references": 17045,
+    "referenceIssues": 0,
+    "scannedFiles": 169,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "verifiedCommit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833",
+    "limitations": "公開CIは既存main push/手動公開を維持しPRは検証のみ。定期実行・課金設定変更・権限拡大・自動承認なし。実際の無料枠残高・外部Actions完全固定・実データ入り全E系互換・実機・外部リンク到達性は未確認。実データ登録後は別途全回帰を要する。"
   }
 }

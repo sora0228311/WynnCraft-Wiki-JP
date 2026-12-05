@@ -1,0 +1,80 @@
+name: Wiki verification
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tests/e2e/prepare_site.py tests/e2e/run_e2e.py tests/e2e/d05_equipment.py tests/e2e/d06_endgame.py tests/e2e/d07_professions.py tests/e2e/d08_exploration.py tests/e2e/d09_guild.py
+      - run: node tests/run-unit.cjs --output="$RUNNER_TEMP/wiki-unit"
+      - run: python -m pip install -r requirements.txt -r tests/data/requirements.txt -r tests/e2e/requirements.txt
+      - run: python -m py_compile scripts/data/ingest-candidates.py tests/data/test_ingestion.py
+      - run: python tests/data/test_ingestion.py
+      - run: python -m py_compile tests/data/test_update_impact.py
+      - run: python tests/data/test_update_impact.py
+      - run: python -m py_compile scripts/data/quality-articles.py tests/data/test_quality.py
+      - run: python tests/data/test_quality.py
+      - run: python -m py_compile tests/data/test_article_drafts.py
+      - run: python tests/data/test_article_drafts.py
+      - run: python -m py_compile tests/data/test_database_update_candidates.py
+      - run: python tests/data/test_database_update_candidates.py
+      - run: python tests/data/test_publication.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/wiki-browser"
+      - run: python tests/e2e/d05_equipment.py
+      - run: python tests/e2e/d06_endgame.py
+      - run: python tests/e2e/d07_professions.py
+      - run: python tests/e2e/d08_exploration.py
+      - run: python tests/e2e/d09_guild.py
+      - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/wiki-build"
+      - run: python tests/data/test_reference_audit.py
+      - name: Reference audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/data/reference-audit.py "$RUNNER_TEMP/wiki-build" | tee "$RUNNER_TEMP/wiki-unit/reference-audit.json"
+      - run: node tests/data/test_version_candidates.mjs
+      - run: python tests/data/test_ci_gate.py
+      - name: Read-only release gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/data/quality-audit.mjs | tee "$RUNNER_TEMP/wiki-unit/quality.json"
+          node scripts/data/version-candidates.mjs --snapshot | tee "$RUNNER_TEMP/wiki-unit/version.json"
+          python scripts/data/ci-gate.py --site "$RUNNER_TEMP/wiki-build" --quality "$RUNNER_TEMP/wiki-unit/quality.json" --references "$RUNNER_TEMP/wiki-unit/reference-audit.json" --version "$RUNNER_TEMP/wiki-unit/version.json" | tee "$RUNNER_TEMP/wiki-unit/release-gate.json"
+          git diff --exit-code HEAD
+      - name: Package verified site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/verified-site"
+          tar -C "$RUNNER_TEMP/wiki-build" -cf "$RUNNER_TEMP/verified-site/site.tar" .
+          cd "$RUNNER_TEMP/verified-site"
+          sha256sum site.tar > site.tar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-wiki-site
+          path: ${{ runner.temp }}/verified-site
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wiki-verification
+          path: |
+            ${{ runner.temp }}/wiki-unit
+            ${{ runner.temp }}/wiki-browser
+          retention-days: 7
