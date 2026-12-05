@@ -1,0 +1,71 @@
+name: F-05 isolated verification
+on:
+  push:
+    branches: [f05-ci-verification]
+permissions:
+  contents: read
+concurrency:
+  group: f05-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
+  mock-build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - run: python scripts/data/ci-gate.py --site site
+  mock-deploy:
+    needs: mock-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "PASS F05 success path reached mock deployment only"
+  negative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      gate: ${{ steps.bad.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: bad
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/f05-negative"
+          echo F05SYNTH > "$RUNNER_TEMP/f05-negative/index.html"
+          python scripts/data/ci-gate.py --site "$RUNNER_TEMP/f05-negative"
+      - run: test "${{ steps.bad.outcome }}" = failure
+  forbidden-mock-deploy:
+    needs: negative
+    if: ${{ needs.negative.outputs.gate == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: exit 1
+  verify-block:
+    needs: [negative, forbidden-mock-deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: |
+          test "${{ needs.negative.result }}" = success
+          test "${{ needs.negative.outputs.gate }}" = failure
+          test "${{ needs.forbidden-mock-deploy.result }}" = skipped
+          echo "PASS F05 rejected synthetic output; mock deployment skipped"

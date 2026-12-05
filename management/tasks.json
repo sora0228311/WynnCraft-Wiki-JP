@@ -3214,7 +3214,7 @@
       "title": "GitHub Actions検証処理の整備",
       "type": "改善",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
       "completionCriteria": "既存Pagesビルドを維持し、必要なテストと公開中断条件を検証する。",
       "dependencies": [
@@ -3228,17 +3228,21 @@
         "11-10 P"
       ],
       "relatedPaths": [
-        ".github/workflows/pages.yml"
+        ".github/workflows/pages.yml",
+        ".github/workflows/wiki-checks.yml",
+        "scripts/data/ci-gate.py",
+        "tests/data/test_ci_gate.py",
+        "management/ci-gate-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-05",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-05",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "共通CI・公開ゲート候補実装、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3249,6 +3253,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-06公開成功後、F-05制作指示"
         }
       ],
       "releaseScope": "必須"
