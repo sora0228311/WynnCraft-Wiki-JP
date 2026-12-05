@@ -49,3 +49,34 @@ jobs:
           test "${{ needs.negative.outputs.gate }}" = failure
           test "${{ needs.forbidden-mock-deploy.result }}" = skipped
           echo "PASS F06 security failure blocks mock deployment"
+  mock-build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-wiki-site
+          path: ${{ runner.temp }}/verified-site
+      - name: Verify and extract checked artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/verified-site"
+          sha256sum -c site.tar.sha256
+          python "$GITHUB_WORKSPACE/scripts/data/security-audit.py" --archive site.tar
+          mkdir "$GITHUB_WORKSPACE/site"
+          python -c 'import tarfile,os; t=tarfile.open("site.tar"); t.extractall(os.path.join(os.environ["GITHUB_WORKSPACE"],"site"),filter="data")'
+      - run: python scripts/data/ci-gate.py --site site
+  mock-deploy:
+    needs: mock-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "PASS F06 verified archive reached mock deployment only"

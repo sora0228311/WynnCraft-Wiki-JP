@@ -74,6 +74,7 @@ jobs:
           tar -C "$RUNNER_TEMP/wiki-build" -cf "$RUNNER_TEMP/verified-site/site.tar" .
           cd "$RUNNER_TEMP/verified-site"
           sha256sum site.tar > site.tar.sha256
+          python "$GITHUB_WORKSPACE/scripts/data/security-audit.py" --archive site.tar | tee "$RUNNER_TEMP/wiki-unit/security-archive.json"
       - uses: actions/upload-artifact@v4
         with:
           name: verified-wiki-site
