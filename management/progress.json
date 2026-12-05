@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.134.0",
+  "wikiVersion": "ver.0.135.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-05",
   "datePrecision": "day (JST)",
-  "baselineCommit": "2897b2db34a5a476656f94c27b9e4992ba2e089f",
+  "baselineCommit": "d50b6d09b606bbb39ded39f8a3fb0ed60a5e94cc",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
-      "method": "E-06記録390ファイルにF-05新規5ファイルを加算。検証専用CIは除外。"
+      "commit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+      "method": "F-05記録395ファイルにF-06新規3ファイルを加算。検証専用CIは除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "2897b2db34a5a476656f94c27b9e4992ba2e089f",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47483098620",
+      "commit": "d50b6d09b606bbb39ded39f8a3fb0ed60a5e94cc",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47520584526",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -186,6 +186,11 @@
     "f05Verification": {
       "commit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833",
+      "conclusion": "success"
+    },
+    "f06Verification": {
+      "commit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481",
       "conclusion": "success"
     }
   },
@@ -416,12 +421,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 42,
+      "numerator": 43,
       "denominator": 50,
-      "percent": 84
+      "percent": 86
     },
     "statusCounts": {
-      "未着手": 8,
+      "未着手": 7,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -432,7 +437,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 42,
+      "完了": 43,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -590,12 +595,12 @@
         "total": 8,
         "excluded": 0,
         "completion": {
-          "numerator": 5,
+          "numerator": 6,
           "denominator": 8,
-          "percent": 62.5
+          "percent": 75
         },
         "statusCounts": {
-          "未着手": 3,
+          "未着手": 2,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -606,7 +611,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 5,
+          "完了": 6,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -685,13 +690,14 @@
       "F-02",
       "F-03",
       "F-04",
-      "F-05"
+      "F-05",
+      "F-06"
     ],
-    "nextRecommendedTaskId": "F-06",
+    "nextRecommendedTaskId": "F-07",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 395,
+    "repositoryFiles": 398,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -1777,6 +1783,55 @@
       "verifiedCommit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
       "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833",
       "limitations": "公開CIは既存main push/手動公開を維持しPRは検証のみ。定期実行・課金設定変更・権限拡大・自動承認なし。実際の無料枠残高・外部Actions完全固定・実データ入り全E系互換・実機・外部リンク到達性は未確認。実データ登録後は別途全回帰を要する。"
+    },
+    "securityAuditVerification": {
+      "status": "実装・隔離検証完了（要確認残存）",
+      "successfulJobs": 5,
+      "failedJobs": 0,
+      "intentionallySkippedJobs": 1,
+      "verificationSteps": 41,
+      "securityTests": 8,
+      "unitSuites": 29,
+      "unitChecks": 1310,
+      "publicationIntegrationChecks": 39,
+      "datasetTypes": 40,
+      "unconfirmed": 242,
+      "errors": 0,
+      "warnings": 0,
+      "publicationChanges": 0,
+      "referencePages": 80,
+      "references": 17048,
+      "referenceIssues": 0,
+      "sourceTextFiles": 399,
+      "publicTextFiles": 169,
+      "metadataFiles": 1,
+      "blockingFindings": 0,
+      "reviewFindings": 11,
+      "reviewBreakdown": {
+        "actionNotShaPinned": 3,
+        "dependencyNotPinned": 1,
+        "fileDelete": 1,
+        "networkCall": 4,
+        "historyScopeLimited": 1,
+        "binaryManualReview": 1
+      },
+      "history": {
+        "commits": 1,
+        "blobs": 399,
+        "shallow": true,
+        "remoteFetched": false
+      },
+      "vulnerabilityStatus": "実脆弱性未照合、架空データ照合検証合格",
+      "archiveMembers": 263,
+      "artifactHashMatched": true,
+      "safeExtractionPassed": true,
+      "mockDeploymentPassed": true,
+      "negativeDeploymentBlocked": true,
+      "secretValuesIncluded": false,
+      "networkUsed": false,
+      "verifiedCommit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481",
+      "limitations": "実履歴は浅いcheckoutの1コミット399blobに限定、全履歴・実脆弱性データ・画像内文字・コード意味解析・ブランチ保護・共同編集者権限・依存/Actions完全固定は未確認または別途承認。ローカル脆弱性照合は架空データで機能検証のみ。要確認は解消扱いにしない。権限変更・認証情報取得・外部送信・課金設定変更・定期実行・自動承認なし。"
     }
   },
   "articles": {
@@ -2080,8 +2135,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "2897b2db34a5a476656f94c27b9e4992ba2e089f",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47483098620",
+      "commit": "d50b6d09b606bbb39ded39f8a3fb0ed60a5e94cc",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47520584526",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -3069,6 +3124,55 @@
       "verifiedCommit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
       "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833",
       "limitations": "公開CIは既存main push/手動公開を維持しPRは検証のみ。定期実行・課金設定変更・権限拡大・自動承認なし。実際の無料枠残高・外部Actions完全固定・実データ入り全E系互換・実機・外部リンク到達性は未確認。実データ登録後は別途全回帰を要する。"
+    },
+    "securityAuditVerification": {
+      "status": "実装・隔離検証完了（要確認残存）",
+      "successfulJobs": 5,
+      "failedJobs": 0,
+      "intentionallySkippedJobs": 1,
+      "verificationSteps": 41,
+      "securityTests": 8,
+      "unitSuites": 29,
+      "unitChecks": 1310,
+      "publicationIntegrationChecks": 39,
+      "datasetTypes": 40,
+      "unconfirmed": 242,
+      "errors": 0,
+      "warnings": 0,
+      "publicationChanges": 0,
+      "referencePages": 80,
+      "references": 17048,
+      "referenceIssues": 0,
+      "sourceTextFiles": 399,
+      "publicTextFiles": 169,
+      "metadataFiles": 1,
+      "blockingFindings": 0,
+      "reviewFindings": 11,
+      "reviewBreakdown": {
+        "actionNotShaPinned": 3,
+        "dependencyNotPinned": 1,
+        "fileDelete": 1,
+        "networkCall": 4,
+        "historyScopeLimited": 1,
+        "binaryManualReview": 1
+      },
+      "history": {
+        "commits": 1,
+        "blobs": 399,
+        "shallow": true,
+        "remoteFetched": false
+      },
+      "vulnerabilityStatus": "実脆弱性未照合、架空データ照合検証合格",
+      "archiveMembers": 263,
+      "artifactHashMatched": true,
+      "safeExtractionPassed": true,
+      "mockDeploymentPassed": true,
+      "negativeDeploymentBlocked": true,
+      "secretValuesIncluded": false,
+      "networkUsed": false,
+      "verifiedCommit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481",
+      "limitations": "実履歴は浅いcheckoutの1コミット399blobに限定、全履歴・実脆弱性データ・画像内文字・コード意味解析・ブランチ保護・共同編集者権限・依存/Actions完全固定は未確認または別途承認。ローカル脆弱性照合は架空データで機能検証のみ。要確認は解消扱いにしない。権限変更・認証情報取得・外部送信・課金設定変更・定期実行・自動承認なし。"
     }
   },
   "automation": {
@@ -3111,9 +3215,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 35,
+      "numerator": 36,
       "denominator": 41,
-      "percent": 85.4
+      "percent": 87.8
     },
     "optionalTaskCompletion": {
       "numerator": 1,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.134.0",
+  "wikiVersion": "ver.0.135.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
@@ -3285,7 +3285,7 @@
       "title": "権限・認証情報・依存コードの検査",
       "type": "検証",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
       "completionCriteria": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
       "dependencies": [
@@ -3296,27 +3296,49 @@
       ],
       "relatedPaths": [
         "requirements.txt",
-        ".github/workflows/pages.yml"
+        ".github/workflows/pages.yml",
+        "scripts/data/security-audit.py",
+        "tests/data/test_security_audit.py",
+        "management/security-audit-policy.md",
+        ".github/workflows/wiki-checks.yml"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-05",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "読み取り専用セキュリティ検査・限定履歴・画像メタデータ・ローカル脆弱性照合・アーカイブ検査実装済み",
+      "verificationStatus": "第3回5ジョブ成功・意図的skip1、共通CI全41ステップ、専用8テスト、単体29群1310件、B-06統合39件、E2E・回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17048参照・指摘0。実生成tar263項目のパス・形式・容量検査、SHA-256一致、安全展開、正常模擬公開成功・異常模擬公開阻止。ソース399テキスト・公開169テキストと画像1件、停止対象0、要確認11（Actionsタグ3うち隔離CI1、依存固定1、削除処理1、通信4、履歴範囲1、バイナリ1）。認証情報値非出力、監査の外部通信なし。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.135.0",
+      "relatedCommit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+      "evidence": [
+        {
+          "path": "tests/data/test_security_audit.py",
+          "version": "ver.0.135.0",
+          "note": "第3回5ジョブ成功・意図的skip1、共通CI全41ステップ、専用8テスト、単体29群1310件、B-06統合39件、E2E・回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17048参照・指摘0。実生成tar263項目のパス・形式・容量検査、SHA-256一致、安全展開、正常模擬公開成功・異常模擬公開阻止。ソース399テキスト・公開169テキストと画像1件、停止対象0、要確認11（Actionsタグ3うち隔離CI1、依存固定1、削除処理1、通信4、履歴範囲1、バイナリ1）。認証情報値非出力、監査の外部通信なし。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-05本番公開成功後、F-06制作指示"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第3回5ジョブ成功・意図的skip1、共通CI全41ステップ、専用8テスト、単体29群1310件、B-06統合39件、E2E・回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17048参照・指摘0。実生成tar263項目のパス・形式・容量検査、SHA-256一致、安全展開、正常模擬公開成功・異常模擬公開阻止。ソース399テキスト・公開169テキストと画像1件、停止対象0、要確認11（Actionsタグ3うち隔離CI1、依存固定1、削除処理1、通信4、履歴範囲1、バイナリ1）。認証情報値非出力、監査の外部通信なし。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481"
         }
       ],
       "releaseScope": "必須"
@@ -4663,5 +4685,54 @@
     "verifiedCommit": "f1c6d2b0c3121b7e77ee014dca1b2a1a91c4a1cd",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47500504833",
     "limitations": "公開CIは既存main push/手動公開を維持しPRは検証のみ。定期実行・課金設定変更・権限拡大・自動承認なし。実際の無料枠残高・外部Actions完全固定・実データ入り全E系互換・実機・外部リンク到達性は未確認。実データ登録後は別途全回帰を要する。"
+  },
+  "securityAuditVerification": {
+    "status": "実装・隔離検証完了（要確認残存）",
+    "successfulJobs": 5,
+    "failedJobs": 0,
+    "intentionallySkippedJobs": 1,
+    "verificationSteps": 41,
+    "securityTests": 8,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "publicationIntegrationChecks": 39,
+    "datasetTypes": 40,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "referencePages": 80,
+    "references": 17048,
+    "referenceIssues": 0,
+    "sourceTextFiles": 399,
+    "publicTextFiles": 169,
+    "metadataFiles": 1,
+    "blockingFindings": 0,
+    "reviewFindings": 11,
+    "reviewBreakdown": {
+      "actionNotShaPinned": 3,
+      "dependencyNotPinned": 1,
+      "fileDelete": 1,
+      "networkCall": 4,
+      "historyScopeLimited": 1,
+      "binaryManualReview": 1
+    },
+    "history": {
+      "commits": 1,
+      "blobs": 399,
+      "shallow": true,
+      "remoteFetched": false
+    },
+    "vulnerabilityStatus": "実脆弱性未照合、架空データ照合検証合格",
+    "archiveMembers": 263,
+    "artifactHashMatched": true,
+    "safeExtractionPassed": true,
+    "mockDeploymentPassed": true,
+    "negativeDeploymentBlocked": true,
+    "secretValuesIncluded": false,
+    "networkUsed": false,
+    "verifiedCommit": "e0da1fda440f449bfe73d804bbf852fb842451e5",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47527102481",
+    "limitations": "実履歴は浅いcheckoutの1コミット399blobに限定、全履歴・実脆弱性データ・画像内文字・コード意味解析・ブランチ保護・共同編集者権限・依存/Actions完全固定は未確認または別途承認。ローカル脆弱性照合は架空データで機能検証のみ。要確認は解消扱いにしない。権限変更・認証情報取得・外部送信・課金設定変更・定期実行・自動承認なし。"
   }
 }
