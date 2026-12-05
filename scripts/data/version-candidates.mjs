@@ -69,11 +69,34 @@ export function plan(files,input){
  const changes=paths.map(path=>({path,beforeHash:hash(files[path]),afterHash:hash(after[path]),before:files[path],after:after[path]}));
  return {schemaVersion:1,writeAllowed:false,publicationAllowed:false,approvalRequired:true,reviewStatus:'hold',beforeVersion:old.version,afterVersion:version,tier:input.tier,kind:input.kind,category:input.category,baseCommit:input.baseCommit,commitVerified:false,publishedVersion:input.publishedVersion,publicationStatus:input.publishedVersion===null?'unconfirmed':input.publishedVersion===old.version?'reported_match':'reported_mismatch',historicalGaps:old.gaps,changes};
 }
+
+// Classification is a conservative suggestion from an explicit change manifest.
+export function classify(changes){
+ check(Array.isArray(changes)&&changes.length>0&&changes.length<=500,'CHANGE_MANIFEST');
+ const rules={typo:['patch','記事修正'],correction:['patch','記事修正'],bugfix:['patch','不具合修正'],article:['minor','新規記事追加'],feature:['minor','機能追加'],data:['minor','データベース更新'],breaking:['major','運営仕様変更']};
+ const seen=new Set(),kinds=new Set();let rank=2;
+ for(const c of changes){
+  check(exact(c,['path','type'])&&typeof c.path==='string'&&c.path.length<=240&&!c.path.startsWith('/')&&!c.path.split('/').some(x=>!x||x==='.'||x==='..')&&!/[\x00-\x1f\\]/.test(c.path)&&!seen.has(c.path)&&Object.hasOwn(rules,c.type),'CHANGE_MANIFEST');
+  seen.add(c.path);const [tier,kind]=rules[c.type];rank=Math.min(rank,['major','minor','patch'].indexOf(tier));kinds.add(kind);
+ }
+ return {tier:['major','minor','patch'][rank],kinds:[...kinds].sort(),paths:[...seen].sort(),approvalRequired:true,classificationVerified:false};
+}
+export function verifyEvidence(files,candidate,evidence){
+ check(exact(evidence,['expectedBaseCommit','observedBaseCommit','observedHashes','publishedVersion','publicationCommit','publicationConclusion']),'EVIDENCE');
+ check(/^[a-f0-9]{40}$/.test(evidence.expectedBaseCommit)&&evidence.expectedBaseCommit===candidate.baseCommit&&evidence.observedBaseCommit===candidate.baseCommit,'COMMIT_MISMATCH');
+ check(exact(evidence.observedHashes,paths)&&paths.every(p=>evidence.observedHashes[p]===hash(files[p])&&candidate.changes.some(c=>c.path===p&&c.beforeHash===evidence.observedHashes[p])),'STALE_SNAPSHOT');
+ check(evidence.publishedVersion===candidate.beforeVersion&&evidence.publicationCommit===candidate.baseCommit&&evidence.publicationConclusion==='success','PUBLICATION_MISMATCH');
+ return {evidenceConsistent:true,externallyVerified:false,writeAllowed:false,publicationAllowed:false,requiresAtomicRefCheck:true,expectedHead:candidate.baseCommit};
+}
+
 function main(){
- const args=process.argv.slice(2);check(args.length===1&&['--snapshot','--plan'].includes(args[0]),'ARGS');
+ const args=process.argv.slice(2);check(args.length===1&&['--snapshot','--plan','--classify','--check-evidence'].includes(args[0]),'ARGS');
  const files=Object.fromEntries(paths.map(p=>[p,readFileSync(join(root,p),'utf8')]));
  if(args[0]==='--snapshot'){const x=inspect(files);console.log(JSON.stringify({version:x.version,historyEntries:x.ordered.length,historicalGaps:x.gaps,expectedHashes:snapshot(files),writeAllowed:false,publicationAllowed:false}));return;}
  const b=Buffer.alloc(65537);let n=0;while(n<b.length){const k=readSync(0,b,n,b.length-n,null);if(!k)break;n+=k;}check(n<b.length,'INPUT_LIMIT');
- console.log(JSON.stringify(plan(files,JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b.subarray(0,n))))));
+ const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b.subarray(0,n)));
+ if(args[0]==='--classify'){console.log(JSON.stringify(classify(input)));return;}
+ if(args[0]==='--check-evidence'){check(exact(input,['planInput','evidence']),'INPUT');console.log(JSON.stringify(verifyEvidence(files,plan(files,input.planInput),input.evidence)));return;}
+ console.log(JSON.stringify(plan(files,input)));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{main()}catch(e){console.log(JSON.stringify({writeAllowed:false,publicationAllowed:false,reviewStatus:'hold',changes:[],error:/^[A-Z][A-Z0-9_]{0,80}$/.test(e.message)?e.message:'INPUT_REJECTED'}));process.exitCode=1;}}

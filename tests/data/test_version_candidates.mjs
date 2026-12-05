@@ -1,7 +1,7 @@
 // E-06 real local snapshot, candidate and fail-closed regression; never write source.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {paths,snapshot,inspect,plan,nextVersion} from '../../scripts/data/version-candidates.mjs';
+import {paths,snapshot,inspect,plan,nextVersion,classify,verifyEvidence} from '../../scripts/data/version-candidates.mjs';
 const files=Object.fromEntries(paths.map(p=>[p,readFileSync(new URL('../../'+p,import.meta.url),'utf8')]));
 const before=snapshot(files),state=inspect(files);
 const input={expectedHashes:before,tier:'minor',date:state.ordered[0].date,kind:'機能追加',category:'運営・自動化',taskId:'E-06',summary:'E06SYNTH isolated candidate',baseCommit:'a'.repeat(40),publishedVersion:state.version};
@@ -25,3 +25,14 @@ assert.equal(plan(files,{...input,publishedVersion:null}).publicationStatus,'unc
 assert.equal(plan(files,{...input,publishedVersion:'ver.0.1.0'}).publicationStatus,'reported_mismatch');
 assert.deepEqual(snapshot(Object.fromEntries(paths.map(p=>[p,readFileSync(new URL('../../'+p,import.meta.url),'utf8')]))),before);
 console.log('PASS E06 snapshot, tier, complete five-file candidate, history preservation, stale snapshot, source unchanged');
+
+const classification=classify([{path:'docs/example.md',type:'typo'},{path:'scripts/example.mjs',type:'feature'}]);
+assert.equal(classification.tier,'minor');assert.equal(classification.approvalRequired,true);
+assert.equal(classify([{path:'docs/example.md',type:'breaking'}]).tier,'major');
+assert.throws(()=>classify([{path:'../escape',type:'feature'}]),/CHANGE_MANIFEST/);
+const evidence={expectedBaseCommit:input.baseCommit,observedBaseCommit:input.baseCommit,observedHashes:before,publishedVersion:state.version,publicationCommit:input.baseCommit,publicationConclusion:'success'};
+assert.equal(verifyEvidence(files,p,evidence).requiresAtomicRefCheck,true);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,observedBaseCommit:'b'.repeat(40)}),/COMMIT_MISMATCH/);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,publicationConclusion:'failure'}),/PUBLICATION_MISMATCH/);
+assert.throws(()=>verifyEvidence(files,p,{...evidence,observedHashes:{...before,'AGENTS.md':'0'.repeat(64)}}),/STALE/);
+console.log('PASS E06 classification and supplied publication evidence consistency / CAS required');
