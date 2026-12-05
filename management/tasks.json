@@ -2795,7 +2795,7 @@
       "title": "バージョン・更新履歴の自動管理",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
       "completionCriteria": "更新区分、3ファイルの整合性、履歴の重複防止を検証する。",
       "dependencies": [
@@ -2808,17 +2808,20 @@
       "relatedPaths": [
         "AGENTS.md",
         "docs/index.md",
-        "docs/changelog.md"
+        "docs/changelog.md",
+        "scripts/data/version-candidates.mjs",
+        "tests/data/test_version_candidates.mjs",
+        "management/version-candidate-policy.md"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-05",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-05",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "非公開版管理候補基盤実装、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -2829,6 +2832,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-04公開成功後、E-06制作指示"
         }
       ],
       "releaseScope": "リリース後"
