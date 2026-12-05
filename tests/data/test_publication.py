@@ -24,10 +24,8 @@ def fact(kind,value=None,unit=None):
     return dict(state='known' if value is not None else 'unknown',valueType=kind,value=value,unit=unit,basis='official' if value is not None else None,sourceIds=['fixture-source'] if value is not None else [],verifiedOn='2026-12-03' if value is not None else None)
 def main():
     with tempfile.TemporaryDirectory(prefix='wiki-b06-test-') as td:
-        tmp=Path(td);repo=tmp/'repo';repo.mkdir()
-        for d in ['data','scripts','docs','management','tests']:
-            shutil.copytree(ROOT/d,repo/d)
-        shutil.copy2(ROOT/'mkdocs.yml',repo/'mkdocs.yml')
+        from isolated_fixture import clean_copy
+        tmp=Path(td);repo=clean_copy(ROOT,tmp/'repo')
         config=read(repo/'data/publication-routes.json');catalog=read(repo/'data/dataset-types.json')['types']
         ids={t['key']:t['key']+':00000000-0000-4000-8000-'+str(i+1).zfill(12) for i,t in enumerate(catalog)}
         def ref(k):return dict(datasetType=k,id=ids[k])
@@ -113,6 +111,19 @@ def main():
         # Copy the approved candidate back to the disposable synthetic checkout only.
         shutil.rmtree(repo/'docs');shutil.copytree(staged/'docs',repo/'docs')
         shutil.copy2(staged/'mkdocs.yml',repo/'mkdocs.yml');shutil.copy2(staged/'management/publication-manifest.json',repo/'management/publication-manifest.json')
+        # Exercise the future populated-manifest path on actual B-06 generated content.
+        source_paths=[repo/'mkdocs.yml',*(repo/'docs').rglob('*'),*(repo/'data').rglob('*'),repo/'management/publication-manifest.json']
+        source_hash={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths if p.is_file()}
+        clean=clean_copy(repo,tmp/'clean-populated')
+        clean_selection=tmp/'clean-selection.json';write(clean_selection,dict(ids=[],bindings={},date='2026-12-03',reason='isolated reset test',maxFiles=200))
+        check('populated fixture cleaned only in separate copy',not run(clean,'plan',clean_selection)['plan']['changes'] and not (clean/'docs/assets/data/b06-records.json').exists() and all(not d['records'] for d in [read(p) for p in (clean/'data/datasets').glob('*.json')]))
+        check('populated source remains byte identical',all(hashlib.sha256(p.read_bytes()).hexdigest()==h for p,h in source_hash.items()))
+        damaged=repo/wpath;original=damaged.read_bytes();damaged.write_bytes(original+b'\nmanual edit')
+        try:
+            try:clean_copy(repo,tmp/'bad-clean')
+            except ValueError:check('damaged generated source refuses clean copy',not (tmp/'bad-clean').exists())
+            else:raise AssertionError('damaged baseline accepted')
+        finally:damaged.write_bytes(original)
         settings['date']='2026-12-04';write(sel,settings)
         check('unchanged rerun does not change pages or dates',not run(repo,'plan',sel)['plan']['changes'])
         page=repo/'docs/classes/archer/index.md';saved=page.read_bytes();page.write_bytes(b'<!-- manual note -->\n'+saved)
