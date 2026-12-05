@@ -3349,7 +3349,7 @@
       "title": "独立バックアップ・復元機能",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "認証情報を除外した独立バックアップ・完全性確認・復元テストを整備する。保存先・定期設定は別途承認する。",
       "completionCriteria": "認証情報を除外した独立バックアップ・完全性確認・復元テストを整備する。保存先・定期設定は別途承認する。",
       "dependencies": [
@@ -3358,16 +3358,22 @@
       "specificationRefs": [
         "11-11 J〜Q"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/backup.py",
+        "tests/data/test_backup.py",
+        "management/backup-policy.md",
+        ".github/workflows/wiki-checks.yml",
+        "scripts/data/ci-gate.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-06",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-06",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "ローカル独立ZIP・隔離復元候補実装、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3378,6 +3384,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-06本番公開成功後、F-07制作指示"
         }
       ],
       "releaseScope": "必須"
