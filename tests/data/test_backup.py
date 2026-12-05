@@ -59,4 +59,45 @@ class BackupTests(unittest.TestCase):
         other=B.create(ROOT,self.folder);q=self.folder/other['filename']
         self.assertNotEqual(q,self.archive);self.assertTrue(self.archive.exists());self.assertTrue(B.compare(self.archive,q)['duplicate'])
         self.assertEqual(B.collect(ROOT)[0],self.before)
+    def test_delta_and_rollback_rehearsal(self):
+        # An independent local synthetic Git repository with no remote.
+        source=self.folder/'synthetic-source';source.mkdir()
+        originals={n:self.before[n] for n in B.REQUIRED}
+        originals['docs/old.md']=b'old';originals['docs/keep.md']=b'keep'
+        for n,b in originals.items():
+            p=source/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+        def git(*args):
+            r=cmd(source,'git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid',*args)
+            self.assertEqual(r.returncode,0,'fixture git failed')
+        git('init');git('add','.');git('commit','-m','fixture baseline')
+        prior=B.create(source,self.folder);base=self.folder/prior['filename'];basehash=prior['archiveSha256']
+        (source/'docs/old.md').unlink();(source/'docs/keep.md').write_bytes(b'changed');(source/'docs/new.md').write_bytes(b'new')
+        git('add','-A');git('commit','-m','fixture target')
+        current=B.collect(source)[0]
+        delta=B.create(source,self.folder,base=base,base_expected=basehash);z=self.folder/delta['filename'];dh=delta['archiveSha256']
+        self.assertEqual((delta['storedFiles'],delta['removedFiles']),(2,1))
+        with self.assertRaises(ValueError):B.read_archive(z,dh)
+        with self.assertRaises(ValueError):B.read_archive(z,dh,base,'0'*64)
+        self.assertEqual(B.read_archive(z,dh,base,basehash)[1],current)
+        view,confirm,_=B.plan(z,dh,None,base,basehash);self.assertEqual(view['baseSha256'],basehash)
+        restored=B.restore(source,z,dh,None,confirm,self.folder,base,basehash);p=self.folder/restored['directory']
+        self.assertFalse((p/'docs/old.md').exists());self.assertEqual((p/'docs/keep.md').read_bytes(),b'changed')
+        # Preserve the current state in a full generation, then rehearse rollback to the old one.
+        protected=B.create(source,self.folder);self.assertEqual(B.read_archive(self.folder/protected['filename'],protected['archiveSha256'])[1],current)
+        _,old_confirm,_=B.plan(base,basehash);old=B.restore(source,base,basehash,None,old_confirm,self.folder)
+        self.assertEqual((self.folder/old['directory']/'docs/old.md').read_bytes(),b'old')
+        self.assertEqual(B.collect(source)[0],current);self.assertEqual(B.collect(ROOT)[0],self.before)
+        print('PASS F07 delta reconstruction and isolated rollback rehearsal, both generations retained',flush=True)
+    def test_capacity_and_lock(self):
+        with tempfile.TemporaryDirectory(prefix='wiki-f07-quota-') as d:
+            p=Path(d)
+            with self.assertRaisesRegex(ValueError,'BACKUP_QUOTA'):B.create(ROOT,p,quota=1)
+            self.assertEqual(list(p.iterdir()),[])
+            (p/'.wiki-backup-lock').mkdir()
+            with self.assertRaisesRegex(ValueError,'BACKUP_LOCKED'):B.create(ROOT,p)
+            (p/'.wiki-backup-lock').rmdir()
+            r=B.create(ROOT,p,max_generations=1)
+            with self.assertRaisesRegex(ValueError,'GENERATION_LIMIT'):B.create(ROOT,p,max_generations=1)
+            self.assertEqual(list(p.iterdir()),[p/r['filename']])
+            print('PASS F07 quota, concurrent lock, generation ceiling, no deletion',flush=True)
 if __name__=='__main__':unittest.main(verbosity=2)

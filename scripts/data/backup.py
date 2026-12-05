@@ -1,11 +1,13 @@
 """F-07 offline independent ZIP snapshots. Never restore over a checkout."""
-import argparse,datetime,hashlib,importlib.util,json,os,re,stat,subprocess,sys,tempfile,unicodedata,uuid,zipfile
+import argparse,datetime,hashlib,importlib.util,json,os,re,stat,subprocess,sys,tempfile,unicodedata,uuid,zipfile,shutil
+from contextlib import contextmanager
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 SPEC=importlib.util.spec_from_file_location('security',ROOT/'scripts/data/security-audit.py')
 SEC=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(SEC)
 MAX_FILES=10000;MAX_FILE=32*1024*1024;MAX_TOTAL=128*1024*1024
 MANIFEST='manifest.json';SCHEMA=1
+DEFAULT_QUOTA=1024*1024*1024;DEFAULT_GENERATIONS=20
 PRIVATE_NAMES={'.env','.netrc','.npmrc','.pypirc','credentials.json','secrets.json','id_rsa','id_ed25519'}
 PRIVATE_SUFFIX={'.pem','.key','.p12','.pfx','.kdbx','.sqlite','.db','.bak','.zip','.tar','.gz','.7z'}
 EXCLUDE_DIRS={'.git','__pycache__','node_modules','.pytest_cache','.venv','site','backups'}
@@ -96,9 +98,9 @@ def checked_manifest(m):
         require(type(e['size']) is int and 0<=e['size']<=MAX_FILE and isinstance(e['sha256'],str) and re.fullmatch(r'[a-f0-9]{64}',e['sha256']) is not None,'ENTRY_FORMAT')
         total+=e['size'];require(total<=MAX_TOTAL,'ENTRY_LIMIT');out[n]=e
     require(REQUIRED<=out.keys(),'REQUIRED_FILE_MISSING')
-    require(not any('/'.join(n.split('/')[:i]) in out for n in out for i in range(1,len(n.split('/')))),'PATH_COLLISION')
+    require(not any('/'.join(n.casefold().split('/')[:i]) in seen for n in out for i in range(1,len(n.split('/')))),'PATH_COLLISION')
     return out
-def read_archive(path,expected=None):
+def read_archive(path,expected=None,base=None,base_expected=None):
     path=Path(path)
     require(path.is_file() and not path.is_symlink() and path.stat().st_size<=MAX_TOTAL+16*1024*1024,'ARCHIVE_INVALID')
     with path.open('rb') as stream:
@@ -118,40 +120,84 @@ def read_archive(path,expected=None):
             require(0<=i.file_size<=MAX_FILE and i.compress_size==i.file_size,'ZIP_SIZE')
             total+=i.file_size;require(total<=MAX_TOTAL+MAX_FILE,'ZIP_LIMIT')
         require(MANIFEST in z.namelist(),'MANIFEST_MISSING')
-        m=strict_json(z.read(MANIFEST));entries=checked_manifest(m)
-        require(set(z.namelist())=={MANIFEST}|{'files/'+n for n in entries},'ZIP_INVENTORY')
-        files={}
+        wrapper=strict_json(z.read(MANIFEST));files={}
+        if isinstance(wrapper,dict) and wrapper.get('kind')=='delta':
+            require(set(wrapper)=={'schemaVersion','kind','baseSha256','target','removed'} and type(wrapper['schemaVersion']) is int and wrapper['schemaVersion']==SCHEMA,'DELTA_FORMAT')
+            require(base is not None and base_expected is not None and base_expected==wrapper['baseSha256'],'DELTA_BASE_REQUIRED')
+            _,old,_=read_archive(base,base_expected)
+            m=wrapper['target'];entries=checked_manifest(m)
+            require(wrapper['removed']==sorted(old.keys()-entries.keys()),'DELTA_REMOVALS')
+            changed={n for n,e in entries.items() if n not in old or sha(old[n])!=e['sha256']}
+            require(set(z.namelist())=={MANIFEST}|{'files/'+n for n in changed},'ZIP_INVENTORY')
+            files={n:old[n] for n in entries if n not in changed}
+        else:
+            require(base is None and base_expected is None,'UNEXPECTED_BASE')
+            m=wrapper;entries=checked_manifest(m);changed=set(entries)
+            require(set(z.namelist())=={MANIFEST}|{'files/'+n for n in changed},'ZIP_INVENTORY')
         for n,e in entries.items():
-            b=z.read('files/'+n);require(len(b)==e['size'] and sha(b)==e['sha256'],'FILE_HASH')
+            b=z.read('files/'+n) if n in changed else files[n]
+            require(len(b)==e['size'] and sha(b)==e['sha256'],'FILE_HASH')
             check_bytes(n,b);files[n]=b
         require(strict_json(files['management/tasks.json'])['wikiVersion']==m['wikiVersion']==strict_json(files['management/progress.json'])['wikiVersion'],'VERSION_MISMATCH')
     return m,files,digest
 def summary(m,digest):return dict(backupId=m['backupId'],createdAt=m['createdAt'],wikiVersion=m['wikiVersion'],commit=m['commit'],files=len(m['files']),bytes=sum(e['size'] for e in m['files']),excludedTrackedCount=m['excludedTrackedCount'],archiveSha256=digest,publicationApproval=False)
-def create(root,directory):
+def space_guard(directory,needed):
+    require(shutil.disk_usage(directory).free>=needed+16*1024*1024,'FREE_SPACE_LIMIT')
+@contextmanager
+def generation_lock(directory,quota,max_generations,estimate):
+    require(type(quota) is int and 0<quota<=64*1024**3 and type(max_generations) is int and 1<=max_generations<=1000,'QUOTA_INVALID')
+    lock=directory/'.wiki-backup-lock'
+    try:lock.mkdir(mode=0o700)
+    except FileExistsError:raise ValueError('BACKUP_LOCKED') from None
+    try:
+        generations=[]
+        for p in directory.glob('wynnwiki-*.zip'):
+            require(not p.is_symlink() and p.is_file(),'GENERATION_INVALID')
+            generations.append(p)
+        used=sum(p.stat().st_size for p in generations)
+        require(len(generations)<max_generations,'GENERATION_LIMIT')
+        require(used+estimate<=quota,'BACKUP_QUOTA')
+        space_guard(directory,estimate)
+        yield used
+    finally:lock.rmdir()
+def create(root,directory,quota=DEFAULT_QUOTA,max_generations=DEFAULT_GENERATIONS,base=None,base_expected=None):
     directory=external_dir(root,directory);files,version,commit,omitted=collect(root);m=manifest_for(files,version,commit,omitted)
+    payload=files;wrapper=m;kind='full'
+    if base is not None:
+        require(base_expected is not None,'EXPECTED_HASH_REQUIRED')
+        _,old,_=read_archive(base,base_expected)
+        payload={n:b for n,b in files.items() if n not in old or old[n]!=b}
+        wrapper=dict(schemaVersion=SCHEMA,kind='delta',baseSha256=base_expected,target=m,removed=sorted(old.keys()-files.keys()));kind='delta'
+    else:require(base_expected is None,'UNEXPECTED_BASE')
     name='wynnwiki-'+version+'-'+m['createdAt'].replace(':','').replace('-','')+'-'+m['backupId']+'.zip'
-    with tempfile.TemporaryDirectory(prefix='.wiki-backup-',dir=directory) as tmp:
-        stage=Path(tmp)/'candidate.zip'
-        with zipfile.ZipFile(stage,'x',compression=zipfile.ZIP_STORED) as z:
-            z.writestr(MANIFEST,canonical(m))
-            for n,b in sorted(files.items()):z.writestr('files/'+n,b)
-        checked,restored,digest=read_archive(stage)
-        require(checked==m and restored==files,'BACKUP_VERIFY')
-        require(collect(root)[0]==files,'SOURCE_CHANGED')
-        os.chmod(stage,0o600)
-        # Hard link is atomic and cannot replace any existing destination.
-        os.link(stage,directory/name)
-    return dict(**summary(m,digest),filename=name,status='created')
-def plan(path,expected,selection=None):
-    m,files,digest=read_archive(path,expected)
+    # Conservative upper bound for stored data, local headers and central directory.
+    estimate=len(canonical(wrapper))+sum(len(b)+4*len(n.encode('utf-8'))+256 for n,b in payload.items())+4096
+    with generation_lock(directory,quota,max_generations,estimate) as used:
+        with tempfile.TemporaryDirectory(prefix='.wiki-backup-',dir=directory) as tmp:
+            stage=Path(tmp)/'candidate.zip'
+            with zipfile.ZipFile(stage,'x',compression=zipfile.ZIP_STORED) as z:
+                z.writestr(MANIFEST,canonical(wrapper))
+                for n,b in sorted(payload.items()):z.writestr('files/'+n,b)
+            checked,restored,digest=read_archive(stage,base=base,base_expected=base_expected)
+            require(checked==m and restored==files,'BACKUP_VERIFY')
+            require(collect(root)==(files,version,commit,omitted),'SOURCE_CHANGED')
+            require(used+stage.stat().st_size<=quota,'BACKUP_QUOTA')
+            os.chmod(stage,0o600)
+            # Hard link is atomic and cannot replace any existing destination.
+            os.link(stage,directory/name)
+    return dict(**summary(m,digest),filename=name,status='created',kind=kind,storedFiles=len(payload),removedFiles=len(wrapper.get('removed',[])),baseSha256=base_expected)
+def plan(path,expected,selection=None,base=None,base_expected=None):
+    m,files,digest=read_archive(path,expected,base,base_expected)
     require(expected is not None,'EXPECTED_HASH_REQUIRED')
     chosen=sorted(files) if selection is None else sorted(selection)
     require(bool(chosen) and len(set(chosen))==len(chosen) and all(n in files for n in chosen),'SELECTION_INVALID')
     view=dict(archiveSha256=digest,backupId=m['backupId'],wikiVersion=m['wikiVersion'],selection=chosen,mode='full' if len(chosen)==len(files) else 'selected')
+    if base is not None:view['baseSha256']=base_expected
     return view,sha(canonical(view)),files
-def restore(root,path,expected,selection,confirmation,directory):
-    directory=external_dir(root,directory);view,digest,files=plan(path,expected,selection)
+def restore(root,path,expected,selection,confirmation,directory,base=None,base_expected=None):
+    directory=external_dir(root,directory);view,digest,files=plan(path,expected,selection,base,base_expected)
     require(confirmation==digest,'CONFIRMATION_MISMATCH')
+    space_guard(directory,sum(len(files[n]) for n in view['selection']))
     # New private generation container, never an existing checkout. The final
     # restored directory becomes visible only after all bytes are verified.
     generation=Path(tempfile.mkdtemp(prefix='wiki-restore-'+view['backupId'][:12]+'-',dir=directory))
@@ -161,30 +207,30 @@ def restore(root,path,expected,selection,confirmation,directory):
             p=temp/n;p.parent.mkdir(parents=True,exist_ok=True)
             with p.open('xb') as out:out.write(files[n])
         require(all(sha(SEC.safe_under(temp,n).read_bytes())==sha(files[n]) for n in view['selection']),'RESTORE_VERIFY')
-        require(read_archive(path,expected)[2]==expected,'ARCHIVE_CHANGED')
+        require(read_archive(path,expected,base,base_expected)[2]==expected,'ARCHIVE_CHANGED')
         temp.rename(generation/'restored')
     except Exception:
-        import shutil;shutil.rmtree(generation);raise
+        shutil.rmtree(generation);raise
     return dict(status='restored_isolated',directory=generation.name+'/restored',planDigest=digest,files=len(view['selection']),mode=view['mode'],publicationApproval=False)
 def compare(old,new):
     a,_,ah=read_archive(old);b,_,bh=read_archive(new);x={e['path']:e['sha256'] for e in a['files']};y={e['path']:e['sha256'] for e in b['files']}
     return dict(oldSha256=ah,newSha256=bh,added=sorted(y.keys()-x.keys()),removed=sorted(x.keys()-y.keys()),changed=sorted(n for n in x.keys()&y.keys() if x[n]!=y[n]),duplicate=x==y,publicationApproval=False)
 def main():
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True)
-    c=sub.add_parser('create');c.add_argument('--directory',type=Path,required=True)
+    c=sub.add_parser('create');c.add_argument('--directory',type=Path,required=True);c.add_argument('--quota-bytes',type=int,default=DEFAULT_QUOTA);c.add_argument('--max-generations',type=int,default=DEFAULT_GENERATIONS);c.add_argument('--base',type=Path);c.add_argument('--base-sha256')
     for name in ('verify','plan','restore'):
-        c=sub.add_parser(name);c.add_argument('archive',type=Path);c.add_argument('--sha256',required=name!='verify')
+        c=sub.add_parser(name);c.add_argument('archive',type=Path);c.add_argument('--sha256',required=name!='verify');c.add_argument('--base',type=Path);c.add_argument('--base-sha256')
         if name in ('plan','restore'):c.add_argument('--select',action='append')
         if name=='restore':c.add_argument('--confirm-plan',required=True);c.add_argument('--directory',type=Path,required=True)
     c=sub.add_parser('compare');c.add_argument('old',type=Path);c.add_argument('new',type=Path)
     args=p.parse_args()
     try:
-        if args.cmd=='create':r=create(ROOT,args.directory)
+        if args.cmd=='create':r=create(ROOT,args.directory,args.quota_bytes,args.max_generations,args.base,args.base_sha256)
         elif args.cmd=='verify':
-            m,_,d=read_archive(args.archive,args.sha256);r=dict(status='verified',**summary(m,d))
+            m,_,d=read_archive(args.archive,args.sha256,args.base,args.base_sha256);r=dict(status='verified',**summary(m,d))
         elif args.cmd=='plan':
-            v,d,_=plan(args.archive,args.sha256,args.select);r=dict(status='candidate_only',plan=v,planDigest=d,publicationApproval=False)
-        elif args.cmd=='restore':r=restore(ROOT,args.archive,args.sha256,args.select,args.confirm_plan,args.directory)
+            v,d,_=plan(args.archive,args.sha256,args.select,args.base,args.base_sha256);r=dict(status='candidate_only',plan=v,planDigest=d,publicationApproval=False)
+        elif args.cmd=='restore':r=restore(ROOT,args.archive,args.sha256,args.select,args.confirm_plan,args.directory,args.base,args.base_sha256)
         else:r=compare(args.old,args.new)
         print(json.dumps(r,ensure_ascii=False));return 0
     except Exception as e:
