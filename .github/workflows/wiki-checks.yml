@@ -38,7 +38,7 @@ jobs:
       - run: python -m py_compile tests/data/test_database_update_candidates.py
       - run: python tests/data/test_database_update_candidates.py
       - run: python tests/data/test_publication.py
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps chromium firefox webkit
       - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/wiki-browser"
       - run: python tests/e2e/d05_equipment.py
       - run: python tests/e2e/d06_endgame.py
@@ -46,6 +46,7 @@ jobs:
       - run: python tests/e2e/d08_exploration.py
       - run: python tests/e2e/d09_guild.py
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/wiki-build"
+      - run: python tests/e2e/f08_accessibility.py --site "$RUNNER_TEMP/wiki-build" --output "$RUNNER_TEMP/wiki-browser/f08"
       - run: python tests/data/test_reference_audit.py
       - name: Reference audit
         shell: bash

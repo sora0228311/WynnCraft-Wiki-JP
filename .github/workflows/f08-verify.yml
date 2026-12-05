@@ -1,0 +1,14 @@
+name: F-08 isolated verification
+on:
+  push:
+    branches: [f08-accessibility-verification]
+permissions:
+  contents: read
+concurrency:
+  group: f08-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

@@ -333,3 +333,24 @@
 @media (pointer: coarse) {
  .md-typeset .leveling-tool-controls input:not([type=checkbox]), .md-typeset .leveling-tool-controls select, .md-typeset .leveling-tool-controls button { min-height: 44px; }
 }
+
+/* F-08: keyboard focus and narrow layouts, no global overflow masking. */
+[data-md-color-scheme="default"] { --wiki-focus-color: #285e47; }
+[data-md-color-scheme="slate"] { --wiki-focus-color: #e4c477; }
+.md-typeset :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--wiki-focus-color, currentColor);
+  outline-offset: 2px;
+}
+.md-typeset :is(input,select,textarea) { max-width: 100%; }
+.md-typeset :is(.quest-table-scroll,.item-table-scroll,.equipment-table-scroll,.endgame-table-scroll,.endgame-exchange-scroll,.gathering-table-scroll,.id-stat-catalogue,.crafted-recipe-catalogue,.market-catalogue,.market-history) { max-width: 100%; }
+@media (max-width: 30rem) {
+  .md-typeset { overflow-wrap: anywhere; }
+  .md-typeset .quest-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+  .md-typeset :is(.id-roll-row,.powder-fields,.crafted-fields) { grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+}
+@media (pointer: coarse) {
+  .md-typeset :is(button,select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset :is(a,button,input,select,textarea,summary) { transition: none; }
+}
