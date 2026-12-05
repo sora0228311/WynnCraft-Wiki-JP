@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/data/security-audit.py --repo | tee "$RUNNER_TEMP/wiki-unit/security-source.json"
+          python scripts/data/security-audit.py --repo --history | tee "$RUNNER_TEMP/wiki-unit/security-source.json"
       - run: python -m py_compile scripts/data/ingest-candidates.py tests/data/test_ingestion.py
       - run: python tests/data/test_ingestion.py
       - run: python -m py_compile tests/data/test_update_impact.py

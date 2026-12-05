@@ -44,6 +44,7 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/verified-site"
           sha256sum -c site.tar.sha256
+          python "$GITHUB_WORKSPACE/scripts/data/security-audit.py" --archive site.tar
           mkdir "$GITHUB_WORKSPACE/site"
           python -c 'import tarfile,os; t=tarfile.open("site.tar"); t.extractall(os.path.join(os.environ["GITHUB_WORKSPACE"],"site"),filter="data")'
       - run: python scripts/data/ci-gate.py --site site

@@ -12,3 +12,40 @@ jobs:
     uses: ./.github/workflows/wiki-checks.yml
     permissions:
       contents: read
+  negative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      gate: ${{ steps.bad.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: bad
+        continue-on-error: true
+        run: |
+          mkdir "$RUNNER_TEMP/f06-negative"
+          printf '%s' '<img onerror="void(0)">' > "$RUNNER_TEMP/f06-negative/index.html"
+          python scripts/data/security-audit.py --site "$RUNNER_TEMP/f06-negative"
+      - run: test "${{ steps.bad.outcome }}" = failure
+  forbidden-mock-deploy:
+    needs: negative
+    if: ${{ needs.negative.outputs.gate == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: exit 1
+  verify-block:
+    needs: [negative, forbidden-mock-deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: |
+          test "${{ needs.negative.result }}" = success
+          test "${{ needs.negative.outputs.gate }}" = failure
+          test "${{ needs.forbidden-mock-deploy.result }}" = skipped
+          echo "PASS F06 security failure blocks mock deployment"
