@@ -21,6 +21,7 @@ jobs:
       - run: node tests/run-unit.cjs --output="$RUNNER_TEMP/wiki-unit"
       - run: python -m pip install -r requirements.txt -r tests/data/requirements.txt -r tests/e2e/requirements.txt
       - run: python tests/data/test_security_audit.py
+      - run: python tests/data/test_backup.py
       - name: Offline source security review
         shell: bash
         run: |
