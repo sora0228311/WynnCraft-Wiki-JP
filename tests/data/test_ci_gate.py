@@ -36,6 +36,10 @@ class TestGate(unittest.TestCase):
         for n in ('build','deploy'):
             self.assertIn("github.ref == 'refs/heads/main'",j[n]['if']);self.assertNotIn('always()',j[n]['if']);self.assertIn('timeout-minutes',j[n])
         self.assertEqual(p['concurrency']['cancel-in-progress'],'false')
+        self.assertTrue(any(s.get('uses')=='actions/download-artifact@v4' and s.get('with',{}).get('name')=='verified-wiki-site' for s in j['build']['steps']))
+        self.assertTrue(any('sha256sum -c site.tar.sha256' in s.get('run','') for s in j['build']['steps']))
+        self.assertTrue(any(s.get('uses')=='actions/upload-artifact@v4' and s.get('with',{}).get('name')=='verified-wiki-site' for s in w['jobs']['verify']['steps']))
+        self.assertFalse(any('mkdocs build' in s.get('run','') for s in j['build']['steps']))
         self.assertTrue(any(s.get('uses')=='actions/deploy-pages@v4' for s in j['deploy']['steps']))
         self.assertTrue(any('ci-gate.py --site site' in s.get('run','') for s in j['build']['steps']))
         self.assertTrue(all('continue-on-error' not in s for s in w['jobs']['verify']['steps']))

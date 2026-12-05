@@ -40,7 +40,11 @@ jobs:
       - run: python tests/e2e/d09_guild.py
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/wiki-build"
       - run: python tests/data/test_reference_audit.py
-      - run: python scripts/data/reference-audit.py "$RUNNER_TEMP/wiki-build" | tee "$RUNNER_TEMP/wiki-unit/reference-audit.json"
+      - name: Reference audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/data/reference-audit.py "$RUNNER_TEMP/wiki-build" | tee "$RUNNER_TEMP/wiki-unit/reference-audit.json"
       - run: node tests/data/test_version_candidates.mjs
       - run: python tests/data/test_ci_gate.py
       - name: Read-only release gate
@@ -51,6 +55,21 @@ jobs:
           node scripts/data/version-candidates.mjs --snapshot | tee "$RUNNER_TEMP/wiki-unit/version.json"
           python scripts/data/ci-gate.py --site "$RUNNER_TEMP/wiki-build" --quality "$RUNNER_TEMP/wiki-unit/quality.json" --references "$RUNNER_TEMP/wiki-unit/reference-audit.json" --version "$RUNNER_TEMP/wiki-unit/version.json" | tee "$RUNNER_TEMP/wiki-unit/release-gate.json"
           git diff --exit-code HEAD
+      - name: Package verified site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/verified-site"
+          tar -C "$RUNNER_TEMP/wiki-build" -cf "$RUNNER_TEMP/verified-site/site.tar" .
+          cd "$RUNNER_TEMP/verified-site"
+          sha256sum site.tar > site.tar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-wiki-site
+          path: ${{ runner.temp }}/verified-site
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
