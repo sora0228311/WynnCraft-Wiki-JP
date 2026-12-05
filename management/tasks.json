@@ -3285,7 +3285,7 @@
       "title": "権限・認証情報・依存コードの検査",
       "type": "検証",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
       "completionCriteria": "権限・公開ファイル・依存関係を確認し、変更が必要なら別途承認する。",
       "dependencies": [
@@ -3296,17 +3296,21 @@
       ],
       "relatedPaths": [
         "requirements.txt",
-        ".github/workflows/pages.yml"
+        ".github/workflows/pages.yml",
+        "scripts/data/security-audit.py",
+        "tests/data/test_security_audit.py",
+        "management/security-audit-policy.md",
+        ".github/workflows/wiki-checks.yml"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-05",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-05",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "読み取り専用セキュリティ検査候補実装、隔離検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3317,6 +3321,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-05本番公開成功後、F-06制作指示"
         }
       ],
       "releaseScope": "必須"

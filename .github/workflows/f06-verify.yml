@@ -1,0 +1,14 @@
+name: F-06 isolated verification
+on:
+  push:
+    branches: [f06-security-verification]
+permissions:
+  contents: read
+concurrency:
+  group: f06-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
