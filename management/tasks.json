@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.130.0",
+  "wikiVersion": "ver.0.131.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-05",
   "datePrecision": "day (JST)",
@@ -2728,7 +2728,7 @@
       "title": "データベース更新候補生成機能",
       "type": "新規",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "新規・変更・削除候補を検証し、取得失敗と削除を区別する。",
       "completionCriteria": "新規・変更・削除候補を検証し、取得失敗と削除を区別する。",
       "dependencies": [
@@ -2738,26 +2738,53 @@
       "specificationRefs": [
         "11-5 F/L"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/database-update-candidates.mjs",
+        "tests/data/test_database_update_candidates.py",
+        "management/database-update-policy.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-05",
+      "completedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Node.js 22 / Python 3.12 / Chromium",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "非公開更新候補生成・連携・候補履歴基盤実装済み",
+      "verificationStatus": "第4回全32ステップ合格、単体29群1310件、E-05統合3件、B-06統合36件。40種別、新規・変更・欠落候補、取得失敗停止、B-05保護、履歴連鎖、E-03/E-04直接連携、旧承認値保持、不正ハッシュ・無関係ID拒否、元ファイル不変、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件・エラー0・警告0・公開差分0を維持。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.131.0",
+      "relatedCommit": "7116a7f786177c63806ef4836dc8f64ab0127b40",
+      "evidence": [
+        {
+          "path": "tests/data/test_database_update_candidates.py",
+          "version": "ver.0.131.0",
+          "note": "第4回全32ステップ合格、単体29群1310件、E-05統合3件、B-06統合36件。40種別、新規・変更・欠落候補、取得失敗停止、B-05保護、履歴連鎖、E-03/E-04直接連携、旧承認値保持、不正ハッシュ・無関係ID拒否、元ファイル不変、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件・エラー0・警告0・公開差分0を維持。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47472465069"
+        },
+        {
+          "path": "tests/unit/database-update-candidates.test.cjs",
+          "version": "ver.0.131.0",
+          "note": "専用単体4件"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-04公開成功後、E-05制作指示"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第4回全32ステップ合格、単体29群1310件、E-05統合3件、B-06統合36件。40種別、新規・変更・欠落候補、取得失敗停止、B-05保護、履歴連鎖、E-03/E-04直接連携、旧承認値保持、不正ハッシュ・無関係ID拒否、元ファイル不変、E2E・回帰・厳格ビルド・本番混入防止合格。F-03未確認242件・エラー0・警告0・公開差分0を維持。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47472465069"
         }
       ],
       "releaseScope": "リリース後"
@@ -4467,5 +4494,24 @@
     "verifiedCommit": "0cb29d999c6be14e5f09591034088e0da104dfa4",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47387371502",
     "limitations": "全176仕様の個別実装、実ゲーム情報・許諾の真正性、意味的マージ・自動翻訳・画像等の生成・実機検証は未実施。候補の自動公開・書き込み・外部取得・定期実行は禁止。"
+  },
+  "databaseUpdateVerification": {
+    "status": "完了（非公開DB更新候補基盤）",
+    "datasetTypes": 40,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "integrationTests": 3,
+    "publicationIntegrationChecks": 36,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "sourceUnchanged": true,
+    "directArticleBridgePassed": true,
+    "strictBuildPassed": true,
+    "productionScanPassed": true,
+    "verifiedCommit": "7116a7f786177c63806ef4836dc8f64ab0127b40",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47472465069",
+    "limitations": "候補履歴は外部手動保管、真正性・末尾切断は外部信頼済み指紋が必要。実ゲームデータ取得・適用・自動公開・定期実行は禁止。E-04は既存承認値のみ使用。取得範囲・許諾の真正性は人が確認。全38項目の取得・実適用・定期実行は別工程。"
   }
 }

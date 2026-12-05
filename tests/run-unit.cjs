@@ -31,7 +31,8 @@ const suites=[
  {id:"E01-api",file:"tests/unit/wynn-api.test.cjs",native:true},
  {id:"E03-impact",file:"tests/unit/update-impact.test.cjs",native:true},
  {id:"F03-quality",file:"tests/unit/quality-audit.test.cjs",native:true},
- {id:"E04-drafts",file:"tests/unit/article-drafts.test.cjs",native:true}
+ {id:"E04-drafts",file:"tests/unit/article-drafts.test.cjs",native:true},
+ {id:"E05-updates",file:"tests/unit/database-update-candidates.test.cjs",native:true}
 ];
 const args=process.argv.slice(2);
 if(args.length>1||(args.length===1&&!args[0].startsWith("--output="))){console.error("Usage: node tests/run-unit.cjs [--output=/absolute/new/directory]");process.exit(2);}
