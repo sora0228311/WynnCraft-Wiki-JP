@@ -88,4 +88,4 @@ function main(){
  }
  console.log(JSON.stringify(out));if(out.counts===null||out.blockers.includes('LARGE_CHANGE'))process.exitCode=1;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{main()}catch(e){console.log(JSON.stringify({...hold(),blockers:[/^[A-Z_]+$/.test(e.message)?e.message:'INPUT_REJECTED']}));process.exitCode=1;}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{main()}catch(e){console.log(JSON.stringify({...hold(),blockers:[/^[A-Z][A-Z0-9_]{0,80}$/.test(e.message)?e.message:'INPUT_REJECTED']}));process.exitCode=1;}}
