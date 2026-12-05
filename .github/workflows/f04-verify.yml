@@ -1,0 +1,63 @@
+name: F-04 verification
+on:
+  push:
+    branches: [f04-reference-verification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tests/e2e/prepare_site.py tests/e2e/run_e2e.py tests/e2e/d05_equipment.py tests/e2e/d06_endgame.py tests/e2e/d07_professions.py tests/e2e/d08_exploration.py tests/e2e/d09_guild.py
+      - run: node tests/run-unit.cjs --output="$RUNNER_TEMP/f04-unit"
+      - run: python -m pip install -r requirements.txt -r tests/data/requirements.txt -r tests/e2e/requirements.txt
+      - run: python -m py_compile scripts/data/ingest-candidates.py tests/data/test_ingestion.py
+      - run: python tests/data/test_ingestion.py
+      - run: python -m py_compile tests/data/test_update_impact.py
+      - run: python tests/data/test_update_impact.py
+      - run: python -m py_compile scripts/data/quality-articles.py tests/data/test_quality.py
+      - run: python tests/data/test_quality.py
+      - run: python -m py_compile tests/data/test_article_drafts.py
+      - run: python tests/data/test_article_drafts.py
+      - run: python -m py_compile tests/data/test_database_update_candidates.py
+      - run: python tests/data/test_database_update_candidates.py
+      - run: python tests/data/test_publication.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/e2e/run_e2e.py --output "$RUNNER_TEMP/f04-browser"
+      - run: python tests/e2e/d05_equipment.py
+      - run: python tests/e2e/d06_endgame.py
+      - run: python tests/e2e/d07_professions.py
+      - run: python tests/e2e/d08_exploration.py
+      - run: python tests/e2e/d09_guild.py
+      - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/f04-build"
+      - run: python tests/data/test_reference_audit.py
+      - run: python scripts/data/reference-audit.py "$RUNNER_TEMP/f04-build" > "$RUNNER_TEMP/f04-unit/reference-audit.json"
+      - name: Verify production excludes synthetic data
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          site=Path(os.environ['RUNNER_TEMP'])/'f04-build'
+          assert not (site/'e2e-fixture').exists()
+          assert not (site/'quests/d04-test').exists()
+          assert not list((site/'endgame').glob('d06-*'))
+          for p in site.rglob('*'):
+              if p.is_file() and p.suffix in {'.html','.json'}:
+                  text=p.read_text(encoding='utf-8')
+                  assert not any(x in text for x in ('Synthetic weapon','Synthetic D04 Quest','E2E_SECRET_SPOILER_TOKEN','D04SECRETSTEPXYZ','D05SYNTH','D06SYNTH','D06SECRETXYZ','D06PUBLICCONTROLXYZ','D07SYNTH','D08SYNTH','D08SECRETXYZ','D08SECRETMARKERXYZ','D09SYNTH','D09SECRETXYZ','D09TAGFIX','E01SYNTH','api-endpoints.json','E02SYNTH','E02_PRIVATE_TOKEN','ingestion-policy.md','ingest-candidates.py','E03SYNTH','E03_PRIVATE_TOKEN','update-impact.mjs','update-impact-policy.md','F03SYNTH','F03_PRIVATE_TOKEN','quality-audit.mjs','quality-articles.py','quality-policy.md','E04SYNTH','article-drafts.mjs','article-draft-policy.md','E05SYNTH','database-update-candidates.mjs','database-update-policy.md','reference-audit.py','reference-audit-policy.md')), str(p)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f04-verification
+          path: |
+            ${{ runner.temp }}/f04-unit
+            ${{ runner.temp }}/f04-browser
+          retention-days: 7

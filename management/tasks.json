@@ -3131,7 +3131,7 @@
       "title": "リンク・参照・メタデータ検査",
       "type": "新規",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "リンク、画像、ナビゲーション、出典・確認日、バージョンの検査を整備する。",
       "completionCriteria": "リンク、画像、ナビゲーション、出典・確認日、バージョンの検査を整備する。",
       "dependencies": [
@@ -3141,16 +3141,20 @@
         "11-6 M",
         "11-10 K"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "scripts/data/reference-audit.py",
+        "tests/data/test_reference_audit.py",
+        "management/reference-audit-policy.md"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-05",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-05",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "生成HTML参照監査基盤実装、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3161,6 +3165,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-05",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "E-05公開成功後、F-04制作指示"
         }
       ],
       "releaseScope": "必須"
