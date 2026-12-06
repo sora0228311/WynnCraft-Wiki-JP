@@ -20,11 +20,11 @@
     },
     "roadmap": {
       "path": "management/roadmap.md",
-      "status": "作成予定"
+      "status": "作成済み"
     },
     "audit": {
       "path": "management/implementation-audit.md",
-      "status": "作成予定"
+      "status": "作成済み"
     }
   },
   "rules": {
@@ -3548,7 +3548,7 @@
       "title": "全機能の実装状況・残課題の再集計",
       "type": "検証",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
       "completionCriteria": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
       "dependencies": [
@@ -3560,16 +3560,23 @@
       "specificationRefs": [
         "11-12 G/J/K/L"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/implementation-audit.md",
+        "management/roadmap.md",
+        "scripts/data/implementation-audit.py",
+        "tests/data/test_implementation_audit.py",
+        "management/dashboard/dashboard.js",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-06",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-06",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "50工程・仕様件数・40種DB・9カテゴリー・品質・安全性・依存関係の読み取り専用再集計と管理画面表示を実装、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3580,6 +3587,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "G-01本番公開成功後、G-02制作指示"
         }
       ],
       "releaseScope": "必須"
@@ -4932,5 +4945,44 @@
     "verifiedSiteArtifactId": 15967692999,
     "verifiedSiteArtifactSHA256": "04d03b1d8ab1756f7804c260e18f6908bcae23eab762542dacf659c4f8d37f8e",
     "limitations": "同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+  },
+  "integrationAudit": {
+    "status": "検証中",
+    "baselineVersion": "ver.0.138.0",
+    "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
+    "publicationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+    "publicationConclusion": "success",
+    "auditScope": "承認済み50工程の台帳・依存関係・関連ファイル・仕様件数・既存CI証跡。6857件の個別意味適合・実ゲーム検証ではない。",
+    "specificationItems": 6857,
+    "reviewedTasks": 50,
+    "baselineCompletedTasks": 46,
+    "baselineRequiredCompleted": 39,
+    "baselineRequiredTotal": 41,
+    "gameRecords": 0,
+    "datasetTypes": 40,
+    "articlePages": 79,
+    "qualityUnconfirmed": 242,
+    "qualityByCode": {
+      "NO_GAME_RECORDS": 1,
+      "ARTICLE_REVIEW_REQUIRED": 76,
+      "ARTICLE_SOURCE_MISSING": 72,
+      "EXTERNAL_LINK_OR_LICENSE_REVIEW": 25,
+      "ARTICLE_DATE_MISSING": 9,
+      "ARTICLE_GAME_VERSION_MISSING": 9,
+      "ARTICLE_VERIFIED_DATE_MISSING": 49,
+      "ANCHOR_REVIEW": 1
+    },
+    "securityReview": 11,
+    "securityByCode": {
+      "ACTION_NOT_SHA_PINNED": 2,
+      "DEPENDENCY_NOT_PINNED": 1,
+      "FILE_DELETE": 2,
+      "HISTORY_SCOPE_LIMITED": 1,
+      "NETWORK_CALL": 4,
+      "BINARY_MANUAL_REVIEW": 1
+    },
+    "releaseGatesUnevaluated": 54,
+    "approval": "未承認",
+    "limitations": "未確認・要確認を解消しない。実機・外部到達性・永続バックアップ・実データ・定期実行・正式リリース未実施。機能実装率・記事完成率は未算出。"
   }
 }

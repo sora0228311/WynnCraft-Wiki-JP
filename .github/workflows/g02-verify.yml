@@ -1,0 +1,11 @@
+name: G-02 isolated verification
+on:
+  push:
+    branches: [g02-implementation-audit]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
