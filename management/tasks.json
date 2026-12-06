@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.139.0",
+  "wikiVersion": "ver.0.140.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-06",
   "datePrecision": "day (JST)",
@@ -3615,7 +3615,7 @@
       "title": "データ登録・記事制作工程への移行判定",
       "type": "要確認",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
       "completionCriteria": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
       "dependencies": [
@@ -3626,26 +3626,51 @@
         "11-12 B/P",
         "11-13 C/D"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/phase-transition.md",
+        "management/phase-transition.json",
+        "management/roadmap.md",
+        "scripts/data/phase-transition.py",
+        "tests/data/test_phase_transition.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-06",
+      "completedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Python 3.12 / Node 22 / Playwright（既存回帰）",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "条件付き移行判定・承認境界・65区分と40種の制作順序候補・読取専用検証を整備済み",
+      "verificationStatus": "第1回共通CI主要43ステップ・G-03専用14テスト合格。基準版ver.0.139.0のchecks・build・deploy成功、G-03以外の必須40工程、50工程台帳・証跡欠落0、6,857仕様節別件数、9カテゴリー・65主要記事区分、40種DBを重複なく割り当てる8段階順序案と依存関係を照合。対象ID・母数は未承認・null、実登録0、品質未確認242、セキュリティ要確認11、正式リリース54条件未評価を維持。前提未完了・公開証跡不一致・未確認数改変・セキュリティ停止対象・正式条件の評価改変・母数誤設定・無承認ID・実登録・順序違反・割当欠落・権限フラグ・証跡欠落を拒否し元データ不変。単体29群1310件、G-01 24件、G-02 9件、F-08 336件、既存全回帰・厳格ビルド・公開ゲート合格。品質エラー0・警告0・公開差分0、80 HTMLページ17063参照・指摘0、公開tar263項目合格。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.140.0",
+      "relatedCommit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "evidence": [
+        {
+          "path": "management/phase-transition.md",
+          "version": "ver.0.140.0",
+          "note": "第1回共通CI主要43ステップ・G-03専用14テスト合格。基準版ver.0.139.0のchecks・build・deploy成功、G-03以外の必須40工程、50工程台帳・証跡欠落0、6,857仕様節別件数、9カテゴリー・65主要記事区分、40種DBを重複なく割り当てる8段階順序案と依存関係を照合。対象ID・母数は未承認・null、実登録0、品質未確認242、セキュリティ要確認11、正式リリース54条件未評価を維持。前提未完了・公開証跡不一致・未確認数改変・セキュリティ停止対象・正式条件の評価改変・母数誤設定・無承認ID・実登録・順序違反・割当欠落・権限フラグ・証跡欠落を拒否し元データ不変。単体29群1310件、G-01 24件、G-02 9件、F-08 336件、既存全回帰・厳格ビルド・公開ゲート合格。品質エラー0・警告0・公開差分0、80 HTMLページ17063参照・指摘0、公開tar263項目合格。 検証コミット 84e7cc682836a39c79ab4465a7df502ea7a4ec9c、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739、検証アーカイブ15975943318、公開候補アーカイブ15975933504。 判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "G-02本番公開成功確認後、G-03制作指示"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第1回共通CI主要43ステップ・G-03専用14テスト合格。基準版ver.0.139.0のchecks・build・deploy成功、G-03以外の必須40工程、50工程台帳・証跡欠落0、6,857仕様節別件数、9カテゴリー・65主要記事区分、40種DBを重複なく割り当てる8段階順序案と依存関係を照合。対象ID・母数は未承認・null、実登録0、品質未確認242、セキュリティ要確認11、正式リリース54条件未評価を維持。前提未完了・公開証跡不一致・未確認数改変・セキュリティ停止対象・正式条件の評価改変・母数誤設定・無承認ID・実登録・順序違反・割当欠落・権限フラグ・証跡欠落を拒否し元データ不変。単体29群1310件、G-01 24件、G-02 9件、F-08 336件、既存全回帰・厳格ビルド・公開ゲート合格。品質エラー0・警告0・公開差分0、80 HTMLページ17063参照・指摘0、公開tar263項目合格。 検証コミット 84e7cc682836a39c79ab4465a7df502ea7a4ec9c、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739、検証アーカイブ15975943318、公開候補アーカイブ15975933504。"
         }
       ],
       "releaseScope": "必須"
@@ -5048,5 +5073,35 @@
     "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
     "writeAllowed": false,
     "publicationAllowed": false
+  },
+  "phaseTransition": {
+    "status": "実装・隔離検証完了（条件付き移行判定）",
+    "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+    "planPath": "management/phase-transition.json",
+    "baselinePublication": {
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "conclusion": "success"
+    },
+    "registrationAllowed": false,
+    "publicationAllowed": false,
+    "formalReleaseAllowed": false,
+    "verifiedCommit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+    "verificationSteps": 43,
+    "dedicatedTests": 14,
+    "articleTopicCount": 65,
+    "datasetTypeCount": 40,
+    "orderedStages": 8,
+    "qualityUnconfirmed": 242,
+    "securityReview": 11,
+    "releaseGatesUnevaluated": 54,
+    "phaseApproval": "未承認（個別登録・公開・正式リリースの承認ではない）",
+    "artifactId": 15975943318,
+    "artifactSHA256": "bef2aa0f616808535ffc04385ffb1a3492b9715e02e3bc043a102452486f7aa0",
+    "verifiedSiteArtifactId": 15975933504,
+    "verifiedSiteArtifactSHA256": "d80039afafed2ac611f8d25aa8f01533c5aafabdfa40d7d74434457e7be1cb3f",
+    "limitations": "判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。",
+    "nextStep": "P-01対象・情報源・対応ゲーム版の確定案（新規範囲・タスク確定は別承認）"
   }
 }

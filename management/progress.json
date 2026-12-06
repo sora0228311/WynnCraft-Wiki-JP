@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.139.0",
+  "wikiVersion": "ver.0.140.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-06",
   "datePrecision": "day (JST)",
-  "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
+  "baselineCommit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
-      "method": "G-01記録405ファイルにG-02新規4ファイルを加算。検証専用CI除外。"
+      "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "method": "G-02記録409ファイルにG-03新規4ファイル加算。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "75e75ad268df45f358ef24227bea76229655d08f",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -211,6 +211,11 @@
     "g02Verification": {
       "commit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306",
+      "conclusion": "success"
+    },
+    "g03Verification": {
+      "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
       "conclusion": "success"
     }
   },
@@ -441,12 +446,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 47,
+      "numerator": 48,
       "denominator": 50,
-      "percent": 94
+      "percent": 96
     },
     "statusCounts": {
-      "未着手": 3,
+      "未着手": 2,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -457,7 +462,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 47,
+      "完了": 48,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -644,12 +649,12 @@
         "total": 3,
         "excluded": 0,
         "completion": {
-          "numerator": 2,
+          "numerator": 3,
           "denominator": 3,
-          "percent": 66.7
+          "percent": 100
         },
         "statusCounts": {
-          "未着手": 1,
+          "未着手": 0,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -660,7 +665,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 2,
+          "完了": 3,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -715,13 +720,14 @@
       "F-07",
       "F-08",
       "G-01",
-      "G-02"
+      "G-02",
+      "G-03"
     ],
-    "nextRecommendedTaskId": "G-03",
-    "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
+    "nextRecommendedTaskId": null,
+    "note": "承認済み機能実装50タスク単位。必須工程完了。残るE-07/E-08はリリース後区分。次工程の新規対象・タスクは未承認のため推奨IDはnull。次工程案はphaseTransition参照。"
   },
   "inventory": {
-    "repositoryFiles": 409,
+    "repositoryFiles": 413,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -2076,6 +2082,36 @@
       "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
       "writeAllowed": false,
       "publicationAllowed": false
+    },
+    "phaseTransition": {
+      "status": "実装・隔離検証完了（条件付き移行判定）",
+      "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+      "planPath": "management/phase-transition.json",
+      "baselinePublication": {
+        "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+        "conclusion": "success"
+      },
+      "registrationAllowed": false,
+      "publicationAllowed": false,
+      "formalReleaseAllowed": false,
+      "verifiedCommit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+      "verificationSteps": 43,
+      "dedicatedTests": 14,
+      "articleTopicCount": 65,
+      "datasetTypeCount": 40,
+      "orderedStages": 8,
+      "qualityUnconfirmed": 242,
+      "securityReview": 11,
+      "releaseGatesUnevaluated": 54,
+      "phaseApproval": "未承認（個別登録・公開・正式リリースの承認ではない）",
+      "artifactId": 15975943318,
+      "artifactSHA256": "bef2aa0f616808535ffc04385ffb1a3492b9715e02e3bc043a102452486f7aa0",
+      "verifiedSiteArtifactId": 15975933504,
+      "verifiedSiteArtifactSHA256": "d80039afafed2ac611f8d25aa8f01533c5aafabdfa40d7d74434457e7be1cb3f",
+      "limitations": "判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。",
+      "nextStep": "P-01対象・情報源・対応ゲーム版の確定案（新規範囲・タスク確定は別承認）"
     }
   },
   "articles": {
@@ -2379,8 +2415,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "75e75ad268df45f358ef24227bea76229655d08f",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -3637,6 +3673,36 @@
       "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
       "writeAllowed": false,
       "publicationAllowed": false
+    },
+    "phaseTransition": {
+      "status": "実装・隔離検証完了（条件付き移行判定）",
+      "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+      "planPath": "management/phase-transition.json",
+      "baselinePublication": {
+        "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+        "conclusion": "success"
+      },
+      "registrationAllowed": false,
+      "publicationAllowed": false,
+      "formalReleaseAllowed": false,
+      "verifiedCommit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+      "verificationSteps": 43,
+      "dedicatedTests": 14,
+      "articleTopicCount": 65,
+      "datasetTypeCount": 40,
+      "orderedStages": 8,
+      "qualityUnconfirmed": 242,
+      "securityReview": 11,
+      "releaseGatesUnevaluated": 54,
+      "phaseApproval": "未承認（個別登録・公開・正式リリースの承認ではない）",
+      "artifactId": 15975943318,
+      "artifactSHA256": "bef2aa0f616808535ffc04385ffb1a3492b9715e02e3bc043a102452486f7aa0",
+      "verifiedSiteArtifactId": 15975933504,
+      "verifiedSiteArtifactSHA256": "d80039afafed2ac611f8d25aa8f01533c5aafabdfa40d7d74434457e7be1cb3f",
+      "limitations": "判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。",
+      "nextStep": "P-01対象・情報源・対応ゲーム版の確定案（新規範囲・タスク確定は別承認）"
     }
   },
   "automation": {
@@ -3668,7 +3734,7 @@
       "percent": null,
       "reason": "工程別の母数・完了条件未確定"
     },
-    "nextPhase": "データ登録・記事制作（機能実装工程の完了確認後。依存関係に応じ並行可）",
+    "nextPhase": "データ登録・記事制作（条件付き移行可：調査・対象候補・隔離準備のみ。登録・公開・新規タスク範囲は別承認）",
     "criteriaPath": "management/release-criteria.json",
     "scopeApproval": "承認済み",
     "scopeApprovedAt": "2026-12-03",
@@ -3679,9 +3745,9 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 40,
+      "numerator": 41,
       "denominator": 41,
-      "percent": 97.6
+      "percent": 100
     },
     "optionalTaskCompletion": {
       "numerator": 3,

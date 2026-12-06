@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "ver.0.139.0",
+  "baselineCommit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+  "baselinePublication": {
+    "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+    "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+    "conclusion": "success"
+  },
+  "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+  "phaseApproval": "未承認（個別登録・公開・正式リリースの承認ではない）",
+  "allowedPreparation": [
+    "確定済み仕様と公開情報源候補の整理",
+    "対象記事・データIDと母数の候補化",
+    "利用条件・対象ゲーム版・確認手順の整理",
+    "承認済み隔離環境の計画"
+  ],
+  "registrationAllowed": false,
+  "publicationAllowed": false,
+  "formalReleaseAllowed": false,
+  "automaticApproval": false,
+  "periodicExecutionAllowed": false,
+  "externalAcquisitionAllowed": false,
+  "articleTotal": null,
+  "recordTotal": null,
+  "articleTopicCount": 65,
+  "datasetTypeCount": 40,
+  "qualityUnconfirmed": 242,
+  "securityReview": 11,
+  "releaseGatesUnevaluated": 54,
+  "specificationItems": 6857,
+  "remainingTasks": [
+    "E-07",
+    "E-08"
+  ],
+  "order": [
+    {
+      "id": "P-01",
+      "title": "対象・情報源・対応ゲーム版の確定",
+      "dependencies": [],
+      "scope": "主要記事65区分の個別記事IDと主要データ40種の対象ID・件数を候補化し、利用条件・取得方法・優先度を確認して承認を得る。実登録なし。",
+      "datasetSpecItems": []
+    },
+    {
+      "id": "P-02",
+      "title": "共通基礎・用語・職業・装備",
+      "dependencies": [
+        "P-01"
+      ],
+      "scope": "用語と版、職業・アーキタイプ・能力、装備・粉・製作品・相場を優先。基本情報、出典、日英名を照合。",
+      "datasetSpecItems": [
+        53,
+        54,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        52
+      ]
+    },
+    {
+      "id": "P-03",
+      "title": "地域・NPC・モブ・移動・育成・クエスト",
+      "dependencies": [
+        "P-02"
+      ],
+      "scope": "地理・移動・NPC・モブ・必要経験値・狩場・クエスト。座標と攻略手順はゲーム内確認。",
+      "datasetSpecItems": [
+        42,
+        43,
+        31,
+        32,
+        29,
+        28,
+        30
+      ]
+    },
+    {
+      "id": "P-04",
+      "title": "生活スキル・素材・製作",
+      "dependencies": [
+        "P-02",
+        "P-03"
+      ],
+      "scope": "採集・製作・素材・道具・レシピ・採集場所。費用や効率は条件を記録。",
+      "datasetSpecItems": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "P-05",
+      "title": "ビルド・ダンジョン・レイド・報酬",
+      "dependencies": [
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "scope": "成立確認済みのビルド、ボス、ダンジョン、レイド、報酬。実測・ゲーム版・成立条件を確認。",
+      "datasetSpecItems": [
+        27,
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "P-06",
+      "title": "探索・ギルド",
+      "dependencies": [
+        "P-03",
+        "P-05"
+      ],
+      "scope": "探索・宝箱・Lootrun・イベント、ギルド・Guild War・Guild Raid。ネタバレと個人情報保護。",
+      "datasetSpecItems": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "P-07",
+      "title": "9カテゴリー主要記事・品質確認",
+      "dependencies": [
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "scope": "承認済み対象単位で記事とデータの整合・出典・確認日・ゲーム版・利用許諾・手動編集保護。完了記事数は個別検証後に集計。",
+      "datasetSpecItems": []
+    },
+    {
+      "id": "P-08",
+      "title": "総合検証・正式リリース候補準備",
+      "dependencies": [
+        "P-07"
+      ],
+      "scope": "実データ回帰、実機、外部リンク、脆弱性、独立永続バックアップと復元、運営手順。正式リリース54条件評価と明示承認は別工程。",
+      "datasetSpecItems": []
+    }
+  ],
+  "articleCategories": [
+    {
+      "id": "ART-01",
+      "title": "初心者ガイド",
+      "topics": [
+        "Wynncraftの始め方",
+        "おすすめMODパック",
+        "Prism Launcherの導入方法",
+        "基本システム",
+        "序盤の進め方（Lv.1～30）",
+        "おすすめ設定・キー配置",
+        "金策の基本",
+        "復帰勢向けガイド"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-02",
+      "title": "職業・ビルド",
+      "topics": [
+        "基本5職業の解説",
+        "全15アーキタイプの解説",
+        "主要アビリティ・スキルの解説",
+        "6レベル帯のビルド案（成立確認済み・適用可能な構成）",
+        "主要用途別ビルド",
+        "WynnBuilder連携・ビルド評価"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-03",
+      "title": "レベリング",
+      "topics": [
+        "レベル上限までの育成ルート",
+        "レベル帯別おすすめ狩場",
+        "経験値増加装備",
+        "経験値ブースト・効率化",
+        "ソロ・パーティーレベリング",
+        "レベリング効率比較"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-04",
+      "title": "クエスト攻略",
+      "topics": [
+        "クエスト一覧・検索機能",
+        "序盤の優先クエスト攻略",
+        "重要な解放クエスト攻略",
+        "攻略手順・座標・ギミック解説",
+        "ボス攻略・報酬情報",
+        "ネタバレ対策"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-05",
+      "title": "装備・アイテム",
+      "topics": [
+        "装備・アイテム一覧",
+        "主要武器・防具・アクセサリー",
+        "レアリティ・セット装備",
+        "鑑定・ステータスの解説",
+        "Powderの解説",
+        "Crafted装備の解説",
+        "入手方法・取引相場",
+        "装備評価・比較"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-06",
+      "title": "ダンジョン・レイド",
+      "topics": [
+        "コンテンツ一覧・参加条件",
+        "主要ダンジョン攻略",
+        "主要レイド攻略",
+        "ボス・ギミック解説",
+        "報酬・交換アイテム",
+        "おすすめビルド・パーティー編成",
+        "周回効率・難易度比較"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-07",
+      "title": "生活スキル",
+      "topics": [
+        "生活スキルの基本システム",
+        "全4採集スキルの解説",
+        "全8製作スキルの解説",
+        "生活スキルのレベリング",
+        "採集場所・素材・Ingredients",
+        "採集道具・経験値補正",
+        "クラフトレシピ・製作方法",
+        "金策・効率比較"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-08",
+      "title": "探索",
+      "topics": [
+        "探索コンテンツの基本システム",
+        "主要地域・街・施設",
+        "移動手段・ファストトラベル",
+        "Discoveries・Secret Discoveries",
+        "Loot Chest・宝箱",
+        "Lootrun攻略",
+        "ワールドイベント・特殊エリア",
+        "おすすめ探索ルート",
+        "マップ・進捗・統合検索"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    },
+    {
+      "id": "ART-09",
+      "title": "ギルド",
+      "topics": [
+        "ギルドの基本システム",
+        "ギルドに所属するメリット",
+        "Guild Warの基本システム",
+        "Guild War攻略",
+        "Guild War向けビルド・編成",
+        "Guild Raid攻略",
+        "ギルド関連報酬・育成"
+      ],
+      "approvedArticleIds": null,
+      "articleTotal": null
+    }
+  ],
+  "datasets": [
+    {
+      "specItem": 15,
+      "key": "classes",
+      "title": "職業データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 16,
+      "key": "archetypes",
+      "title": "アーキタイプデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 17,
+      "key": "abilities",
+      "title": "アビリティ・スキルデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 18,
+      "key": "weapons",
+      "title": "武器データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 19,
+      "key": "armour",
+      "title": "防具データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 20,
+      "key": "accessories",
+      "title": "アクセサリーデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 21,
+      "key": "other-items",
+      "title": "その他アイテムデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 22,
+      "key": "mythic-items",
+      "title": "Mythic装備データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 23,
+      "key": "item-sets",
+      "title": "セット装備データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 24,
+      "key": "powders",
+      "title": "Powderデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 25,
+      "key": "tomes-aspects",
+      "title": "Tome・Aspectデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 26,
+      "key": "crafted-items",
+      "title": "Crafted装備データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 27,
+      "key": "builds",
+      "title": "ビルドデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 28,
+      "key": "leveling-spots",
+      "title": "レベリング・狩場データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 29,
+      "key": "experience",
+      "title": "必要経験値データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 30,
+      "key": "quests",
+      "title": "クエストデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 31,
+      "key": "npcs",
+      "title": "NPCデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 32,
+      "key": "mobs",
+      "title": "モブデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 33,
+      "key": "bosses",
+      "title": "ボスデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 34,
+      "key": "dungeons",
+      "title": "ダンジョンデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 35,
+      "key": "raids",
+      "title": "レイドデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 36,
+      "key": "rewards-drops",
+      "title": "報酬・ドロップデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 37,
+      "key": "professions",
+      "title": "生活スキルデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 38,
+      "key": "gathering-spots",
+      "title": "採集場所データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 39,
+      "key": "materials-ingredients",
+      "title": "素材・Ingredientsデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 40,
+      "key": "crafting-recipes",
+      "title": "クラフトレシピデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 41,
+      "key": "gathering-tools",
+      "title": "採集道具データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 42,
+      "key": "regions-towns",
+      "title": "地域・街データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 43,
+      "key": "transportation",
+      "title": "移動手段データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 44,
+      "key": "discoveries",
+      "title": "Discoveriesデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 45,
+      "key": "secret-discoveries",
+      "title": "Secret Discoveriesデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 46,
+      "key": "loot-chests",
+      "title": "Loot Chestデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 47,
+      "key": "lootruns",
+      "title": "Lootrunデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 48,
+      "key": "world-events",
+      "title": "ワールドイベントデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 49,
+      "key": "guilds",
+      "title": "ギルド関連データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 50,
+      "key": "guild-wars",
+      "title": "Guild Warデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 51,
+      "key": "guild-raids",
+      "title": "Guild Raidデータベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 52,
+      "key": "market-prices",
+      "title": "取引相場データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 53,
+      "key": "game-changes",
+      "title": "ゲームバージョン・変更履歴データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    },
+    {
+      "specItem": 54,
+      "key": "translations",
+      "title": "日英翻訳用語データベース",
+      "approvedRecordIds": null,
+      "recordTotal": null
+    }
+  ],
+  "registrationConditions": [
+    "対象ID・母数・対応ゲーム版・出典・利用条件を個別に承認",
+    "非公開候補は承認済み非公開環境またはローカルに隔離。公開リポジトリに未承認非公開データを置かない",
+    "認証情報・個人情報・無断取得・課金設定・権限変更なし",
+    "スキーマ・固有ID・日英名称・参照・品質・手動編集保護・承認保護・差分・競合検査",
+    "登録前の独立バックアップ保存先・復元条件を承認し、必要な実バックアップ・復元確認",
+    "個別承認後に登録し、実データの回帰・公開ゲート・成果物照合を実施"
+  ],
+  "releaseHold": [
+    "正式リリース54条件未評価",
+    "主要記事・主要データの対象ID・母数未確定",
+    "品質未確認242・セキュリティ要確認11・A-04修正候補12未解消",
+    "実機・実ゲーム・外部到達性・実データ増加時・永続バックアップ未検証",
+    "定期実行・通知・正式リリース最終承認なし"
+  ],
+  "verification": {
+    "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+    "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+    "conclusion": "success",
+    "steps": 43,
+    "dedicatedTests": 14
+  },
+  "status": "隔離検証完了・条件付き移行判定",
+  "nextStageApproval": "未承認",
+  "snapshotVerificationNote": "G-03移行時点の固定基準検査。登録開始前に固定基準保存・通常回帰への切り分けが必要。"
+}
