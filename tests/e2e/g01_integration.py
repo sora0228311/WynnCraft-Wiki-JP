@@ -131,7 +131,7 @@ def main(clean_site):
             for x in r['candidates']:
                 if x['datasetType']!=d['datasetType']:continue
                 draft_record=x['record'];a=copy.deepcopy(fixture)
-                a.update(id=draft_record['id'],origin='api',gameVersion=dict(status='known',value='fixture-version'),verificationStatus='verified',lifecycle='current',approval=dict(status='approved',approvedOn='2026-12-06',evidence='G01SYNTH explicitly approved test fixture only'))
+                a.update(id=draft_record['id'],origin='api',updatedAt='2026-12-06T00:00:00Z',gameVersion=dict(status='known',value='fixture-version'),verificationStatus='verified',lifecycle='current',approval=dict(status='approved',approvedOn='2026-12-06',evidence='G01SYNTH explicitly approved test fixture only'))
                 a['names'].update(english=draft_record['names']['english'],japanese='架空G01武器' if a['id']==ids['weapons'] else '架空G01 '+a['id'],japaneseStatus='reference',reading=None,aliases=[])
                 a['sources'][0].update(kind='official_site',title='G01SYNTH local fixture',url='https://example.invalid/g01',locator='G01SYNTH_PRIVATE_LOCATOR')
                 a['facts']=copy.deepcopy(draft_record['facts'])
@@ -141,11 +141,12 @@ def main(clean_site):
                 if d['datasetType']=='quests':a['facts'].update(spoiler=P.fact('boolean',True),steps=P.fact('list',[dict(stepId='1',description='G01SYNTH_SPOILER',spoiler=True)]))
                 if d['datasetType']=='translations':a['names'].update(japanese=None,japaneseStatus='untranslated');a['protectedFields']=['names']
                 records.append(a)
-            d.update(datasetRevision=1,updatedAt='2026-12-03T00:00:00Z',records=records)
+            d.update(datasetRevision=1,updatedAt='2026-12-06T00:00:00Z',records=records)
         write_ds(repo,approved)
         check('B05_approved_fixture_schema',cli(repo,[sys.executable,'scripts/data/validate-structure.py'],approved)['ok'])
-        after=copy.deepcopy(approved);w=get(after,'weapons');w['records'][0]['facts']['requiredLevel']['value']=12;w['records'][0]['revision']=2;w['datasetRevision']=2
+        after=copy.deepcopy(approved);w=get(after,'weapons');protected=next(x for x in w['records'] if x['id']==ids['weapons']);protected['facts']['requiredLevel']['value']=12;protected['revision']=2;w['datasetRevision']=2
         code,update=E.run(approved,after,extra=dict(history=[],impactMeta=U.meta(),articleItems=None),root=repo)
+        print('G01 E05 diagnostic '+json.dumps(dict(exitCode=code,counts=update.get('counts'),blockers=update.get('blockers'),impactCounts=(update.get('impact') or {}).get('counts')),ensure_ascii=False),flush=True)
         check('E05_E03_protected_update_hold',code==0 and update['counts']['changed']==1 and 'PROTECTED_CHANGE' in update['blockers'] and not update['writeAllowed'] and not update['publicationAllowed'] and update['reviewStatus']=='hold' and update['impact']['counts']['changed']==1)
         code,stale=E.run(approved,after,root=repo,baseDigest='0'*64)
         check('E05_stale_baseline_rejected',code!=0 and not stale['candidates'] and datasets(repo)==approved)
