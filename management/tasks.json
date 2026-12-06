@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.136.0",
+  "wikiVersion": "ver.0.137.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-06",
   "datePrecision": "day (JST)",
@@ -3412,7 +3412,7 @@
       "title": "端末別表示・アクセシビリティ検証",
       "type": "検証",
       "priority": "中",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "PC・スマートフォン・主要ブラウザ、キーボード・読みやすさを確認し環境別結果を記録する。",
       "completionCriteria": "PC・スマートフォン・主要ブラウザ、キーボード・読みやすさを確認し環境別結果を記録する。",
       "dependencies": [
@@ -3422,27 +3422,49 @@
         "11-10 B/M"
       ],
       "relatedPaths": [
-        "docs/stylesheets/extra.css"
+        "docs/stylesheets/extra.css",
+        "tests/e2e/f08_accessibility.py",
+        "management/accessibility-policy.md",
+        ".github/workflows/wiki-checks.yml",
+        "scripts/data/ci-gate.py"
       ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-06",
+      "completedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Python 3.12 / Playwright 1.56.0 / Chromium, Firefox, WebKit",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "端末別・主要3エンジン・テーマ別アクセシビリティ検査、CSS改善実装済み",
+      "verificationStatus": "第2回共通CI全43ステップ合格。Chromium 141.0.7390.37、Firefox 142.0.1、WebKit 26.0、5画面サイズ×2テーマ×11代表ページ=330表示、6操作、全336件合格・停止0・レビューケース0。テーマ別独立context、検索・不正範囲・リセット・Tabフォーカス・ARIAスナップショット・図表・ネタバレEnter開閉と再読込保持・保存値確認、150%文字拡大模擬合格。測定延べ入力等13950・名前欠落0、表600、画像alt欠落0、図表名欠落0、段落コントラスト3420サンプル・最低9.37:1・4.5未満0、小文字レビュー0、最大横はみ出し0px。元ソース不変。単体29群1310件、B-06統合39件、既存E2E・全回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17054参照・指摘0。F-06停止対象0・要確認11、公開tar263項目合格。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.137.0",
+      "relatedCommit": "2dd44c1e6660e6f4050861b35dbb2aa9f4d2416f",
+      "evidence": [
+        {
+          "path": "tests/e2e/f08_accessibility.py",
+          "version": "ver.0.137.0",
+          "note": "第2回共通CI全43ステップ合格。Chromium 141.0.7390.37、Firefox 142.0.1、WebKit 26.0、5画面サイズ×2テーマ×11代表ページ=330表示、6操作、全336件合格・停止0・レビューケース0。テーマ別独立context、検索・不正範囲・リセット・Tabフォーカス・ARIAスナップショット・図表・ネタバレEnter開閉と再読込保持・保存値確認、150%文字拡大模擬合格。測定延べ入力等13950・名前欠落0、表600、画像alt欠落0、図表名欠落0、段落コントラスト3420サンプル・最低9.37:1・4.5未満0、小文字レビュー0、最大横はみ出し0px。元ソース不変。単体29群1310件、B-06統合39件、既存E2E・全回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17054参照・指摘0。F-06停止対象0・要確認11、公開tar263項目合格。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47591952266"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-07本番公開成功後、F-08制作指示"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第2回共通CI全43ステップ合格。Chromium 141.0.7390.37、Firefox 142.0.1、WebKit 26.0、5画面サイズ×2テーマ×11代表ページ=330表示、6操作、全336件合格・停止0・レビューケース0。テーマ別独立context、検索・不正範囲・リセット・Tabフォーカス・ARIAスナップショット・図表・ネタバレEnter開閉と再読込保持・保存値確認、150%文字拡大模擬合格。測定延べ入力等13950・名前欠落0、表600、画像alt欠落0、図表名欠落0、段落コントラスト3420サンプル・最低9.37:1・4.5未満0、小文字レビュー0、最大横はみ出し0px。元ソース不変。単体29群1310件、B-06統合39件、既存E2E・全回帰・厳格ビルド合格。F-03未確認242件・エラー0・警告0・公開差分0、F-04 80ページ17054参照・指摘0。F-06停止対象0・要確認11、公開tar263項目合格。 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47591952266"
         }
       ],
       "releaseScope": "必須"
@@ -4800,5 +4822,58 @@
     "verifiedCommit": "a118e87073adb53fc30f2a29d3e091f67df34a3a",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47545455975",
     "limitations": "永続的な実運用バックアップ未取得、保存先・暗号化・定期実行・長期保管・削除・外部保存は未承認。Git全履歴/タグ・過去公開成果物/ログの独立保存未実施。容量初期値は管理ZIP合計1GiB・20世代、要確認の削除処理増加1は隔離復元失敗時の一時ディレクトリ清掃コード。完全な認証情報検出は保証しない。本番復元・外部保存・課金設定変更・権限変更・定期実行なし。検証ZIPはCIアップロード対象外。"
+  },
+  "accessibilityVerification": {
+    "status": "実装・隔離検証完了（実機等未検証）",
+    "successfulJobs": 1,
+    "failedJobs": 0,
+    "verificationSteps": 43,
+    "engines": {
+      "chromium": "141.0.7390.37",
+      "firefox": "142.0.1",
+      "webkit": "26.0"
+    },
+    "viewportCount": 5,
+    "themeCount": 2,
+    "representativePages": 11,
+    "displayCases": 330,
+    "interactionCases": 6,
+    "passedCases": 336,
+    "blockedCases": 0,
+    "reviewCases": 0,
+    "independentThemeContexts": true,
+    "spoilerPersistence": true,
+    "metrics": {
+      "controls": 13950,
+      "unnamedControls": 0,
+      "imagesWithoutAlt": 0,
+      "tables": 600,
+      "unnamedGraphics": 0,
+      "contrastSamples": 3420,
+      "lowContrast": 0,
+      "smallText": 0,
+      "maxOverflow": 0,
+      "minContrast": 9.37
+    },
+    "sourceUnchanged": true,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "publicationIntegrationChecks": 39,
+    "datasetTypes": 40,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "referencePages": 80,
+    "references": 17054,
+    "referenceIssues": 0,
+    "sourceTextFiles": 404,
+    "publicTextFiles": 169,
+    "blockingFindings": 0,
+    "securityReviewFindings": 11,
+    "archiveMembers": 263,
+    "verifiedCommit": "2dd44c1e6660e6f4050861b35dbb2aa9f4d2416f",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47591952266",
+    "limitations": "Ubuntu上の実ブラウザエンジン・模擬画面サイズであり実機検証ではない。Windows/macOS/iOS/Android実機、実Chrome/Edge/Safari製品、実スクリーンリーダー、実ブラウザズーム、低速回線・低性能端末・大量実データ、全ページ全機能のWCAG適合、全配色対比、公開Pages実操作は未検証。段落サンプル/名前有無等の限定自動測定で完全適合は保証しない。既存CIブラウザ依存導入範囲のみ拡張、定期実行・課金設定変更・権限変更・無断外部送信なし。"
   }
 }
