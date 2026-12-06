@@ -10,8 +10,8 @@
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
-      "method": "G-01記録405ファイルにG-02新規4ファイルを加算。検証専用CI除外。"
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "method": "G-02記録409ファイルにG-03新規4ファイルを加算した候補値。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "75e75ad268df45f358ef24227bea76229655d08f",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -446,11 +446,11 @@
       "percent": 94
     },
     "statusCounts": {
-      "未着手": 3,
+      "未着手": 2,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
-      "作業中": 0,
+      "作業中": 1,
       "実装済み": 0,
       "データ登録待ち": 0,
       "検証待ち": 0,
@@ -649,11 +649,11 @@
           "percent": 66.7
         },
         "statusCounts": {
-          "未着手": 1,
+          "未着手": 0,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
-          "作業中": 0,
+          "作業中": 1,
           "実装済み": 0,
           "データ登録待ち": 0,
           "検証待ち": 0,
@@ -721,7 +721,7 @@
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 409,
+    "repositoryFiles": 413,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -2076,6 +2076,19 @@
       "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
       "writeAllowed": false,
       "publicationAllowed": false
+    },
+    "phaseTransition": {
+      "status": "検証中",
+      "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+      "planPath": "management/phase-transition.json",
+      "baselinePublication": {
+        "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+        "conclusion": "success"
+      },
+      "registrationAllowed": false,
+      "publicationAllowed": false,
+      "formalReleaseAllowed": false
     }
   },
   "articles": {
@@ -2385,8 +2398,10 @@
       "scope": "直前mainコミットのActions結果"
     },
     "currentBuildAndDeploy": {
-      "conclusion": null,
-      "note": "今回コミット後の結果未確認"
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "conclusion": "success",
+      "note": "基準mainの実公開結果。G-03候補の公開ではない。"
     },
     "unitTesting": {
       "status": "完了（単体テスト環境構築・代表計算関数検証済み）",
@@ -3637,6 +3652,19 @@
       "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
       "writeAllowed": false,
       "publicationAllowed": false
+    },
+    "phaseTransition": {
+      "status": "検証中",
+      "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+      "planPath": "management/phase-transition.json",
+      "baselinePublication": {
+        "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+        "conclusion": "success"
+      },
+      "registrationAllowed": false,
+      "publicationAllowed": false,
+      "formalReleaseAllowed": false
     }
   },
   "automation": {

@@ -3615,7 +3615,7 @@
       "title": "データ登録・記事制作工程への移行判定",
       "type": "要確認",
       "priority": "高",
-      "status": "未着手",
+      "status": "作業中",
       "purpose": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
       "completionCriteria": "必須機能の整備・検証と残課題を確認して移行可否を提示する。",
       "dependencies": [
@@ -3626,16 +3626,23 @@
         "11-12 B/P",
         "11-13 C/D"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/phase-transition.md",
+        "management/phase-transition.json",
+        "management/roadmap.md",
+        "scripts/data/phase-transition.py",
+        "tests/data/test_phase_transition.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
+      "startedAt": "2026-12-06",
       "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-06",
       "assignee": null,
       "executionEnvironment": null,
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "条件付き移行判定・承認境界・65区分と40種の制作順序候補・読取専用検証を整備、検証待ち",
+      "verificationStatus": "検証待ち",
       "publicationStatus": "対象外（管理用台帳）",
       "relatedVersion": null,
       "relatedCommit": null,
@@ -3646,6 +3653,12 @@
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "G-02本番公開成功確認後、G-03制作指示"
         }
       ],
       "releaseScope": "必須"
@@ -5048,5 +5061,18 @@
     "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
     "writeAllowed": false,
     "publicationAllowed": false
+  },
+  "phaseTransition": {
+    "status": "検証中",
+    "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+    "planPath": "management/phase-transition.json",
+    "baselinePublication": {
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "conclusion": "success"
+    },
+    "registrationAllowed": false,
+    "publicationAllowed": false,
+    "formalReleaseAllowed": false
   }
 }

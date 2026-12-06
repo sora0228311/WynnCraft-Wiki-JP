@@ -77,6 +77,13 @@ jobs:
           python scripts/data/implementation-audit.py --quality "$RUNNER_TEMP/wiki-unit/quality.json" --security-source "$RUNNER_TEMP/wiki-unit/security-source.json" --security-site "$RUNNER_TEMP/wiki-unit/security-site.json" > "$RUNNER_TEMP/wiki-unit/implementation-audit.json"
           python -c 'import json,sys; d=json.load(open(sys.argv[1])); print("G02",json.dumps(dict(completion=d["completion"],specifications=d["specifications"],taskCount=len(d["tasks"]),evidenceReview=[dict(id=x["id"],missingPaths=x["missingPaths"],evidenceCount=len(x["evidence"])) for x in d["tasks"] if x["evidenceStatus"]=="要確認"],databases=len(d["databases"]),records=sum(x["records"] for x in d["databases"]),categories=d["categories"],quality=d["quality"],security=d["security"],writeAllowed=d["writeAllowed"],publicationAllowed=d["publicationAllowed"]),ensure_ascii=False))' "$RUNNER_TEMP/wiki-unit/implementation-audit.json"
           git diff --exit-code HEAD
+      - name: Read-only phase transition review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/data/test_phase_transition.py --inventory "$RUNNER_TEMP/wiki-unit/implementation-audit.json"
+          python scripts/data/phase-transition.py --inventory "$RUNNER_TEMP/wiki-unit/implementation-audit.json" | tee "$RUNNER_TEMP/wiki-unit/phase-transition.json"
+          git diff --exit-code HEAD
       - name: Package verified site
         shell: bash
         run: |
