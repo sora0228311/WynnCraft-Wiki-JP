@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.138.0",
+  "wikiVersion": "ver.0.139.0",
   "phase": "機能実装",
   "snapshotDate": "2026-12-06",
   "datePrecision": "day (JST)",
-  "baselineCommit": "be8cb093598bc5a9c60d635c25d31dbca4e041aa",
+  "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "b418d1afd0a9d2f492b011808484069e02e9e96c",
-      "method": "F-08記録403ファイルにG-01新規2ファイルを加算。検証専用CI除外。"
+      "commit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+      "method": "G-01記録405ファイルにG-02新規4ファイルを加算。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "be8cb093598bc5a9c60d635c25d31dbca4e041aa",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47593943539",
+      "commit": "75e75ad268df45f358ef24227bea76229655d08f",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -206,6 +206,11 @@
     "g01Verification": {
       "commit": "b418d1afd0a9d2f492b011808484069e02e9e96c",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47602446216",
+      "conclusion": "success"
+    },
+    "g02Verification": {
+      "commit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306",
       "conclusion": "success"
     }
   },
@@ -436,12 +441,12 @@
     "total": 50,
     "excluded": 0,
     "completion": {
-      "numerator": 46,
+      "numerator": 47,
       "denominator": 50,
-      "percent": 92
+      "percent": 94
     },
     "statusCounts": {
-      "未着手": 4,
+      "未着手": 3,
       "調査中": 0,
       "仕様決定待ち": 0,
       "承認待ち": 0,
@@ -452,7 +457,7 @@
       "検証中": 0,
       "修正待ち": 0,
       "公開待ち": 0,
-      "完了": 46,
+      "完了": 47,
       "保留": 0,
       "中断": 0,
       "失敗": 0,
@@ -639,12 +644,12 @@
         "total": 3,
         "excluded": 0,
         "completion": {
-          "numerator": 1,
+          "numerator": 2,
           "denominator": 3,
-          "percent": 33.3
+          "percent": 66.7
         },
         "statusCounts": {
-          "未着手": 2,
+          "未着手": 1,
           "調査中": 0,
           "仕様決定待ち": 0,
           "承認待ち": 0,
@@ -655,7 +660,7 @@
           "検証中": 0,
           "修正待ち": 0,
           "公開待ち": 0,
-          "完了": 1,
+          "完了": 2,
           "保留": 0,
           "中断": 0,
           "失敗": 0,
@@ -709,13 +714,14 @@
       "F-06",
       "F-07",
       "F-08",
-      "G-01"
+      "G-01",
+      "G-02"
     ],
-    "nextRecommendedTaskId": "G-02",
+    "nextRecommendedTaskId": "G-03",
     "note": "承認済み制作タスク単位。既存機能の完成率ではない。"
   },
   "inventory": {
-    "repositoryFiles": 405,
+    "repositoryFiles": 409,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -723,9 +729,9 @@
     "cssFiles": 1,
     "svgFiles": 1,
     "managementFiles": {
-      "numerator": 2,
+      "numerator": 4,
       "denominator": 4,
-      "percent": 50,
+      "percent": 100,
       "items": [
         {
           "path": "management/tasks.json",
@@ -737,11 +743,11 @@
         },
         {
           "path": "management/roadmap.md",
-          "status": "作成予定"
+          "status": "作成済み"
         },
         {
           "path": "management/implementation-audit.md",
-          "status": "作成予定"
+          "status": "作成済み"
         }
       ]
     },
@@ -764,7 +770,7 @@
     },
     "siteInfrastructure": "基盤あり",
     "commonDatabase": "全40種別の構造・ID/翻訳・レビュー/履歴・公開候補生成を構築し架空データで検証。C-01横断検索・C-02比較に公開JSON連携済み。実データ登録・公開、専用計算/マップ等との接続は未実施。",
-    "managementRegistry": "実装・構造検証済み",
+    "managementRegistry": "作成済み",
     "progressJson": "実装・構造検証済み",
     "dashboard": "実装済み・ロジック検証済み・実ブラウザ未検証",
     "automaticAggregation": "未実装",
@@ -1979,6 +1985,97 @@
       "verifiedSiteArtifactId": 15967692999,
       "verifiedSiteArtifactSHA256": "04d03b1d8ab1756f7804c260e18f6908bcae23eab762542dacf659c4f8d37f8e",
       "limitations": "同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+    },
+    "integrationAudit": {
+      "status": "実装・隔離検証完了（未確認事項維持）",
+      "baselineVersion": "ver.0.138.0",
+      "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
+      "publicationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+      "publicationConclusion": "success",
+      "auditScope": "承認済み50工程の台帳・依存関係・関連ファイル・仕様件数・既存CI証跡。6857件の個別意味適合・実ゲーム検証ではない。",
+      "specificationItems": 6857,
+      "reviewedTasks": 50,
+      "baselineCompletedTasks": 46,
+      "baselineRequiredCompleted": 39,
+      "baselineRequiredTotal": 41,
+      "gameRecords": 0,
+      "datasetTypes": 40,
+      "articlePages": 79,
+      "qualityUnconfirmed": 242,
+      "qualityByCode": {
+        "NO_GAME_RECORDS": 1,
+        "ARTICLE_REVIEW_REQUIRED": 76,
+        "ARTICLE_SOURCE_MISSING": 72,
+        "EXTERNAL_LINK_OR_LICENSE_REVIEW": 25,
+        "ARTICLE_DATE_MISSING": 9,
+        "ARTICLE_GAME_VERSION_MISSING": 9,
+        "ARTICLE_VERIFIED_DATE_MISSING": 49,
+        "ANCHOR_REVIEW": 1
+      },
+      "securityReview": 11,
+      "securityByCode": {
+        "ACTION_NOT_SHA_PINNED": 2,
+        "DEPENDENCY_NOT_PINNED": 1,
+        "FILE_DELETE": 2,
+        "HISTORY_SCOPE_LIMITED": 1,
+        "NETWORK_CALL": 4,
+        "BINARY_MANUAL_REVIEW": 1
+      },
+      "releaseGatesUnevaluated": 54,
+      "approval": "未承認",
+      "limitations": "節別集計・台帳証跡と関連パスの存在確認であり6,857項目の逐項意味適合・過去全証跡の真正性・管理ダッシュボード新規表示の実ブラウザ操作・実ゲーム・実機・外部到達性・永続バックアップ・実データ増加後の挙動は未検証。正式リリース54条件は未評価、A-04修正候補12件は未承認。機能実装率・記事完成率・正式リリース条件達成率は未算出。未確認・要確認を解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。",
+      "scopeCorrections": [
+        {
+          "scope": "任意",
+          "before": {
+            "numerator": 1,
+            "denominator": 3,
+            "percent": 33.3
+          },
+          "after": {
+            "numerator": 3,
+            "denominator": 3,
+            "percent": 100
+          }
+        },
+        {
+          "scope": "リリース後",
+          "before": {
+            "numerator": 3,
+            "denominator": 6,
+            "percent": 50
+          },
+          "after": {
+            "numerator": 4,
+            "denominator": 6,
+            "percent": 66.7
+          }
+        }
+      ],
+      "verifiedCommit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306",
+      "verificationSteps": 42,
+      "dedicatedTests": 9,
+      "evidenceReviewCount": 0,
+      "relatedPathMissingCount": 0,
+      "unitChecks": 1310,
+      "unitSuites": 29,
+      "accessibilityCases": 336,
+      "integrationChecks": 24,
+      "referencePages": 80,
+      "references": 17060,
+      "referenceIssues": 0,
+      "qualityErrors": 0,
+      "qualityWarnings": 0,
+      "publicationChanges": 0,
+      "blockingFindings": 0,
+      "archiveMembers": 263,
+      "artifactId": 15971123498,
+      "artifactSHA256": "00318145ba0dca5c58bc9e9bdea450cc633a621b90d8662f55af46e47a08f6b6",
+      "verifiedSiteArtifactId": 15971372670,
+      "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
+      "writeAllowed": false,
+      "publicationAllowed": false
     }
   },
   "articles": {
@@ -2282,8 +2379,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "be8cb093598bc5a9c60d635c25d31dbca4e041aa",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47593943539",
+      "commit": "75e75ad268df45f358ef24227bea76229655d08f",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
       "conclusion": "success",
       "scope": "直前mainコミットのActions結果"
     },
@@ -3449,6 +3546,97 @@
       "verifiedSiteArtifactId": 15967692999,
       "verifiedSiteArtifactSHA256": "04d03b1d8ab1756f7804c260e18f6908bcae23eab762542dacf659c4f8d37f8e",
       "limitations": "同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+    },
+    "integrationAudit": {
+      "status": "実装・隔離検証完了（未確認事項維持）",
+      "baselineVersion": "ver.0.138.0",
+      "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
+      "publicationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+      "publicationConclusion": "success",
+      "auditScope": "承認済み50工程の台帳・依存関係・関連ファイル・仕様件数・既存CI証跡。6857件の個別意味適合・実ゲーム検証ではない。",
+      "specificationItems": 6857,
+      "reviewedTasks": 50,
+      "baselineCompletedTasks": 46,
+      "baselineRequiredCompleted": 39,
+      "baselineRequiredTotal": 41,
+      "gameRecords": 0,
+      "datasetTypes": 40,
+      "articlePages": 79,
+      "qualityUnconfirmed": 242,
+      "qualityByCode": {
+        "NO_GAME_RECORDS": 1,
+        "ARTICLE_REVIEW_REQUIRED": 76,
+        "ARTICLE_SOURCE_MISSING": 72,
+        "EXTERNAL_LINK_OR_LICENSE_REVIEW": 25,
+        "ARTICLE_DATE_MISSING": 9,
+        "ARTICLE_GAME_VERSION_MISSING": 9,
+        "ARTICLE_VERIFIED_DATE_MISSING": 49,
+        "ANCHOR_REVIEW": 1
+      },
+      "securityReview": 11,
+      "securityByCode": {
+        "ACTION_NOT_SHA_PINNED": 2,
+        "DEPENDENCY_NOT_PINNED": 1,
+        "FILE_DELETE": 2,
+        "HISTORY_SCOPE_LIMITED": 1,
+        "NETWORK_CALL": 4,
+        "BINARY_MANUAL_REVIEW": 1
+      },
+      "releaseGatesUnevaluated": 54,
+      "approval": "未承認",
+      "limitations": "節別集計・台帳証跡と関連パスの存在確認であり6,857項目の逐項意味適合・過去全証跡の真正性・管理ダッシュボード新規表示の実ブラウザ操作・実ゲーム・実機・外部到達性・永続バックアップ・実データ増加後の挙動は未検証。正式リリース54条件は未評価、A-04修正候補12件は未承認。機能実装率・記事完成率・正式リリース条件達成率は未算出。未確認・要確認を解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。",
+      "scopeCorrections": [
+        {
+          "scope": "任意",
+          "before": {
+            "numerator": 1,
+            "denominator": 3,
+            "percent": 33.3
+          },
+          "after": {
+            "numerator": 3,
+            "denominator": 3,
+            "percent": 100
+          }
+        },
+        {
+          "scope": "リリース後",
+          "before": {
+            "numerator": 3,
+            "denominator": 6,
+            "percent": 50
+          },
+          "after": {
+            "numerator": 4,
+            "denominator": 6,
+            "percent": 66.7
+          }
+        }
+      ],
+      "verifiedCommit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+      "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306",
+      "verificationSteps": 42,
+      "dedicatedTests": 9,
+      "evidenceReviewCount": 0,
+      "relatedPathMissingCount": 0,
+      "unitChecks": 1310,
+      "unitSuites": 29,
+      "accessibilityCases": 336,
+      "integrationChecks": 24,
+      "referencePages": 80,
+      "references": 17060,
+      "referenceIssues": 0,
+      "qualityErrors": 0,
+      "qualityWarnings": 0,
+      "publicationChanges": 0,
+      "blockingFindings": 0,
+      "archiveMembers": 263,
+      "artifactId": 15971123498,
+      "artifactSHA256": "00318145ba0dca5c58bc9e9bdea450cc633a621b90d8662f55af46e47a08f6b6",
+      "verifiedSiteArtifactId": 15971372670,
+      "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
+      "writeAllowed": false,
+      "publicationAllowed": false
     }
   },
   "automation": {
@@ -3491,19 +3679,19 @@
       "postRelease": 6
     },
     "requiredTaskCompletion": {
-      "numerator": 39,
+      "numerator": 40,
       "denominator": 41,
-      "percent": 95.1
+      "percent": 97.6
     },
     "optionalTaskCompletion": {
-      "numerator": 1,
+      "numerator": 3,
       "denominator": 3,
-      "percent": 33.3
+      "percent": 100
     },
     "postReleaseTaskCompletion": {
-      "numerator": 3,
+      "numerator": 4,
       "denominator": 6,
-      "percent": 50
+      "percent": 66.7
     },
     "articleScope": {
       "scope": "主要記事",

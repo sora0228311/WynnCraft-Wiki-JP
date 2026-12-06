@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.138.0",
+  "wikiVersion": "ver.0.139.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-06",
   "datePrecision": "day (JST)",
@@ -20,11 +20,11 @@
     },
     "roadmap": {
       "path": "management/roadmap.md",
-      "status": "作成予定"
+      "status": "作成済み"
     },
     "audit": {
       "path": "management/implementation-audit.md",
-      "status": "作成予定"
+      "status": "作成済み"
     }
   },
   "rules": {
@@ -3548,7 +3548,7 @@
       "title": "全機能の実装状況・残課題の再集計",
       "type": "検証",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
       "completionCriteria": "実装・設定・検証・公開を区別し、未実装・未検証・保留事項を再集計する。",
       "dependencies": [
@@ -3560,26 +3560,51 @@
       "specificationRefs": [
         "11-12 G/J/K/L"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/implementation-audit.md",
+        "management/roadmap.md",
+        "scripts/data/implementation-audit.py",
+        "tests/data/test_implementation_audit.py",
+        "management/dashboard/dashboard.js",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-06",
+      "completedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu 24.04 / Python 3.12 / Node 22 / Playwright 1.56.0（既存回帰）",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "50工程・仕様件数・40種DB・9カテゴリー・品質・安全性・依存関係の読取専用再集計・監査記録・管理画面表示拡張実装済み",
+      "verificationStatus": "第2回共通CI主要42ステップ・G-02専用9テスト合格。承認済み50工程・全関連パス・証跡台帳・依存関係・必須/任意/リリース後区分を照合、証跡欠落・関連パス不明0。仕様6,857件（攻略3714、運営3143）の節別件数一致、40種DB実登録0、9カテゴリー77 Markdown・全79 Markdown、品質未確認242の8分類、セキュリティ要確認11の7分類を再集計。第1回で発見した任意1/3→3/3、リリース後3/6→4/6の旧集計を台帳の実数へ修正し不整合拒否回帰を追加。管理基本ファイル4/4、監査記録・ロードマップ・管理画面表示拡張、読み取り専用出力。単体29群1310件、G-01 24件、F-08 336件、既存回帰・厳格ビルド合格。品質エラー0・警告0・公開差分0、80 HTMLページ17060参照・指摘0、セキュリティ停止対象0、公開tar263項目合格。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.139.0",
+      "relatedCommit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+      "evidence": [
+        {
+          "path": "management/implementation-audit.md",
+          "version": "ver.0.139.0",
+          "note": "第2回共通CI主要42ステップ・G-02専用9テスト合格。承認済み50工程・全関連パス・証跡台帳・依存関係・必須/任意/リリース後区分を照合、証跡欠落・関連パス不明0。仕様6,857件（攻略3714、運営3143）の節別件数一致、40種DB実登録0、9カテゴリー77 Markdown・全79 Markdown、品質未確認242の8分類、セキュリティ要確認11の7分類を再集計。第1回で発見した任意1/3→3/3、リリース後3/6→4/6の旧集計を台帳の実数へ修正し不整合拒否回帰を追加。管理基本ファイル4/4、監査記録・ロードマップ・管理画面表示拡張、読み取り専用出力。単体29群1310件、G-01 24件、F-08 336件、既存回帰・厳格ビルド合格。品質エラー0・警告0・公開差分0、80 HTMLページ17060参照・指摘0、セキュリティ停止対象0、公開tar263項目合格。 検証コミット db3264fe4e6caeaba081b0a3f45fabc391610891、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306、検証アーカイブ15971123498、公開候補アーカイブ15971372670。 節別集計・台帳証跡と関連パスの存在確認であり6,857項目の逐項意味適合・過去全証跡の真正性・管理ダッシュボード新規表示の実ブラウザ操作・実ゲーム・実機・外部到達性・永続バックアップ・実データ増加後の挙動は未検証。正式リリース54条件は未評価、A-04修正候補12件は未承認。機能実装率・記事完成率・正式リリース条件達成率は未算出。未確認・要確認を解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "G-01本番公開成功後、G-02制作指示"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第2回共通CI主要42ステップ・G-02専用9テスト合格。承認済み50工程・全関連パス・証跡台帳・依存関係・必須/任意/リリース後区分を照合、証跡欠落・関連パス不明0。仕様6,857件（攻略3714、運営3143）の節別件数一致、40種DB実登録0、9カテゴリー77 Markdown・全79 Markdown、品質未確認242の8分類、セキュリティ要確認11の7分類を再集計。第1回で発見した任意1/3→3/3、リリース後3/6→4/6の旧集計を台帳の実数へ修正し不整合拒否回帰を追加。管理基本ファイル4/4、監査記録・ロードマップ・管理画面表示拡張、読み取り専用出力。単体29群1310件、G-01 24件、F-08 336件、既存回帰・厳格ビルド合格。品質エラー0・警告0・公開差分0、80 HTMLページ17060参照・指摘0、セキュリティ停止対象0、公開tar263項目合格。 検証コミット db3264fe4e6caeaba081b0a3f45fabc391610891、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306、検証アーカイブ15971123498、公開候補アーカイブ15971372670。"
         }
       ],
       "releaseScope": "必須"
@@ -4932,5 +4957,96 @@
     "verifiedSiteArtifactId": 15967692999,
     "verifiedSiteArtifactSHA256": "04d03b1d8ab1756f7804c260e18f6908bcae23eab762542dacf659c4f8d37f8e",
     "limitations": "同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+  },
+  "integrationAudit": {
+    "status": "実装・隔離検証完了（未確認事項維持）",
+    "baselineVersion": "ver.0.138.0",
+    "baselineCommit": "75e75ad268df45f358ef24227bea76229655d08f",
+    "publicationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47604632314",
+    "publicationConclusion": "success",
+    "auditScope": "承認済み50工程の台帳・依存関係・関連ファイル・仕様件数・既存CI証跡。6857件の個別意味適合・実ゲーム検証ではない。",
+    "specificationItems": 6857,
+    "reviewedTasks": 50,
+    "baselineCompletedTasks": 46,
+    "baselineRequiredCompleted": 39,
+    "baselineRequiredTotal": 41,
+    "gameRecords": 0,
+    "datasetTypes": 40,
+    "articlePages": 79,
+    "qualityUnconfirmed": 242,
+    "qualityByCode": {
+      "NO_GAME_RECORDS": 1,
+      "ARTICLE_REVIEW_REQUIRED": 76,
+      "ARTICLE_SOURCE_MISSING": 72,
+      "EXTERNAL_LINK_OR_LICENSE_REVIEW": 25,
+      "ARTICLE_DATE_MISSING": 9,
+      "ARTICLE_GAME_VERSION_MISSING": 9,
+      "ARTICLE_VERIFIED_DATE_MISSING": 49,
+      "ANCHOR_REVIEW": 1
+    },
+    "securityReview": 11,
+    "securityByCode": {
+      "ACTION_NOT_SHA_PINNED": 2,
+      "DEPENDENCY_NOT_PINNED": 1,
+      "FILE_DELETE": 2,
+      "HISTORY_SCOPE_LIMITED": 1,
+      "NETWORK_CALL": 4,
+      "BINARY_MANUAL_REVIEW": 1
+    },
+    "releaseGatesUnevaluated": 54,
+    "approval": "未承認",
+    "limitations": "節別集計・台帳証跡と関連パスの存在確認であり6,857項目の逐項意味適合・過去全証跡の真正性・管理ダッシュボード新規表示の実ブラウザ操作・実ゲーム・実機・外部到達性・永続バックアップ・実データ増加後の挙動は未検証。正式リリース54条件は未評価、A-04修正候補12件は未承認。機能実装率・記事完成率・正式リリース条件達成率は未算出。未確認・要確認を解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。",
+    "scopeCorrections": [
+      {
+        "scope": "任意",
+        "before": {
+          "numerator": 1,
+          "denominator": 3,
+          "percent": 33.3
+        },
+        "after": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100
+        }
+      },
+      {
+        "scope": "リリース後",
+        "before": {
+          "numerator": 3,
+          "denominator": 6,
+          "percent": 50
+        },
+        "after": {
+          "numerator": 4,
+          "denominator": 6,
+          "percent": 66.7
+        }
+      }
+    ],
+    "verifiedCommit": "db3264fe4e6caeaba081b0a3f45fabc391610891",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47610755306",
+    "verificationSteps": 42,
+    "dedicatedTests": 9,
+    "evidenceReviewCount": 0,
+    "relatedPathMissingCount": 0,
+    "unitChecks": 1310,
+    "unitSuites": 29,
+    "accessibilityCases": 336,
+    "integrationChecks": 24,
+    "referencePages": 80,
+    "references": 17060,
+    "referenceIssues": 0,
+    "qualityErrors": 0,
+    "qualityWarnings": 0,
+    "publicationChanges": 0,
+    "blockingFindings": 0,
+    "archiveMembers": 263,
+    "artifactId": 15971123498,
+    "artifactSHA256": "00318145ba0dca5c58bc9e9bdea450cc633a621b90d8662f55af46e47a08f6b6",
+    "verifiedSiteArtifactId": 15971372670,
+    "verifiedSiteArtifactSHA256": "f405ede69e055ce7da7dede41219216d57fade092ffa5ad5f277d1c5223464dc",
+    "writeAllowed": false,
+    "publicationAllowed": false
   }
 }
