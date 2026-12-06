@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.137.0",
+  "wikiVersion": "ver.0.138.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-06",
   "datePrecision": "day (JST)",
@@ -3475,7 +3475,7 @@
       "title": "テスト用データによる機能間連携確認",
       "type": "検証",
       "priority": "高",
-      "status": "未着手",
+      "status": "完了",
       "purpose": "本番未承認データを公開せず、各機能の結合テストを記録する。",
       "completionCriteria": "本番未承認データを公開せず、各機能の結合テストを記録する。",
       "dependencies": [
@@ -3495,26 +3495,49 @@
         "11-10 P",
         "11-13 C"
       ],
-      "relatedPaths": [],
+      "relatedPaths": [
+        "tests/e2e/g01_integration.py",
+        "management/integration-policy.md",
+        ".github/workflows/wiki-checks.yml",
+        "scripts/data/ci-gate.py"
+      ],
       "createdAt": "2026-12-02",
-      "startedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-02",
+      "startedAt": "2026-12-06",
+      "completedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
       "assignee": null,
-      "executionEnvironment": null,
+      "executionEnvironment": "GitHub Actions Ubuntu / Python 3.12 / Playwright Chromium（既存3エンジン回帰含む）",
       "requiresSeparateApproval": false,
-      "implementationStatus": "未判定",
-      "verificationStatus": "未検証",
+      "implementationStatus": "40種41架空データの隔離結合検証実装・合格",
+      "verificationStatus": "第3回共通CI主要40ステップ・G-01専用24項目合格。全40種41架空候補、実スキーマ、日英名・固有ID・関連参照、未承認候補保護、記事草稿、変更1件の保護保留・影響3件、基準不一致・不正承認・競合拒否、隔離公開投影41件、非公開情報除外、Chromium PC1440×900・狭幅390×844の9カテゴリー代表・検索・比較・計算・図表・保存実値/再読込、正常公開ゲート通過・架空サイト拒否、完全ZIP・差分再構築・隔離復元全バイト・復元41件のスキーマ・厳格ビルド・投影一致、版確認・認証情報パターン拒否・元チェックアウト不変。単体29群1310件、既存全回帰、F-08全336件・最低段落対比9.37:1、F-03未確認242・エラー0・警告0・実登録0・公開差分0、F-04 80ページ17057参照・指摘0、F-06停止対象0・要確認11、公開tar263項目合格。",
       "publicationStatus": "対象外（管理用台帳）",
-      "relatedVersion": null,
-      "relatedCommit": null,
-      "evidence": [],
+      "relatedVersion": "ver.0.138.0",
+      "relatedCommit": "b418d1afd0a9d2f492b011808484069e02e9e96c",
+      "evidence": [
+        {
+          "path": "tests/e2e/g01_integration.py",
+          "version": "ver.0.138.0",
+          "note": "第3回共通CI主要40ステップ・G-01専用24項目合格。全40種41架空候補、実スキーマ、日英名・固有ID・関連参照、未承認候補保護、記事草稿、変更1件の保護保留・影響3件、基準不一致・不正承認・競合拒否、隔離公開投影41件、非公開情報除外、Chromium PC1440×900・狭幅390×844の9カテゴリー代表・検索・比較・計算・図表・保存実値/再読込、正常公開ゲート通過・架空サイト拒否、完全ZIP・差分再構築・隔離復元全バイト・復元41件のスキーマ・厳格ビルド・投影一致、版確認・認証情報パターン拒否・元チェックアウト不変。単体29群1310件、既存全回帰、F-08全336件・最低段落対比9.37:1、F-03未確認242・エラー0・警告0・実登録0・公開差分0、F-04 80ページ17057参照・指摘0、F-06停止対象0・要確認11、公開tar263項目合格。 検証コミット b418d1afd0a9d2f492b011808484069e02e9e96c、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47602446216、検証アーカイブ15968580898、公開候補アーカイブ15967692999。 同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-02",
           "from": null,
           "to": "未着手",
           "reason": "承認済み制作タスクを初期登録"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "未着手",
+          "to": "作業中",
+          "reason": "F-08本番公開成功後、G-01制作指示"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "作業中",
+          "to": "完了",
+          "reason": "第3回共通CI主要40ステップ・G-01専用24項目合格。全40種41架空候補、実スキーマ、日英名・固有ID・関連参照、未承認候補保護、記事草稿、変更1件の保護保留・影響3件、基準不一致・不正承認・競合拒否、隔離公開投影41件、非公開情報除外、Chromium PC1440×900・狭幅390×844の9カテゴリー代表・検索・比較・計算・図表・保存実値/再読込、正常公開ゲート通過・架空サイト拒否、完全ZIP・差分再構築・隔離復元全バイト・復元41件のスキーマ・厳格ビルド・投影一致、版確認・認証情報パターン拒否・元チェックアウト不変。単体29群1310件、既存全回帰、F-08全336件・最低段落対比9.37:1、F-03未確認242・エラー0・警告0・実登録0・公開差分0、F-04 80ページ17057参照・指摘0、F-06停止対象0・要確認11、公開tar263項目合格。 検証コミット b418d1afd0a9d2f492b011808484069e02e9e96c、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47602446216、検証アーカイブ15968580898、公開候補アーカイブ15967692999。"
         }
       ],
       "releaseScope": "必須"
@@ -4875,5 +4898,39 @@
     "verifiedCommit": "2dd44c1e6660e6f4050861b35dbb2aa9f4d2416f",
     "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47591952266",
     "limitations": "Ubuntu上の実ブラウザエンジン・模擬画面サイズであり実機検証ではない。Windows/macOS/iOS/Android実機、実Chrome/Edge/Safari製品、実スクリーンリーダー、実ブラウザズーム、低速回線・低性能端末・大量実データ、全ページ全機能のWCAG適合、全配色対比、公開Pages実操作は未検証。段落サンプル/名前有無等の限定自動測定で完全適合は保証しない。既存CIブラウザ依存導入範囲のみ拡張、定期実行・課金設定変更・権限変更・無断外部送信なし。"
+  },
+  "integrationVerification": {
+    "status": "実装・隔離検証完了（実データ未登録）",
+    "successfulJobs": 1,
+    "failedJobs": 0,
+    "verificationSteps": 40,
+    "integrationChecks": 24,
+    "datasetTypes": 40,
+    "fixtureRecords": 41,
+    "unitSuites": 29,
+    "unitChecks": 1310,
+    "accessibilityCases": 336,
+    "unconfirmed": 242,
+    "errors": 0,
+    "warnings": 0,
+    "publicationChanges": 0,
+    "liveRecords": 0,
+    "referencePages": 80,
+    "references": 17057,
+    "referenceIssues": 0,
+    "blockingFindings": 0,
+    "securityReviewFindings": 11,
+    "archiveMembers": 263,
+    "sourceUnchanged": true,
+    "syntheticSiteRejected": true,
+    "restoredStrictBuild": true,
+    "publicationApproval": false,
+    "verifiedCommit": "b418d1afd0a9d2f492b011808484069e02e9e96c",
+    "verificationUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47602446216",
+    "artifactId": 15968580898,
+    "artifactSHA256": "13295af9fdc7e2a0e1cf4866944c95d9a44915bae6f563d4e03b4722dbbb1cd7",
+    "verifiedSiteArtifactId": 15967692999,
+    "verifiedSiteArtifactSHA256": "04d03b1d8ab1756f7804c260e18f6908bcae23eab762542dacf659c4f8d37f8e",
+    "limitations": "同一41架空件の代表的な連携であり全機能の全組合せ・実ゲーム値・実データ増加後・実機・実読み上げ・外部API実取得・永続バックアップ・外部リンク到達性は未検証。ブラウザ外部通信遮断、架空承認は隔離fixtureのみ。未確認242件・セキュリティ要確認は解消扱いにしない。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行・自動承認なし。"
   }
 }

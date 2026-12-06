@@ -47,6 +47,7 @@ jobs:
       - run: python tests/e2e/d09_guild.py
       - run: mkdocs build --strict --site-dir "$RUNNER_TEMP/wiki-build"
       - run: python tests/e2e/f08_accessibility.py --site "$RUNNER_TEMP/wiki-build" --output "$RUNNER_TEMP/wiki-browser/f08"
+      - run: python tests/e2e/g01_integration.py --site "$RUNNER_TEMP/wiki-build"
       - run: python tests/data/test_reference_audit.py
       - name: Reference audit
         shell: bash
