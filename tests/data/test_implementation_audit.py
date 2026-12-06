@@ -28,6 +28,9 @@ class Audit(unittest.TestCase):
     def test_stale(self):
         self.p["taskProgress"]["completion"]["numerator"]+=1
         with self.assertRaisesRegex(ValueError,"TOTAL"):self.audit()
+    def test_stale_scope_progress(self):
+        self.p["release"]["optionalTaskCompletion"]={"numerator":1,"denominator":3,"percent":33.3}
+        with self.assertRaisesRegex(ValueError,"SCOPE_PROGRESS"):self.audit()
     def test_cycle(self):
         self.t["tasks"][0]["dependencies"]=[self.t["tasks"][0]["id"]]
         with self.assertRaisesRegex(ValueError,"DEPENDENCY"):self.audit()

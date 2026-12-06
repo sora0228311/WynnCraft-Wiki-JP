@@ -2017,7 +2017,35 @@
       },
       "releaseGatesUnevaluated": 54,
       "approval": "未承認",
-      "limitations": "未確認・要確認を解消しない。実機・外部到達性・永続バックアップ・実データ・定期実行・正式リリース未実施。機能実装率・記事完成率は未算出。"
+      "limitations": "未確認・要確認を解消しない。実機・外部到達性・永続バックアップ・実データ・定期実行・正式リリース未実施。機能実装率・記事完成率は未算出。",
+      "scopeCorrections": [
+        {
+          "scope": "任意",
+          "before": {
+            "numerator": 1,
+            "denominator": 3,
+            "percent": 33.3
+          },
+          "after": {
+            "numerator": 3,
+            "denominator": 3,
+            "percent": 100
+          }
+        },
+        {
+          "scope": "リリース後",
+          "before": {
+            "numerator": 3,
+            "denominator": 6,
+            "percent": 50
+          },
+          "after": {
+            "numerator": 4,
+            "denominator": 6,
+            "percent": 66.7
+          }
+        }
+      ]
     }
   },
   "articles": {
@@ -3528,7 +3556,35 @@
       },
       "releaseGatesUnevaluated": 54,
       "approval": "未承認",
-      "limitations": "未確認・要確認を解消しない。実機・外部到達性・永続バックアップ・実データ・定期実行・正式リリース未実施。機能実装率・記事完成率は未算出。"
+      "limitations": "未確認・要確認を解消しない。実機・外部到達性・永続バックアップ・実データ・定期実行・正式リリース未実施。機能実装率・記事完成率は未算出。",
+      "scopeCorrections": [
+        {
+          "scope": "任意",
+          "before": {
+            "numerator": 1,
+            "denominator": 3,
+            "percent": 33.3
+          },
+          "after": {
+            "numerator": 3,
+            "denominator": 3,
+            "percent": 100
+          }
+        },
+        {
+          "scope": "リリース後",
+          "before": {
+            "numerator": 3,
+            "denominator": 6,
+            "percent": 50
+          },
+          "after": {
+            "numerator": 4,
+            "denominator": 6,
+            "percent": 66.7
+          }
+        }
+      ]
     }
   },
   "automation": {
@@ -3576,14 +3632,14 @@
       "percent": 95.1
     },
     "optionalTaskCompletion": {
-      "numerator": 1,
+      "numerator": 3,
       "denominator": 3,
-      "percent": 33.3
+      "percent": 100
     },
     "postReleaseTaskCompletion": {
-      "numerator": 3,
+      "numerator": 4,
       "denominator": 6,
-      "percent": 50
+      "percent": 66.7
     },
     "articleScope": {
       "scope": "主要記事",
