@@ -72,13 +72,21 @@ def run(site,out):
                             for path in PAGES:
                                 case=dict(engine=engine,device=device,width=w,height=h,theme=scheme,page=path or '/')
                                 try:
+                                    case['stage']='navigation'
                                     res=p.goto(base+path,wait_until='load',timeout=15000);assert res and res.status==200
-                                    switch_theme(p,scheme);p.evaluate('document.fonts.ready')
+                                    case['stage']='theme'
+                                    switch_theme(p,scheme)
+                                    case['stage']='fonts'
+                                    p.evaluate('document.fonts.ready')
+                                    case['stage']='metrics'
                                     m=p.evaluate(METRICS);blocked,review=classify(m)
                                     case.update(metrics=m,blocked=blocked,review=review)
                                     if path=='' and device in ('desktop','phone'):
+                                        case['stage']='screenshot'
                                         p.screenshot(path=str(out/f'{engine}-{device}-{scheme}.png'),timeout=10000)
-                                except Exception:case.update(blocked=['PAGE_CHECK_FAILED'],review=[])
+                                    case['stage']='complete'
+                                except Exception as exc:
+                                    case.update(blocked=['PAGE_CHECK_FAILED'],review=[],errorType=type(exc).__name__)
                                 report['cases'].append(case)
                         c.close()
                     # Real keyboard activation and browser accessibility snapshot on the synthetic site.

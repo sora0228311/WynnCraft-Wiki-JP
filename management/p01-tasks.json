@@ -51,10 +51,24 @@
         "tests/data/test_current_phase_review.py",
         "tests/data/isolated_fixture.py",
         "tests/e2e/g01_integration.py",
-        ".github/workflows/wiki-checks.yml"
+        ".github/workflows/wiki-checks.yml",
+        "tests/e2e/f08_accessibility.py"
       ],
       "evidence": [],
-      "updatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "attempts": [
+        {
+          "runId": 47634730897,
+          "commit": "b11c8184b1e61f7321d20d7f151157efe920d0a9",
+          "conclusion": "failure",
+          "step": "F-08",
+          "cases": 336,
+          "blocked": 1,
+          "case": "webkit / landscape / default / classes/",
+          "reason": "PAGE_CHECK_FAILED。例外詳細未記録で原因未確定。通信切断ログあり、因果関係未確定。"
+        }
+      ],
+      "verificationStatus": "第1回F-08で1ケース失敗。例外診断を追加、合格条件不変の第2回検証。"
     },
     {
       "id": "P-01-02",
