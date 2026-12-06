@@ -83,7 +83,19 @@ def browser(site,ids):
                 graph.get_by_label('B 計測区分',exact=True).select_option('推定')
                 expect(graph.locator('svg.wiki-signed-bars')).to_have_count(0)
                 progress=p.locator('.quest-progress').first
-                progress.get_by_role('checkbox').first.check();p.reload();expect(progress.get_by_role('checkbox').first).to_be_checked()
+                checkbox=progress.get_by_role('checkbox').first
+                key=progress.evaluate("(r)=>WikiChecklist.key(location.pathname,r.dataset.quest,r.dataset.revision)")
+                step=checkbox.evaluate("(e)=>e.closest('li').dataset.step")
+                assert key and step
+                expect(progress.get_by_role('status')).to_contain_text('0 /')
+                checkbox.check()
+                expect(progress.get_by_role('status')).to_contain_text('1 /')
+                p.wait_for_function("([k,s])=>JSON.parse(localStorage.getItem(k)||'[]').includes(s)",arg=[key,step],timeout=10000)
+                expect(progress.locator('.quest-progress-note').first).to_contain_text('このブラウザに保存されます')
+                p.reload(wait_until='load')
+                expect(checkbox).to_be_checked()
+                expect(progress.get_by_role('status')).to_contain_text('1 /')
+                assert p.evaluate("([k,s])=>JSON.parse(localStorage.getItem(k)||'[]').includes(s)",[key,step])
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 c.close()
                 check('browser_'+str(w)+'_nine_categories_search_compare_calculation_chart_storage',True)
