@@ -82,42 +82,69 @@ def run(site,out):
                                 report['cases'].append(case)
                         c.close()
                     # Real keyboard activation and browser accessibility snapshot on the synthetic site.
-                    c=browser.new_context(viewport={'width':1440,'height':900},locale='ja-JP',service_workers='block')
-                    c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
-                    p=c.new_page();p.set_default_timeout(8000)
                     for scheme in ('default','slate'):
-                        interaction=dict(engine=engine,theme=scheme,blocked=[])
+                        # Separate theme scenarios: spoiler and other localStorage state
+                        # must not survive from the preceding scenario.
+                        c=browser.new_context(viewport={'width':1440,'height':900},locale='ja-JP',service_workers='block')
+                        c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
+                        p=c.new_page();p.set_default_timeout(8000)
+                        interaction=dict(engine=engine,theme=scheme,blocked=[],stage='open_search',independentContext=True)
                         try:
                             assert p.goto(origin+'/fixture/',wait_until='load').status==200;switch_theme(p,scheme)
                             root=p.locator('[data-wiki-search]').first
                             expect(root.get_by_role('status')).to_contain_text('8 / 8')
+                            interaction['stage']='keyboard_search'
                             q=root.get_by_role('searchbox',name='名称・固有ID');q.focus();expect(q).to_be_focused()
                             q.fill('Synthetic weapon');expect(root.get_by_role('status')).to_contain_text('6 / 8')
                             reset=root.get_by_role('button',name='検索条件をリセット');reset.focus();p.keyboard.press('Enter');expect(q).to_have_value('')
+                            interaction['stage']='invalid_range'
                             lo=root.get_by_label('必要／登録レベル下限');hi=root.get_by_label('必要／登録レベル上限');lo.fill('20');hi.fill('1')
                             expect(root.get_by_role('status')).to_contain_text('範囲')
                             reset.focus();p.keyboard.press('Enter');expect(root.get_by_role('status')).to_contain_text('8 / 8')
+                            interaction['stage']='tab_focus_and_aria'
                             # Tab from the first field to the next accessible field.
                             q.focus();p.keyboard.press('Tab');expect(lo).to_be_focused()
                             assert lo.evaluate("(e)=>{const s=getComputedStyle(e);return (s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0)||s.boxShadow!=='none'}")
                             snapshot=root.aria_snapshot();assert '名称・固有ID' in snapshot and 'status' in snapshot
+                            interaction['stage']='chart_and_table'
                             assert p.goto(origin+'/fixture/e2e-fixture/',wait_until='load').status==200;switch_theme(p,scheme)
                             chart=p.locator('.build-radar').first.locator('svg');expect(chart).to_have_count(1)
                             assert chart.evaluate("(e)=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0")
                             assert p.locator('.build-radar').first.locator('table').count()==1
-                            hint=p.locator('#c08-hint summary');hint.focus();p.keyboard.press('Enter');expect(p.locator('#c08-hint')).to_have_attribute('open','')
+                            interaction['stage']='spoiler_initial_and_keyboard'
+                            block=p.locator('#c08-hint');hint=block.locator('summary')
+                            expect(block).not_to_have_attribute('open','')
+                            hint.focus();p.keyboard.press('Enter');expect(block).to_have_attribute('open','')
+                            # Explicitly verify C-08 persistence and reverse keyboard action.
+                            interaction['stage']='spoiler_persistence'
+                            p.wait_for_function("JSON.parse(localStorage.getItem('wynnwiki:spoilers:'+location.pathname)||'{}')['c08-hint']===true")
+                            p.reload(wait_until='load');expect(block).to_have_attribute('open','')
+                            hint.focus();p.keyboard.press('Enter');expect(block).not_to_have_attribute('open','')
+                            p.wait_for_function("JSON.parse(localStorage.getItem('wynnwiki:spoilers:'+location.pathname)||'{}')['c08-hint']===false")
+                            interaction['stage']='text_scale'
                             # Emulated larger root text, not real browser zoom.
                             p.evaluate("document.documentElement.style.fontSize='150%'")
                             interaction['textScale150Overflow']=p.evaluate('Math.max(0,document.documentElement.scrollWidth-innerWidth)')
                             if interaction['textScale150Overflow']>2:interaction['review']=['TEXT_SCALE_OVERFLOW_REVIEW']
-                        except Exception:interaction['blocked']=['INTERACTION_FAILED']
+                            interaction['stage']='complete'
+                        except Exception as exc:
+                            interaction['blocked']=['INTERACTION_FAILED']
+                            interaction['errorType']=type(exc).__name__
+                        finally:
+                            c.close()
                         report['interactions'].append(interaction)
-                    c.close();browser.close()
+                    browser.close()
         finally:server.shutdown();server.server_close();thread.join(timeout=5)
     report['sourceUnchanged']=baseline==digest_tree()
     report['summary']=dict(cases=len(report['cases']),interactions=len(report['interactions']),blocked=sum(bool(x['blocked']) for x in report['cases']+report['interactions']),reviewCases=sum(bool(x.get('review')) for x in report['cases']+report['interactions']))
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('F08 '+json.dumps(dict(summary=report['summary'],engines=report['engines'],sourceUnchanged=report['sourceUnchanged'],blockedCases=[{k:v for k,v in x.items() if k in ('engine','device','theme','page','blocked')} for x in report['cases']+report['interactions'] if x['blocked']]),ensure_ascii=False),flush=True)
+    metrics=[c['metrics'] for c in report['cases'] if 'metrics' in c]
+    report['metricTotals']={k:sum(m.get(k,0) for m in metrics) for k in ('controls','unnamedControls','imagesWithoutAlt','tables','unnamedGraphics','contrastSamples','lowContrast','smallText')}
+    report['metricTotals']['maxOverflow']=max((m.get('overflow',0) for m in metrics),default=None)
+    report['metricTotals']['minContrast']=min((m['minContrast'] for m in metrics if m.get('minContrast') is not None),default=None)
+    # Store only fixed scenario codes and numeric measurements, not page contents.
+    (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('F08 '+json.dumps(dict(summary=report['summary'],metricTotals=report['metricTotals'],engines=report['engines'],sourceUnchanged=report['sourceUnchanged'],blockedCases=[{k:v for k,v in x.items() if k in ('engine','device','theme','page','blocked','stage','errorType')} for x in report['cases']+report['interactions'] if x['blocked']]),ensure_ascii=False),flush=True)
     return 0 if report['summary']['cases']==330 and report['summary']['interactions']==6 and not report['summary']['blocked'] and report['sourceUnchanged'] else 1
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--site',type=Path,required=True);a.add_argument('--output',type=Path,required=True);args=a.parse_args()
