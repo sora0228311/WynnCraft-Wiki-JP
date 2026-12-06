@@ -8,16 +8,11 @@ import unittest
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location("phase",ROOT/"scripts/data/phase-transition.py")
 A=importlib.util.module_from_spec(spec);spec.loader.exec_module(A)
-parser=argparse.ArgumentParser()
-parser.add_argument("--inventory",type=Path,required=True)
-args,rest=parser.parse_known_args()
+import tempfile
 class Transition(unittest.TestCase):
     def setUp(self):
-        self.plan=A.load(ROOT/"management/phase-transition.json")
-        self.tasks=A.load(ROOT/"management/tasks.json")
-        self.progress=A.load(ROOT/"management/progress.json")
-        self.criteria=A.load(ROOT/"management/release-criteria.json")
-        self.inventory=A.load(args.inventory)
+        s=A.historical_inputs()
+        self.plan,self.tasks,self.progress,self.criteria,self.inventory=(s[k] for k in ("plan","tasks","progress","criteria","audit"))
     def evaluate(self):
         return A.evaluate(self.plan,self.tasks,self.progress,self.criteria,self.inventory)
     def test_real(self):
@@ -63,8 +58,12 @@ class Transition(unittest.TestCase):
     def test_evidence(self):
         self.inventory["tasks"][0]["missingPaths"]=["missing-fixture"]
         with self.assertRaisesRegex(ValueError,"EVIDENCE"):self.evaluate()
+    def test_pinned_snapshot(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"modified.json";p.write_bytes(A.SNAPSHOT.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError,"HISTORICAL_SNAPSHOT_HASH"):A.historical_inputs(p)
     def test_readonly(self):
         paths=[ROOT/"management"/x for x in ("tasks.json","progress.json","release-criteria.json","phase-transition.json")]
         before=[x.read_bytes() for x in paths];self.evaluate();self.assertEqual(before,[x.read_bytes() for x in paths])
 if __name__=="__main__":
-    unittest.main(argv=[__file__,*rest])
+    unittest.main()

@@ -1,0 +1,11 @@
+name: P-01-01 isolated verification
+on:
+  push:
+    branches: [p01-01-baseline-separation]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

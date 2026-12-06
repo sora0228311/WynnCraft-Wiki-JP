@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "phase": "データ登録・記事制作準備",
+  "approval": {
+    "status": "承認済み",
+    "date": "2026-12-06",
+    "scope": "ユーザーがP-01-01〜08の制作・検証を明示承認。個別対象・取得・実登録・公開・正式リリースは未承認。"
+  },
+  "baseline": {
+    "commit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
+    "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47624317100",
+    "conclusion": "success",
+    "publishedAt": "2026-12-06T07:55:21Z"
+  },
+  "legacy": {
+    "completed": 48,
+    "total": 50,
+    "requiredCompleted": 41,
+    "requiredTotal": 41
+  },
+  "progress": {
+    "completed": 0,
+    "total": 8,
+    "percent": 0,
+    "next": "P-01-01"
+  },
+  "restrictions": {
+    "registrationAllowed": false,
+    "articlePublicationAllowed": false,
+    "externalAcquisitionAllowed": false,
+    "billingChangesAllowed": false,
+    "permissionChangesAllowed": false,
+    "periodicExecutionAllowed": false,
+    "automaticApproval": false,
+    "formalReleaseAllowed": false
+  },
+  "tasks": [
+    {
+      "id": "P-01-01",
+      "title": "固定基準検査の保存・分離",
+      "status": "作業中",
+      "dependencies": [],
+      "completionCriteria": "G-03固定基準を証跡付き保存し、現在版の監査と分離。G-01隔離コピー再混入防止、旧検査と新検査の回帰。",
+      "relatedPaths": [
+        "management/baselines/g03-ver.0.140.0.json",
+        "management/p01-tasks.json",
+        "management/baseline-separation.md",
+        "scripts/data/phase-transition.py",
+        "scripts/data/current-phase-review.py",
+        "tests/data/test_phase_transition.py",
+        "tests/data/test_current_phase_review.py",
+        "tests/data/isolated_fixture.py",
+        "tests/e2e/g01_integration.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-02",
+      "title": "情報収集先・利用条件",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-01"
+      ],
+      "completionCriteria": "既存15情報収集先の公式性・規約・利用許諾・再配布・API制限を読み取り専用で確認し、候補と承認済みを区別。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-03",
+      "title": "対応ゲーム版",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-02"
+      ],
+      "completionCriteria": "ゲーム版・API版・Minecraft版を区別。出典・確認日・対象版の候補を記録。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-04",
+      "title": "全40種DB登録対象",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-03"
+      ],
+      "completionCriteria": "全40種の対象ID・母数候補・出典・必須項目・参照関係。未確認IDの捏造なし、未承認はnull。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-05",
+      "title": "全9カテゴリー記事対象",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-04"
+      ],
+      "completionCriteria": "9カテゴリー65区分を個別記事候補・重複・依存・完成条件に展開。未承認はnull。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-06",
+      "title": "制作順序・依存関係",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-05"
+      ],
+      "completionCriteria": "40種・記事候補の依存・優先度・作業単位・競合防止・バックアップ条件。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-07",
+      "title": "タスク・進捗管理",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-06"
+      ],
+      "completionCriteria": "新規段階の台帳・独立進捗・未算出値・管理画面を整備。旧50工程を保持。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-08",
+      "title": "総合検証",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-07"
+      ],
+      "completionCriteria": "全項目の証跡・承認境界・登録開始条件・未解決事項を照合し、判定を提示。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    }
+  ]
+}

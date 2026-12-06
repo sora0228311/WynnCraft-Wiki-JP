@@ -53,3 +53,15 @@ def clean_copy(source,dest):
         return dest
     except Exception:
         shutil.rmtree(dest);raise
+
+def add_uncopied_tracked(dest,source):
+    """Fill only paths not managed by clean_copy; never restore its removed files."""
+    for name,b in source.items():
+        path=Path(name)
+        require(not path.is_absolute() and ".." not in path.parts and bool(path.parts))
+        if path.parts[0] in ("data","scripts","docs","management","tests") or name=="mkdocs.yml":
+            continue
+        p=dest/path
+        require(dest.resolve() in p.resolve().parents and not p.is_symlink())
+        if not p.exists():
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
