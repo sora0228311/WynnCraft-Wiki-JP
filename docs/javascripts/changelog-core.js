@@ -13,7 +13,7 @@ function prepare(raw){
  const parsed=[],bad=[],counts=new Map();
  if(!Array.isArray(raw))return {rows:[],bad:[]};
  raw.forEach((r,i)=>{if(!r||typeof r!=="object"){bad.push(i);return;}const h=heading(r.title);if(!h||typeof r.body!=="string"||!r.body.trim()){bad.push(i);return;}
- const tasks=[...new Set([...r.body.matchAll(/(?:^|\n)\s*(?:機能実装工程|運営・自動化工程)\s+([A-G]-\d{2})(?=[：:\s])/g)].map(m=>m[1]))];
+ const tasks=[...new Set([...r.body.matchAll(/(?:^|\n)\s*(?:(?:機能実装工程|運営・自動化工程)\s+([A-G]-\d{2})|制作準備\s+(P-01-0[1-8]))(?=[：:\s])/g)].map(m=>m[1]??m[2]))];
  parsed.push({...h,index:i,body:r.body,tasks,kind:kinds.includes(r.kind)?r.kind:"unknown",category:categories.includes(r.category)?r.category:"unknown",phase:h.parts[0]===0?"pre":"release"});counts.set(h.version,(counts.get(h.version)||0)+1);
  });
  const rows=parsed.filter(r=>{if(counts.get(r.version)!==1){bad.push(r.index);return false;}return true;}).sort((a,b)=>compare(a.parts,b.parts));

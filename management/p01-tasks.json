@@ -52,7 +52,10 @@
         "tests/data/isolated_fixture.py",
         "tests/e2e/g01_integration.py",
         ".github/workflows/wiki-checks.yml",
-        "tests/e2e/f08_accessibility.py"
+        "tests/e2e/f08_accessibility.py",
+        "docs/javascripts/changelog-core.js",
+        "tests/unit/changelog.test.cjs",
+        "tests/unit/quality-audit.test.cjs"
       ],
       "evidence": [
         {
@@ -81,9 +84,22 @@
           "steps": 44,
           "historicalTests": 15,
           "currentTests": 12
+        },
+        {
+          "runId": 47739502291,
+          "commit": "fce7fd89008117e0644e87ed84279e1c69493c09",
+          "conclusion": "failure",
+          "step": "単体テスト",
+          "passedChecks": 1308,
+          "totalChecks": 1310,
+          "failedSuites": [
+            "C11-changelog",
+            "F03-quality"
+          ],
+          "reason": "P-01-01 ID抽出未対応"
         }
       ],
-      "verificationStatus": "第2回全44ステップ・専用27テスト合格（正式反映後CI未確認）",
+      "verificationStatus": "隔離第2回合格。本番第1回単体失敗を修正し再検証中",
       "completedAt": "2026-12-07",
       "relatedVersion": "ver.0.141.0",
       "relatedCommit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766"

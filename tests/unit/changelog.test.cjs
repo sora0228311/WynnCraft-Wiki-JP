@@ -41,3 +41,10 @@ test("real history and home latest five",()=>{
 });
 
 test("explicit operations task ID",()=>{const x=C.prepare([{title:"2026年12月4日 — ver.0.126.0",body:"運営・自動化工程 E-01：API調査\n参照 E-02",kind:"機能追加",category:"運営・自動化"}]);assert.deepEqual(x.rows[0].tasks,["E-01"]);assert.equal(C.query(x.rows,{task:"E-01"}).rows.length,1);assert.equal(C.query(x.rows,{task:"E-02"}).rows.length,0);});
+
+test("explicit preparation task IDs, all eight; no partial or inferred matches",()=>{
+ const entries=Array.from({length:8},(_,i)=>({title:"2026年12月7日 — ver.0."+(141+i)+".0",body:"制作準備 P-01-0"+(i+1)+"：準備作業\n参照 P-01-08\n制作準備 P-01-09：範囲外\n制作準備 P-01-011：不正ID\n機能実装工程 P-01-01：不正区分\n制作準備 G-03：不正区分\n参照 G-03"}));
+ const x=C.prepare(entries);assert.equal(x.bad.length,0);assert.equal(x.rows.length,8);
+ for(let i=0;i<8;i++){const id="P-01-0"+(i+1);assert.deepEqual(x.rows[i].tasks,[id]);assert.equal(C.query(x.rows,{task:id}).rows.length,1);}
+ for(const id of ["P-01","P-01-09","P-01-011","G-03"])assert.equal(C.query(x.rows,{task:id}).rows.length,0);
+});
