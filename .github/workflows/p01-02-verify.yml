@@ -1,0 +1,11 @@
+name: P-01-02 isolated verification
+on:
+  push:
+    branches: [p01-02-source-policy]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

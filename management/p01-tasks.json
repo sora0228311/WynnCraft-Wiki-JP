@@ -97,9 +97,17 @@
             "F03-quality"
           ],
           "reason": "P-01-01 ID抽出未対応"
+        },
+        {
+          "runId": 47741291693,
+          "commit": "7b8a814eaa1e92fe838a9c131b9cdb5a8cd5d42d",
+          "conclusion": "success",
+          "verify": 44,
+          "build": 11,
+          "deploy": 3
         }
       ],
-      "verificationStatus": "隔離第2回合格。本番第1回単体失敗を修正し再検証中",
+      "verificationStatus": "第2回本番CI全44・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-07",
       "relatedVersion": "ver.0.141.0",
       "relatedCommit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766"
@@ -107,14 +115,21 @@
     {
       "id": "P-01-02",
       "title": "情報収集先・利用条件",
-      "status": "未着手",
+      "status": "作業中",
       "dependencies": [
         "P-01-01"
       ],
       "completionCriteria": "既存15情報収集先の公式性・規約・利用許諾・再配布・API制限を読み取り専用で確認し、候補と承認済みを区別。",
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/source-policy.json",
+        "management/source-policy.md",
+        "scripts/data/source-policy.py",
+        "tests/data/test_source_policy.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "evidence": [],
-      "updatedAt": "2026-12-06"
+      "updatedAt": "2026-12-07",
+      "verificationStatus": "15種の候補整理・全許諾保留、隔離検証待ち"
     },
     {
       "id": "P-01-03",
