@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.140.0",
-  "phase": "機能実装",
-  "snapshotDate": "2026-12-06",
+  "wikiVersion": "ver.0.141.0",
+  "phase": "データ登録・記事制作準備",
+  "snapshotDate": "2026-12-07",
   "datePrecision": "day (JST)",
-  "baselineCommit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+  "baselineCommit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
-      "method": "G-02記録409ファイルにG-03新規4ファイル加算。検証専用CI除外。"
+      "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+      "method": "前版413ファイルに隔離検証差分の新規5ファイル加算。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,9 +19,10 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
-      "conclusion": "success"
+      "commit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47624317100",
+      "conclusion": "success",
+      "publishedAt": "2026-12-06T07:55:21Z"
     },
     "b05Integration": {
       "commit": "549d1c37cd1c978442809e42c22c9088fd3538e2",
@@ -216,6 +217,11 @@
     "g03Verification": {
       "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+      "conclusion": "success"
+    },
+    "p0101Verification": {
+      "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
       "conclusion": "success"
     }
   },
@@ -727,7 +733,7 @@
     "note": "承認済み機能実装50タスク単位。必須工程完了。残るE-07/E-08はリリース後区分。次工程の新規対象・タスクは未承認のため推奨IDはnull。次工程案はphaseTransition参照。"
   },
   "inventory": {
-    "repositoryFiles": 413,
+    "repositoryFiles": 418,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -2112,6 +2118,33 @@
       "verifiedSiteArtifactSHA256": "d80039afafed2ac611f8d25aa8f01533c5aafabdfa40d7d74434457e7be1cb3f",
       "limitations": "判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。",
       "nextStep": "P-01対象・情報源・対応ゲーム版の確定案（新規範囲・タスク確定は別承認）"
+    },
+    "preparation": {
+      "path": "management/p01-tasks.json",
+      "approval": "承認済み（準備8工程のみ）",
+      "completion": {
+        "completed": 1,
+        "total": 8,
+        "percent": 12.5,
+        "next": "P-01-02"
+      },
+      "verification": {
+        "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
+        "conclusion": "success",
+        "steps": 44
+      },
+      "restrictions": {
+        "registrationAllowed": false,
+        "articlePublicationAllowed": false,
+        "externalAcquisitionAllowed": false,
+        "billingChangesAllowed": false,
+        "permissionChangesAllowed": false,
+        "periodicExecutionAllowed": false,
+        "automaticApproval": false,
+        "formalReleaseAllowed": false
+      },
+      "limitations": "第1回F-08の単発失敗は原因未確定。診断段階・例外型追加後の全回帰で再発なし、合格基準不変。固定基準は本番ログと固定コミットからの再構成であり元の完全監査JSON複製・永続独立バックアップではない。実登録後の全回帰・実機・実ゲーム・外部到達性・脆弱性・個別仕様の意味適合は未検証。P-01中の未承認実登録・対象ID/母数変更・正式リリース評価は引き続き拒否。将来の承認済み登録前に適用規則・通常回帰を再検証する。完了状態反映時は依存関係異常系テストの前提を明示的に未着手へ変更するテスト入力修正のみ追加し、合格基準は維持。本番CIで再検証する。"
     }
   },
   "articles": {
@@ -2415,14 +2448,14 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "commit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47624317100",
       "conclusion": "success",
-      "scope": "直前mainコミットのActions結果"
+      "publishedAt": "2026-12-06T07:55:21Z"
     },
     "currentBuildAndDeploy": {
       "conclusion": null,
-      "note": "今回コミット後の結果未確認"
+      "note": "今回main反映後の結果未確認"
     },
     "unitTesting": {
       "status": "完了（単体テスト環境構築・代表計算関数検証済み）",
@@ -3703,6 +3736,33 @@
       "verifiedSiteArtifactSHA256": "d80039afafed2ac611f8d25aa8f01533c5aafabdfa40d7d74434457e7be1cb3f",
       "limitations": "判定は条件付き移行可（調査・対象候補・隔離準備のみ）。正式な次工程対象ID・母数・8段階順序案は未承認。実データ登録・記事公開・外部取得・定期実行・自動承認・正式リリース許可はfalse。G-02の逐項意味適合・実機・実ゲーム・外部リンク到達性・永続バックアップ・実データ時の再検証・管理画面操作の限界を引き継ぐ。A-04修正候補12件未承認。正式リリース条件達成率・記事完成率・データ登録率・Wiki全体完成率は未算出。現在のG-03検査は移行時点の固定基準（登録0件、未確認242件等）用であり、次段階の登録開始前に基準保存と通常回帰への切り分けを設計・承認・検証する必要がある。実データ登録・無断外部送信・課金設定変更・権限変更・定期実行なし。",
       "nextStep": "P-01対象・情報源・対応ゲーム版の確定案（新規範囲・タスク確定は別承認）"
+    },
+    "preparation": {
+      "path": "management/p01-tasks.json",
+      "approval": "承認済み（準備8工程のみ）",
+      "completion": {
+        "completed": 1,
+        "total": 8,
+        "percent": 12.5,
+        "next": "P-01-02"
+      },
+      "verification": {
+        "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
+        "conclusion": "success",
+        "steps": 44
+      },
+      "restrictions": {
+        "registrationAllowed": false,
+        "articlePublicationAllowed": false,
+        "externalAcquisitionAllowed": false,
+        "billingChangesAllowed": false,
+        "permissionChangesAllowed": false,
+        "periodicExecutionAllowed": false,
+        "automaticApproval": false,
+        "formalReleaseAllowed": false
+      },
+      "limitations": "第1回F-08の単発失敗は原因未確定。診断段階・例外型追加後の全回帰で再発なし、合格基準不変。固定基準は本番ログと固定コミットからの再構成であり元の完全監査JSON複製・永続独立バックアップではない。実登録後の全回帰・実機・実ゲーム・外部到達性・脆弱性・個別仕様の意味適合は未検証。P-01中の未承認実登録・対象ID/母数変更・正式リリース評価は引き続き拒否。将来の承認済み登録前に適用規則・通常回帰を再検証する。完了状態反映時は依存関係異常系テストの前提を明示的に未着手へ変更するテスト入力修正のみ追加し、合格基準は維持。本番CIで再検証する。"
     }
   },
   "automation": {
@@ -3734,7 +3794,7 @@
       "percent": null,
       "reason": "工程別の母数・完了条件未確定"
     },
-    "nextPhase": "データ登録・記事制作（条件付き移行可：調査・対象候補・隔離準備のみ。登録・公開・新規タスク範囲は別承認）",
+    "nextPhase": "データ登録・記事制作準備（P-01承認済み、実登録・記事公開・正式リリース未承認）",
     "criteriaPath": "management/release-criteria.json",
     "scopeApproval": "承認済み",
     "scopeApprovedAt": "2026-12-03",
@@ -3776,5 +3836,32 @@
       "passed": null,
       "failed": null
     }
+  },
+  "preparation": {
+    "path": "management/p01-tasks.json",
+    "approval": "承認済み（準備8工程のみ）",
+    "completion": {
+      "completed": 1,
+      "total": 8,
+      "percent": 12.5,
+      "next": "P-01-02"
+    },
+    "verification": {
+      "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
+      "conclusion": "success",
+      "steps": 44
+    },
+    "restrictions": {
+      "registrationAllowed": false,
+      "articlePublicationAllowed": false,
+      "externalAcquisitionAllowed": false,
+      "billingChangesAllowed": false,
+      "permissionChangesAllowed": false,
+      "periodicExecutionAllowed": false,
+      "automaticApproval": false,
+      "formalReleaseAllowed": false
+    },
+    "limitations": "第1回F-08の単発失敗は原因未確定。診断段階・例外型追加後の全回帰で再発なし、合格基準不変。固定基準は本番ログと固定コミットからの再構成であり元の完全監査JSON複製・永続独立バックアップではない。実登録後の全回帰・実機・実ゲーム・外部到達性・脆弱性・個別仕様の意味適合は未検証。P-01中の未承認実登録・対象ID/母数変更・正式リリース評価は引き続き拒否。将来の承認済み登録前に適用規則・通常回帰を再検証する。完了状態反映時は依存関係異常系テストの前提を明示的に未着手へ変更するテスト入力修正のみ追加し、合格基準は維持。本番CIで再検証する。"
   }
 }

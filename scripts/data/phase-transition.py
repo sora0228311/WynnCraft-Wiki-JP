@@ -1,5 +1,6 @@
 """G-03 read-only phase transition review; no registration or publication permission."""
 import argparse
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
@@ -47,11 +48,19 @@ def evaluate(plan, tasks, progress, criteria, audit):
     require(plan["decision"] == "条件付き移行可（調査・対象候補・隔離準備のみ）" and plan["phaseApproval"].startswith("未承認"), "DECISION")
     require(len(plan["registrationConditions"]) >= 6 and len(plan["releaseHold"]) >= 5, "CONDITIONS")
     return dict(decision=plan["decision"], prerequisiteRequiredTasks=40, reviewedTasks=50, completedTasks=audit["completion"]["numerator"], remainingPostRelease=plan["remainingTasks"], articleCategories=9, articleTopics=65, datasetTypes=40, articleTotal=None, recordTotal=None, gameRecords=0, qualityUnconfirmed=242, securityReview=11, unevaluatedReleaseGates=54, orderedStages=len(seen), baselinePublication=plan["baselinePublication"], writeAllowed=False, **{k:False for k in forbidden})
+# Exact Git blob hash of the historical projection; changing this requires explicit review.
+SNAPSHOT = ROOT/"management/baselines/g03-ver.0.140.0.json"
+SNAPSHOT_BLOB = "60a94cf7ed2a6ea3071be5b80e3139aced6787d6"
+def historical_inputs(path=SNAPSHOT):
+    raw=path.read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()==SNAPSHOT_BLOB,"HISTORICAL_SNAPSHOT_HASH")
+    s=json.loads(raw)
+    require(s["baselineVersion"]=="ver.0.140.0" and s["publication"]["commit"]=="e4d845427a84592e686bf296cb34dbeceaf70b81" and s["publication"]["conclusion"]=="success","HISTORICAL_PROVENANCE")
+    return s
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--inventory",type=Path,required=True)
-    args=parser.parse_args()
-    result=evaluate(load(ROOT/"management/phase-transition.json"),load(ROOT/"management/tasks.json"),load(ROOT/"management/progress.json"),load(ROOT/"management/release-criteria.json"),load(args.inventory))
+    s=historical_inputs()
+    result=evaluate(*(s[k] for k in ("plan","tasks","progress","criteria","audit")))
+    require(result==s["originalG03Result"],"HISTORICAL_RESULT")
     print(json.dumps(result,ensure_ascii=False))
 if __name__=="__main__":
     main()

@@ -11,7 +11,7 @@ import test_ingestion as T
 import test_article_drafts as A
 import test_database_update_candidates as E
 import test_update_impact as U
-from isolated_fixture import clean_copy
+from isolated_fixture import clean_copy,add_uncopied_tracked
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 B=module('backup',ROOT/'scripts/data/backup.py')
@@ -105,9 +105,7 @@ def main(clean_site):
     source,version,commit,_=B.collect(ROOT)
     with tempfile.TemporaryDirectory(prefix='wiki-g01-') as td:
         tmp=Path(td);repo=clean_copy(ROOT,tmp/'repo');vault=tmp/'vault';vault.mkdir()
-        for n,b in source.items():
-            p=repo/n
-            if not p.exists():p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+        add_uncopied_tracked(repo,source)
         empty=datasets(repo)
         check('all_40_clean_baseline',len(empty)==40 and all(not d['records'] for d in empty))
         git(repo,'init');git(repo,'add','-A');git(repo,'commit','-m','fixture baseline')

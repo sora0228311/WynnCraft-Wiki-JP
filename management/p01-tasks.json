@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "phase": "データ登録・記事制作準備",
+  "approval": {
+    "status": "承認済み",
+    "date": "2026-12-06",
+    "scope": "ユーザーがP-01-01〜08の制作・検証を明示承認。個別対象・取得・実登録・公開・正式リリースは未承認。"
+  },
+  "baseline": {
+    "commit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
+    "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47624317100",
+    "conclusion": "success",
+    "publishedAt": "2026-12-06T07:55:21Z"
+  },
+  "legacy": {
+    "completed": 48,
+    "total": 50,
+    "requiredCompleted": 41,
+    "requiredTotal": 41
+  },
+  "progress": {
+    "completed": 1,
+    "total": 8,
+    "percent": 12.5,
+    "next": "P-01-02"
+  },
+  "restrictions": {
+    "registrationAllowed": false,
+    "articlePublicationAllowed": false,
+    "externalAcquisitionAllowed": false,
+    "billingChangesAllowed": false,
+    "permissionChangesAllowed": false,
+    "periodicExecutionAllowed": false,
+    "automaticApproval": false,
+    "formalReleaseAllowed": false
+  },
+  "tasks": [
+    {
+      "id": "P-01-01",
+      "title": "固定基準検査の保存・分離",
+      "status": "完了",
+      "dependencies": [],
+      "completionCriteria": "G-03固定基準を証跡付き保存し、現在版の監査と分離。G-01隔離コピー再混入防止、旧検査と新検査の回帰。",
+      "relatedPaths": [
+        "management/baselines/g03-ver.0.140.0.json",
+        "management/p01-tasks.json",
+        "management/baseline-separation.md",
+        "scripts/data/phase-transition.py",
+        "scripts/data/current-phase-review.py",
+        "tests/data/test_phase_transition.py",
+        "tests/data/test_current_phase_review.py",
+        "tests/data/isolated_fixture.py",
+        "tests/e2e/g01_integration.py",
+        ".github/workflows/wiki-checks.yml",
+        "tests/e2e/f08_accessibility.py"
+      ],
+      "evidence": [
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
+          "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+          "conclusion": "success",
+          "note": "2026-12-06 第2回隔離CI全44ステップ、旧固定基準15・現在版12テスト合格。F-08 336/336、G-01 24/24、単体29群1310、厳格ビルド・公開ゲート・全回帰成功。80 HTMLページ17066参照・指摘0、品質エラー0・警告0・未確認242、要確認11、実登録0、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット 23d8a72d4ca22e8f28b845bd5a6695eeb3714766、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506、検証成果物15982296763（SHA256 a37e3eab703c6e254f7fba95f3cee88bae02f1fd584383d3fa0ab96a0d59739f）、公開候補15982481235（SHA256 ff5eadf19a057c660e2552dd66accf2c06576b7a3514b3685a4126e4a2c25ea5）。 第1回F-08の単発失敗は原因未確定。診断段階・例外型追加後の全回帰で再発なし、合格基準不変。固定基準は本番ログと固定コミットからの再構成であり元の完全監査JSON複製・永続独立バックアップではない。実登録後の全回帰・実機・実ゲーム・外部到達性・脆弱性・個別仕様の意味適合は未検証。P-01中の未承認実登録・対象ID/母数変更・正式リリース評価は引き続き拒否。将来の承認済み登録前に適用規則・通常回帰を再検証する。完了状態反映時は依存関係異常系テストの前提を明示的に未着手へ変更するテスト入力修正のみ追加し、合格基準は維持。本番CIで再検証する。"
+        }
+      ],
+      "updatedAt": "2026-12-07",
+      "attempts": [
+        {
+          "runId": 47634730897,
+          "commit": "b11c8184b1e61f7321d20d7f151157efe920d0a9",
+          "conclusion": "failure",
+          "step": "F-08",
+          "cases": 336,
+          "blocked": 1,
+          "case": "webkit / landscape / default / classes/",
+          "reason": "PAGE_CHECK_FAILED。例外詳細未記録で原因未確定。通信切断ログあり、因果関係未確定。"
+        },
+        {
+          "runId": 47636163506,
+          "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+          "conclusion": "success",
+          "steps": 44,
+          "historicalTests": 15,
+          "currentTests": 12
+        }
+      ],
+      "verificationStatus": "第2回全44ステップ・専用27テスト合格（正式反映後CI未確認）",
+      "completedAt": "2026-12-07",
+      "relatedVersion": "ver.0.141.0",
+      "relatedCommit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766"
+    },
+    {
+      "id": "P-01-02",
+      "title": "情報収集先・利用条件",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-01"
+      ],
+      "completionCriteria": "既存15情報収集先の公式性・規約・利用許諾・再配布・API制限を読み取り専用で確認し、候補と承認済みを区別。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-03",
+      "title": "対応ゲーム版",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-02"
+      ],
+      "completionCriteria": "ゲーム版・API版・Minecraft版を区別。出典・確認日・対象版の候補を記録。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-04",
+      "title": "全40種DB登録対象",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-03"
+      ],
+      "completionCriteria": "全40種の対象ID・母数候補・出典・必須項目・参照関係。未確認IDの捏造なし、未承認はnull。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-05",
+      "title": "全9カテゴリー記事対象",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-04"
+      ],
+      "completionCriteria": "9カテゴリー65区分を個別記事候補・重複・依存・完成条件に展開。未承認はnull。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-06",
+      "title": "制作順序・依存関係",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-05"
+      ],
+      "completionCriteria": "40種・記事候補の依存・優先度・作業単位・競合防止・バックアップ条件。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-07",
+      "title": "タスク・進捗管理",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-06"
+      ],
+      "completionCriteria": "新規段階の台帳・独立進捗・未算出値・管理画面を整備。旧50工程を保持。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "P-01-08",
+      "title": "総合検証",
+      "status": "未着手",
+      "dependencies": [
+        "P-01-07"
+      ],
+      "completionCriteria": "全項目の証跡・承認境界・登録開始条件・未解決事項を照合し、判定を提示。",
+      "relatedPaths": [],
+      "evidence": [],
+      "updatedAt": "2026-12-06"
+    }
+  ],
+  "wikiVersion": "ver.0.141.0",
+  "updatedAt": "2026-12-07"
+}

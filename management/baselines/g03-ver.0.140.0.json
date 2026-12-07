@@ -1,0 +1,2905 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "ver.0.140.0",
+  "publication": {
+    "commit": "e4d845427a84592e686bf296cb34dbeceaf70b81",
+    "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47624317100",
+    "conclusion": "success",
+    "publishedAt": "2026-12-06T07:55:21Z"
+  },
+  "sourceBlobs": {
+    "management/tasks.json": "d0748fbaed1628e67dd2795cd4fa3161c4d4be4c",
+    "management/progress.json": "29ec68d536ef3b8d53f3e7398f24b6d03911d675",
+    "management/phase-transition.json": "2d85660ae15215db316a6a18e9f37e34820ef48f",
+    "management/release-criteria.json": "f8f76e6d0791c2d70f88d7bff6e93f9cb38f1c6c"
+  },
+  "provenance": "G-03本番成功時のGit固定コミット・G02要約ログ・G03結果から旧判定の入力に必要な項目を再構成した読み取り専用スナップショット。完全監査JSONのバイト複製ではない。証跡欠落0は本番G02ログに基づく。",
+  "originalG02Log": {
+    "completion": {
+      "numerator": 48,
+      "denominator": 50,
+      "percent": 96
+    },
+    "specifications": {
+      "guides": {
+        "初心者ガイドの仕様": 88,
+        "職業・ビルドの仕様": 164,
+        "レベリングの仕様": 147,
+        "クエスト攻略の仕様": 241,
+        "装備・アイテムの仕様": 432,
+        "ダンジョン・レイドの仕様": 550,
+        "生活スキルの仕様": 652,
+        "探索の仕様": 837,
+        "ギルドの仕様": 603
+      },
+      "operations": {
+        "ChatGPTとの連携": 78,
+        "攻略情報の調査・収集": 129,
+        "記事作成の自動化": 176,
+        "ゲームアップデートへの対応": 172,
+        "データベースの自動更新": 236,
+        "情報の正確性・品質管理": 254,
+        "GitHub・公開サイトの自動管理": 231,
+        "バージョン・更新履歴の管理": 187,
+        "定期実行・更新通知": 240,
+        "動作検証・不具合修正": 334,
+        "セキュリティ・バックアップ": 314,
+        "制作進捗・タスク管理": 354,
+        "正式リリース・リリース後の運営": 438
+      },
+      "total": 6857,
+      "individualImplementationCompletion": null
+    },
+    "taskCount": 50,
+    "evidenceReview": [],
+    "databases": 40,
+    "records": 0,
+    "categories": [
+      {
+        "title": "初心者ガイド",
+        "path": "docs/guide/",
+        "markdownPages": 9,
+        "articleCompletion": null
+      },
+      {
+        "title": "職業・ビルド",
+        "path": "docs/classes/",
+        "markdownPages": 21,
+        "articleCompletion": null
+      },
+      {
+        "title": "レベリング",
+        "path": "docs/leveling/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "クエスト攻略",
+        "path": "docs/quests/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "装備・アイテム",
+        "path": "docs/items/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "ダンジョン・レイド",
+        "path": "docs/endgame/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "生活スキル",
+        "path": "docs/professions/",
+        "markdownPages": 20,
+        "articleCompletion": null
+      },
+      {
+        "title": "探索",
+        "path": "docs/exploration/",
+        "markdownPages": 15,
+        "articleCompletion": null
+      },
+      {
+        "title": "ギルド",
+        "path": "docs/guilds/",
+        "markdownPages": 8,
+        "articleCompletion": null
+      }
+    ],
+    "quality": {
+      "totals": {
+        "error": 0,
+        "warning": 0,
+        "unconfirmed": 242,
+        "hold": 0
+      },
+      "byCode": [
+        {
+          "severity": "unconfirmed",
+          "code": "ANCHOR_REVIEW",
+          "count": 1
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_DATE_MISSING",
+          "count": 9
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_GAME_VERSION_MISSING",
+          "count": 9
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_REVIEW_REQUIRED",
+          "count": 76
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_SOURCE_MISSING",
+          "count": 72
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_VERIFIED_DATE_MISSING",
+          "count": 49
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "EXTERNAL_LINK_OR_LICENSE_REVIEW",
+          "count": 25
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "NO_GAME_RECORDS",
+          "count": 1
+        }
+      ]
+    },
+    "security": [
+      {
+        "severity": "review",
+        "code": "ACTION_NOT_SHA_PINNED",
+        "count": 2
+      },
+      {
+        "severity": "review",
+        "code": "BINARY_MANUAL_REVIEW",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "DEPENDENCY_NOT_PINNED",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "FILE_DELETE",
+        "count": 2
+      },
+      {
+        "severity": "review",
+        "code": "HISTORY_SCOPE_LIMITED",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "NETWORK_CALL",
+        "count": 4
+      }
+    ],
+    "writeAllowed": false,
+    "publicationAllowed": false
+  },
+  "originalG03Result": {
+    "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+    "prerequisiteRequiredTasks": 40,
+    "reviewedTasks": 50,
+    "completedTasks": 48,
+    "remainingPostRelease": [
+      "E-07",
+      "E-08"
+    ],
+    "articleCategories": 9,
+    "articleTopics": 65,
+    "datasetTypes": 40,
+    "articleTotal": null,
+    "recordTotal": null,
+    "gameRecords": 0,
+    "qualityUnconfirmed": 242,
+    "securityReview": 11,
+    "unevaluatedReleaseGates": 54,
+    "orderedStages": 8,
+    "baselinePublication": {
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "conclusion": "success"
+    },
+    "writeAllowed": false,
+    "registrationAllowed": false,
+    "publicationAllowed": false,
+    "formalReleaseAllowed": false,
+    "automaticApproval": false,
+    "periodicExecutionAllowed": false,
+    "externalAcquisitionAllowed": false
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "baselineVersion": "ver.0.139.0",
+    "baselineCommit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+    "baselinePublication": {
+      "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+      "conclusion": "success"
+    },
+    "decision": "条件付き移行可（調査・対象候補・隔離準備のみ）",
+    "phaseApproval": "未承認（個別登録・公開・正式リリースの承認ではない）",
+    "allowedPreparation": [
+      "確定済み仕様と公開情報源候補の整理",
+      "対象記事・データIDと母数の候補化",
+      "利用条件・対象ゲーム版・確認手順の整理",
+      "承認済み隔離環境の計画"
+    ],
+    "registrationAllowed": false,
+    "publicationAllowed": false,
+    "formalReleaseAllowed": false,
+    "automaticApproval": false,
+    "periodicExecutionAllowed": false,
+    "externalAcquisitionAllowed": false,
+    "articleTotal": null,
+    "recordTotal": null,
+    "articleTopicCount": 65,
+    "datasetTypeCount": 40,
+    "qualityUnconfirmed": 242,
+    "securityReview": 11,
+    "releaseGatesUnevaluated": 54,
+    "specificationItems": 6857,
+    "remainingTasks": [
+      "E-07",
+      "E-08"
+    ],
+    "order": [
+      {
+        "id": "P-01",
+        "title": "対象・情報源・対応ゲーム版の確定",
+        "dependencies": [],
+        "scope": "主要記事65区分の個別記事IDと主要データ40種の対象ID・件数を候補化し、利用条件・取得方法・優先度を確認して承認を得る。実登録なし。",
+        "datasetSpecItems": []
+      },
+      {
+        "id": "P-02",
+        "title": "共通基礎・用語・職業・装備",
+        "dependencies": [
+          "P-01"
+        ],
+        "scope": "用語と版、職業・アーキタイプ・能力、装備・粉・製作品・相場を優先。基本情報、出典、日英名を照合。",
+        "datasetSpecItems": [
+          53,
+          54,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          52
+        ]
+      },
+      {
+        "id": "P-03",
+        "title": "地域・NPC・モブ・移動・育成・クエスト",
+        "dependencies": [
+          "P-02"
+        ],
+        "scope": "地理・移動・NPC・モブ・必要経験値・狩場・クエスト。座標と攻略手順はゲーム内確認。",
+        "datasetSpecItems": [
+          42,
+          43,
+          31,
+          32,
+          29,
+          28,
+          30
+        ]
+      },
+      {
+        "id": "P-04",
+        "title": "生活スキル・素材・製作",
+        "dependencies": [
+          "P-02",
+          "P-03"
+        ],
+        "scope": "採集・製作・素材・道具・レシピ・採集場所。費用や効率は条件を記録。",
+        "datasetSpecItems": [
+          37,
+          38,
+          39,
+          40,
+          41
+        ]
+      },
+      {
+        "id": "P-05",
+        "title": "ビルド・ダンジョン・レイド・報酬",
+        "dependencies": [
+          "P-02",
+          "P-03",
+          "P-04"
+        ],
+        "scope": "成立確認済みのビルド、ボス、ダンジョン、レイド、報酬。実測・ゲーム版・成立条件を確認。",
+        "datasetSpecItems": [
+          27,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "id": "P-06",
+        "title": "探索・ギルド",
+        "dependencies": [
+          "P-03",
+          "P-05"
+        ],
+        "scope": "探索・宝箱・Lootrun・イベント、ギルド・Guild War・Guild Raid。ネタバレと個人情報保護。",
+        "datasetSpecItems": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ]
+      },
+      {
+        "id": "P-07",
+        "title": "9カテゴリー主要記事・品質確認",
+        "dependencies": [
+          "P-02",
+          "P-03",
+          "P-04",
+          "P-05",
+          "P-06"
+        ],
+        "scope": "承認済み対象単位で記事とデータの整合・出典・確認日・ゲーム版・利用許諾・手動編集保護。完了記事数は個別検証後に集計。",
+        "datasetSpecItems": []
+      },
+      {
+        "id": "P-08",
+        "title": "総合検証・正式リリース候補準備",
+        "dependencies": [
+          "P-07"
+        ],
+        "scope": "実データ回帰、実機、外部リンク、脆弱性、独立永続バックアップと復元、運営手順。正式リリース54条件評価と明示承認は別工程。",
+        "datasetSpecItems": []
+      }
+    ],
+    "articleCategories": [
+      {
+        "id": "ART-01",
+        "title": "初心者ガイド",
+        "topics": [
+          "Wynncraftの始め方",
+          "おすすめMODパック",
+          "Prism Launcherの導入方法",
+          "基本システム",
+          "序盤の進め方（Lv.1～30）",
+          "おすすめ設定・キー配置",
+          "金策の基本",
+          "復帰勢向けガイド"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-02",
+        "title": "職業・ビルド",
+        "topics": [
+          "基本5職業の解説",
+          "全15アーキタイプの解説",
+          "主要アビリティ・スキルの解説",
+          "6レベル帯のビルド案（成立確認済み・適用可能な構成）",
+          "主要用途別ビルド",
+          "WynnBuilder連携・ビルド評価"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-03",
+        "title": "レベリング",
+        "topics": [
+          "レベル上限までの育成ルート",
+          "レベル帯別おすすめ狩場",
+          "経験値増加装備",
+          "経験値ブースト・効率化",
+          "ソロ・パーティーレベリング",
+          "レベリング効率比較"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-04",
+        "title": "クエスト攻略",
+        "topics": [
+          "クエスト一覧・検索機能",
+          "序盤の優先クエスト攻略",
+          "重要な解放クエスト攻略",
+          "攻略手順・座標・ギミック解説",
+          "ボス攻略・報酬情報",
+          "ネタバレ対策"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-05",
+        "title": "装備・アイテム",
+        "topics": [
+          "装備・アイテム一覧",
+          "主要武器・防具・アクセサリー",
+          "レアリティ・セット装備",
+          "鑑定・ステータスの解説",
+          "Powderの解説",
+          "Crafted装備の解説",
+          "入手方法・取引相場",
+          "装備評価・比較"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-06",
+        "title": "ダンジョン・レイド",
+        "topics": [
+          "コンテンツ一覧・参加条件",
+          "主要ダンジョン攻略",
+          "主要レイド攻略",
+          "ボス・ギミック解説",
+          "報酬・交換アイテム",
+          "おすすめビルド・パーティー編成",
+          "周回効率・難易度比較"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-07",
+        "title": "生活スキル",
+        "topics": [
+          "生活スキルの基本システム",
+          "全4採集スキルの解説",
+          "全8製作スキルの解説",
+          "生活スキルのレベリング",
+          "採集場所・素材・Ingredients",
+          "採集道具・経験値補正",
+          "クラフトレシピ・製作方法",
+          "金策・効率比較"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-08",
+        "title": "探索",
+        "topics": [
+          "探索コンテンツの基本システム",
+          "主要地域・街・施設",
+          "移動手段・ファストトラベル",
+          "Discoveries・Secret Discoveries",
+          "Loot Chest・宝箱",
+          "Lootrun攻略",
+          "ワールドイベント・特殊エリア",
+          "おすすめ探索ルート",
+          "マップ・進捗・統合検索"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      },
+      {
+        "id": "ART-09",
+        "title": "ギルド",
+        "topics": [
+          "ギルドの基本システム",
+          "ギルドに所属するメリット",
+          "Guild Warの基本システム",
+          "Guild War攻略",
+          "Guild War向けビルド・編成",
+          "Guild Raid攻略",
+          "ギルド関連報酬・育成"
+        ],
+        "approvedArticleIds": null,
+        "articleTotal": null
+      }
+    ],
+    "datasets": [
+      {
+        "specItem": 15,
+        "key": "classes",
+        "title": "職業データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 16,
+        "key": "archetypes",
+        "title": "アーキタイプデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 17,
+        "key": "abilities",
+        "title": "アビリティ・スキルデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 18,
+        "key": "weapons",
+        "title": "武器データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 19,
+        "key": "armour",
+        "title": "防具データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 20,
+        "key": "accessories",
+        "title": "アクセサリーデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 21,
+        "key": "other-items",
+        "title": "その他アイテムデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 22,
+        "key": "mythic-items",
+        "title": "Mythic装備データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 23,
+        "key": "item-sets",
+        "title": "セット装備データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 24,
+        "key": "powders",
+        "title": "Powderデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 25,
+        "key": "tomes-aspects",
+        "title": "Tome・Aspectデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 26,
+        "key": "crafted-items",
+        "title": "Crafted装備データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 27,
+        "key": "builds",
+        "title": "ビルドデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 28,
+        "key": "leveling-spots",
+        "title": "レベリング・狩場データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 29,
+        "key": "experience",
+        "title": "必要経験値データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 30,
+        "key": "quests",
+        "title": "クエストデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 31,
+        "key": "npcs",
+        "title": "NPCデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 32,
+        "key": "mobs",
+        "title": "モブデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 33,
+        "key": "bosses",
+        "title": "ボスデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 34,
+        "key": "dungeons",
+        "title": "ダンジョンデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 35,
+        "key": "raids",
+        "title": "レイドデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 36,
+        "key": "rewards-drops",
+        "title": "報酬・ドロップデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 37,
+        "key": "professions",
+        "title": "生活スキルデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 38,
+        "key": "gathering-spots",
+        "title": "採集場所データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 39,
+        "key": "materials-ingredients",
+        "title": "素材・Ingredientsデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 40,
+        "key": "crafting-recipes",
+        "title": "クラフトレシピデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 41,
+        "key": "gathering-tools",
+        "title": "採集道具データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 42,
+        "key": "regions-towns",
+        "title": "地域・街データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 43,
+        "key": "transportation",
+        "title": "移動手段データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 44,
+        "key": "discoveries",
+        "title": "Discoveriesデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 45,
+        "key": "secret-discoveries",
+        "title": "Secret Discoveriesデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 46,
+        "key": "loot-chests",
+        "title": "Loot Chestデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 47,
+        "key": "lootruns",
+        "title": "Lootrunデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 48,
+        "key": "world-events",
+        "title": "ワールドイベントデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 49,
+        "key": "guilds",
+        "title": "ギルド関連データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 50,
+        "key": "guild-wars",
+        "title": "Guild Warデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 51,
+        "key": "guild-raids",
+        "title": "Guild Raidデータベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 52,
+        "key": "market-prices",
+        "title": "取引相場データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 53,
+        "key": "game-changes",
+        "title": "ゲームバージョン・変更履歴データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      },
+      {
+        "specItem": 54,
+        "key": "translations",
+        "title": "日英翻訳用語データベース",
+        "approvedRecordIds": null,
+        "recordTotal": null
+      }
+    ],
+    "registrationConditions": [
+      "対象ID・母数・対応ゲーム版・出典・利用条件を個別に承認",
+      "非公開候補は承認済み非公開環境またはローカルに隔離。公開リポジトリに未承認非公開データを置かない",
+      "認証情報・個人情報・無断取得・課金設定・権限変更なし",
+      "スキーマ・固有ID・日英名称・参照・品質・手動編集保護・承認保護・差分・競合検査",
+      "登録前の独立バックアップ保存先・復元条件を承認し、必要な実バックアップ・復元確認",
+      "個別承認後に登録し、実データの回帰・公開ゲート・成果物照合を実施"
+    ],
+    "releaseHold": [
+      "正式リリース54条件未評価",
+      "主要記事・主要データの対象ID・母数未確定",
+      "品質未確認242・セキュリティ要確認11・A-04修正候補12未解消",
+      "実機・実ゲーム・外部到達性・実データ増加時・永続バックアップ未検証",
+      "定期実行・通知・正式リリース最終承認なし"
+    ],
+    "verification": {
+      "commit": "84e7cc682836a39c79ab4465a7df502ea7a4ec9c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47621204739",
+      "conclusion": "success",
+      "steps": 43,
+      "dedicatedTests": 14
+    },
+    "status": "隔離検証完了・条件付き移行判定",
+    "nextStageApproval": "未承認",
+    "snapshotVerificationNote": "G-03移行時点の固定基準検査。登録開始前に固定基準保存・通常回帰への切り分けが必要。"
+  },
+  "tasks": {
+    "wikiVersion": "ver.0.140.0",
+    "tasks": [
+      {
+        "id": "A-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "A-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "A-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "A-04",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "A-05",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-04",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-05",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "B-06",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-04",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-05",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-06",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-07",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-08",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-09",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-10",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "C-11",
+        "status": "完了",
+        "releaseScope": "任意"
+      },
+      {
+        "id": "D-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-04",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-05",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-06",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-07",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-08",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "D-09",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "E-01",
+        "status": "完了",
+        "releaseScope": "任意"
+      },
+      {
+        "id": "E-02",
+        "status": "完了",
+        "releaseScope": "任意"
+      },
+      {
+        "id": "E-03",
+        "status": "完了",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "E-04",
+        "status": "完了",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "E-05",
+        "status": "完了",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "E-06",
+        "status": "完了",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "E-07",
+        "status": "未着手",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "E-08",
+        "status": "未着手",
+        "releaseScope": "リリース後"
+      },
+      {
+        "id": "F-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-04",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-05",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-06",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-07",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "F-08",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "G-01",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "G-02",
+        "status": "完了",
+        "releaseScope": "必須"
+      },
+      {
+        "id": "G-03",
+        "status": "完了",
+        "releaseScope": "必須"
+      }
+    ]
+  },
+  "progress": {
+    "wikiVersion": "ver.0.140.0",
+    "taskProgress": {
+      "completion": {
+        "numerator": 48,
+        "denominator": 50,
+        "percent": 96
+      }
+    },
+    "sources": {
+      "publication": {
+        "commit": "0f30d9f6a999fa43ce4c069a3649c2e7bc6e2fae",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47618972015",
+        "conclusion": "success"
+      }
+    }
+  },
+  "criteria": {
+    "schemaVersion": 1,
+    "project": "Wynncraft 日本語攻略Wiki",
+    "wikiVersion": "ver.0.96.0",
+    "targetVersion": "ver.1.0.0",
+    "approvedAt": "2026-12-03",
+    "scopeApproval": "承認済み",
+    "formalReleaseApproval": "未承認",
+    "releaseDate": null,
+    "baselineCommit": "4d71e5efcef6b1ea9301f638b24db08c56662ec8",
+    "sourceOfSpecifications": "AGENTS.md",
+    "taskSource": "management/tasks.json",
+    "scopeRules": {
+      "required": "正式リリース前に完了・検証",
+      "optional": "リリースまでに完成できれば追加",
+      "postRelease": "ver.1.0.0以降に対応",
+      "dependencies": "既存依存関係を維持。必須範囲変更は別途承認。",
+      "articleAndDataTotals": "具体的総数・対象IDは後続工程で承認。主要記事の65区分を記事件数として扱わない。",
+      "evaluation": "54判定条件は別途根拠に基づき評価する。未評価を不合格または合格と扱わない。重大な問題・未達成必須条件がある場合は正式リリースを保留。公開中の任意機能も品質・安全性基準を満たす。外部API未導入時の連携検査は適用範囲を判定・記録し、安全条件を免除しない。",
+      "operations": "自動化を後回しにする場合も手動運営手順を整備。定期実行・外部サービス・正式リリースは別途承認。",
+      "audit": "A-04の12修正候補は未承認のまま。既存仕様を変更しない。",
+      "counting": "既存6857詳細仕様は維持。ここで承認されたリリース範囲・判定条件は別集計。"
+    },
+    "taskClassifications": [
+      {
+        "id": "A-01",
+        "title": "制作タスク管理ファイルの作成",
+        "scope": "必須"
+      },
+      {
+        "id": "A-02",
+        "title": "制作進捗データのJSON管理",
+        "scope": "必須"
+      },
+      {
+        "id": "A-03",
+        "title": "管理用進捗ダッシュボードの構築",
+        "scope": "必須"
+      },
+      {
+        "id": "A-04",
+        "title": "仕様間の矛盾・重複の総合点検",
+        "scope": "必須"
+      },
+      {
+        "id": "A-05",
+        "title": "正式リリース必須項目の確定",
+        "scope": "必須"
+      },
+      {
+        "id": "B-01",
+        "title": "共通JSONスキーマの構築",
+        "scope": "必須"
+      },
+      {
+        "id": "B-02",
+        "title": "固有ID・参照関係の管理",
+        "scope": "必須"
+      },
+      {
+        "id": "B-03",
+        "title": "日英翻訳用語データベースの構築",
+        "scope": "必須"
+      },
+      {
+        "id": "B-04",
+        "title": "カテゴリー別データベースの構築",
+        "scope": "必須"
+      },
+      {
+        "id": "B-05",
+        "title": "データの検証・差分・履歴管理",
+        "scope": "必須"
+      },
+      {
+        "id": "B-06",
+        "title": "JSONから一覧表・記事への反映機能",
+        "scope": "必須"
+      },
+      {
+        "id": "C-01",
+        "title": "検索・絞り込み機能の共通化",
+        "scope": "必須"
+      },
+      {
+        "id": "C-02",
+        "title": "比較・評価・ランキング機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "C-03",
+        "title": "レーダーチャート・棒グラフの検証",
+        "scope": "必須"
+      },
+      {
+        "id": "C-04",
+        "title": "計算機の共通処理・入力検証",
+        "scope": "必須"
+      },
+      {
+        "id": "C-05",
+        "title": "攻略チェックリストの共通化",
+        "scope": "必須"
+      },
+      {
+        "id": "C-06",
+        "title": "ブラウザ保存・復元機能の改善",
+        "scope": "必須"
+      },
+      {
+        "id": "C-07",
+        "title": "座標・コマンドコピー機能の検証",
+        "scope": "必須"
+      },
+      {
+        "id": "C-08",
+        "title": "画像拡大・ネタバレ防止機能の検証",
+        "scope": "必須"
+      },
+      {
+        "id": "C-09",
+        "title": "WynnBuilder連携の検証・改善",
+        "scope": "必須"
+      },
+      {
+        "id": "C-10",
+        "title": "探索マップ・統合検索の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "C-11",
+        "title": "更新履歴の検索・絞り込み機能",
+        "scope": "任意"
+      },
+      {
+        "id": "D-01",
+        "title": "初心者ガイドの表示・攻略支援整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-02",
+        "title": "職業・ビルド独自機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-03",
+        "title": "レベリング計算・比較機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-04",
+        "title": "クエスト攻略機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-05",
+        "title": "装備・アイテム計算機の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-06",
+        "title": "ダンジョン・レイド独自機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-07",
+        "title": "生活スキル計算・検索機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-08",
+        "title": "探索独自機能の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "D-09",
+        "title": "ギルド独自機能・専用計算機の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "E-01",
+        "title": "Wynncraft公式APIの調査・接続",
+        "scope": "任意"
+      },
+      {
+        "id": "E-02",
+        "title": "攻略情報収集・変換処理の構築",
+        "scope": "任意"
+      },
+      {
+        "id": "E-03",
+        "title": "ゲームアップデート差分検出機能",
+        "scope": "リリース後"
+      },
+      {
+        "id": "E-04",
+        "title": "記事生成・更新候補作成機能",
+        "scope": "リリース後"
+      },
+      {
+        "id": "E-05",
+        "title": "データベース更新候補生成機能",
+        "scope": "リリース後"
+      },
+      {
+        "id": "E-06",
+        "title": "バージョン・更新履歴の自動管理",
+        "scope": "リリース後"
+      },
+      {
+        "id": "E-07",
+        "title": "定期実行・更新通知の設定",
+        "scope": "リリース後"
+      },
+      {
+        "id": "E-08",
+        "title": "定期レポート生成機能",
+        "scope": "リリース後"
+      },
+      {
+        "id": "F-01",
+        "title": "JavaScript単体テスト環境の構築",
+        "scope": "必須"
+      },
+      {
+        "id": "F-02",
+        "title": "ブラウザE2Eテスト環境の構築",
+        "scope": "必須"
+      },
+      {
+        "id": "F-03",
+        "title": "データ・記事品質検査機能",
+        "scope": "必須"
+      },
+      {
+        "id": "F-04",
+        "title": "リンク・参照・メタデータ検査",
+        "scope": "必須"
+      },
+      {
+        "id": "F-05",
+        "title": "GitHub Actions検証処理の整備",
+        "scope": "必須"
+      },
+      {
+        "id": "F-06",
+        "title": "権限・認証情報・依存コードの検査",
+        "scope": "必須"
+      },
+      {
+        "id": "F-07",
+        "title": "独立バックアップ・復元機能",
+        "scope": "必須"
+      },
+      {
+        "id": "F-08",
+        "title": "端末別表示・アクセシビリティ検証",
+        "scope": "必須"
+      },
+      {
+        "id": "G-01",
+        "title": "テスト用データによる機能間連携確認",
+        "scope": "必須"
+      },
+      {
+        "id": "G-02",
+        "title": "全機能の実装状況・残課題の再集計",
+        "scope": "必須"
+      },
+      {
+        "id": "G-03",
+        "title": "データ登録・記事制作工程への移行判定",
+        "scope": "必須"
+      }
+    ],
+    "taskCounts": {
+      "required": 41,
+      "optional": 3,
+      "postRelease": 6
+    },
+    "articles": {
+      "scope": "主要記事",
+      "topicCount": 65,
+      "articleTotal": null,
+      "categories": [
+        {
+          "id": "ART-01",
+          "title": "初心者ガイド",
+          "scope": "主要記事",
+          "topics": [
+            "Wynncraftの始め方",
+            "おすすめMODパック",
+            "Prism Launcherの導入方法",
+            "基本システム",
+            "序盤の進め方（Lv.1～30）",
+            "おすすめ設定・キー配置",
+            "金策の基本",
+            "復帰勢向けガイド"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-02",
+          "title": "職業・ビルド",
+          "scope": "主要記事",
+          "topics": [
+            "基本5職業の解説",
+            "全15アーキタイプの解説",
+            "主要アビリティ・スキルの解説",
+            "6レベル帯のビルド案（成立確認済み・適用可能な構成）",
+            "主要用途別ビルド",
+            "WynnBuilder連携・ビルド評価"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-03",
+          "title": "レベリング",
+          "scope": "主要記事",
+          "topics": [
+            "レベル上限までの育成ルート",
+            "レベル帯別おすすめ狩場",
+            "経験値増加装備",
+            "経験値ブースト・効率化",
+            "ソロ・パーティーレベリング",
+            "レベリング効率比較"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-04",
+          "title": "クエスト攻略",
+          "scope": "主要記事",
+          "topics": [
+            "クエスト一覧・検索機能",
+            "序盤の優先クエスト攻略",
+            "重要な解放クエスト攻略",
+            "攻略手順・座標・ギミック解説",
+            "ボス攻略・報酬情報",
+            "ネタバレ対策"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-05",
+          "title": "装備・アイテム",
+          "scope": "主要記事",
+          "topics": [
+            "装備・アイテム一覧",
+            "主要武器・防具・アクセサリー",
+            "レアリティ・セット装備",
+            "鑑定・ステータスの解説",
+            "Powderの解説",
+            "Crafted装備の解説",
+            "入手方法・取引相場",
+            "装備評価・比較"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-06",
+          "title": "ダンジョン・レイド",
+          "scope": "主要記事",
+          "topics": [
+            "コンテンツ一覧・参加条件",
+            "主要ダンジョン攻略",
+            "主要レイド攻略",
+            "ボス・ギミック解説",
+            "報酬・交換アイテム",
+            "おすすめビルド・パーティー編成",
+            "周回効率・難易度比較"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-07",
+          "title": "生活スキル",
+          "scope": "主要記事",
+          "topics": [
+            "生活スキルの基本システム",
+            "全4採集スキルの解説",
+            "全8製作スキルの解説",
+            "生活スキルのレベリング",
+            "採集場所・素材・Ingredients",
+            "採集道具・経験値補正",
+            "クラフトレシピ・製作方法",
+            "金策・効率比較"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-08",
+          "title": "探索",
+          "scope": "主要記事",
+          "topics": [
+            "探索コンテンツの基本システム",
+            "主要地域・街・施設",
+            "移動手段・ファストトラベル",
+            "Discoveries・Secret Discoveries",
+            "Loot Chest・宝箱",
+            "Lootrun攻略",
+            "ワールドイベント・特殊エリア",
+            "おすすめ探索ルート",
+            "マップ・進捗・統合検索"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        },
+        {
+          "id": "ART-09",
+          "title": "ギルド",
+          "scope": "主要記事",
+          "topics": [
+            "ギルドの基本システム",
+            "ギルドに所属するメリット",
+            "Guild Warの基本システム",
+            "Guild War攻略",
+            "Guild War向けビルド・編成",
+            "Guild Raid攻略",
+            "ギルド関連報酬・育成"
+          ],
+          "approvedArticleIds": null,
+          "articleTotal": null
+        }
+      ]
+    },
+    "database": {
+      "scope": "主要データ",
+      "managementTypeCount": 40,
+      "types": [
+        {
+          "specItem": 15,
+          "title": "職業データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 16,
+          "title": "アーキタイプデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 17,
+          "title": "アビリティ・スキルデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 18,
+          "title": "武器データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 19,
+          "title": "防具データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 20,
+          "title": "アクセサリーデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 21,
+          "title": "その他アイテムデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 22,
+          "title": "Mythic装備データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 23,
+          "title": "セット装備データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 24,
+          "title": "Powderデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 25,
+          "title": "Tome・Aspectデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 26,
+          "title": "Crafted装備データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 27,
+          "title": "ビルドデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 28,
+          "title": "レベリング・狩場データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 29,
+          "title": "必要経験値データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 30,
+          "title": "クエストデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 31,
+          "title": "NPCデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 32,
+          "title": "モブデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 33,
+          "title": "ボスデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 34,
+          "title": "ダンジョンデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 35,
+          "title": "レイドデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 36,
+          "title": "報酬・ドロップデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 37,
+          "title": "生活スキルデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 38,
+          "title": "採集場所データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 39,
+          "title": "素材・Ingredientsデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 40,
+          "title": "クラフトレシピデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 41,
+          "title": "採集道具データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 42,
+          "title": "地域・街データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 43,
+          "title": "移動手段データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 44,
+          "title": "Discoveriesデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 45,
+          "title": "Secret Discoveriesデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 46,
+          "title": "Loot Chestデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 47,
+          "title": "Lootrunデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 48,
+          "title": "ワールドイベントデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 49,
+          "title": "ギルド関連データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 50,
+          "title": "Guild Warデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 51,
+          "title": "Guild Raidデータベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 52,
+          "title": "取引相場データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 53,
+          "title": "ゲームバージョン・変更履歴データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        },
+        {
+          "specItem": 54,
+          "title": "日英翻訳用語データベース",
+          "structureRequired": true,
+          "approvedRecordIds": null,
+          "recordTotal": null
+        }
+      ],
+      "recordTotal": null,
+      "rule": "全40種類の管理構造を整備し、正式リリース必須記事に必要なデータを登録・検証する。"
+    },
+    "gates": {
+      "conditionCount": 54,
+      "groups": [
+        {
+          "id": "A",
+          "title": "仕様・制作管理",
+          "conditions": [
+            {
+              "id": "REL-A-01",
+              "title": "全11大項目の確定仕様を登録済み",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-A-02",
+              "title": "重大な仕様矛盾を解消済み",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-A-03",
+              "title": "正式リリース必須範囲を承認済み",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-A-04",
+              "title": "必須制作タスクを完了済み",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-A-05",
+              "title": "未完成・リリース後対応項目を記録済み",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "機能・データ・記事",
+          "conditions": [
+            {
+              "id": "REL-B-01",
+              "title": "正式リリース必須機能の実装完了",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-B-02",
+              "title": "正式リリース必須記事の完成",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-B-03",
+              "title": "正式リリース必須データの登録完了",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-B-04",
+              "title": "記事とデータベースの整合性確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-B-05",
+              "title": "未完成記事・未実装機能の誤表示防止",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "品質確認",
+          "conditions": [
+            {
+              "id": "REL-C-01",
+              "title": "情報源・情報確認日・ゲームバージョンの確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-02",
+              "title": "攻略情報・数値・計算式の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-03",
+              "title": "ビルド構成・攻略手順・座標の確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-04",
+              "title": "日英翻訳・用語の統一",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-05",
+              "title": "評価・比較・ランキングの根拠確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-06",
+              "title": "著作権・画像利用許諾の確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-07",
+              "title": "未確認情報・旧情報の適切な処理",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-C-08",
+              "title": "重大な誤情報の解消",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "title": "総合動作検証",
+          "conditions": [
+            {
+              "id": "REL-D-01",
+              "title": "PC・スマートフォン・主要ブラウザでの検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-02",
+              "title": "検索・絞り込み・比較機能の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-03",
+              "title": "計算機・グラフの検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-04",
+              "title": "攻略チェックリスト・進捗保存の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-05",
+              "title": "ブラウザデータ保存・復元の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-06",
+              "title": "コピー・画像・ネタバレ防止機能の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-07",
+              "title": "データベース連携の検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-08",
+              "title": "内部・外部リンクと画像参照の確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-09",
+              "title": "MkDocs厳格ビルドの成功",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-10",
+              "title": "公開環境の主要機能検証",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-11",
+              "title": "パフォーマンス・アクセシビリティの確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-D-12",
+              "title": "重大な不具合の解消・回帰テスト",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "title": "セキュリティ・バックアップ",
+          "conditions": [
+            {
+              "id": "REL-E-01",
+              "title": "GitHub・自動化のアクセス権限確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-02",
+              "title": "認証情報・個人情報の混入検査",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-03",
+              "title": "依存ライブラリの脆弱性確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-04",
+              "title": "ユーザー入力・保存データの安全性確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-05",
+              "title": "公開サイト・外部API連携の安全性確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-06",
+              "title": "正式リリース前の独立バックアップ取得",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-07",
+              "title": "バックアップの完全性確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-08",
+              "title": "復元テストの合格",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-E-09",
+              "title": "重大なセキュリティ問題の解消",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "F",
+          "title": "運営準備",
+          "conditions": [
+            {
+              "id": "REL-F-01",
+              "title": "記事の追加・更新手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-02",
+              "title": "ゲームアップデートへの対応手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-03",
+              "title": "データベース更新・品質検査手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-04",
+              "title": "コミット・デプロイ・バージョン管理手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-05",
+              "title": "不具合・セキュリティ事故対応手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-06",
+              "title": "障害時のバックアップ・復元手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-07",
+              "title": "制作進捗・タスク管理手順の整備",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-F-08",
+              "title": "必須自動化機能の検証と未設定機能の明示",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "id": "G",
+          "title": "最終リリース判定",
+          "conditions": [
+            {
+              "id": "REL-G-01",
+              "title": "リリース候補版の確定",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-02",
+              "title": "候補版の最終品質・動作確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-03",
+              "title": "未達成の必須条件がないことの確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-04",
+              "title": "未解決の重大問題がないことの確認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-05",
+              "title": "リリース後対応項目の整理",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-06",
+              "title": "正式リリース判定結果の提示",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            },
+            {
+              "id": "REL-G-07",
+              "title": "運営者による最終承認",
+              "required": true,
+              "status": "未評価",
+              "verifiedAt": null,
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "evaluationTargetCommit": null,
+      "evaluationStatus": "未実施"
+    },
+    "finalDecision": "未判定"
+  },
+  "audit": {
+    "version": "ver.0.140.0",
+    "completion": {
+      "numerator": 48,
+      "denominator": 50,
+      "percent": 96
+    },
+    "tasks": [
+      {
+        "id": "A-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "A-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "A-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "A-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "A-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "B-06",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-06",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-07",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-08",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-09",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-10",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "C-11",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-06",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-07",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-08",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "D-09",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-06",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-07",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "E-08",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-04",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-05",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-06",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-07",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "F-08",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "G-01",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "G-02",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      },
+      {
+        "id": "G-03",
+        "evidenceStatus": "台帳参照あり",
+        "missingPaths": []
+      }
+    ],
+    "specifications": {
+      "guides": {
+        "初心者ガイドの仕様": 88,
+        "職業・ビルドの仕様": 164,
+        "レベリングの仕様": 147,
+        "クエスト攻略の仕様": 241,
+        "装備・アイテムの仕様": 432,
+        "ダンジョン・レイドの仕様": 550,
+        "生活スキルの仕様": 652,
+        "探索の仕様": 837,
+        "ギルドの仕様": 603
+      },
+      "operations": {
+        "ChatGPTとの連携": 78,
+        "攻略情報の調査・収集": 129,
+        "記事作成の自動化": 176,
+        "ゲームアップデートへの対応": 172,
+        "データベースの自動更新": 236,
+        "情報の正確性・品質管理": 254,
+        "GitHub・公開サイトの自動管理": 231,
+        "バージョン・更新履歴の管理": 187,
+        "定期実行・更新通知": 240,
+        "動作検証・不具合修正": 334,
+        "セキュリティ・バックアップ": 314,
+        "制作進捗・タスク管理": 354,
+        "正式リリース・リリース後の運営": 438
+      },
+      "total": 6857,
+      "individualImplementationCompletion": null
+    },
+    "categories": [
+      {
+        "title": "初心者ガイド",
+        "path": "docs/guide/",
+        "markdownPages": 9,
+        "articleCompletion": null
+      },
+      {
+        "title": "職業・ビルド",
+        "path": "docs/classes/",
+        "markdownPages": 21,
+        "articleCompletion": null
+      },
+      {
+        "title": "レベリング",
+        "path": "docs/leveling/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "クエスト攻略",
+        "path": "docs/quests/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "装備・アイテム",
+        "path": "docs/items/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "ダンジョン・レイド",
+        "path": "docs/endgame/",
+        "markdownPages": 1,
+        "articleCompletion": null
+      },
+      {
+        "title": "生活スキル",
+        "path": "docs/professions/",
+        "markdownPages": 20,
+        "articleCompletion": null
+      },
+      {
+        "title": "探索",
+        "path": "docs/exploration/",
+        "markdownPages": 15,
+        "articleCompletion": null
+      },
+      {
+        "title": "ギルド",
+        "path": "docs/guilds/",
+        "markdownPages": 8,
+        "articleCompletion": null
+      }
+    ],
+    "databases": [
+      {
+        "key": "classes",
+        "records": 0
+      },
+      {
+        "key": "archetypes",
+        "records": 0
+      },
+      {
+        "key": "abilities",
+        "records": 0
+      },
+      {
+        "key": "weapons",
+        "records": 0
+      },
+      {
+        "key": "armour",
+        "records": 0
+      },
+      {
+        "key": "accessories",
+        "records": 0
+      },
+      {
+        "key": "other-items",
+        "records": 0
+      },
+      {
+        "key": "mythic-items",
+        "records": 0
+      },
+      {
+        "key": "item-sets",
+        "records": 0
+      },
+      {
+        "key": "powders",
+        "records": 0
+      },
+      {
+        "key": "tomes-aspects",
+        "records": 0
+      },
+      {
+        "key": "crafted-items",
+        "records": 0
+      },
+      {
+        "key": "builds",
+        "records": 0
+      },
+      {
+        "key": "leveling-spots",
+        "records": 0
+      },
+      {
+        "key": "experience",
+        "records": 0
+      },
+      {
+        "key": "quests",
+        "records": 0
+      },
+      {
+        "key": "npcs",
+        "records": 0
+      },
+      {
+        "key": "mobs",
+        "records": 0
+      },
+      {
+        "key": "bosses",
+        "records": 0
+      },
+      {
+        "key": "dungeons",
+        "records": 0
+      },
+      {
+        "key": "raids",
+        "records": 0
+      },
+      {
+        "key": "rewards-drops",
+        "records": 0
+      },
+      {
+        "key": "professions",
+        "records": 0
+      },
+      {
+        "key": "gathering-spots",
+        "records": 0
+      },
+      {
+        "key": "materials-ingredients",
+        "records": 0
+      },
+      {
+        "key": "crafting-recipes",
+        "records": 0
+      },
+      {
+        "key": "gathering-tools",
+        "records": 0
+      },
+      {
+        "key": "regions-towns",
+        "records": 0
+      },
+      {
+        "key": "transportation",
+        "records": 0
+      },
+      {
+        "key": "discoveries",
+        "records": 0
+      },
+      {
+        "key": "secret-discoveries",
+        "records": 0
+      },
+      {
+        "key": "loot-chests",
+        "records": 0
+      },
+      {
+        "key": "lootruns",
+        "records": 0
+      },
+      {
+        "key": "world-events",
+        "records": 0
+      },
+      {
+        "key": "guilds",
+        "records": 0
+      },
+      {
+        "key": "guild-wars",
+        "records": 0
+      },
+      {
+        "key": "guild-raids",
+        "records": 0
+      },
+      {
+        "key": "market-prices",
+        "records": 0
+      },
+      {
+        "key": "game-changes",
+        "records": 0
+      },
+      {
+        "key": "translations",
+        "records": 0
+      }
+    ],
+    "quality": {
+      "totals": {
+        "error": 0,
+        "warning": 0,
+        "unconfirmed": 242,
+        "hold": 0
+      },
+      "byCode": [
+        {
+          "severity": "unconfirmed",
+          "code": "ANCHOR_REVIEW",
+          "count": 1
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_DATE_MISSING",
+          "count": 9
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_GAME_VERSION_MISSING",
+          "count": 9
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_REVIEW_REQUIRED",
+          "count": 76
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_SOURCE_MISSING",
+          "count": 72
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "ARTICLE_VERIFIED_DATE_MISSING",
+          "count": 49
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "EXTERNAL_LINK_OR_LICENSE_REVIEW",
+          "count": 25
+        },
+        {
+          "severity": "unconfirmed",
+          "code": "NO_GAME_RECORDS",
+          "count": 1
+        }
+      ]
+    },
+    "security": [
+      {
+        "severity": "review",
+        "code": "ACTION_NOT_SHA_PINNED",
+        "count": 2
+      },
+      {
+        "severity": "review",
+        "code": "BINARY_MANUAL_REVIEW",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "DEPENDENCY_NOT_PINNED",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "FILE_DELETE",
+        "count": 2
+      },
+      {
+        "severity": "review",
+        "code": "HISTORY_SCOPE_LIMITED",
+        "count": 1
+      },
+      {
+        "severity": "review",
+        "code": "NETWORK_CALL",
+        "count": 4
+      }
+    ],
+    "writeAllowed": false,
+    "publicationAllowed": false
+  }
+}
