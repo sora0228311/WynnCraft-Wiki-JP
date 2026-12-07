@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "scope": "公式公開告知・公式Wiki版履歴・公式FAQ・API文書の版識別メタデータのみ。ゲーム実データは取得・登録しない。",
+  "wikiVersionAtReview": "ver.0.142.0",
+  "game": {
+    "latestDocumentedMain": "2.2.6",
+    "latestAnnouncedHotfix": "2.2.6_1",
+    "targetCandidate": "2.2.6_1",
+    "approvedTarget": null,
+    "observedLiveVersion": null,
+    "status": "candidate_only",
+    "evidence": [
+      {
+        "sourceId": "SRC-05",
+        "url": "https://wynncraft.com/news/blog/824",
+        "access": "indexed_announcement",
+        "version": "2.2.6",
+        "date": "2026-11-20",
+        "dateKind": "announced_release_day",
+        "note": "告知上の予定日。時刻のタイムゾーン・実稼働は未確認。"
+      },
+      {
+        "sourceId": "SRC-02",
+        "url": "https://wynncraft.wiki.gg/wiki/Update",
+        "access": "indexed_history",
+        "version": "2.2.6",
+        "date": "2026-11-20",
+        "dateKind": "listed_release_day",
+        "note": "版履歴上の最新掲載メイン更新。本文・素材の転載なし。"
+      },
+      {
+        "sourceId": "SRC-05",
+        "url": "https://wynncraft.com/news/blog/825",
+        "access": "indexed_announcement",
+        "version": "2.2.6_1",
+        "date": "2026-11-20",
+        "dateKind": "publication_day",
+        "note": "全ワールドへの反映予定の告知。直接ページ本文抽出不可、検索表示で確認。実稼働日は未確認。"
+      },
+      {
+        "sourceId": "SRC-05",
+        "url": "https://wynncraft.com/news/blog/718",
+        "access": "indexed_announcement",
+        "version": "2.2.5",
+        "date": "2026-10-16",
+        "dateKind": "announced_release_day",
+        "note": "以前のメイン更新の例。現行対象に自動適用しない。"
+      }
+    ],
+    "limitations": "公式ニュース一覧・Hotfix正規本文を直接抽出できず、検索索引の網羅性・全ワールドの適用状態・未掲載修正は保証不能。2.2.6_1より新しい告知は今回の検索で未発見。個別記事・DBの対応版は未確認のまま維持。"
+  },
+  "minecraft": {
+    "edition": "Java Edition",
+    "minimum": "1.21.4",
+    "upperBound": null,
+    "recommendation": "latest_client_per_official_faq",
+    "exactLatestClient": null,
+    "bedrockSupported": false,
+    "sourceId": "SRC-01",
+    "url": "https://wynncraft.com/community/faq",
+    "note": "公式FAQ記載の下限。全上位版の実接続やMOD互換性を保証しない。最新クライアントの具体版は未確認。"
+  },
+  "api": {
+    "major": "v3",
+    "latestDocumentedRevision": "v3.7.2",
+    "revisionDate": "2026-05-14",
+    "sourceId": "SRC-04",
+    "introUrl": "https://docs.wynncraft.com/welcome",
+    "changelogUrl": "https://docs.wynncraft.com/2026-05-14-v3-7-2",
+    "liveRevision": null,
+    "legacy": [
+      "v1",
+      "v2"
+    ],
+    "note": "公式文書ナビゲーション上の最新掲載改訂。実APIリクエストなし。正規利用規約・再配布条件保留。"
+  },
+  "rules": {
+    "preserveExactGameVersion": true,
+    "unknownAsNull": true,
+    "versionAxes": [
+      "wynncraft",
+      "minecraft",
+      "api",
+      "wiki"
+    ],
+    "crossVersionCarryForward": false,
+    "automaticTargetApproval": false,
+    "automaticRecordUpdate": false,
+    "registrationAllowed": false,
+    "acquisitionAllowed": false,
+    "publicationAllowed": false,
+    "periodicExecutionAllowed": false
+  },
+  "approval": {
+    "status": "hold",
+    "evidence": null,
+    "approvedOn": null
+  }
+}

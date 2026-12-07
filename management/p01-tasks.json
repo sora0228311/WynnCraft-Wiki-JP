@@ -136,7 +136,7 @@
         }
       ],
       "updatedAt": "2026-12-07",
-      "verificationStatus": "第1回全45ステップ・専用12テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全45・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-07",
       "relatedVersion": "ver.0.142.0",
       "relatedCommit": "94c07408789b83068d0415d99f8e3c24dd1a570b",
@@ -147,20 +147,35 @@
           "conclusion": "success",
           "steps": 45,
           "dedicatedTests": 12
+        },
+        {
+          "runId": 47790411915,
+          "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
+          "conclusion": "success",
+          "verify": 45,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-03",
       "title": "対応ゲーム版",
-      "status": "未着手",
+      "status": "作業中",
       "dependencies": [
         "P-01-02"
       ],
       "completionCriteria": "ゲーム版・API版・Minecraft版を区別。出典・確認日・対象版の候補を記録。",
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/game-version-policy.json",
+        "management/game-version-policy.md",
+        "scripts/data/game-version-policy.py",
+        "tests/data/test_game_version_policy.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "evidence": [],
-      "updatedAt": "2026-12-06"
+      "updatedAt": "2026-12-07",
+      "verificationStatus": "公式版候補と未確認事項の整理済み、隔離検証待ち"
     },
     {
       "id": "P-01-04",

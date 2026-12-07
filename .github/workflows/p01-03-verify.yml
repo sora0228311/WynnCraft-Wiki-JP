@@ -1,0 +1,11 @@
+name: P-01-03 isolated verification
+on:
+  push:
+    branches: [p01-03-game-version]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "7b8a814eaa1e92fe838a9c131b9cdb5a8cd5d42d",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47741291693",
+      "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47790411915",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -2468,8 +2468,9 @@
       "conclusion": "success"
     },
     "currentBuildAndDeploy": {
-      "conclusion": null,
-      "note": "今回main反映後の結果未確認"
+      "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47790411915",
+      "conclusion": "success"
     },
     "unitTesting": {
       "status": "完了（単体テスト環境構築・代表計算関数検証済み）",
