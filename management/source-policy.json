@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "scope": "公開規約・公開ドキュメント・ライセンスの読み取り専用調査。ゲーム実データ/API応答・投稿・動画・画像の収集なし。",
+  "sourceSpecification": "AGENTS.md 11-2 A/H",
+  "approvedScope": "P-01-02 制作のみ",
+  "acquisitionAllowed": false,
+  "publicationAllowed": false,
+  "automaticApproval": false,
+  "gameVersion": null,
+  "sourceCount": 15,
+  "sources": [
+    {
+      "id": "SRC-01",
+      "name": "Wynncraft公式サイト",
+      "classification": "official",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://wynncraft.com/tos"
+      ],
+      "reviewSummary": "2026-05-18改訂。複製・改変・ミラー・ユーザーデータ収集等に制限。個人的・非商用の一時利用許諾でありWiki再配布の根拠としない。",
+      "remaining": "個別の権利・公開条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-02",
+      "name": "Wynncraft公式Wiki",
+      "classification": "official-community",
+      "reviewState": "conflict",
+      "evidenceUrls": [
+        "https://wynncraft.wiki.gg/wiki/Wynncraft_Wiki%3ACopyrights",
+        "https://wynncraft.wiki.gg/wiki/Wynncraft_Wiki%3AAbout"
+      ],
+      "reviewSummary": "検索表示で著作権ページはCC BY-NC-SA 3.0、Aboutのフッターは4.0。著作権ページ本文は直接閲覧不可。適用版・素材別例外未確定。",
+      "remaining": "適用ライセンス・帰属・継承・第三者素材を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-03",
+      "name": "Wynncraft公式フォーラム",
+      "classification": "official-platform",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://forums.wynncraft.com/help/terms/"
+      ],
+      "reviewSummary": "投稿者からフォーラム運営者への許諾は第三者Wikiへの許諾ではない。投稿ごとの出典と権利を確認。",
+      "remaining": "投稿者・権利者別に確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-04",
+      "name": "Wynncraft公式API",
+      "classification": "official",
+      "reviewState": "unresolved",
+      "evidenceUrls": [
+        "https://wynncraft.com/api-terms",
+        "https://wynncraft.com/api-terms/",
+        "https://docs.wynncraft.com/welcome",
+        "https://docs.wynncraft.com/privacy",
+        "https://wynncraft-website.pages.dev/api-terms"
+      ],
+      "reviewSummary": "正規API規約は本文抽出不可、代替URL検索表示のみ。API v3文書で6バケット各ゲスト50/分・認証120/分、GETの経路別キャッシュを確認。これは取得許可ではない。",
+      "remaining": "正規規約・再配布・キャッシュ・利用目的・個人情報条件の確認と別承認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-05",
+      "name": "Wynncraft公式アップデート情報",
+      "classification": "official",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://wynncraft.com/tos",
+        "https://wynncraft.com/"
+      ],
+      "reviewSummary": "公式サイト規約を適用。パッチごとの版・日付・原文はP-01-03以降の承認済み調査。",
+      "remaining": "対象告知の正規URL・版・公開日・利用条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-06",
+      "name": "Wynncraft公式Discordの公開情報",
+      "classification": "official-platform",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://discord.com/terms"
+      ],
+      "reviewSummary": "プラットフォームは無断スクレイピングを禁止。公式サーバーの投稿・閲覧権限は未確認。",
+      "remaining": "公開性・投稿者権利を個別確認。BOT・招待・ログ収集なし",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-07",
+      "name": "Wynncraft公式YouTube",
+      "classification": "official-platform",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://jp.youtube.com/t/terms"
+      ],
+      "reviewSummary": "無断自動取得制限。公式チャンネル内の各動画の権利未確認。",
+      "remaining": "動画URL・公開性・素材・個別条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-08",
+      "name": "WynnBuilder",
+      "classification": "community",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://github.com/hppeng-wynn/hppeng-wynn.github.io",
+        "https://forums.wynncraft.com/threads/wynnbuilder-release-thread-now-updated-to-2-0-3.281438/"
+      ],
+      "reviewSummary": "コミュニティ制作の計算機。リポジトリの存在確認のみ、コードライセンスとゲームデータ・計算結果の権利は別。",
+      "remaining": "対象リポジトリ・版・データの条件を照合",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-09",
+      "name": "Wynnventory",
+      "classification": "community",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://github.com/Wynnventory/WynnVentory_Web",
+        "https://github.com/Wynnventory/WynnVentory_Mod"
+      ],
+      "reviewSummary": "Web・MODを区別。MODのCC0表記はサイトデータ・相場・第三者素材の再配布許可とは別。",
+      "remaining": "Webデータ/APIの規約・出典・測定条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-10",
+      "name": "Wynntils関連情報",
+      "classification": "community",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://github.com/Wynntils/Wynntils",
+        "https://github.com/Wynntils/Wynntils/blob/main/LICENSE"
+      ],
+      "reviewSummary": "現行リポジトリのLGPL v3表記。コード条件をゲームデータや画像に拡張しない。",
+      "remaining": "バージョンと素材・データの別条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-11",
+      "name": "コミュニティ制作の攻略サイト",
+      "classification": "community",
+      "reviewState": "unresolved",
+      "evidenceUrls": [],
+      "reviewSummary": "具体的なサイト未選定。一般許諾なし。",
+      "remaining": "サイト・作者・利用条件・版を個別確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-12",
+      "name": "コミュニティ制作の攻略動画",
+      "classification": "community",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://jp.youtube.com/t/terms"
+      ],
+      "reviewSummary": "YouTubeのプラットフォーム条件を確認。具体的な動画・他サービスは未選定。",
+      "remaining": "個別動画・投稿者・プラットフォーム条件を確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-13",
+      "name": "Redditの攻略情報",
+      "classification": "community-platform",
+      "reviewState": "partial",
+      "evidenceUrls": [
+        "https://redditinc.com/policies/user-agreement",
+        "https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy"
+      ],
+      "reviewSummary": "利用規約に無断スクレイピング制限。公開投稿も一括取得・転載の包括許可ではない。",
+      "remaining": "投稿ごとの権利・版・独立検証、個人情報除外",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-14",
+      "name": "ゲーム内での実測・確認",
+      "classification": "first-party-observation",
+      "reviewState": "unresolved",
+      "evidenceUrls": [
+        "https://wynncraft.com/tos"
+      ],
+      "reviewSummary": "実測未実施。ゲーム規約・測定条件を確認し、観測値と公式値を区別。",
+      "remaining": "許可されたプレイ・測定方法、日付、版、再現性",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    },
+    {
+      "id": "SRC-15",
+      "name": "ユーザー提供のスクリーンショット・資料",
+      "classification": "user-provided",
+      "reviewState": "unresolved",
+      "evidenceUrls": [],
+      "reviewSummary": "資料未提供。提供と公開許諾は別。",
+      "remaining": "所有権・第三者素材・公開許諾・個人情報除外を個別確認",
+      "verifiedOn": "2026-12-07",
+      "permissionStatus": "hold",
+      "permissionEvidence": null,
+      "approvedOn": null,
+      "acquisitionAllowed": false,
+      "redistributionAllowed": false,
+      "publicationAllowed": false
+    }
+  ],
+  "api": {
+    "version": "v3",
+    "canonicalTerms": "https://wynncraft.com/api-terms",
+    "canonicalReadable": false,
+    "redistribution": "unconfirmed",
+    "rateLimitDoc": "https://docs.wynncraft.com/welcome",
+    "buckets": [
+      "SHARED",
+      "PLAYER",
+      "GUILD",
+      "ITEMS",
+      "LEADERBOARDS",
+      "MAP"
+    ],
+    "guestRpmPerBucket": 50,
+    "authenticatedRpmPerBucket": 120,
+    "networkAllowed": false,
+    "authAllowed": false,
+    "bulkAllowed": false,
+    "scheduleAllowed": false,
+    "rawPublicationAllowed": false
+  }
+}

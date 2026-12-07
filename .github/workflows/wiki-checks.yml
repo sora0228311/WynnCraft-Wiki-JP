@@ -90,6 +90,13 @@ jobs:
           python tests/data/test_current_phase_review.py --inventory "$RUNNER_TEMP/wiki-unit/implementation-audit.json"
           python scripts/data/current-phase-review.py --inventory "$RUNNER_TEMP/wiki-unit/implementation-audit.json" | tee "$RUNNER_TEMP/wiki-unit/current-phase-review.json"
           git diff --exit-code HEAD
+      - name: Read-only source policy review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/data/test_source_policy.py
+          python scripts/data/source-policy.py | tee "$RUNNER_TEMP/wiki-unit/source-policy.json"
+          git diff --exit-code HEAD
       - name: Package verified site
         shell: bash
         run: |
