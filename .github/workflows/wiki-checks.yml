@@ -97,6 +97,13 @@ jobs:
           python tests/data/test_source_policy.py
           python scripts/data/source-policy.py | tee "$RUNNER_TEMP/wiki-unit/source-policy.json"
           git diff --exit-code HEAD
+      - name: Read-only game version policy review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/data/test_game_version_policy.py
+          python scripts/data/game-version-policy.py | tee "$RUNNER_TEMP/wiki-unit/game-version-policy.json"
+          git diff --exit-code HEAD
       - name: Package verified site
         shell: bash
         run: |

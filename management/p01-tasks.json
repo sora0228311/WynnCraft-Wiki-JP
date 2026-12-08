@@ -19,10 +19,10 @@
     "requiredTotal": 41
   },
   "progress": {
-    "completed": 2,
+    "completed": 3,
     "total": 8,
-    "percent": 25,
-    "next": "P-01-03"
+    "percent": 37.5,
+    "next": "P-01-04"
   },
   "restrictions": {
     "registrationAllowed": false,
@@ -136,7 +136,7 @@
         }
       ],
       "updatedAt": "2026-12-07",
-      "verificationStatus": "第1回全45ステップ・専用12テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全45・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-07",
       "relatedVersion": "ver.0.142.0",
       "relatedCommit": "94c07408789b83068d0415d99f8e3c24dd1a570b",
@@ -147,20 +147,54 @@
           "conclusion": "success",
           "steps": 45,
           "dedicatedTests": 12
+        },
+        {
+          "runId": 47790411915,
+          "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
+          "conclusion": "success",
+          "verify": 45,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-03",
       "title": "対応ゲーム版",
-      "status": "未着手",
+      "status": "完了",
       "dependencies": [
         "P-01-02"
       ],
       "completionCriteria": "ゲーム版・API版・Minecraft版を区別。出典・確認日・対象版の候補を記録。",
-      "relatedPaths": [],
-      "evidence": [],
-      "updatedAt": "2026-12-06"
+      "relatedPaths": [
+        "management/game-version-policy.json",
+        "management/game-version-policy.md",
+        "scripts/data/game-version-policy.py",
+        "tests/data/test_game_version_policy.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
+      "evidence": [
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+          "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
+          "conclusion": "success",
+          "note": "2026-12-07 第1回隔離CI全46ステップ、P-01-03専用14テスト合格。ゲーム版候補2.2.6_1、メイン掲載2.2.6、Minecraft Java下限1.21.4、API v3・文書v3.7.2、Wiki版の独立管理。Hotfix数値順・旧版/新版/同一ラベル/不明/未認識、日付・URL・取得許可・承認境界・元データ不変を検証。旧固定基準15・現在版12・情報源12、F-08 336/336（最低対比9.37、横はみ出し0）、G-01 24/24、単体29群1311、厳格ビルド・公開ゲート・全回帰成功。80 HTMLページ17072参照・指摘0、品質エラー0・警告0・未確認242、要確認11、実登録0、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288、検証成果物16064737678（SHA256 8dcbacc6b9dd0a3f6278594d0de119ea5ab08600976699d98cc0f86ee6354a8b）、公開候補16065635660（SHA256 aff005c2ef5e015097a706146d95398da0700be256ec44564533bb2fac44c31f）。 P-01-03の完了は版識別・対応候補・出典・保留制御の整備を意味し、正式な対象ゲーム版の承認・実稼働確認ではない。2.2.6_1の公式告知は検索表示で確認、正規本文・全ワールド反映・未掲載Hotfix・最新告知の網羅性・実稼働は未確認。Minecraftの上限・最新具体版・実接続・MOD互換性とAPIの稼働改訂は未確認。公式API正規規約・Wikiライセンス差・15種の個別許諾は保留。既存40種DB・記事・API台帳のゲーム版は変更しない。版ラベル比較はゲーム事実や個別レコードの適合を証明せず、旧版の自動転記なし。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。"
+        }
+      ],
+      "updatedAt": "2026-12-08",
+      "verificationStatus": "第1回全46ステップ・専用14テスト合格（本番CI未確認）",
+      "completedAt": "2026-12-08",
+      "relatedVersion": "ver.0.143.0",
+      "relatedCommit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
+      "attempts": [
+        {
+          "runId": 47829606288,
+          "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
+          "conclusion": "success",
+          "steps": 46,
+          "dedicatedTests": 14
+        }
+      ]
     },
     {
       "id": "P-01-04",
@@ -223,6 +257,6 @@
       "updatedAt": "2026-12-06"
     }
   ],
-  "wikiVersion": "ver.0.142.0",
-  "updatedAt": "2026-12-07"
+  "wikiVersion": "ver.0.143.0",
+  "updatedAt": "2026-12-08"
 }
