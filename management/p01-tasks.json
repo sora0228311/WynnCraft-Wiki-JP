@@ -182,7 +182,7 @@
         }
       ],
       "updatedAt": "2026-12-08",
-      "verificationStatus": "第1回全46ステップ・専用14テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全46・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-08",
       "relatedVersion": "ver.0.143.0",
       "relatedCommit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
@@ -193,20 +193,35 @@
           "conclusion": "success",
           "steps": 46,
           "dedicatedTests": 14
+        },
+        {
+          "runId": 47994568545,
+          "commit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
+          "conclusion": "success",
+          "verify": 46,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-04",
       "title": "全40種DB登録対象",
-      "status": "未着手",
+      "status": "作業中",
       "dependencies": [
         "P-01-03"
       ],
       "completionCriteria": "全40種の対象ID・母数候補・出典・必須項目・参照関係。未確認IDの捏造なし、未承認はnull。",
-      "relatedPaths": [],
+      "relatedPaths": [
+        "management/db-registration-scope.json",
+        "management/db-registration-scope.md",
+        "scripts/data/db-registration-scope.py",
+        "tests/data/test_db_registration_scope.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
       "evidence": [],
-      "updatedAt": "2026-12-06"
+      "updatedAt": "2026-12-08",
+      "verificationStatus": "40種別の登録対象管理・許諾保留・未承認ID保護を実装、隔離検証待ち"
     },
     {
       "id": "P-01-05",

@@ -1,0 +1,4889 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-08",
+  "scope": "登録対象種別・スキーマ・出典候補・参照制約の準備のみ。ゲーム実データ・実在ID・件数は未取得。",
+  "gameVersionCandidate": "2.2.6_1",
+  "approvedGameVersion": null,
+  "approvedRecordTotal": null,
+  "candidateRecordTotal": null,
+  "commonRecordRequired": [
+    "id",
+    "revision",
+    "names",
+    "gameVersion",
+    "createdAt",
+    "updatedAt",
+    "verifiedOn",
+    "verificationStatus",
+    "lifecycle",
+    "origin",
+    "approval",
+    "sources",
+    "facts",
+    "references",
+    "protectedFields",
+    "tags"
+  ],
+  "idPolicy": "datasetType:lowercase UUID v4; assign only after identity review; preserve through revisions",
+  "restrictions": {
+    "registrationAllowed": false,
+    "acquisitionAllowed": false,
+    "publicationAllowed": false,
+    "automaticApproval": false,
+    "periodicExecutionAllowed": false
+  },
+  "types": [
+    {
+      "key": "classes",
+      "specItem": 15,
+      "title": "職業データベース",
+      "schema": "data/schemas/categories/classes.schema.json",
+      "dataset": "data/datasets/classes.json",
+      "specReferences": "174-189",
+      "requiredFields": [
+        {
+          "name": "weaponType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "combatStyle",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "roles",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "strengths",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaknesses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "archetypes"
+          ]
+        },
+        {
+          "name": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "abilities"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "soloRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "partyRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "contentRatings",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "class-list"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "職業の概要のみ。詳細条件は別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "archetypes",
+      "specItem": 16,
+      "title": "アーキタイプデータベース",
+      "schema": "data/schemas/categories/archetypes.schema.json",
+      "dataset": "data/datasets/archetypes.json",
+      "specReferences": "190-229",
+      "requiredFields": [
+        {
+          "name": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "role",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "combatStyle",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "abilities"
+          ]
+        },
+        {
+          "name": "strengths",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaknesses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "combos",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "soloRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "partyRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "contentRatings",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "ability-tree"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "アーキタイプ記述候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "abilities",
+      "specItem": 17,
+      "title": "アビリティ・スキルデータベース",
+      "schema": "data/schemas/categories/abilities.schema.json",
+      "dataset": "data/datasets/abilities.json",
+      "specReferences": "230-262",
+      "requiredFields": [
+        {
+          "name": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "abilityType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effect",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "abilityPoints",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "abilities"
+          ]
+        },
+        {
+          "name": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "archetypes"
+          ]
+        },
+        {
+          "name": "manaCost",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "cooldown",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "duration",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "damageMultipliers",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "elementDamage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "area",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "trigger",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "specialEffects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "combos",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "priority",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "ability-tree"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "能力定義候補。ゲーム内挙動は別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "weapons",
+      "specItem": 18,
+      "title": "武器データベース",
+      "schema": "data/schemas/categories/weapons.schema.json",
+      "dataset": "data/datasets/weapons.json",
+      "specReferences": "1123-1239",
+      "requiredFields": [
+        {
+          "name": "weaponType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rarity",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "skillRequirements",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "damage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "attackSpeed",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "identifications",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "powderSlots",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "baseDps",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "meleeDps",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "spellDamage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "referenceTargets": [
+            "item-sets"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "lore",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "武器候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "armour",
+      "specItem": 19,
+      "title": "防具データベース",
+      "schema": "data/schemas/categories/armour.schema.json",
+      "dataset": "data/datasets/armour.json",
+      "specReferences": "1123-1184,1240-1355",
+      "requiredFields": [
+        {
+          "name": "slot",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rarity",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "skillRequirements",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "health",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "elementalDefense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "identifications",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "powderSlots",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "skillBonuses",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "referenceTargets": [
+            "item-sets"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "lore",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "防具候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "accessories",
+      "specItem": 20,
+      "title": "アクセサリーデータベース",
+      "schema": "data/schemas/categories/accessories.schema.json",
+      "dataset": "data/datasets/accessories.json",
+      "specReferences": "1123-1184,1240-1355",
+      "requiredFields": [
+        {
+          "name": "slot",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rarity",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "skillRequirements",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "health",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "elementalDefense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "identifications",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "powderSlots",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "skillBonuses",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "referenceTargets": [
+            "item-sets"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "lore",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "アクセサリー候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "other-items",
+      "specItem": 21,
+      "title": "その他アイテムデータベース",
+      "schema": "data/schemas/categories/other-items.schema.json",
+      "dataset": "data/datasets/other-items.json",
+      "specReferences": "1070-1184,1538-1606",
+      "requiredFields": [
+        {
+          "name": "itemType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rarity",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "uses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "lore",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "その他アイテム候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "mythic-items",
+      "specItem": 22,
+      "title": "Mythic装備データベース",
+      "schema": "data/schemas/categories/mythic-items.schema.json",
+      "dataset": "data/datasets/mythic-items.json",
+      "specReferences": "1300-1355,325-365",
+      "requiredFields": [
+        {
+          "name": "item",
+          "code": "!@equipment",
+          "knownRequired": true,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "recommendedArchetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "archetypes"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "tierの確認候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "index_existing_equipment",
+      "registrationAllowed": false
+    },
+    {
+      "key": "item-sets",
+      "specItem": 23,
+      "title": "セット装備データベース",
+      "schema": "data/schemas/categories/item-sets.schema.json",
+      "dataset": "data/datasets/item-sets.json",
+      "specReferences": "1300-1355",
+      "requiredFields": [
+        {
+          "name": "members",
+          "code": "@equipment*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        },
+        {
+          "name": "bonuses",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "activationConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "sets"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "セット定義候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "powders",
+      "specItem": 24,
+      "title": "Powderデータベース",
+      "schema": "data/schemas/categories/powders.schema.json",
+      "dataset": "data/datasets/powders.json",
+      "specReferences": "1414-1469",
+      "requiredFields": [
+        {
+          "name": "element",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaponEffects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "armourEffects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "conversion",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "specialEffects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "upgradeCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "applicationCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "removalCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "trigger",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "formula",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "tomes-aspects",
+      "specItem": 25,
+      "title": "Tome・Aspectデータベース",
+      "schema": "data/schemas/categories/tomes-aspects.schema.json",
+      "dataset": "data/datasets/tomes-aspects.json",
+      "specReferences": "1070-1184,263-365",
+      "requiredFields": [
+        {
+          "name": "itemType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rarity",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "identifications",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items",
+        "aspects"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "Aspectおよびアイテム種別候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "crafted-items",
+      "specItem": 26,
+      "title": "Crafted装備データベース",
+      "schema": "data/schemas/categories/crafted-items.schema.json",
+      "dataset": "data/datasets/crafted-items.json",
+      "specReferences": "1470-1537",
+      "requiredFields": [
+        {
+          "name": "itemType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "recipe",
+          "code": "@crafting-recipes",
+          "knownRequired": false,
+          "referenceTargets": [
+            "crafting-recipes"
+          ]
+        },
+        {
+          "name": "materials",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "ingredients",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "skillRequirements",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "identifications",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durability",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "powderSlots",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "damage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "health",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "elementalDefense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "ingredientLayout",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "builds",
+      "specItem": 27,
+      "title": "ビルドデータベース",
+      "schema": "data/schemas/categories/builds.schema.json",
+      "dataset": "data/datasets/builds.json",
+      "specReferences": "263-442",
+      "requiredFields": [
+        {
+          "name": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes"
+          ]
+        },
+        {
+          "name": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "archetypes"
+          ]
+        },
+        {
+          "name": "levelBand",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "purposes",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "equipment",
+          "code": "@equipment*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        },
+        {
+          "name": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "abilities"
+          ]
+        },
+        {
+          "name": "skillPoints",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "powders",
+          "code": "@powders*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "powders"
+          ]
+        },
+        {
+          "name": "tomesAspects",
+          "code": "@tomes-aspects*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "tomes-aspects"
+          ]
+        },
+        {
+          "name": "wynnBuilderUrl",
+          "code": "url",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "metrics",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "cost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "strengths",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaknesses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "ratings",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "verifiedConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "leveling-spots",
+      "specItem": 28,
+      "title": "レベリング・狩場データベース",
+      "schema": "data/schemas/categories/leveling-spots.schema.json",
+      "dataset": "data/datasets/leveling-spots.json",
+      "specReferences": "445-681",
+      "requiredFields": [
+        {
+          "name": "levelBand",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xpPerHour",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "respawnSeconds",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "density",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xpPerMob",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "drops",
+          "code": "@items*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "soloRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "partyRating",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "goldPerHour",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "experience",
+      "specItem": 29,
+      "title": "必要経験値データベース",
+      "schema": "data/schemas/categories/experience.schema.json",
+      "dataset": "data/datasets/experience.json",
+      "specReferences": "449-484,2445-2505,5033-5202",
+      "requiredFields": [
+        {
+          "name": "experienceType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "level",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredXp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "cumulativeXp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "unlocks",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "quests",
+      "specItem": 30,
+      "title": "クエストデータベース",
+      "schema": "data/schemas/categories/quests.schema.json",
+      "dataset": "data/datasets/quests.json",
+      "specReferences": "684-1067",
+      "requiredFields": [
+        {
+          "name": "questType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "startNpc",
+          "code": "@npcs",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        },
+        {
+          "name": "startLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "spoiler",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "emeralds",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "puzzles",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "quest-count"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "総数のみ。個別攻略取得不可",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "npcs",
+      "specItem": 31,
+      "title": "NPCデータベース",
+      "schema": "data/schemas/categories/npcs.schema.json",
+      "dataset": "data/datasets/npcs.json",
+      "specReferences": "725-818,3487-3591",
+      "requiredFields": [
+        {
+          "name": "role",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "quests",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "services",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "dialogue",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "exchangeItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "mobs",
+      "specItem": 32,
+      "title": "モブデータベース",
+      "schema": "data/schemas/categories/mobs.schema.json",
+      "dataset": "data/datasets/mobs.json",
+      "specReferences": "485-529,911-969",
+      "requiredFields": [
+        {
+          "name": "level",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "health",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "damage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "elementalDefense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaknesses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "resistances",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "drops",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "spawnConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "respawnSeconds",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "attacks",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "bosses",
+      "specItem": 33,
+      "title": "ボスデータベース",
+      "schema": "data/schemas/categories/bosses.schema.json",
+      "dataset": "data/datasets/bosses.json",
+      "specReferences": "911-969,2041-2124",
+      "requiredFields": [
+        {
+          "name": "bossType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "level",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "health",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "damage",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "elementalDefense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "weaknesses",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "resistances",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "spawnConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "attacks",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "mechanics",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "summons",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "phases",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "quests",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "dungeons",
+          "code": "@dungeons*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "dungeons"
+          ]
+        },
+        {
+          "name": "raids",
+          "code": "@raids*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "raids"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "dungeons",
+      "specItem": 34,
+      "title": "ダンジョンデータベース",
+      "schema": "data/schemas/categories/dungeons.schema.json",
+      "dataset": "data/datasets/dungeons.json",
+      "specReferences": "1729-1870",
+      "requiredFields": [
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "entryCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "soloAllowed",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "raids",
+      "specItem": 35,
+      "title": "レイドデータベース",
+      "schema": "data/schemas/categories/raids.schema.json",
+      "dataset": "data/datasets/raids.json",
+      "specReferences": "1871-2040",
+      "requiredFields": [
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "entryCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "retryConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "raids"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "マップ・報酬プレビュー候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "rewards-drops",
+      "specItem": 36,
+      "title": "報酬・ドロップデータベース",
+      "schema": "data/schemas/categories/rewards-drops.schema.json",
+      "dataset": "data/datasets/rewards-drops.json",
+      "specReferences": "2205-2277,970-1027",
+      "requiredFields": [
+        {
+          "name": "rewardType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "sources",
+          "code": "@content*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests",
+            "mobs",
+            "bosses",
+            "dungeons",
+            "raids",
+            "discoveries",
+            "secret-discoveries",
+            "loot-chests",
+            "lootruns",
+            "world-events",
+            "guilds",
+            "guild-wars",
+            "guild-raids",
+            "npcs"
+          ]
+        },
+        {
+          "name": "items",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "emeralds",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "conditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "random",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "dropRate",
+          "code": "percent",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recipient",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "exchangeNpc",
+          "code": "@npcs",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        },
+        {
+          "name": "exchangeCost",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "restrictions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "loot-pools"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "プレビューのみ。確率・個人受取保証なし",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "professions",
+      "specItem": 37,
+      "title": "生活スキルデータベース",
+      "schema": "data/schemas/categories/professions.schema.json",
+      "dataset": "data/datasets/professions.json",
+      "specReferences": "2445-2582,2661-2744",
+      "requiredFields": [
+        {
+          "name": "professionType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "maxLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "materials",
+          "code": "@materials-ingredients*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "tools",
+          "code": "@gathering-tools*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "recipes",
+          "code": "@crafting-recipes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "crafting-recipes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "experience",
+          "code": "@experience*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "experience"
+          ]
+        },
+        {
+          "name": "relatedProfessions",
+          "code": "@professions*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "facilities",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "gathering-spots",
+      "specItem": 38,
+      "title": "採集場所データベース",
+      "schema": "data/schemas/categories/gathering-spots.schema.json",
+      "dataset": "data/datasets/gathering-spots.json",
+      "specReferences": "2583-2660",
+      "requiredFields": [
+        {
+          "name": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "materials",
+          "code": "@materials-ingredients*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "nodeLocations",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "nodeCount",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "respawnSeconds",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "yield",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "nodes"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "ノード位置。狩場集約は別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "materials-ingredients",
+      "specItem": 39,
+      "title": "素材・Ingredientsデータベース",
+      "schema": "data/schemas/categories/materials-ingredients.schema.json",
+      "dataset": "data/datasets/materials-ingredients.json",
+      "specReferences": "2828-2924",
+      "requiredFields": [
+        {
+          "name": "materialType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "professions",
+          "code": "@professions*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "effects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "gatheringSpots",
+          "code": "@gathering-spots*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "gathering-spots"
+          ]
+        },
+        {
+          "name": "recipes",
+          "code": "@crafting-recipes*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "crafting-recipes"
+          ]
+        },
+        {
+          "name": "durabilityEffect",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "positionEffects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "素材・Ingredient種別を別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "crafting-recipes",
+      "specItem": 40,
+      "title": "クラフトレシピデータベース",
+      "schema": "data/schemas/categories/crafting-recipes.schema.json",
+      "dataset": "data/datasets/crafting-recipes.json",
+      "specReferences": "3018-3116",
+      "requiredFields": [
+        {
+          "name": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "equipmentLevel",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "outputType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "outputCount",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "materials",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "ingredients",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "referenceTargets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "output",
+          "code": "@items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "facility",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "ingredientLayout",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "ingredientEffects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "cost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durability",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "recipes"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "レシピ候補",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "gathering-tools",
+      "specItem": 41,
+      "title": "採集道具データベース",
+      "schema": "data/schemas/categories/gathering-tools.schema.json",
+      "dataset": "data/datasets/gathering-tools.json",
+      "specReferences": "2925-3017",
+      "requiredFields": [
+        {
+          "name": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "referenceTargets": [
+            "professions"
+          ]
+        },
+        {
+          "name": "toolType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "speed",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durability",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "acquisitionMethods",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "effects",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        },
+        {
+          "name": "cost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "repairCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "items"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "道具種別を確認してから採用",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "regions-towns",
+      "specItem": 42,
+      "title": "地域・街データベース",
+      "schema": "data/schemas/categories/regions-towns.schema.json",
+      "dataset": "data/datasets/regions-towns.json",
+      "specReferences": "3391-3591",
+      "requiredFields": [
+        {
+          "name": "placeType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "province",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "facilities",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "parentRegion",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "adjacentRegions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "entrances",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "npcs",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "npcs"
+          ]
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "transport",
+          "code": "@transportation*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "transportation"
+          ]
+        },
+        {
+          "name": "discoveries",
+          "code": "@discoveries*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "discoveries"
+          ]
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "markers"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "マーカーと地域・街の意味対応を別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "transportation",
+      "specItem": 43,
+      "title": "移動手段データベース",
+      "schema": "data/schemas/categories/transportation.schema.json",
+      "dataset": "data/datasets/transportation.json",
+      "specReferences": "3592-3692",
+      "requiredFields": [
+        {
+          "name": "transportType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "requiredItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "cost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "cooldown",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "originLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "destinationLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "restrictions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "speed",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "discoveries",
+      "specItem": 44,
+      "title": "Discoveriesデータベース",
+      "schema": "data/schemas/categories/discoveries.schema.json",
+      "dataset": "data/datasets/discoveries.json",
+      "specReferences": "3693-3799",
+      "requiredFields": [
+        {
+          "name": "discoveryType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "story",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "secret-discoveries",
+      "specItem": 45,
+      "title": "Secret Discoveriesデータベース",
+      "schema": "data/schemas/categories/secret-discoveries.schema.json",
+      "dataset": "data/datasets/secret-discoveries.json",
+      "specReferences": "3693-3799,1028-1067",
+      "requiredFields": [
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "startLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "endLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "name": "spoiler",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "puzzles",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "story",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "loot-chests",
+      "specItem": 46,
+      "title": "Loot Chestデータベース",
+      "schema": "data/schemas/categories/loot-chests.schema.json",
+      "dataset": "data/datasets/loot-chests.json",
+      "specReferences": "3800-3901",
+      "requiredFields": [
+        {
+          "name": "chestType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tier",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "respawnSeconds",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "difficulty",
+          "code": "s",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "restrictions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "lootruns",
+      "specItem": 47,
+      "title": "Lootrunデータベース",
+      "schema": "data/schemas/categories/lootruns.schema.json",
+      "dataset": "data/datasets/lootruns.json",
+      "specReferences": "3902-4049",
+      "requiredFields": [
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "campLocation",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "entryCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "challenges",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "route",
+          "code": "coords",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "failureConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "camps"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "Camp情報候補。Lootrunとの対応を別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "world-events",
+      "specItem": 48,
+      "title": "ワールドイベントデータベース",
+      "schema": "data/schemas/categories/world-events.schema.json",
+      "dataset": "data/datasets/world-events.json",
+      "specReferences": "4050-4172",
+      "requiredFields": [
+        {
+          "name": "eventType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "triggerConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "quests"
+          ]
+        },
+        {
+          "name": "respawnSeconds",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "failureConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "events"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "公開イベント情報。schedule nullは不明",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "guilds",
+      "specItem": 49,
+      "title": "ギルド関連データベース",
+      "schema": "data/schemas/categories/guilds.schema.json",
+      "dataset": "data/datasets/guilds.json",
+      "specReferences": "4417-4573,5033-5202",
+      "requiredFields": [
+        {
+          "name": "guildTag",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "guildLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "memberLimit",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "roles",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "permissions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "xp",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "resources",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "experience",
+          "code": "@experience*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "experience"
+          ]
+        },
+        {
+          "name": "benefits",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "joiningConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "guild-list"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "名称候補。メンバー情報取得・保存対象外",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "guild-wars",
+      "specItem": 50,
+      "title": "Guild Warデータベース",
+      "schema": "data/schemas/categories/guild-wars.schema.json",
+      "dataset": "data/datasets/guild-wars.json",
+      "specReferences": "4574-4926",
+      "requiredFields": [
+        {
+          "name": "warType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "territory",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "location",
+          "code": "c",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "permissions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "startConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "defense",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "resources",
+          "code": "metrics",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "guild",
+          "code": "@guilds",
+          "knownRequired": false,
+          "referenceTargets": [
+            "guilds"
+          ]
+        },
+        {
+          "name": "adjacentTerritories",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "territories"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "領土情報の候補。戦闘仕様は別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "guild-raids",
+      "specItem": 51,
+      "title": "Guild Raidデータベース",
+      "schema": "data/schemas/categories/guild-raids.schema.json",
+      "dataset": "data/datasets/guild-raids.json",
+      "specReferences": "4927-5032",
+      "requiredFields": [
+        {
+          "name": "raidType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "requiredLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "recommendedLevel",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "playerCount",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "guildConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "unlockConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "entryCost",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "durationMinutes",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "steps",
+          "code": "steps",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "bosses"
+          ]
+        },
+        {
+          "name": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "normalRaid",
+          "code": "@raids",
+          "knownRequired": false,
+          "referenceTargets": [
+            "raids"
+          ]
+        },
+        {
+          "name": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "mobs"
+          ]
+        },
+        {
+          "name": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "builds"
+          ]
+        },
+        {
+          "name": "restrictions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "completionConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "failureConditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "market-prices",
+      "specItem": 52,
+      "title": "取引相場データベース",
+      "schema": "data/schemas/categories/market-prices.schema.json",
+      "dataset": "data/datasets/market-prices.json",
+      "specReferences": "1538-1606,11-5:I",
+      "requiredFields": [
+        {
+          "name": "item",
+          "code": "!@items",
+          "knownRequired": true,
+          "referenceTargets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "name": "observedAt",
+          "code": "!dt",
+          "knownRequired": true,
+          "referenceTargets": []
+        },
+        {
+          "name": "priceType",
+          "code": "!priceKind",
+          "knownRequired": true,
+          "referenceTargets": []
+        },
+        {
+          "name": "priceRange",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "medianPrice",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "meanPrice",
+          "code": "p",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "sampleCount",
+          "code": "n",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "conditions",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "identificationRange",
+          "code": "r",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "outlierNotes",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "tradeable",
+          "code": "b",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-09",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "item_observedAt_priceType_with_conditions",
+      "registrationAllowed": false
+    },
+    {
+      "key": "game-changes",
+      "specItem": 53,
+      "title": "ゲームバージョン・変更履歴データベース",
+      "schema": "data/schemas/categories/game-changes.schema.json",
+      "dataset": "data/datasets/game-changes.json",
+      "specReferences": "11-4",
+      "requiredFields": [
+        {
+          "name": "versionLabel",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "environment",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "changeType",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "releasedAt",
+          "code": "dt",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "changes",
+          "code": "ls",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "affectedRecords",
+          "code": "@all*",
+          "knownRequired": false,
+          "referenceTargets": [
+            "classes",
+            "archetypes",
+            "abilities",
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "mythic-items",
+            "item-sets",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "builds",
+            "leveling-spots",
+            "experience",
+            "quests",
+            "npcs",
+            "mobs",
+            "bosses",
+            "dungeons",
+            "raids",
+            "rewards-drops",
+            "professions",
+            "gathering-spots",
+            "materials-ingredients",
+            "crafting-recipes",
+            "gathering-tools",
+            "regions-towns",
+            "transportation",
+            "discoveries",
+            "secret-discoveries",
+            "loot-chests",
+            "lootruns",
+            "world-events",
+            "guilds",
+            "guild-wars",
+            "guild-raids",
+            "market-prices",
+            "game-changes",
+            "translations"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "previousVersion",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        },
+        {
+          "name": "notes",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-05",
+        "SRC-14"
+      ],
+      "apiCandidateEndpointIds": [
+        "news"
+      ],
+      "apiCoverage": "candidate_only",
+      "apiLimitations": "公式記事の変更候補。版の確定は別確認",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "review_identity_before_uuid",
+      "registrationAllowed": false
+    },
+    {
+      "key": "translations",
+      "specItem": 54,
+      "title": "日英翻訳用語データベース",
+      "schema": "data/schemas/categories/translations.schema.json",
+      "dataset": "data/datasets/translations.json",
+      "specReferences": "11-5:E,5",
+      "requiredFields": [
+        {
+          "name": "category",
+          "code": "!category",
+          "knownRequired": true,
+          "referenceTargets": []
+        },
+        {
+          "name": "context",
+          "code": "!t",
+          "knownRequired": true,
+          "referenceTargets": []
+        },
+        {
+          "name": "translationEvidence",
+          "code": "t",
+          "knownRequired": false,
+          "referenceTargets": []
+        }
+      ],
+      "optionalFields": [],
+      "sourceCandidates": [
+        "SRC-01",
+        "SRC-02",
+        "SRC-05",
+        "SRC-14",
+        "SRC-15"
+      ],
+      "apiCandidateEndpointIds": [],
+      "apiCoverage": "manual_or_unconfirmed",
+      "apiLimitations": "公式APIの直接対応未確認。手動調査。取得不可と断定しない",
+      "targetRecordIds": null,
+      "candidateRecordCount": null,
+      "approvedRecordIds": null,
+      "recordTotal": null,
+      "observedRegisteredRecords": 0,
+      "approvalStatus": "hold",
+      "recordIdentityRule": "category_context_names",
+      "registrationAllowed": false
+    }
+  ]
+}

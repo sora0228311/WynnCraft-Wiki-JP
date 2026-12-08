@@ -1,0 +1,11 @@
+name: P-01-04 isolated verification
+on:
+  push:
+    branches: [p01-04-db-registration-scope]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
