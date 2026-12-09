@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.143.0",
+  "wikiVersion": "ver.0.144.0",
   "phase": "データ登録・記事制作準備",
-  "snapshotDate": "2026-12-08",
+  "snapshotDate": "2026-12-09",
   "datePrecision": "day (JST)",
-  "baselineCommit": "011fe97dbeae74988ea59abb373486f0762d871c",
+  "baselineCommit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
-      "method": "前版422ファイルに隔離検証差分の新規4ファイル加算。検証専用CI除外。"
+      "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+      "method": "前版426ファイルに隔離検証差分の新規4ファイル加算。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47790411915",
+      "commit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47994568545",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -231,6 +231,11 @@
     "p0103Verification": {
       "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+      "conclusion": "success"
+    },
+    "p0104Verification": {
+      "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
       "conclusion": "success"
     }
   },
@@ -742,7 +747,7 @@
     "note": "承認済み機能実装50タスク単位。必須工程完了。残るE-07/E-08はリリース後区分。次工程の新規対象・タスクは未承認のため推奨IDはnull。次工程案はphaseTransition参照。"
   },
   "inventory": {
-    "repositoryFiles": 426,
+    "repositoryFiles": 430,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -2132,16 +2137,16 @@
       "path": "management/p01-tasks.json",
       "approval": "承認済み（準備8工程のみ）",
       "completion": {
-        "completed": 3,
+        "completed": 4,
         "total": 8,
-        "percent": 37.5,
-        "next": "P-01-04"
+        "percent": 50,
+        "next": "P-01-05"
       },
       "verification": {
-        "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+        "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
         "conclusion": "success",
-        "steps": 46
+        "steps": 47
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -2153,7 +2158,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-03の完了は版識別・対応候補・出典・保留制御の整備を意味し、正式な対象ゲーム版の承認・実稼働確認ではない。2.2.6_1の公式告知は検索表示で確認、正規本文・全ワールド反映・未掲載Hotfix・最新告知の網羅性・実稼働は未確認。Minecraftの上限・最新具体版・実接続・MOD互換性とAPIの稼働改訂は未確認。公式API正規規約・Wikiライセンス差・15種の個別許諾は保留。既存40種DB・記事・API台帳のゲーム版は変更しない。版ラベル比較はゲーム事実や個別レコードの適合を証明せず、旧版の自動転記なし。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+      "limitations": "P-01-04の完了は全40種の登録対象種別・既存スキーマ項目・参照先制約・出典候補・未確定母数管理の整備を意味し、実在する個別対象IDや母数の確定・承認ではない。対象ID・候補件数・承認済みID・母数は全種null。実登録0は観測値であり母数ではない。型付き参照151は項目数であり実在レコード間の参照件数ではない。参照型の循環と制作順はP-01-06で別検討。出典候補の適合・個別許諾・真偽・ゲーム版・実稼働・意味的完全性・実データ回帰は未確定。ゲーム版候補2.2.6_1、正式対象版と全15種の許諾を保留。公式API正規規約・Wikiライセンス差も未解消。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -2174,6 +2179,20 @@
         "apiMajor": "v3",
         "documentedApiRevision": "v3.7.2",
         "sourcePermissionsHeld": 15
+      },
+      "dbRegistrationScope": {
+        "path": "management/db-registration-scope.json",
+        "datasetTypes": 40,
+        "requiredFacts": 335,
+        "optionalFacts": 203,
+        "knownRequiredFacts": 6,
+        "typedReferenceFields": 151,
+        "apiCandidateTypes": 23,
+        "manualOrUnconfirmedTypes": 17,
+        "realRecords": 0,
+        "candidateRecordTotal": null,
+        "approvedRecordTotal": null,
+        "approvedGameVersion": null
       }
     }
   },
@@ -2478,8 +2497,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47790411915",
+      "commit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47994568545",
       "conclusion": "success"
     },
     "currentBuildAndDeploy": {
@@ -3770,16 +3789,16 @@
       "path": "management/p01-tasks.json",
       "approval": "承認済み（準備8工程のみ）",
       "completion": {
-        "completed": 3,
+        "completed": 4,
         "total": 8,
-        "percent": 37.5,
-        "next": "P-01-04"
+        "percent": 50,
+        "next": "P-01-05"
       },
       "verification": {
-        "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+        "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
         "conclusion": "success",
-        "steps": 46
+        "steps": 47
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -3791,7 +3810,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-03の完了は版識別・対応候補・出典・保留制御の整備を意味し、正式な対象ゲーム版の承認・実稼働確認ではない。2.2.6_1の公式告知は検索表示で確認、正規本文・全ワールド反映・未掲載Hotfix・最新告知の網羅性・実稼働は未確認。Minecraftの上限・最新具体版・実接続・MOD互換性とAPIの稼働改訂は未確認。公式API正規規約・Wikiライセンス差・15種の個別許諾は保留。既存40種DB・記事・API台帳のゲーム版は変更しない。版ラベル比較はゲーム事実や個別レコードの適合を証明せず、旧版の自動転記なし。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+      "limitations": "P-01-04の完了は全40種の登録対象種別・既存スキーマ項目・参照先制約・出典候補・未確定母数管理の整備を意味し、実在する個別対象IDや母数の確定・承認ではない。対象ID・候補件数・承認済みID・母数は全種null。実登録0は観測値であり母数ではない。型付き参照151は項目数であり実在レコード間の参照件数ではない。参照型の循環と制作順はP-01-06で別検討。出典候補の適合・個別許諾・真偽・ゲーム版・実稼働・意味的完全性・実データ回帰は未確定。ゲーム版候補2.2.6_1、正式対象版と全15種の許諾を保留。公式API正規規約・Wikiライセンス差も未解消。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -3812,6 +3831,20 @@
         "apiMajor": "v3",
         "documentedApiRevision": "v3.7.2",
         "sourcePermissionsHeld": 15
+      },
+      "dbRegistrationScope": {
+        "path": "management/db-registration-scope.json",
+        "datasetTypes": 40,
+        "requiredFacts": 335,
+        "optionalFacts": 203,
+        "knownRequiredFacts": 6,
+        "typedReferenceFields": 151,
+        "apiCandidateTypes": 23,
+        "manualOrUnconfirmedTypes": 17,
+        "realRecords": 0,
+        "candidateRecordTotal": null,
+        "approvedRecordTotal": null,
+        "approvedGameVersion": null
       }
     }
   },
@@ -3891,16 +3924,16 @@
     "path": "management/p01-tasks.json",
     "approval": "承認済み（準備8工程のみ）",
     "completion": {
-      "completed": 3,
+      "completed": 4,
       "total": 8,
-      "percent": 37.5,
-      "next": "P-01-04"
+      "percent": 50,
+      "next": "P-01-05"
     },
     "verification": {
-      "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+      "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
       "conclusion": "success",
-      "steps": 46
+      "steps": 47
     },
     "restrictions": {
       "registrationAllowed": false,
@@ -3912,7 +3945,7 @@
       "automaticApproval": false,
       "formalReleaseAllowed": false
     },
-    "limitations": "P-01-03の完了は版識別・対応候補・出典・保留制御の整備を意味し、正式な対象ゲーム版の承認・実稼働確認ではない。2.2.6_1の公式告知は検索表示で確認、正規本文・全ワールド反映・未掲載Hotfix・最新告知の網羅性・実稼働は未確認。Minecraftの上限・最新具体版・実接続・MOD互換性とAPIの稼働改訂は未確認。公式API正規規約・Wikiライセンス差・15種の個別許諾は保留。既存40種DB・記事・API台帳のゲーム版は変更しない。版ラベル比較はゲーム事実や個別レコードの適合を証明せず、旧版の自動転記なし。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+    "limitations": "P-01-04の完了は全40種の登録対象種別・既存スキーマ項目・参照先制約・出典候補・未確定母数管理の整備を意味し、実在する個別対象IDや母数の確定・承認ではない。対象ID・候補件数・承認済みID・母数は全種null。実登録0は観測値であり母数ではない。型付き参照151は項目数であり実在レコード間の参照件数ではない。参照型の循環と制作順はP-01-06で別検討。出典候補の適合・個別許諾・真偽・ゲーム版・実稼働・意味的完全性・実データ回帰は未確定。ゲーム版候補2.2.6_1、正式対象版と全15種の許諾を保留。公式API正規規約・Wikiライセンス差も未解消。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
     "sourcePolicy": {
       "path": "management/source-policy.json",
       "sourceCount": 15,
@@ -3933,6 +3966,20 @@
       "apiMajor": "v3",
       "documentedApiRevision": "v3.7.2",
       "sourcePermissionsHeld": 15
+    },
+    "dbRegistrationScope": {
+      "path": "management/db-registration-scope.json",
+      "datasetTypes": 40,
+      "requiredFacts": 335,
+      "optionalFacts": 203,
+      "knownRequiredFacts": 6,
+      "typedReferenceFields": 151,
+      "apiCandidateTypes": 23,
+      "manualOrUnconfirmedTypes": 17,
+      "realRecords": 0,
+      "candidateRecordTotal": null,
+      "approvedRecordTotal": null,
+      "approvedGameVersion": null
     }
   }
 }

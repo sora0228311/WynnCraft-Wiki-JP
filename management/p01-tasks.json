@@ -19,10 +19,10 @@
     "requiredTotal": 41
   },
   "progress": {
-    "completed": 3,
+    "completed": 4,
     "total": 8,
-    "percent": 37.5,
-    "next": "P-01-04"
+    "percent": 50,
+    "next": "P-01-05"
   },
   "restrictions": {
     "registrationAllowed": false,
@@ -182,7 +182,7 @@
         }
       ],
       "updatedAt": "2026-12-08",
-      "verificationStatus": "第1回全46ステップ・専用14テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全46・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-08",
       "relatedVersion": "ver.0.143.0",
       "relatedCommit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
@@ -193,20 +193,54 @@
           "conclusion": "success",
           "steps": 46,
           "dedicatedTests": 14
+        },
+        {
+          "runId": 47994568545,
+          "commit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
+          "conclusion": "success",
+          "verify": 46,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-04",
       "title": "全40種DB登録対象",
-      "status": "未着手",
+      "status": "完了",
       "dependencies": [
         "P-01-03"
       ],
       "completionCriteria": "全40種の対象ID・母数候補・出典・必須項目・参照関係。未確認IDの捏造なし、未承認はnull。",
-      "relatedPaths": [],
-      "evidence": [],
-      "updatedAt": "2026-12-06"
+      "relatedPaths": [
+        "management/db-registration-scope.json",
+        "management/db-registration-scope.md",
+        "scripts/data/db-registration-scope.py",
+        "tests/data/test_db_registration_scope.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
+      "evidence": [
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
+          "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+          "conclusion": "success",
+          "note": "2026-12-08 第1回隔離CI全47ステップ、P-01-04専用17テスト合格。全40種、種別別必須335・任意203・合計538、known必須6、型付き参照151、API候補23種・手動/未確認17種。既存スキーマ・仕様番号・登録対象・参照型・ID規則・未承認母数・個別ID保護・元データ不変を照合。旧固定基準15・現在版12・情報源12・版管理14、F-08 336/336（最低対比9.37、横はみ出し0）、G-01 24/24、単体29群1311、厳格ビルド・公開ゲート・全回帰成功。80 HTMLページ17075参照・指摘0、品質エラー0・警告0・未確認242、要確認11、実登録0、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット 4bd16591c94dca54edf344380d6b65d22b0a2fa1、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082、検証成果物16149239918（SHA256 ace2d96a1f27f93f35ecb62f6ebb6dbebc28e3d5317d3d0da89e2b142e5253fd）、公開候補16149722779（SHA256 27d348f0a5060f4a85b4f5e363fae06cd7bd7a7458386f3d840bece06bf29827）。 P-01-04の完了は全40種の登録対象種別・既存スキーマ項目・参照先制約・出典候補・未確定母数管理の整備を意味し、実在する個別対象IDや母数の確定・承認ではない。対象ID・候補件数・承認済みID・母数は全種null。実登録0は観測値であり母数ではない。型付き参照151は項目数であり実在レコード間の参照件数ではない。参照型の循環と制作順はP-01-06で別検討。出典候補の適合・個別許諾・真偽・ゲーム版・実稼働・意味的完全性・実データ回帰は未確定。ゲーム版候補2.2.6_1、正式対象版と全15種の許諾を保留。公式API正規規約・Wikiライセンス差も未解消。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。"
+        }
+      ],
+      "updatedAt": "2026-12-09",
+      "verificationStatus": "第1回全47ステップ・専用17テスト合格（本番CI未確認）",
+      "completedAt": "2026-12-09",
+      "relatedVersion": "ver.0.144.0",
+      "relatedCommit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+      "attempts": [
+        {
+          "runId": 48018851082,
+          "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+          "conclusion": "success",
+          "steps": 47,
+          "dedicatedTests": 17
+        }
+      ]
     },
     {
       "id": "P-01-05",
@@ -257,6 +291,6 @@
       "updatedAt": "2026-12-06"
     }
   ],
-  "wikiVersion": "ver.0.143.0",
-  "updatedAt": "2026-12-08"
+  "wikiVersion": "ver.0.144.0",
+  "updatedAt": "2026-12-09"
 }
