@@ -407,7 +407,8 @@
         "management/preparation-final-review.md",
         "scripts/data/preparation-final-review.py",
         "tests/data/test_preparation_final_review.py",
-        ".github/workflows/wiki-checks.yml"
+        ".github/workflows/wiki-checks.yml",
+        "tests/data/test_production_progress.py"
       ],
       "evidence": [
         {
@@ -418,7 +419,7 @@
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "第1回全55ステップ・専用28テスト合格（本番CI未確認）",
+      "verificationStatus": "隔離CI合格・本番CI不合格（進捗異常系テスト固定値）・修正検証待ち",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.148.0",
       "relatedCommit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
@@ -429,6 +430,17 @@
           "conclusion": "success",
           "steps": 55,
           "dedicatedTests": 28
+        },
+        {
+          "runId": 48235206786,
+          "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+          "conclusion": "failure",
+          "verifySuccess": 49,
+          "verifyTotal": 55,
+          "failedStep": "Read-only production task progress review",
+          "cause": "test_prep が完了数8へ固定変更していたため、8/8で変更が生じず異常系テスト失敗",
+          "build": "skipped",
+          "deploy": "skipped"
         }
       ]
     }

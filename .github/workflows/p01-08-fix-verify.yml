@@ -1,0 +1,11 @@
+name: P-01-08 progress regression fix verification
+on:
+  push:
+    branches: [p01-08-progress-regression-fix]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
