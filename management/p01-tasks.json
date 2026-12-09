@@ -371,7 +371,7 @@
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "第1回全54ステップ・専用22テスト・管理画面3ブラウザ合格（本番CI未確認）",
+      "verificationStatus": "本番CI全54ステップ・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.147.0",
       "relatedCommit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
@@ -383,6 +383,14 @@
           "steps": 54,
           "dedicatedTests": 22,
           "browserEngines": 3
+        },
+        {
+          "runId": 48228559927,
+          "commit": "03386cfa05caf85dc688575444c943d64f419524",
+          "conclusion": "success",
+          "verify": 54,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },

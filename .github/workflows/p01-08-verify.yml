@@ -1,0 +1,11 @@
+name: P-01-08 isolated verification
+on:
+  push:
+    branches: [p01-08-final-review]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
