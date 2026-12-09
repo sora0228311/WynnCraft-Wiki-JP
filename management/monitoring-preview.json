@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "task": "E-07",
+  "mode": "offline_fixture_preview",
+  "activationAllowed": false,
+  "acquisitionAllowed": false,
+  "deliveryAllowed": false,
+  "writeAllowed": false,
+  "publicationAllowed": false,
+  "periodicExecutionAllowed": false,
+  "automaticApproval": false,
+  "billingChangesAllowed": false,
+  "permissionChangesAllowed": false,
+  "limits": {
+    "maxEvents": 100,
+    "maxHistory": 1000,
+    "maxInputBytes": 262144,
+    "maxAttempts": 2,
+    "maxElapsedSeconds": 60,
+    "maxCandidateChanges": 100
+  },
+  "jobs": [
+    {
+      "id": "MON-01",
+      "kind": "version",
+      "title": "公式更新・ゲーム版",
+      "environment": "external",
+      "sources": [
+        "SRC-01",
+        "SRC-03",
+        "SRC-05",
+        "SRC-06"
+      ],
+      "events": [
+        "UPDATE",
+        "HOTFIX",
+        "VERSION_CHANGE"
+      ],
+      "adapter": "scripts/data/version-candidates.mjs",
+      "priority": 1,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-02",
+      "kind": "database",
+      "title": "DB差分・候補",
+      "environment": "external",
+      "sources": [
+        "SRC-04"
+      ],
+      "events": [
+        "DB_CHANGE",
+        "LARGE_CHANGE"
+      ],
+      "adapter": "scripts/data/database-update-candidates.mjs",
+      "priority": 2,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-03",
+      "kind": "impact",
+      "title": "記事影響・更新候補",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "ARTICLE_REVIEW",
+        "LARGE_CHANGE"
+      ],
+      "adapter": "scripts/data/update-impact.mjs",
+      "priority": 3,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-04",
+      "kind": "quality",
+      "title": "品質・参照",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "QUALITY_ERROR",
+        "LINK_ERROR"
+      ],
+      "adapter": "scripts/data/quality-audit.mjs",
+      "priority": 4,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-05",
+      "kind": "ci",
+      "title": "ビルド・公開",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "BUILD_FAILURE",
+        "DEPLOY_FAILURE"
+      ],
+      "adapter": "scripts/data/ci-gate.py",
+      "priority": 5,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-06",
+      "kind": "security",
+      "title": "セキュリティ",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "SECURITY_REVIEW",
+        "SECURITY_BLOCK"
+      ],
+      "adapter": "scripts/data/security-audit.py",
+      "priority": 6,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-07",
+      "kind": "backup",
+      "title": "バックアップ状態",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "BACKUP_FAILURE"
+      ],
+      "adapter": "scripts/data/backup.py",
+      "priority": 7,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    },
+    {
+      "id": "MON-08",
+      "kind": "approval",
+      "title": "承認待ち",
+      "environment": "local",
+      "sources": [],
+      "events": [
+        "APPROVAL_HOLD"
+      ],
+      "adapter": "scripts/data/preparation-final-review.py",
+      "priority": 8,
+      "enabled": false,
+      "schedule": null,
+      "notificationChannel": null,
+      "approval": null
+    }
+  ],
+  "coverage": [
+    {
+      "sections": "A-C",
+      "state": "partial_offline",
+      "note": "無効台帳・優先度・時刻換算・実行環境候補。実スケジュール・権限・費用・稼働は未確定"
+    },
+    {
+      "sections": "D-H",
+      "state": "partial_offline",
+      "note": "既存処理への参照と正規化架空イベント。実取得・実行アダプター・外部監視は未実装"
+    },
+    {
+      "sections": "I-L",
+      "state": "partial_offline",
+      "note": "入力制限・停止・重複プレビュー・結果分類。永続ロック・実タイムアウト・実配送・ログ保持は未実装"
+    },
+    {
+      "sections": "M",
+      "state": "deferred_E08",
+      "note": "レポート生成はE-08"
+    },
+    {
+      "sections": "N",
+      "state": "partial_offline",
+      "note": "全設定無効・承認保留。実設定変更・停止・削除は別承認"
+    }
+  ]
+}

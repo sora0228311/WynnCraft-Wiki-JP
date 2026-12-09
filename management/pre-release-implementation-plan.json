@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-09",
+  "approvalScope": "ユーザー承認：E-07/E-08の実装・隔離検証を実データ登録前に前倒し。運用開始は別承認。",
+  "preparationPublication": {
+    "commit": "29b7ac05008263d82789b4da2f61ba15b238519b",
+    "runId": 48251865510,
+    "conclusion": "success",
+    "verify": 55,
+    "build": 11,
+    "deploy": 3
+  },
+  "legacyStatusPreserved": {
+    "completed": 48,
+    "total": 50,
+    "requiredCompleted": 41,
+    "requiredTotal": 41
+  },
+  "work": [
+    {
+      "id": "E-07",
+      "implementation": "isolated_candidate",
+      "operation": "hold"
+    },
+    {
+      "id": "E-08",
+      "implementation": "not_started",
+      "operation": "hold"
+    },
+    {
+      "id": "EXT-REGRESSION",
+      "implementation": "not_started",
+      "operation": "hold"
+    }
+  ],
+  "nextApprovalPreparationIds": [
+    "AP-01",
+    "AP-02",
+    "AP-03",
+    "AP-04",
+    "AP-05",
+    "AP-06"
+  ],
+  "nextApprovalPreparationTitles": [
+    "情報源・利用許諾",
+    "正式対象版",
+    "DB個別対象",
+    "記事個別対象",
+    "独立バックアップ",
+    "実登録・記事制作開始承認"
+  ],
+  "preserveExistingP02ToP08": true,
+  "activationAllowed": false,
+  "periodicExecutionAllowed": false,
+  "deliveryAllowed": false,
+  "registrationAllowed": false,
+  "publicationAllowed": false,
+  "automaticApproval": false,
+  "billingChangesAllowed": false,
+  "permissionChangesAllowed": false,
+  "externalAcquisitionAllowed": false
+}

@@ -1,0 +1,11 @@
+name: E-07 offline preview isolated verification
+on:
+  push:
+    branches: [e07-offline-preview]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
