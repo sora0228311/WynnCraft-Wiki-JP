@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "baselineCommit": "03386cfa05caf85dc688575444c943d64f419524",
+  "baselineWikiVersion": "ver.0.147.0",
+  "scope": "P-01 preparation only",
+  "baselineBlob": "60a94cf7ed2a6ea3071be5b80e3139aced6787d6",
+  "criteriaBlob": "f8f76e6d0791c2d70f88d7bff6e93f9cb38f1c6c",
+  "historicalEvidenceMethod": "GitHub Actions commit run query and job list rechecked on 2026-12-09; CI validates this offline snapshot, not live network or historical artifact contents.",
+  "historicalRuns": [
+    {
+      "taskId": "P-01-01",
+      "kind": "isolated",
+      "runId": 47636163506,
+      "commit": "23d8a72d4ca22e8f28b845bd5a6695eeb3714766",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47636163506",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 48,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-01",
+      "kind": "production",
+      "runId": 47741291693,
+      "commit": "7b8a814eaa1e92fe838a9c131b9cdb5a8cd5d42d",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47741291693",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 48,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-02",
+      "kind": "isolated",
+      "runId": 47786126067,
+      "commit": "94c07408789b83068d0415d99f8e3c24dd1a570b",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47786126067",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 49,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-02",
+      "kind": "production",
+      "runId": 47790411915,
+      "commit": "011fe97dbeae74988ea59abb373486f0762d871c",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47790411915",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 49,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-03",
+      "kind": "isolated",
+      "runId": 47829606288,
+      "commit": "a817ecdeda841b7b378a5b8a5f5b60e1c1d270f4",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47829606288",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 50,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-03",
+      "kind": "production",
+      "runId": 47994568545,
+      "commit": "061bd6358baa07615db0fc9d9b8d6756b4a39bee",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/47994568545",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 50,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-04",
+      "kind": "isolated",
+      "runId": 48018851082,
+      "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 51,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-04",
+      "kind": "production",
+      "runId": 48195325526,
+      "commit": "7970a0acc0c9e14a31ced6e981ec3c748c72d931",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48195325526",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 51,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-05",
+      "kind": "isolated",
+      "runId": 48198600417,
+      "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 52,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-05",
+      "kind": "production",
+      "runId": 48209610425,
+      "commit": "1cf81958965adca58bcf0e5336cf36846738ed69",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48209610425",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 52,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-06",
+      "kind": "isolated",
+      "runId": 48212266123,
+      "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 53,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-06",
+      "kind": "production",
+      "runId": 48214654467,
+      "commit": "bb3e30dcf574ce13f578e382aae46ada04996b57",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48214654467",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 53,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-07",
+      "kind": "isolated",
+      "runId": 48217892326,
+      "commit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48217892326",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 54,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "taskId": "P-01-07",
+      "kind": "production",
+      "runId": 48228559927,
+      "commit": "03386cfa05caf85dc688575444c943d64f419524",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48228559927",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "checks / verify",
+          "steps": 54,
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "steps": 11,
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "steps": 3,
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "restrictions": {
+    "registrationAllowed": false,
+    "articlePublicationAllowed": false,
+    "externalAcquisitionAllowed": false,
+    "billingChangesAllowed": false,
+    "permissionChangesAllowed": false,
+    "periodicExecutionAllowed": false,
+    "automaticApproval": false,
+    "formalReleaseAllowed": false
+  },
+  "decision": "準備検証のみ。実データ取得・登録・攻略記事公開・正式リリース不可",
+  "remaining": [
+    {
+      "id": "R-01",
+      "title": "情報源15種の個別許諾・API規約・Wikiライセンス",
+      "status": "hold",
+      "condition": "出典単位で取得・保存・加工・引用・再配布の許諾と利用上限を確認し、別承認を得る"
+    },
+    {
+      "id": "R-02",
+      "title": "正式対象ゲーム版と実稼働版",
+      "status": "hold",
+      "condition": "候補2.2.6_1の現行性と対象範囲を確認し、正式対象版を別承認"
+    },
+    {
+      "id": "R-03",
+      "title": "DB・記事の個別対象ID・母数",
+      "status": "hold",
+      "condition": "許諾済み情報源と正式対象版で対象候補を確認し、個別ID・母数・完成条件を別承認"
+    },
+    {
+      "id": "R-04",
+      "title": "品質未確認242件・セキュリティ要確認11件",
+      "status": "hold",
+      "condition": "個別に根拠を確認し、未解決を維持。実データ投入や正式リリースの安全条件を別途検証"
+    },
+    {
+      "id": "R-05",
+      "title": "実運用独立バックアップ・競合停止",
+      "status": "hold",
+      "condition": "保存先・実行・費用・権限・復元条件の別承認後に独立保存と隔離復元を確認。実運用ロック未実装"
+    },
+    {
+      "id": "R-06",
+      "title": "データ取得・実登録・攻略記事公開",
+      "status": "hold",
+      "condition": "対象と許諾・隔離候補・検証・復元・変更差分を確認し、取得・登録・公開の各段階を別承認"
+    },
+    {
+      "id": "R-07",
+      "title": "正式リリース54条件・運営",
+      "status": "hold",
+      "condition": "54条件は未評価。正式リリース・定期実行・通知・課金・権限変更は別承認"
+    },
+    {
+      "id": "R-08",
+      "title": "管理画面・実データ検証の限界",
+      "status": "hold",
+      "condition": "管理画面は390pxの3ブラウザ基本操作のみ。実機・全アクセシビリティ・実運用HTTP・実データ回帰は未確認"
+    }
+  ],
+  "limitations": [
+    "6857項目は確定仕様の件数照合であり全項目の個別適合判定ではない。",
+    "過去14件の実行状態とコミット・ジョブを照合。期限切れの過去成果物を再取得・再実行していない。",
+    "DB40種・記事65区分・140候補単位は準備範囲であり登録・完成数ではない。",
+    "セキュリティはオフライン監査。脆弱性DB・全Git履歴・実運用の安全性は未確認。",
+    "P-01-08のCI合格・本番公開までは準備完了と判定しない。"
+  ]
+}

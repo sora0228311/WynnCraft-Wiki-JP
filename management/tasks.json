@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.147.0",
+  "wikiVersion": "ver.0.148.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-09",
   "datePrecision": "day (JST)",
@@ -5108,16 +5108,16 @@
     "path": "management/p01-tasks.json",
     "approval": "承認済み（準備8工程のみ）",
     "completion": {
-      "completed": 7,
+      "completed": 8,
       "total": 8,
-      "percent": 87.5,
-      "next": "P-01-08"
+      "percent": 100,
+      "next": null
     },
     "verification": {
-      "commit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48217892326",
+      "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050",
       "conclusion": "success",
-      "steps": 54
+      "steps": 55
     },
     "restrictions": {
       "registrationAllowed": false,
@@ -5129,7 +5129,7 @@
       "automaticApproval": false,
       "formalReleaseAllowed": false
     },
-    "limitations": "P-01-07完了は候補台帳・独立集計・閲覧専用画面と構造/基本操作の検証を意味し、階層別268行は実制作総数ではない。候補は全件保留、個別ID・母数・正式対象版・全15種の許諾・制作日程未確定。管理画面はローカルHTTP用、公開リポジトリのデータを参照し非公開・認証付きではない。3ブラウザ検証はローカル応答を代用した390pxの基本操作であり、実機・本番ローカルサーバー・管理画面全アクセシビリティは未検証。編集・実行・承認・自動集計の定期実行・実運用ロック・独立バックアップ未実施。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+    "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。",
     "sourcePolicy": {
       "path": "management/source-policy.json",
       "sourceCount": 15,
@@ -5208,6 +5208,23 @@
       "overallCompletion": null,
       "approvedGameVersion": null,
       "browserEngines": 3
+    },
+    "finalReview": {
+      "path": "management/preparation-final-review.json",
+      "historicalRuns": 14,
+      "predecessorTasks": 7,
+      "specificationItems": 6857,
+      "individualSpecificationConformance": null,
+      "remainingGroups": 8,
+      "sourcePermissionsHeld": 15,
+      "approvedGameVersion": null,
+      "recordTotal": null,
+      "articleTotal": null,
+      "releaseGatesUnevaluated": 54,
+      "registrationAllowed": false,
+      "acquisitionAllowed": false,
+      "publicationAllowed": false,
+      "formalReleaseAllowed": false
     }
   }
 }
