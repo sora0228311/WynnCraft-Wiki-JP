@@ -1,0 +1,11 @@
+name: P-01-05 isolated verification
+on:
+  push:
+    branches: [p01-05-article-scope]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read
