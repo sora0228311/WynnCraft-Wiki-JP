@@ -42,7 +42,23 @@ class ProgressTest(unittest.TestCase):
     def test_legacy(self):
         self.args[4]["tasks"].pop();self.reject()
     def test_prep(self):
-        self.args[5]["progress"]["completed"]=8;self.reject()
+        progress=self.args[5]["progress"]
+        progress["completed"]=(progress["completed"]+1)%9
+        self.reject()
+    def test_prep_six_seven_eight(self):
+        import copy
+        for completed in (6,7,8):
+            with self.subTest(completed=completed):
+                args=copy.deepcopy(self.args)
+                for i,t in enumerate(args[5]["tasks"]):
+                    t["status"]="完了" if i<completed else "未着手"
+                args[5]["progress"]={"completed":completed,"total":8,"percent":completed/8*100,"next":f"P-01-{completed+1:02d}" if completed<8 else None}
+                self.assertEqual(m.review(*args)["preparation"]["completed"],completed)
+                for bad in ({"completed":(completed+1)%9},{"total":9},{"percent":-1}):
+                    changed=copy.deepcopy(args)
+                    changed[5]["progress"].update(bad)
+                    with self.assertRaisesRegex(ValueError,"PREP_RATE"):
+                        m.review(*changed)
     def test_unknown_not_zero(self):
         self.p["actualArticleCompletion"]["percent"]=0;self.reject()
     def test_unknown_denominator(self):

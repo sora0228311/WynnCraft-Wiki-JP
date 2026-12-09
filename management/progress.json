@@ -257,6 +257,14 @@
       "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050",
       "conclusion": "success"
+    },
+    "p0108Correction": {
+      "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48238020543",
+      "conclusion": "success",
+      "steps": 55,
+      "progressTests": 23,
+      "dedicatedTests": 28
     }
   },
   "rules": {
@@ -2163,10 +2171,12 @@
         "next": null
       },
       "verification": {
-        "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050",
+        "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48238020543",
         "conclusion": "success",
-        "steps": 55
+        "steps": 55,
+        "progressTests": 23,
+        "dedicatedTests": 28
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -2178,7 +2188,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。",
+      "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。 2026-12-09 修正隔離CI 48238020543 全55ステップ成功、進捗管理23テスト（6/8・7/8・8/8正常系、異常9ケース含む）、総合28テスト合格。8/8の現行台帳で全回帰を確認。未確認242・要確認11・実登録0・正式条件54未評価、品質エラー0・警告0・公開差分0・tar263項目合格。修正コミット d2437bd4bb832988aafab1f911ab8188e53a5cdc、検証成果物16254500925 SHA256 a43a0342c500df5e674689388efc0787655c2c6ed93f2e9aafe854a3744a98a6、公開候補16254640431 SHA256 c258d22371d19b639e778e9f83afcad3286de54051c0333f974371e56eb7b817。未公開のver.0.148.0を維持し、検証専用CIを除外して修正をmain反映。本番再検証成功までE-07着手保留。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -2274,6 +2284,14 @@
         "acquisitionAllowed": false,
         "publicationAllowed": false,
         "formalReleaseAllowed": false
+      },
+      "failedProductionAttempt": {
+        "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48235206786",
+        "conclusion": "failure",
+        "failedStep": "Read-only production task progress review",
+        "build": "skipped",
+        "deploy": "skipped"
       }
     }
   },
@@ -2584,7 +2602,15 @@
     },
     "currentBuildAndDeploy": {
       "conclusion": null,
-      "note": "今回main反映後の結果未確認"
+      "note": "修正後本番CI未確認",
+      "failedAttempt": {
+        "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48235206786",
+        "conclusion": "failure",
+        "failedStep": "Read-only production task progress review",
+        "build": "skipped",
+        "deploy": "skipped"
+      }
     },
     "unitTesting": {
       "status": "完了（単体テスト環境構築・代表計算関数検証済み）",
@@ -3876,10 +3902,12 @@
         "next": null
       },
       "verification": {
-        "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050",
+        "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48238020543",
         "conclusion": "success",
-        "steps": 55
+        "steps": 55,
+        "progressTests": 23,
+        "dedicatedTests": 28
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -3891,7 +3919,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。",
+      "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。 2026-12-09 修正隔離CI 48238020543 全55ステップ成功、進捗管理23テスト（6/8・7/8・8/8正常系、異常9ケース含む）、総合28テスト合格。8/8の現行台帳で全回帰を確認。未確認242・要確認11・実登録0・正式条件54未評価、品質エラー0・警告0・公開差分0・tar263項目合格。修正コミット d2437bd4bb832988aafab1f911ab8188e53a5cdc、検証成果物16254500925 SHA256 a43a0342c500df5e674689388efc0787655c2c6ed93f2e9aafe854a3744a98a6、公開候補16254640431 SHA256 c258d22371d19b639e778e9f83afcad3286de54051c0333f974371e56eb7b817。未公開のver.0.148.0を維持し、検証専用CIを除外して修正をmain反映。本番再検証成功までE-07着手保留。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -3987,6 +4015,14 @@
         "acquisitionAllowed": false,
         "publicationAllowed": false,
         "formalReleaseAllowed": false
+      },
+      "failedProductionAttempt": {
+        "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48235206786",
+        "conclusion": "failure",
+        "failedStep": "Read-only production task progress review",
+        "build": "skipped",
+        "deploy": "skipped"
       }
     }
   },
@@ -4072,10 +4108,12 @@
       "next": null
     },
     "verification": {
-      "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050",
+      "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48238020543",
       "conclusion": "success",
-      "steps": 55
+      "steps": 55,
+      "progressTests": 23,
+      "dedicatedTests": 28
     },
     "restrictions": {
       "registrationAllowed": false,
@@ -4087,7 +4125,7 @@
       "automaticApproval": false,
       "formalReleaseAllowed": false
     },
-    "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。",
+    "limitations": "P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。 2026-12-09 修正隔離CI 48238020543 全55ステップ成功、進捗管理23テスト（6/8・7/8・8/8正常系、異常9ケース含む）、総合28テスト合格。8/8の現行台帳で全回帰を確認。未確認242・要確認11・実登録0・正式条件54未評価、品質エラー0・警告0・公開差分0・tar263項目合格。修正コミット d2437bd4bb832988aafab1f911ab8188e53a5cdc、検証成果物16254500925 SHA256 a43a0342c500df5e674689388efc0787655c2c6ed93f2e9aafe854a3744a98a6、公開候補16254640431 SHA256 c258d22371d19b639e778e9f83afcad3286de54051c0333f974371e56eb7b817。未公開のver.0.148.0を維持し、検証専用CIを除外して修正をmain反映。本番再検証成功までE-07着手保留。",
     "sourcePolicy": {
       "path": "management/source-policy.json",
       "sourceCount": 15,
@@ -4183,6 +4221,14 @@
       "acquisitionAllowed": false,
       "publicationAllowed": false,
       "formalReleaseAllowed": false
+    },
+    "failedProductionAttempt": {
+      "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48235206786",
+      "conclusion": "failure",
+      "failedStep": "Read-only production task progress review",
+      "build": "skipped",
+      "deploy": "skipped"
     }
   }
 }

@@ -407,7 +407,8 @@
         "management/preparation-final-review.md",
         "scripts/data/preparation-final-review.py",
         "tests/data/test_preparation_final_review.py",
-        ".github/workflows/wiki-checks.yml"
+        ".github/workflows/wiki-checks.yml",
+        "tests/data/test_production_progress.py"
       ],
       "evidence": [
         {
@@ -415,10 +416,16 @@
           "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
           "conclusion": "success",
           "note": "2026-12-09 第1回隔離CI全55ステップ（セットアップ・後処理含む）成功、専用28テスト合格。過去7隔離・7本番CIの計14件成功証跡をコミット・ジョブまで照合。固定G-03基準・正式リリース基準を保護、全6857仕様件数・旧48/50・必須41/41、DB40種・9カテゴリー65区分・140候補単位・階層別268行保留を確認。品質エラー0・警告0・未確認242、セキュリティ要確認11、実登録0、情報源15種許諾保留、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット b372ce991a224c89e4126a3b87021f7fde2440b2、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48231891050、検証成果物16250459452（SHA256 c470c90add8e59b2e27edfb41d64ac8c1aa899de811c49cb5cf7c56771d0a546）、公開候補16250248561（SHA256 f7a628cf2d495eacd2853bcd2b599e30d8709bf097563d7d5ff47cf0428f259a）。 P-01-08合格は承認済み準備範囲の総合検証合格であり、6857項目の個別適合・Wiki全体完成・実データ取得/登録/攻略記事公開/正式リリースの許可を意味しない。過去CIの状態とコミット・ジョブを照合したが期限切れ成果物の内容再確認は未実施。個別許諾15種・正式対象版・個別ID/母数・実運用独立バックアップ・実機/管理画面全アクセシビリティ・実運用ロック・脆弱性DB/全Git履歴・実データ回帰は未確定または未実施。未確認242・要確認11・正式54条件未評価を維持。実登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。main反映後の本番CI確認を要する。"
+        },
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48238020543",
+          "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+          "conclusion": "success",
+          "note": "2026-12-09 修正隔離CI 48238020543 全55ステップ成功、進捗管理23テスト（6/8・7/8・8/8正常系、異常9ケース含む）、総合28テスト合格。8/8の現行台帳で全回帰を確認。未確認242・要確認11・実登録0・正式条件54未評価、品質エラー0・警告0・公開差分0・tar263項目合格。修正コミット d2437bd4bb832988aafab1f911ab8188e53a5cdc、検証成果物16254500925 SHA256 a43a0342c500df5e674689388efc0787655c2c6ed93f2e9aafe854a3744a98a6、公開候補16254640431 SHA256 c258d22371d19b639e778e9f83afcad3286de54051c0333f974371e56eb7b817。未公開のver.0.148.0を維持し、検証専用CIを除外して修正をmain反映。本番再検証成功までE-07着手保留。"
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "第1回全55ステップ・専用28テスト合格（本番CI未確認）",
+      "verificationStatus": "修正隔離CI全55ステップ・進捗23テスト・総合28テスト合格（修正本番CI未確認）",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.148.0",
       "relatedCommit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
@@ -428,6 +435,25 @@
           "commit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
           "conclusion": "success",
           "steps": 55,
+          "dedicatedTests": 28
+        },
+        {
+          "runId": 48235206786,
+          "commit": "46970536b63514e8d8bb815357335fc2a312ccdb",
+          "conclusion": "failure",
+          "verifySuccess": 49,
+          "verifyTotal": 55,
+          "failedStep": "Read-only production task progress review",
+          "cause": "test_prep が完了数8へ固定変更していたため、8/8で変更が生じず異常系テスト失敗",
+          "build": "skipped",
+          "deploy": "skipped"
+        },
+        {
+          "runId": 48238020543,
+          "commit": "d2437bd4bb832988aafab1f911ab8188e53a5cdc",
+          "conclusion": "success",
+          "steps": 55,
+          "progressTests": 23,
           "dedicatedTests": 28
         }
       ]
