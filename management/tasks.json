@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.144.0",
+  "wikiVersion": "ver.0.145.0",
   "createdAt": "2026-12-02",
   "updatedAt": "2026-12-09",
   "datePrecision": "day (JST)",
@@ -5108,16 +5108,16 @@
     "path": "management/p01-tasks.json",
     "approval": "承認済み（準備8工程のみ）",
     "completion": {
-      "completed": 4,
+      "completed": 5,
       "total": 8,
-      "percent": 50,
-      "next": "P-01-05"
+      "percent": 62.5,
+      "next": "P-01-06"
     },
     "verification": {
-      "commit": "4bd16591c94dca54edf344380d6b65d22b0a2fa1",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48018851082",
+      "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
       "conclusion": "success",
-      "steps": 47
+      "steps": 48
     },
     "restrictions": {
       "registrationAllowed": false,
@@ -5129,7 +5129,7 @@
       "automaticApproval": false,
       "formalReleaseAllowed": false
     },
-    "limitations": "P-01-04の完了は全40種の登録対象種別・既存スキーマ項目・参照先制約・出典候補・未確定母数管理の整備を意味し、実在する個別対象IDや母数の確定・承認ではない。対象ID・候補件数・承認済みID・母数は全種null。実登録0は観測値であり母数ではない。型付き参照151は項目数であり実在レコード間の参照件数ではない。参照型の循環と制作順はP-01-06で別検討。出典候補の適合・個別許諾・真偽・ゲーム版・実稼働・意味的完全性・実データ回帰は未確定。ゲーム版候補2.2.6_1、正式対象版と全15種の許諾を保留。公式API正規規約・Wikiライセンス差も未解消。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+    "limitations": "P-01-05完了は65区分の制作候補管理と構造検証を意味し、個別記事の完成・承認・真偽や意味的網羅性を保証しない。140候補単位は記事総数ではなく、72既存パスは完成数ではない。重複統合・分割・制作順・DB参照の循環はP-01-06で検討。記事ID・候補記事数・承認済み記事数・完成記事数・正式対象版はnull。全15種の許諾・公式API正規規約・Wikiライセンス差・実データ回帰は保留。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
     "sourcePolicy": {
       "path": "management/source-policy.json",
       "sourceCount": 15,
@@ -5163,6 +5163,17 @@
       "realRecords": 0,
       "candidateRecordTotal": null,
       "approvedRecordTotal": null,
+      "approvedGameVersion": null
+    },
+    "articleScope": {
+      "path": "management/article-scope.json",
+      "categoryCount": 9,
+      "topicCount": 65,
+      "candidateUnits": 140,
+      "existingDistinctPaths": 72,
+      "sharedPaths": 5,
+      "approvedArticleTotal": null,
+      "completedArticleCount": null,
       "approvedGameVersion": null
     }
   }

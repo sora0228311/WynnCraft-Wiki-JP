@@ -1,0 +1,3119 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-09",
+  "baselineCommit": "7970a0acc0c9e14a31ced6e981ec3c748c72d931",
+  "scope": "全9カテゴリー65区分の制作対象候補の整理のみ。既存ページは完成・承認を意味しない。",
+  "approvedGameVersion": null,
+  "articleTotal": null,
+  "approvedArticleIds": null,
+  "completedArticleCount": null,
+  "restrictions": {
+    "registrationAllowed": false,
+    "articlePublicationAllowed": false,
+    "acquisitionAllowed": false,
+    "automaticApproval": false,
+    "periodicExecutionAllowed": false,
+    "formalReleaseAllowed": false
+  },
+  "commonCompletionCriteria": [
+    "AGENTS.mdの該当仕様全項目を照合",
+    "日英名称・最終更新日・情報確認日・対応ゲーム版・出典・利用条件を確認",
+    "必要なDBレコードのID・真偽・版・許諾・参照を別承認後に検証",
+    "未確認情報を捏造・自動解消しない",
+    "検索・リンク・端末表示・品質・厳格ビルド・公開ゲート合格",
+    "手動編集・承認済み情報保護と運営者の個別公開承認"
+  ],
+  "categories": [
+    {
+      "id": "ART-01",
+      "title": "初心者ガイド",
+      "directory": "docs/guide/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-01-01",
+          "topic": "Wynncraftの始め方",
+          "existingPaths": [
+            "docs/guide/getting-started.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/getting-started.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "導入手順・動作確認・接続条件",
+          "sourceCandidates": [],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-02",
+          "topic": "おすすめMODパック",
+          "existingPaths": [
+            "docs/guide/modpacks.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/modpacks.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "対応版・配布元・導入・互換性",
+          "sourceCandidates": [],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-03",
+          "topic": "Prism Launcherの導入方法",
+          "existingPaths": [
+            "docs/guide/prism-launcher.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/prism-launcher.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "導入・インスタンス・起動・失敗時の対処",
+          "sourceCandidates": [],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-04",
+          "topic": "基本システム",
+          "existingPaths": [
+            "docs/guide/basic-systems.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [
+            "classes",
+            "experience",
+            "translations"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/basic-systems.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "基本操作・戦闘・通貨・移動・用語",
+          "sourceCandidates": [
+            "SRC-01",
+            "SRC-02",
+            "SRC-04",
+            "SRC-05",
+            "SRC-14",
+            "SRC-15"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-05",
+          "topic": "序盤の進め方（Lv.1～30）",
+          "existingPaths": [
+            "docs/guide/early-game.md"
+          ],
+          "templateCandidates": [
+            "templates/leveling-route.md",
+            "templates/quest-guide.md"
+          ],
+          "databaseDependencies": [
+            "quests",
+            "leveling-spots",
+            "experience"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/early-game.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "Lv.1～30の順路・解放・装備・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-06",
+          "topic": "おすすめ設定・キー配置",
+          "existingPaths": [
+            "docs/guide/settings.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/settings.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "クライアント版・設定・キー・トラブル対処",
+          "sourceCandidates": [],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-07",
+          "topic": "金策の基本",
+          "existingPaths": [
+            "docs/guide/money-making.md"
+          ],
+          "templateCandidates": [
+            "templates/market-guide.md"
+          ],
+          "databaseDependencies": [
+            "market-prices",
+            "rewards-drops",
+            "other-items"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/money-making.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "金策別条件・費用・収益・計測日時",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-09",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-01-08",
+          "topic": "復帰勢向けガイド",
+          "existingPaths": [
+            "docs/guide/returning-players.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [
+            "game-changes",
+            "classes"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guide/returning-players.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "変更点・復帰条件・確認版・進行順",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-05",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        }
+      ]
+    },
+    {
+      "id": "ART-02",
+      "title": "職業・ビルド",
+      "directory": "docs/classes/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-02-01",
+          "topic": "基本5職業の解説",
+          "existingPaths": [
+            "docs/classes/archer/index.md",
+            "docs/classes/warrior/index.md",
+            "docs/classes/mage/index.md",
+            "docs/classes/assassin/index.md",
+            "docs/classes/shaman/index.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [
+            "classes",
+            "archetypes",
+            "abilities"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/archer/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/warrior/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/mage/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/assassin/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/shaman/index.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "5職業各ページ・武器・役割・長短",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-02-02",
+          "topic": "全15アーキタイプの解説",
+          "existingPaths": [
+            "docs/classes/archer/boltslinger.md",
+            "docs/classes/archer/sharpshooter.md",
+            "docs/classes/archer/trapper.md",
+            "docs/classes/warrior/fallen.md",
+            "docs/classes/warrior/battle-monk.md",
+            "docs/classes/warrior/paladin.md",
+            "docs/classes/mage/riftwalker.md",
+            "docs/classes/mage/light-bender.md",
+            "docs/classes/mage/arcanist.md",
+            "docs/classes/assassin/shadestepper.md",
+            "docs/classes/assassin/trickster.md",
+            "docs/classes/assassin/acrobat.md",
+            "docs/classes/shaman/summoner.md",
+            "docs/classes/shaman/ritualist.md",
+            "docs/classes/shaman/acolyte.md"
+          ],
+          "templateCandidates": [],
+          "databaseDependencies": [
+            "classes",
+            "archetypes",
+            "abilities",
+            "builds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/archer/boltslinger.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/archer/sharpshooter.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/archer/trapper.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/warrior/fallen.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/warrior/battle-monk.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/warrior/paladin.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/mage/riftwalker.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/mage/light-bender.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/mage/arcanist.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/assassin/shadestepper.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/assassin/trickster.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/assassin/acrobat.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/shaman/summoner.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/shaman/ritualist.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/shaman/acolyte.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "15アーキタイプ各ページ・運用・適性",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-02-03",
+          "topic": "主要アビリティ・スキルの解説",
+          "existingPaths": [
+            "docs/classes/index.md"
+          ],
+          "templateCandidates": [
+            "templates/ability-guide.md"
+          ],
+          "databaseDependencies": [
+            "abilities",
+            "classes",
+            "archetypes"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要アビリティ・スキルの解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "アビリティ個別候補・効果・条件・ツリー",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/classes/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-02-04",
+          "topic": "6レベル帯のビルド案（成立確認済み・適用可能な構成）",
+          "existingPaths": [
+            "docs/classes/index.md"
+          ],
+          "templateCandidates": [
+            "templates/leveling-build.md"
+          ],
+          "databaseDependencies": [
+            "builds",
+            "classes",
+            "archetypes",
+            "weapons",
+            "armour",
+            "accessories"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "6レベル帯のビルド案（成立確認済み・適用可能な構成）",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "6レベル帯別候補・装備条件・成立確認",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/classes/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-02-05",
+          "topic": "主要用途別ビルド",
+          "existingPaths": [
+            "docs/classes/index.md"
+          ],
+          "templateCandidates": [
+            "templates/purpose-build.md",
+            "templates/mythic-build.md"
+          ],
+          "databaseDependencies": [
+            "builds",
+            "classes",
+            "archetypes",
+            "mythic-items",
+            "weapons",
+            "armour",
+            "accessories"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要用途別ビルド",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "用途別候補・武器別候補・成立と適性",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/classes/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-02-06",
+          "topic": "WynnBuilder連携・ビルド評価",
+          "existingPaths": [
+            "docs/classes/index.md"
+          ],
+          "templateCandidates": [
+            "templates/wynnbuilder.md",
+            "templates/build-rating.md"
+          ],
+          "databaseDependencies": [
+            "builds",
+            "abilities",
+            "weapons",
+            "armour",
+            "accessories"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/classes/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "WynnBuilder連携・ビルド評価",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "リンク・条件・評価根拠・比較",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/classes/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ART-03",
+      "title": "レベリング",
+      "directory": "docs/leveling/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-03-01",
+          "topic": "レベル上限までの育成ルート",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/leveling-route.md"
+          ],
+          "databaseDependencies": [
+            "leveling-spots",
+            "experience",
+            "quests"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "レベル上限までの育成ルート",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "レベル帯別ルート・必要条件・所要時間",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-03-02",
+          "topic": "レベル帯別おすすめ狩場",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/grind-spot.md"
+          ],
+          "databaseDependencies": [
+            "leveling-spots",
+            "mobs",
+            "experience"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "レベル帯別おすすめ狩場",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "狩場個別候補・座標・モブ・効率",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-03-03",
+          "topic": "経験値増加装備",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/xp-equipment.md"
+          ],
+          "databaseDependencies": [
+            "weapons",
+            "armour",
+            "accessories",
+            "experience"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "経験値増加装備",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "XP装備個別候補・条件・効果",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-03-04",
+          "topic": "経験値ブースト・効率化",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/xp-boost.md"
+          ],
+          "databaseDependencies": [
+            "experience",
+            "other-items"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "経験値ブースト・効率化",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ブースト別候補・条件・重複制限",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-03-05",
+          "topic": "ソロ・パーティーレベリング",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/solo-party-leveling.md"
+          ],
+          "databaseDependencies": [
+            "experience",
+            "leveling-spots",
+            "builds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "ソロ・パーティーレベリング",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "人数別条件・役割・注意点",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-03-06",
+          "topic": "レベリング効率比較",
+          "existingPaths": [
+            "docs/leveling/index.md"
+          ],
+          "templateCandidates": [
+            "templates/leveling-efficiency.md"
+          ],
+          "databaseDependencies": [
+            "experience",
+            "leveling-spots"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/leveling/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "レベリング効率比較",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "XP/h・測定条件・比較",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/leveling/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ART-04",
+      "title": "クエスト攻略",
+      "directory": "docs/quests/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-04-01",
+          "topic": "クエスト一覧・検索機能",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-catalogue.md"
+          ],
+          "databaseDependencies": [
+            "quests"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "クエスト一覧・検索機能",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "一覧・分類・検索・解放条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-04-02",
+          "topic": "序盤の優先クエスト攻略",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-guide.md",
+            "templates/quest-steps.md"
+          ],
+          "databaseDependencies": [
+            "quests",
+            "npcs",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "序盤の優先クエスト攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "序盤優先クエスト個別候補・条件・手順",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-04-03",
+          "topic": "重要な解放クエスト攻略",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-guide.md",
+            "templates/quest-rewards.md"
+          ],
+          "databaseDependencies": [
+            "quests",
+            "npcs",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "重要な解放クエスト攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "解放クエスト個別候補・条件・解放先",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-04-04",
+          "topic": "攻略手順・座標・ギミック解説",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-steps.md",
+            "templates/quest-media.md",
+            "templates/quest-puzzles.md"
+          ],
+          "databaseDependencies": [
+            "quests",
+            "npcs",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "攻略手順・座標・ギミック解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "手順・座標・画像許諾・ギミック",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-04-05",
+          "topic": "ボス攻略・報酬情報",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-boss.md",
+            "templates/quest-rewards.md"
+          ],
+          "databaseDependencies": [
+            "quests",
+            "bosses",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "ボス攻略・報酬情報",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ボス・報酬・攻略条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-04-06",
+          "topic": "ネタバレ対策",
+          "existingPaths": [
+            "docs/quests/index.md"
+          ],
+          "templateCandidates": [
+            "templates/quest-spoilers.md"
+          ],
+          "databaseDependencies": [
+            "quests"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/quests/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "ネタバレ対策",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ヒントとネタバレ分離・表示動作",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/quests/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ART-05",
+      "title": "装備・アイテム",
+      "directory": "docs/items/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-05-01",
+          "topic": "装備・アイテム一覧",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/item-catalogue.md",
+            "templates/item-guide.md"
+          ],
+          "databaseDependencies": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "tomes-aspects"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "装備・アイテム一覧",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "一覧・分類・検索・出典",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-02",
+          "topic": "主要武器・防具・アクセサリー",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/weapon-guide.md",
+            "templates/armor-accessory-guide.md"
+          ],
+          "databaseDependencies": [
+            "weapons",
+            "armour",
+            "accessories",
+            "mythic-items",
+            "tomes-aspects"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要武器・防具・アクセサリー",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "装備個別候補・性能・条件・入手",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-03",
+          "topic": "レアリティ・セット装備",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/rarity-set-guide.md"
+          ],
+          "databaseDependencies": [
+            "mythic-items",
+            "item-sets",
+            "weapons",
+            "armour",
+            "accessories"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "レアリティ・セット装備",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "レアリティとセット個別候補・効果",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-04",
+          "topic": "鑑定・ステータスの解説",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/identification-guide.md"
+          ],
+          "databaseDependencies": [
+            "weapons",
+            "armour",
+            "accessories"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "鑑定・ステータスの解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "鑑定・ステータス・計算条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-05",
+          "topic": "Powderの解説",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/powder-guide.md"
+          ],
+          "databaseDependencies": [
+            "powders",
+            "weapons",
+            "armour"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Powderの解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "Powder個別候補・効果・装着条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-06",
+          "topic": "Crafted装備の解説",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/crafted-guide.md"
+          ],
+          "databaseDependencies": [
+            "crafted-items",
+            "crafting-recipes",
+            "materials-ingredients"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Crafted装備の解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "製作品個別候補・素材・耐久・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-07",
+          "topic": "入手方法・取引相場",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/market-guide.md"
+          ],
+          "databaseDependencies": [
+            "market-prices",
+            "rewards-drops",
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "入手方法・取引相場",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "入手先・価格区分・観測日時",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-09",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-05-08",
+          "topic": "装備評価・比較",
+          "existingPaths": [
+            "docs/items/index.md"
+          ],
+          "templateCandidates": [
+            "templates/equipment-rating.md"
+          ],
+          "databaseDependencies": [
+            "weapons",
+            "armour",
+            "accessories",
+            "builds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/items/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "装備評価・比較",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "評価尺度・比較条件・計算",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/items/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ART-06",
+      "title": "ダンジョン・レイド",
+      "directory": "docs/endgame/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-06-01",
+          "topic": "コンテンツ一覧・参加条件",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/endgame-catalogue.md"
+          ],
+          "databaseDependencies": [
+            "dungeons",
+            "raids"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "コンテンツ一覧・参加条件",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "一覧・入場・参加・解放条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-02",
+          "topic": "主要ダンジョン攻略",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/dungeon-guide.md",
+            "templates/dungeon-walkthrough.md"
+          ],
+          "databaseDependencies": [
+            "dungeons",
+            "bosses",
+            "mobs",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要ダンジョン攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ダンジョン個別候補・手順・報酬",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-03",
+          "topic": "主要レイド攻略",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/raid-guide.md",
+            "templates/raid-walkthrough.md"
+          ],
+          "databaseDependencies": [
+            "raids",
+            "bosses",
+            "mobs",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要レイド攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "レイド個別候補・編成・ギミック",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-04",
+          "topic": "ボス・ギミック解説",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/endgame-boss.md",
+            "templates/endgame-puzzles.md"
+          ],
+          "databaseDependencies": [
+            "bosses",
+            "dungeons",
+            "raids"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "ボス・ギミック解説",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ボス・ギミック個別候補・フェーズ・対処",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-05",
+          "topic": "報酬・交換アイテム",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/endgame-rewards.md"
+          ],
+          "databaseDependencies": [
+            "rewards-drops",
+            "other-items",
+            "dungeons",
+            "raids"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "報酬・交換アイテム",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "報酬・交換先・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-06",
+          "topic": "おすすめビルド・パーティー編成",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/endgame-builds.md"
+          ],
+          "databaseDependencies": [
+            "builds",
+            "classes",
+            "archetypes",
+            "dungeons",
+            "raids"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "おすすめビルド・パーティー編成",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "成立確認済み構成・役割・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        },
+        {
+          "scopeKey": "ART-06-07",
+          "topic": "周回効率・難易度比較",
+          "existingPaths": [
+            "docs/endgame/index.md"
+          ],
+          "templateCandidates": [
+            "templates/endgame-efficiency.md"
+          ],
+          "databaseDependencies": [
+            "dungeons",
+            "raids",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/endgame/index.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "周回効率・難易度比較",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "周回時間・費用・難易度・測定条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": [
+            "docs/endgame/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ART-07",
+      "title": "生活スキル",
+      "directory": "docs/professions/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-07-01",
+          "topic": "生活スキルの基本システム",
+          "existingPaths": [
+            "docs/professions/basics.md"
+          ],
+          "templateCandidates": [
+            "templates/profession-basics.md"
+          ],
+          "databaseDependencies": [
+            "professions"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/basics.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "基礎・種類・解放・操作",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-02",
+          "topic": "全4採集スキルの解説",
+          "existingPaths": [
+            "docs/professions/mining.md",
+            "docs/professions/woodcutting.md",
+            "docs/professions/fishing.md",
+            "docs/professions/farming.md"
+          ],
+          "templateCandidates": [
+            "templates/gathering-guide.md",
+            "templates/gathering-route.md"
+          ],
+          "databaseDependencies": [
+            "professions",
+            "gathering-spots",
+            "materials-ingredients",
+            "gathering-tools"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/mining.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/woodcutting.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/fishing.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/farming.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "採集4種個別ページ・場所・道具",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-03",
+          "topic": "全8製作スキルの解説",
+          "existingPaths": [
+            "docs/professions/weaponsmithing.md",
+            "docs/professions/armouring.md",
+            "docs/professions/woodworking.md",
+            "docs/professions/tailoring.md",
+            "docs/professions/jeweling.md",
+            "docs/professions/cooking.md",
+            "docs/professions/alchemism.md",
+            "docs/professions/scribing.md"
+          ],
+          "templateCandidates": [
+            "templates/crafting-profession-guide.md"
+          ],
+          "databaseDependencies": [
+            "professions",
+            "crafting-recipes",
+            "materials-ingredients"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/weaponsmithing.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/armouring.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/woodworking.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/tailoring.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/jeweling.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/cooking.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/alchemism.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/scribing.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "製作8種個別ページ・レシピ・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-04",
+          "topic": "生活スキルのレベリング",
+          "existingPaths": [
+            "docs/professions/leveling.md"
+          ],
+          "templateCandidates": [
+            "templates/profession-leveling.md"
+          ],
+          "databaseDependencies": [
+            "professions",
+            "experience",
+            "gathering-spots",
+            "crafting-recipes"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/leveling.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "レベル帯別育成・費用・経験値",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-05",
+          "topic": "採集場所・素材・Ingredients",
+          "existingPaths": [
+            "docs/professions/materials.md"
+          ],
+          "templateCandidates": [
+            "templates/gathering-route.md",
+            "templates/profession-materials.md"
+          ],
+          "databaseDependencies": [
+            "gathering-spots",
+            "materials-ingredients"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/materials.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "採集場所・素材・Ingredients",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "採集場所・素材個別候補・座標",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-06",
+          "topic": "採集道具・経験値補正",
+          "existingPaths": [
+            "docs/professions/tools-boosts.md"
+          ],
+          "templateCandidates": [
+            "templates/profession-tools-boosts.md"
+          ],
+          "databaseDependencies": [
+            "gathering-tools",
+            "experience",
+            "other-items"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/tools-boosts.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "採集道具・経験値補正",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "道具・ブースト個別候補・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-07",
+          "topic": "クラフトレシピ・製作方法",
+          "existingPaths": [
+            "docs/professions/recipes.md"
+          ],
+          "templateCandidates": [
+            "templates/profession-recipes.md"
+          ],
+          "databaseDependencies": [
+            "crafting-recipes",
+            "crafted-items",
+            "materials-ingredients"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/recipes.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "クラフトレシピ・製作方法",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "レシピ個別候補・材料・成功条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-07-08",
+          "topic": "金策・効率比較",
+          "existingPaths": [
+            "docs/professions/money.md",
+            "docs/professions/efficiency.md"
+          ],
+          "templateCandidates": [
+            "templates/profession-money.md",
+            "templates/profession-efficiency.md"
+          ],
+          "databaseDependencies": [
+            "market-prices",
+            "crafting-recipes",
+            "materials-ingredients"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/money.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/professions/efficiency.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "金策・収益・比較・測定条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-09",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        }
+      ]
+    },
+    {
+      "id": "ART-08",
+      "title": "探索",
+      "directory": "docs/exploration/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-08-01",
+          "topic": "探索コンテンツの基本システム",
+          "existingPaths": [
+            "docs/exploration/basics.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-basics.md"
+          ],
+          "databaseDependencies": [
+            "regions-towns",
+            "discoveries"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/basics.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "探索基礎・解放・操作",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-02",
+          "topic": "主要地域・街・施設",
+          "existingPaths": [
+            "docs/exploration/regions.md",
+            "docs/exploration/towns.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-region.md",
+            "templates/exploration-town.md"
+          ],
+          "databaseDependencies": [
+            "regions-towns",
+            "npcs"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/regions.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/towns.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "主要地域・街・施設",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "地域・街・施設個別候補・座標",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-03",
+          "topic": "移動手段・ファストトラベル",
+          "existingPaths": [
+            "docs/exploration/travel.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-travel.md"
+          ],
+          "databaseDependencies": [
+            "transportation",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/travel.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "移動手段・ファストトラベル",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "移動手段別候補・費用・解放",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-04",
+          "topic": "Discoveries・Secret Discoveries",
+          "existingPaths": [
+            "docs/exploration/discoveries.md",
+            "docs/exploration/secret-discoveries.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-discovery.md"
+          ],
+          "databaseDependencies": [
+            "discoveries",
+            "secret-discoveries",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/discoveries.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/secret-discoveries.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Discoveries・Secret Discoveries",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "通常・秘密個別候補・座標・報酬・ネタバレ",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-05",
+          "topic": "Loot Chest・宝箱",
+          "existingPaths": [
+            "docs/exploration/loot-chests.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-loot-chests.md"
+          ],
+          "databaseDependencies": [
+            "loot-chests",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/loot-chests.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Loot Chest・宝箱",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "宝箱個別候補・場所・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-06",
+          "topic": "Lootrun攻略",
+          "existingPaths": [
+            "docs/exploration/lootruns.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-lootrun.md"
+          ],
+          "databaseDependencies": [
+            "lootruns",
+            "rewards-drops",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/lootruns.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Lootrun攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "Lootrun個別候補・条件・手順",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-07",
+          "topic": "ワールドイベント・特殊エリア",
+          "existingPaths": [
+            "docs/exploration/events.md",
+            "docs/exploration/special-areas.md",
+            "docs/exploration/other.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-events.md",
+            "templates/exploration-region.md"
+          ],
+          "databaseDependencies": [
+            "world-events",
+            "regions-towns"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/events.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/special-areas.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/other.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "ワールドイベント・特殊エリア",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "イベント・特殊エリア個別候補・出現条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-08",
+          "topic": "おすすめ探索ルート",
+          "existingPaths": [
+            "docs/exploration/routes.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-routes.md"
+          ],
+          "databaseDependencies": [
+            "regions-towns",
+            "transportation",
+            "discoveries",
+            "loot-chests"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/routes.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "おすすめ探索ルート",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ルート別候補・移動・計測条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-08-09",
+          "topic": "マップ・進捗・統合検索",
+          "existingPaths": [
+            "docs/exploration/map.md"
+          ],
+          "templateCandidates": [
+            "templates/exploration-map.md"
+          ],
+          "databaseDependencies": [
+            "regions-towns",
+            "discoveries",
+            "secret-discoveries",
+            "loot-chests",
+            "npcs"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/exploration/map.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "座標・検索・保存・進捗・復元",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-10",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        }
+      ]
+    },
+    {
+      "id": "ART-09",
+      "title": "ギルド",
+      "directory": "docs/guilds/",
+      "approvedArticleIds": null,
+      "articleTotal": null,
+      "completedArticleCount": null,
+      "topics": [
+        {
+          "scopeKey": "ART-09-01",
+          "topic": "ギルドの基本システム",
+          "existingPaths": [
+            "docs/guilds/basics.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-basics.md"
+          ],
+          "databaseDependencies": [
+            "guilds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/basics.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "所属条件・役職・基本操作",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-02",
+          "topic": "ギルドに所属するメリット",
+          "existingPaths": [
+            "docs/guilds/benefits.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-benefits.md"
+          ],
+          "databaseDependencies": [
+            "guilds",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/benefits.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "メリット・解放・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-03",
+          "topic": "Guild Warの基本システム",
+          "existingPaths": [
+            "docs/guilds/war-basics.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-war-basics.md"
+          ],
+          "databaseDependencies": [
+            "guild-wars",
+            "guilds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/war-basics.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "領地・戦争条件・基本ルール",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-04",
+          "topic": "Guild War攻略",
+          "existingPaths": [
+            "docs/guilds/war-guide.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-war-guide.md"
+          ],
+          "databaseDependencies": [
+            "guild-wars",
+            "bosses",
+            "builds"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/war-guide.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "戦争手順・敵・立ち回り",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-05",
+          "topic": "Guild War向けビルド・編成",
+          "existingPaths": [
+            "docs/guilds/war-builds.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-war-builds.md"
+          ],
+          "databaseDependencies": [
+            "guild-wars",
+            "builds",
+            "classes",
+            "archetypes"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/war-builds.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "ビルド成立・編成・役割",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-06",
+          "topic": "Guild Raid攻略",
+          "existingPaths": [
+            "docs/guilds/raids.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-raids.md"
+          ],
+          "databaseDependencies": [
+            "guild-raids",
+            "raids",
+            "builds",
+            "rewards-drops"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/raids.md",
+              "articleId": null,
+              "approval": "hold"
+            },
+            {
+              "kind": "future_individual_expansion",
+              "subject": "Guild Raid攻略",
+              "articleId": null,
+              "path": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "Guild Raid個別候補・条件・通常レイドとの差",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-08",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        },
+        {
+          "scopeKey": "ART-09-07",
+          "topic": "ギルド関連報酬・育成",
+          "existingPaths": [
+            "docs/guilds/rewards.md"
+          ],
+          "templateCandidates": [
+            "templates/guild-rewards.md"
+          ],
+          "databaseDependencies": [
+            "guilds",
+            "guild-wars",
+            "guild-raids",
+            "rewards-drops",
+            "experience"
+          ],
+          "candidateUnits": [
+            {
+              "kind": "existing_page_review",
+              "path": "docs/guilds/rewards.md",
+              "articleId": null,
+              "approval": "hold"
+            }
+          ],
+          "completionCriteria": "報酬・育成・費用・条件",
+          "sourceCandidates": [
+            "SRC-02",
+            "SRC-04",
+            "SRC-14"
+          ],
+          "approvedArticleIds": null,
+          "candidateArticleCount": null,
+          "articleTotal": null,
+          "completedArticleCount": null,
+          "approval": "hold",
+          "duplicateGroupKeys": []
+        }
+      ]
+    }
+  ],
+  "sharedExistingPaths": [
+    {
+      "path": "docs/classes/index.md",
+      "scopeKeys": [
+        "ART-02-03",
+        "ART-02-04",
+        "ART-02-05",
+        "ART-02-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/leveling/index.md",
+      "scopeKeys": [
+        "ART-03-01",
+        "ART-03-02",
+        "ART-03-03",
+        "ART-03-04",
+        "ART-03-05",
+        "ART-03-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/quests/index.md",
+      "scopeKeys": [
+        "ART-04-01",
+        "ART-04-02",
+        "ART-04-03",
+        "ART-04-04",
+        "ART-04-05",
+        "ART-04-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/items/index.md",
+      "scopeKeys": [
+        "ART-05-01",
+        "ART-05-02",
+        "ART-05-03",
+        "ART-05-04",
+        "ART-05-05",
+        "ART-05-06",
+        "ART-05-07",
+        "ART-05-08"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/endgame/index.md",
+      "scopeKeys": [
+        "ART-06-01",
+        "ART-06-02",
+        "ART-06-03",
+        "ART-06-04",
+        "ART-06-05",
+        "ART-06-06",
+        "ART-06-07"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    }
+  ],
+  "conceptualOverlapCandidates": [
+    {
+      "scopeKeys": [
+        "ART-01-07",
+        "ART-05-07",
+        "ART-07-08"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-01-05",
+        "ART-03-01",
+        "ART-04-02"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-02-04",
+        "ART-02-05",
+        "ART-03-03",
+        "ART-06-06",
+        "ART-09-05"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-04-05",
+        "ART-06-04"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-06-03",
+        "ART-09-06"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-07-07",
+        "ART-05-06"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-04-04",
+        "ART-08-09"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    }
+  ],
+  "limitations": [
+    "既存ページ・候補単位の数は確定記事数ではない。",
+    "DB依存は調査候補、順序・循環・主記事の決定はP-01-06で検討。",
+    "未確定の個別記事ID・総数・ゲーム版・全15種許諾・未確認242件を維持。",
+    "初心者記事等のDBに紐付かない出典は個別調査時にP-01-02の情報源台帳と照合。"
+  ]
+}
