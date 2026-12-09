@@ -1,0 +1,11 @@
+name: P-01-07 isolated verification
+on:
+  push:
+    branches: [p01-07-task-progress]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

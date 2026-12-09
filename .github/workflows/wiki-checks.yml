@@ -125,6 +125,14 @@ jobs:
           python tests/data/test_production_order.py
           python scripts/data/production-order.py | tee "$RUNNER_TEMP/wiki-unit/production-order.json"
           git diff --exit-code HEAD
+      - name: Read-only production task progress review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/data/test_production_progress.py
+          python scripts/data/production-progress.py | tee "$RUNNER_TEMP/wiki-unit/production-progress.json"
+          python tests/e2e/p01_07_dashboard.py | tee "$RUNNER_TEMP/wiki-browser/p01-07-dashboard.json"
+          git diff --exit-code HEAD
       - name: Package verified site
         shell: bash
         run: |
