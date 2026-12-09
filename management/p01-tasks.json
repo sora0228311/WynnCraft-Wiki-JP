@@ -425,7 +425,7 @@
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "修正隔離CI全55ステップ・進捗23テスト・総合28テスト合格（修正本番CI未確認）",
+      "verificationStatus": "修正後本番CI全55ステップ・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.148.0",
       "relatedCommit": "b372ce991a224c89e4126a3b87021f7fde2440b2",
@@ -455,10 +455,18 @@
           "steps": 55,
           "progressTests": 23,
           "dedicatedTests": 28
+        },
+        {
+          "runId": 48251865510,
+          "commit": "29b7ac05008263d82789b4da2f61ba15b238519b",
+          "conclusion": "success",
+          "verify": 55,
+          "build": 11,
+          "deploy": 3
         }
       ]
     }
   ],
-  "wikiVersion": "ver.0.148.0",
-  "updatedAt": "2026-12-09"
+  "wikiVersion": "ver.0.149.0",
+  "updatedAt": "2026-12-10"
 }

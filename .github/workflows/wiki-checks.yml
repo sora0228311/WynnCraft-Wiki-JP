@@ -149,6 +149,12 @@ jobs:
           python tests/data/test_preparation_final_review.py --reports "$RUNNER_TEMP/wiki-unit" --browser "$RUNNER_TEMP/wiki-browser"
           python scripts/data/preparation-final-review.py --reports "$RUNNER_TEMP/wiki-unit" --browser "$RUNNER_TEMP/wiki-browser" | tee "$RUNNER_TEMP/wiki-unit/preparation-final-review.json"
           git diff --exit-code HEAD
+      - name: E-07 offline preview regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/data/test_monitoring_preview.py
+          git diff --exit-code HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: verified-wiki-site

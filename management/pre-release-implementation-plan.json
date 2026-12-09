@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-09",
+  "approvalScope": "ユーザー承認：E-07/E-08の実装・隔離検証を実データ登録前に前倒し。運用開始は別承認。",
+  "preparationPublication": {
+    "commit": "29b7ac05008263d82789b4da2f61ba15b238519b",
+    "runId": 48251865510,
+    "conclusion": "success",
+    "verify": 55,
+    "build": 11,
+    "deploy": 3
+  },
+  "legacyStatusPreserved": {
+    "completed": 48,
+    "total": 50,
+    "requiredCompleted": 41,
+    "requiredTotal": 41
+  },
+  "work": [
+    {
+      "id": "E-07",
+      "implementation": "initial_offline_verified",
+      "operation": "hold",
+      "relatedVersion": "ver.0.149.0",
+      "verification": {
+        "commit": "e557e23066c04b86554fce70f4f4b1bed8846d74",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48257034329/attempts/2",
+        "runId": 48257034329,
+        "attempt": 2,
+        "conclusion": "success",
+        "steps": 56,
+        "dedicatedTests": 26
+      },
+      "failedAttempt": {
+        "commit": "e557e23066c04b86554fce70f4f4b1bed8846d74",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48257034329/attempts/1",
+        "runId": 48257034329,
+        "attempt": 1,
+        "conclusion": "failure",
+        "steps": 56,
+        "success": 32,
+        "failed": 1,
+        "skipped": 23,
+        "failedStep": "F-08 accessibility",
+        "case": "webkit desktop default classes/ navigation PAGE_CHECK_FAILED",
+        "rootCause": null
+      },
+      "productionPublication": {
+        "conclusion": null
+      },
+      "limitations": "E-07初期オフラインプレビューの合格のみ。8分類全無効・スケジュール/通知先/承認null。実データの監視・既存処理の実行接続・永続競合ロック・実再試行/タイムアウト・実通知/スケジュール・運用権限/費用/利用上限・停止/再開の実運用は未実装または未承認。上限は隔離検証の仮値。11-9全240仕様の個別適合は未判定。旧50工程の完了条件・状態を維持し、E-07部分実装を独立台帳に記録。次は残存オフライン機能の詳細設計・検証（実稼働は別承認）とE-08。実取得・登録・攻略記事公開・定期実行・外部通知・課金・権限変更・自動承認なし。",
+      "remainingOffline": [
+        "既存ローカル報告と正規化イベントの接続",
+        "設定・優先度・停止/再開・通知抑止の追加検証",
+        "競合・永続状態の隔離設計とテスト",
+        "実稼働前の利用条件・権限・承認の明示"
+      ],
+      "coverageComplete": false
+    },
+    {
+      "id": "E-08",
+      "implementation": "not_started",
+      "operation": "hold"
+    },
+    {
+      "id": "EXT-REGRESSION",
+      "implementation": "not_started",
+      "operation": "hold"
+    }
+  ],
+  "nextApprovalPreparationIds": [
+    "AP-01",
+    "AP-02",
+    "AP-03",
+    "AP-04",
+    "AP-05",
+    "AP-06"
+  ],
+  "nextApprovalPreparationTitles": [
+    "情報源・利用許諾",
+    "正式対象版",
+    "DB個別対象",
+    "記事個別対象",
+    "独立バックアップ",
+    "実登録・記事制作開始承認"
+  ],
+  "preserveExistingP02ToP08": true,
+  "activationAllowed": false,
+  "periodicExecutionAllowed": false,
+  "deliveryAllowed": false,
+  "registrationAllowed": false,
+  "publicationAllowed": false,
+  "automaticApproval": false,
+  "billingChangesAllowed": false,
+  "permissionChangesAllowed": false,
+  "externalAcquisitionAllowed": false,
+  "updatedAt": "2026-12-10"
+}

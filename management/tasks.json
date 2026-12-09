@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.148.0",
+  "wikiVersion": "ver.0.149.0",
   "createdAt": "2026-12-02",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "datePrecision": "day (JST)",
   "sourceOfSpecifications": "AGENTS.md",
   "baselineCommit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -5235,6 +5235,61 @@
       "failedStep": "Read-only production task progress review",
       "build": "skipped",
       "deploy": "skipped"
+    },
+    "productionPublication": {
+      "commit": "29b7ac05008263d82789b4da2f61ba15b238519b",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48251865510",
+      "conclusion": "success",
+      "verify": 55,
+      "build": 11,
+      "deploy": 3
     }
+  },
+  "preReleaseImplementation": {
+    "path": "management/pre-release-implementation-plan.json",
+    "monitoringConfig": "management/monitoring-preview.json",
+    "E07": {
+      "implementation": "initial_offline_verified",
+      "operation": "hold",
+      "configuredJobs": 8,
+      "activeJobs": 0,
+      "verification": {
+        "commit": "e557e23066c04b86554fce70f4f4b1bed8846d74",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48257034329/attempts/2",
+        "runId": 48257034329,
+        "attempt": 2,
+        "conclusion": "success",
+        "steps": 56,
+        "dedicatedTests": 26
+      },
+      "failedAttempt": {
+        "commit": "e557e23066c04b86554fce70f4f4b1bed8846d74",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48257034329/attempts/1",
+        "runId": 48257034329,
+        "attempt": 1,
+        "conclusion": "failure",
+        "steps": 56,
+        "success": 32,
+        "failed": 1,
+        "skipped": 23,
+        "failedStep": "F-08 accessibility",
+        "case": "webkit desktop default classes/ navigation PAGE_CHECK_FAILED",
+        "rootCause": null
+      },
+      "coverageComplete": false,
+      "limitations": "E-07初期オフラインプレビューの合格のみ。8分類全無効・スケジュール/通知先/承認null。実データの監視・既存処理の実行接続・永続競合ロック・実再試行/タイムアウト・実通知/スケジュール・運用権限/費用/利用上限・停止/再開の実運用は未実装または未承認。上限は隔離検証の仮値。11-9全240仕様の個別適合は未判定。旧50工程の完了条件・状態を維持し、E-07部分実装を独立台帳に記録。次は残存オフライン機能の詳細設計・検証（実稼働は別承認）とE-08。実取得・登録・攻略記事公開・定期実行・外部通知・課金・権限変更・自動承認なし。"
+    },
+    "E08": {
+      "implementation": "not_started",
+      "operation": "hold"
+    },
+    "approvalPreparationIds": [
+      "AP-01",
+      "AP-02",
+      "AP-03",
+      "AP-04",
+      "AP-05",
+      "AP-06"
+    ]
   }
 }
