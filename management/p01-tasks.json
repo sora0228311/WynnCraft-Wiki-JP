@@ -19,10 +19,10 @@
     "requiredTotal": 41
   },
   "progress": {
-    "completed": 6,
+    "completed": 7,
     "total": 8,
-    "percent": 75,
-    "next": "P-01-07"
+    "percent": 87.5,
+    "next": "P-01-08"
   },
   "restrictions": {
     "registrationAllowed": false,
@@ -320,7 +320,7 @@
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "第1回全53ステップ・専用24テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全53ステップ・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.146.0",
       "relatedCommit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
@@ -331,20 +331,60 @@
           "conclusion": "success",
           "steps": 53,
           "dedicatedTests": 24
+        },
+        {
+          "runId": 48214654467,
+          "commit": "bb3e30dcf574ce13f578e382aae46ada04996b57",
+          "conclusion": "success",
+          "verify": 53,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-07",
       "title": "タスク・進捗管理",
-      "status": "未着手",
+      "status": "完了",
       "dependencies": [
         "P-01-06"
       ],
       "completionCriteria": "新規段階の台帳・独立進捗・未算出値・管理画面を整備。旧50工程を保持。",
-      "relatedPaths": [],
-      "evidence": [],
-      "updatedAt": "2026-12-06"
+      "relatedPaths": [
+        "management/production-tasks.json",
+        "management/production-progress.md",
+        "scripts/data/production-progress.py",
+        "tests/data/test_production_progress.py",
+        "management/dashboard/production.html",
+        "management/dashboard/production.js",
+        "tests/e2e/p01_07_dashboard.py",
+        "management/dashboard/index.html",
+        "management/dashboard/README.md",
+        ".github/workflows/wiki-checks.yml"
+      ],
+      "evidence": [
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48217892326",
+          "commit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
+          "conclusion": "success",
+          "note": "2026-12-09 第1回隔離CI全54ステップ（セットアップ・後処理含む）成功、専用22テスト合格、Chromium/Firefox/WebKitの管理画面E2E成功。DBグループ23・DB型40・記事区分65・候補単位140、階層別の268行すべて保留。重複除外既存72パス・共有5。旧機能48/50・必須41/41を別集計。実登録率・記事完成率・全体完成率はnull。厳格ビルド・全回帰・公開ゲート合格、F-08 336ケース・操作合格、最低対比9.37・横はみ出し0。品質エラー0・警告0・未確認242、セキュリティ要確認11、実登録0、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット 9baec123c4a1da33bba2eba853b346b42af4d5b2、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48217892326、検証成果物16245080795（SHA256 2f6a4794d7348b7372663e70fd2a4b2b9791d1cb553b4eba404aa619b5868711）、公開候補16245416023（SHA256 9a10b0771226b14593f872c654672fc30f3c08bf2bcc516d2c98ea2156bf60f2）。 P-01-07完了は候補台帳・独立集計・閲覧専用画面と構造/基本操作の検証を意味し、階層別268行は実制作総数ではない。候補は全件保留、個別ID・母数・正式対象版・全15種の許諾・制作日程未確定。管理画面はローカルHTTP用、公開リポジトリのデータを参照し非公開・認証付きではない。3ブラウザ検証はローカル応答を代用した390pxの基本操作であり、実機・本番ローカルサーバー・管理画面全アクセシビリティは未検証。編集・実行・承認・自動集計の定期実行・実運用ロック・独立バックアップ未実施。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。"
+        }
+      ],
+      "updatedAt": "2026-12-09",
+      "verificationStatus": "第1回全54ステップ・専用22テスト・管理画面3ブラウザ合格（本番CI未確認）",
+      "completedAt": "2026-12-09",
+      "relatedVersion": "ver.0.147.0",
+      "relatedCommit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
+      "attempts": [
+        {
+          "runId": 48217892326,
+          "commit": "9baec123c4a1da33bba2eba853b346b42af4d5b2",
+          "conclusion": "success",
+          "steps": 54,
+          "dedicatedTests": 22,
+          "browserEngines": 3
+        }
+      ]
     },
     {
       "id": "P-01-08",
@@ -359,6 +399,6 @@
       "updatedAt": "2026-12-06"
     }
   ],
-  "wikiVersion": "ver.0.146.0",
+  "wikiVersion": "ver.0.147.0",
   "updatedAt": "2026-12-09"
 }
