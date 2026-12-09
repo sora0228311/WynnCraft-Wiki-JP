@@ -19,10 +19,10 @@
     "requiredTotal": 41
   },
   "progress": {
-    "completed": 5,
+    "completed": 6,
     "total": 8,
-    "percent": 62.5,
-    "next": "P-01-06"
+    "percent": 75,
+    "next": "P-01-07"
   },
   "restrictions": {
     "registrationAllowed": false,
@@ -274,7 +274,7 @@
         }
       ],
       "updatedAt": "2026-12-09",
-      "verificationStatus": "第1回全48主要ステップ・専用18テスト合格（本番CI未確認）",
+      "verificationStatus": "本番CI全52ステップ・ビルド11・デプロイ3成功",
       "completedAt": "2026-12-09",
       "relatedVersion": "ver.0.145.0",
       "relatedCommit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
@@ -285,20 +285,54 @@
           "conclusion": "success",
           "steps": 48,
           "dedicatedTests": 18
+        },
+        {
+          "runId": 48209610425,
+          "commit": "1cf81958965adca58bcf0e5336cf36846738ed69",
+          "conclusion": "success",
+          "verify": 52,
+          "build": 11,
+          "deploy": 3
         }
       ]
     },
     {
       "id": "P-01-06",
       "title": "制作順序・依存関係",
-      "status": "未着手",
+      "status": "完了",
       "dependencies": [
         "P-01-05"
       ],
       "completionCriteria": "40種・記事候補の依存・優先度・作業単位・競合防止・バックアップ条件。",
-      "relatedPaths": [],
-      "evidence": [],
-      "updatedAt": "2026-12-06"
+      "relatedPaths": [
+        "management/production-order.json",
+        "management/production-order.md",
+        "scripts/data/production-order.py",
+        "tests/data/test_production_order.py",
+        ".github/workflows/wiki-checks.yml"
+      ],
+      "evidence": [
+        {
+          "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
+          "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+          "conclusion": "success",
+          "note": "2026-12-09 第1回隔離CI全53ステップ（セットアップ・後処理含む）成功、専用24テスト合格。全40種DB・23依存グループ・循環4・必須フィールドの参照候補193・5段階、65記事区分・140候補単位・6段階、共有パス5・概念重複7、競合停止・F-07バックアップ条件を整備。厳格ビルド・全回帰・公開ゲート合格。品質エラー0・警告0・未確認242、セキュリティ要確認11、実登録0、正式条件54未評価、公開差分0、公開tar263項目合格。検証コミット 2f6f2e6a25e688258b2bf8822daddf02e52ed508、実行 https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123、検証成果物16241142769（SHA256 95cf15a65de6346b5fd55d9073713b62202cccb30c496f39cf0b23ffea63d661）、公開候補16241128053（SHA256 3aaf5f484d364507e5b671bbf45a42d665b68e590e9f8d0e96d6f43e8bce7be5）。 P-01-06の完了は型レベルの保守的順序案・競合停止・バックアップ条件の構造検証を意味し、193辺は実レコード依存ではない。23グループと各waveは制作単位候補であり実工数・日程・並列数・個別ID・記事総数・主記事・統合分割は未確定。任意参照の整合は実候補で個別確認。実運用ロック機能・実運用独立バックアップ・長期保存・暗号化・Git履歴保存は未実施または未承認。正式対象版・全15種許諾・未確認242件維持。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。"
+        }
+      ],
+      "updatedAt": "2026-12-09",
+      "verificationStatus": "第1回全53ステップ・専用24テスト合格（本番CI未確認）",
+      "completedAt": "2026-12-09",
+      "relatedVersion": "ver.0.146.0",
+      "relatedCommit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+      "attempts": [
+        {
+          "runId": 48212266123,
+          "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+          "conclusion": "success",
+          "steps": 53,
+          "dedicatedTests": 24
+        }
+      ]
     },
     {
       "id": "P-01-07",
@@ -325,6 +359,6 @@
       "updatedAt": "2026-12-06"
     }
   ],
-  "wikiVersion": "ver.0.145.0",
+  "wikiVersion": "ver.0.146.0",
   "updatedAt": "2026-12-09"
 }

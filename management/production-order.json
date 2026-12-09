@@ -1,0 +1,5800 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-09",
+  "baselineCommit": "1cf81958965adca58bcf0e5336cf36846738ed69",
+  "scope": "P-01-06 planning only; dependency candidates are not approved real record links",
+  "approvedGameVersion": null,
+  "approvedRecordTotal": null,
+  "approvedArticleTotal": null,
+  "restrictions": {
+    "registrationAllowed": false,
+    "articlePublicationAllowed": false,
+    "externalAcquisitionAllowed": false,
+    "billingChangesAllowed": false,
+    "permissionChangesAllowed": false,
+    "periodicExecutionAllowed": false,
+    "automaticApproval": false,
+    "formalReleaseAllowed": false
+  },
+  "edgeSemantics": {
+    "required": "必須フィールドに許容される全参照先型の保守的上界。全型への実参照必須という意味ではない。knownRequired・選択型・空配列等は個別レコードで再評価。",
+    "optional": "任意フィールドの許容型。基本順序には加えず、実際に候補に含める場合は対象ID・リビジョン照合と参照整合確認。",
+    "cycle": "強連結成分を同一隔離グループとし、自己参照も検出。仮IDの本番登録・必須項目緩和・参照の自動削除は禁止。",
+    "waves": "参照先の先行候補グループを満たすための保守的順序案。各waveは工数や確定依存ではない。記事waveは必要DBグループの最大wave+1、DB依存なしはwave1。"
+  },
+  "edges": [
+    {
+      "type": "classes",
+      "requiredFields": [],
+      "optionalFields": [
+        {
+          "field": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "targets": [
+            "archetypes"
+          ]
+        },
+        {
+          "field": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "targets": [
+            "abilities"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "archetypes",
+      "requiredFields": [
+        {
+          "field": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        },
+        {
+          "field": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "targets": [
+            "abilities"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "abilities",
+      "requiredFields": [
+        {
+          "field": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "targets": [
+            "abilities"
+          ]
+        },
+        {
+          "field": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "targets": [
+            "archetypes"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "weapons",
+      "requiredFields": [
+        {
+          "field": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "targets": [
+            "item-sets"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "armour",
+      "requiredFields": [
+        {
+          "field": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "targets": [
+            "item-sets"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accessories",
+      "requiredFields": [
+        {
+          "field": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "set",
+          "code": "@item-sets",
+          "knownRequired": false,
+          "targets": [
+            "item-sets"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "other-items",
+      "requiredFields": [],
+      "optionalFields": [
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        },
+        {
+          "field": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mythic-items",
+      "requiredFields": [
+        {
+          "field": "item",
+          "code": "!@equipment",
+          "knownRequired": true,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        },
+        {
+          "field": "recommendedArchetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "targets": [
+            "archetypes"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item-sets",
+      "requiredFields": [
+        {
+          "field": "members",
+          "code": "@equipment*",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "powders",
+      "requiredFields": [],
+      "optionalFields": [
+        {
+          "field": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tomes-aspects",
+      "requiredFields": [
+        {
+          "field": "classes",
+          "code": "@classes*",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "crafted-items",
+      "requiredFields": [
+        {
+          "field": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        },
+        {
+          "field": "recipe",
+          "code": "@crafting-recipes",
+          "knownRequired": false,
+          "targets": [
+            "crafting-recipes"
+          ]
+        },
+        {
+          "field": "materials",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "field": "ingredients",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "builds",
+      "requiredFields": [
+        {
+          "field": "class",
+          "code": "@classes",
+          "knownRequired": false,
+          "targets": [
+            "classes"
+          ]
+        },
+        {
+          "field": "archetypes",
+          "code": "@archetypes*",
+          "knownRequired": false,
+          "targets": [
+            "archetypes"
+          ]
+        },
+        {
+          "field": "equipment",
+          "code": "@equipment*",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "crafted-items"
+          ]
+        },
+        {
+          "field": "abilities",
+          "code": "@abilities*",
+          "knownRequired": false,
+          "targets": [
+            "abilities"
+          ]
+        },
+        {
+          "field": "powders",
+          "code": "@powders*",
+          "knownRequired": false,
+          "targets": [
+            "powders"
+          ]
+        },
+        {
+          "field": "tomesAspects",
+          "code": "@tomes-aspects*",
+          "knownRequired": false,
+          "targets": [
+            "tomes-aspects"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "leveling-spots",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "drops",
+          "code": "@items*",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "experience",
+      "requiredFields": [],
+      "optionalFields": [
+        {
+          "field": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quests",
+      "requiredFields": [
+        {
+          "field": "startNpc",
+          "code": "@npcs",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "requiredItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npcs",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "quests",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "exchangeItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mobs",
+      "requiredFields": [
+        {
+          "field": "drops",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bosses",
+      "requiredFields": [
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "summons",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "quests",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "dungeons",
+          "code": "@dungeons*",
+          "knownRequired": false,
+          "targets": [
+            "dungeons"
+          ]
+        },
+        {
+          "field": "raids",
+          "code": "@raids*",
+          "knownRequired": false,
+          "targets": [
+            "raids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dungeons",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "raids",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rewards-drops",
+      "requiredFields": [
+        {
+          "field": "sources",
+          "code": "@content*",
+          "knownRequired": false,
+          "targets": [
+            "quests",
+            "mobs",
+            "bosses",
+            "dungeons",
+            "raids",
+            "discoveries",
+            "secret-discoveries",
+            "loot-chests",
+            "lootruns",
+            "world-events",
+            "guilds",
+            "guild-wars",
+            "guild-raids",
+            "npcs"
+          ]
+        },
+        {
+          "field": "items",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "exchangeNpc",
+          "code": "@npcs",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        },
+        {
+          "field": "exchangeCost",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "professions",
+      "requiredFields": [
+        {
+          "field": "materials",
+          "code": "@materials-ingredients*",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "field": "tools",
+          "code": "@gathering-tools*",
+          "knownRequired": false,
+          "targets": [
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "recipes",
+          "code": "@crafting-recipes*",
+          "knownRequired": false,
+          "targets": [
+            "crafting-recipes"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "experience",
+          "code": "@experience*",
+          "knownRequired": false,
+          "targets": [
+            "experience"
+          ]
+        },
+        {
+          "field": "relatedProfessions",
+          "code": "@professions*",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gathering-spots",
+      "requiredFields": [
+        {
+          "field": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        },
+        {
+          "field": "materials",
+          "code": "@materials-ingredients*",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "materials-ingredients",
+      "requiredFields": [
+        {
+          "field": "professions",
+          "code": "@professions*",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "gatheringSpots",
+          "code": "@gathering-spots*",
+          "knownRequired": false,
+          "targets": [
+            "gathering-spots"
+          ]
+        },
+        {
+          "field": "recipes",
+          "code": "@crafting-recipes*",
+          "knownRequired": false,
+          "targets": [
+            "crafting-recipes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "crafting-recipes",
+      "requiredFields": [
+        {
+          "field": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        },
+        {
+          "field": "materials",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        },
+        {
+          "field": "ingredients",
+          "code": "#materials-ingredients",
+          "knownRequired": false,
+          "targets": [
+            "materials-ingredients"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "output",
+          "code": "@items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gathering-tools",
+      "requiredFields": [
+        {
+          "field": "profession",
+          "code": "@professions",
+          "knownRequired": false,
+          "targets": [
+            "professions"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "merchants",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regions-towns",
+      "requiredFields": [],
+      "optionalFields": [
+        {
+          "field": "parentRegion",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "adjacentRegions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "npcs",
+          "code": "@npcs*",
+          "knownRequired": false,
+          "targets": [
+            "npcs"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "transport",
+          "code": "@transportation*",
+          "knownRequired": false,
+          "targets": [
+            "transportation"
+          ]
+        },
+        {
+          "field": "discoveries",
+          "code": "@discoveries*",
+          "knownRequired": false,
+          "targets": [
+            "discoveries"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transportation",
+      "requiredFields": [
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "requiredItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "regions",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "discoveries",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "secret-discoveries",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "loot-chests",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "nearestTown",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lootruns",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        },
+        {
+          "field": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "world-events",
+      "requiredFields": [
+        {
+          "field": "region",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "prerequisites",
+          "code": "@quests*",
+          "knownRequired": false,
+          "targets": [
+            "quests"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "guilds",
+      "requiredFields": [
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "experience",
+          "code": "@experience*",
+          "knownRequired": false,
+          "targets": [
+            "experience"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "guild-wars",
+      "requiredFields": [
+        {
+          "field": "territory",
+          "code": "@regions-towns",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "guild",
+          "code": "@guilds",
+          "knownRequired": false,
+          "targets": [
+            "guilds"
+          ]
+        },
+        {
+          "field": "adjacentTerritories",
+          "code": "@regions-towns*",
+          "knownRequired": false,
+          "targets": [
+            "regions-towns"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "guild-raids",
+      "requiredFields": [
+        {
+          "field": "entryItems",
+          "code": "#items",
+          "knownRequired": false,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        },
+        {
+          "field": "bosses",
+          "code": "@bosses*",
+          "knownRequired": false,
+          "targets": [
+            "bosses"
+          ]
+        },
+        {
+          "field": "rewards",
+          "code": "@rewards-drops*",
+          "knownRequired": false,
+          "targets": [
+            "rewards-drops"
+          ]
+        }
+      ],
+      "optionalFields": [
+        {
+          "field": "normalRaid",
+          "code": "@raids",
+          "knownRequired": false,
+          "targets": [
+            "raids"
+          ]
+        },
+        {
+          "field": "mobs",
+          "code": "@mobs*",
+          "knownRequired": false,
+          "targets": [
+            "mobs"
+          ]
+        },
+        {
+          "field": "builds",
+          "code": "@builds*",
+          "knownRequired": false,
+          "targets": [
+            "builds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "market-prices",
+      "requiredFields": [
+        {
+          "field": "item",
+          "code": "!@items",
+          "knownRequired": true,
+          "targets": [
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "materials-ingredients",
+            "gathering-tools"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "game-changes",
+      "requiredFields": [
+        {
+          "field": "affectedRecords",
+          "code": "@all*",
+          "knownRequired": false,
+          "targets": [
+            "classes",
+            "archetypes",
+            "abilities",
+            "weapons",
+            "armour",
+            "accessories",
+            "other-items",
+            "mythic-items",
+            "item-sets",
+            "powders",
+            "tomes-aspects",
+            "crafted-items",
+            "builds",
+            "leveling-spots",
+            "experience",
+            "quests",
+            "npcs",
+            "mobs",
+            "bosses",
+            "dungeons",
+            "raids",
+            "rewards-drops",
+            "professions",
+            "gathering-spots",
+            "materials-ingredients",
+            "crafting-recipes",
+            "gathering-tools",
+            "regions-towns",
+            "transportation",
+            "discoveries",
+            "secret-discoveries",
+            "loot-chests",
+            "lootruns",
+            "world-events",
+            "guilds",
+            "guild-wars",
+            "guild-raids",
+            "market-prices",
+            "game-changes",
+            "translations"
+          ]
+        }
+      ],
+      "optionalFields": []
+    },
+    {
+      "type": "translations",
+      "requiredFields": [],
+      "optionalFields": []
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "DB-G01",
+      "members": [
+        "classes"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G02",
+        "DB-G12"
+      ],
+      "lockKeys": [
+        "dataset:classes"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G02",
+      "members": [
+        "archetypes",
+        "abilities"
+      ],
+      "cycle": true,
+      "prerequisites": [
+        "DB-G01"
+      ],
+      "optionalTargetGroups": [
+        "DB-G12"
+      ],
+      "lockKeys": [
+        "dataset:archetypes",
+        "dataset:abilities"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "同一隔離スナップショットでID候補確定・参照検証。全件整合後に別承認。分割本番書き込み不可。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G03",
+      "members": [
+        "weapons"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G01"
+      ],
+      "optionalTargetGroups": [
+        "DB-G08",
+        "DB-G15"
+      ],
+      "lockKeys": [
+        "dataset:weapons"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G04",
+      "members": [
+        "armour"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G01"
+      ],
+      "optionalTargetGroups": [
+        "DB-G08",
+        "DB-G15"
+      ],
+      "lockKeys": [
+        "dataset:armour"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G05",
+      "members": [
+        "accessories"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G01"
+      ],
+      "optionalTargetGroups": [
+        "DB-G08",
+        "DB-G15"
+      ],
+      "lockKeys": [
+        "dataset:accessories"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G06",
+      "members": [
+        "other-items"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G15",
+        "DB-G16"
+      ],
+      "lockKeys": [
+        "dataset:other-items"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G07",
+      "members": [
+        "mythic-items"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G11"
+      ],
+      "optionalTargetGroups": [
+        "DB-G02",
+        "DB-G12",
+        "DB-G15"
+      ],
+      "lockKeys": [
+        "dataset:mythic-items"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 3
+    },
+    {
+      "groupId": "DB-G08",
+      "members": [
+        "item-sets"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G11"
+      ],
+      "optionalTargetGroups": [
+        "DB-G12"
+      ],
+      "lockKeys": [
+        "dataset:item-sets"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 3
+    },
+    {
+      "groupId": "DB-G09",
+      "members": [
+        "powders"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G16"
+      ],
+      "lockKeys": [
+        "dataset:powders"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G10",
+      "members": [
+        "tomes-aspects"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G01"
+      ],
+      "optionalTargetGroups": [
+        "DB-G12",
+        "DB-G15"
+      ],
+      "lockKeys": [
+        "dataset:tomes-aspects"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G11",
+      "members": [
+        "crafted-items"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G17"
+      ],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:crafted-items"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G12",
+      "members": [
+        "builds"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11"
+      ],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:builds"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 3
+    },
+    {
+      "groupId": "DB-G13",
+      "members": [
+        "leveling-spots"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "optionalTargetGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G12",
+        "DB-G17",
+        "DB-G19"
+      ],
+      "lockKeys": [
+        "dataset:leveling-spots"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 4
+    },
+    {
+      "groupId": "DB-G14",
+      "members": [
+        "experience"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G17"
+      ],
+      "lockKeys": [
+        "dataset:experience"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G15",
+      "members": [
+        "quests",
+        "mobs",
+        "bosses",
+        "dungeons",
+        "raids",
+        "rewards-drops",
+        "discoveries",
+        "secret-discoveries",
+        "loot-chests",
+        "lootruns",
+        "world-events",
+        "guilds",
+        "guild-wars",
+        "guild-raids"
+      ],
+      "cycle": true,
+      "prerequisites": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G16",
+        "DB-G17",
+        "DB-G19"
+      ],
+      "optionalTargetGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G12",
+        "DB-G14",
+        "DB-G15",
+        "DB-G16",
+        "DB-G17",
+        "DB-G19"
+      ],
+      "lockKeys": [
+        "dataset:quests",
+        "dataset:mobs",
+        "dataset:bosses",
+        "dataset:dungeons",
+        "dataset:raids",
+        "dataset:rewards-drops",
+        "dataset:discoveries",
+        "dataset:secret-discoveries",
+        "dataset:loot-chests",
+        "dataset:lootruns",
+        "dataset:world-events",
+        "dataset:guilds",
+        "dataset:guild-wars",
+        "dataset:guild-raids"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "同一隔離スナップショットでID候補確定・参照検証。全件整合後に別承認。分割本番書き込み不可。",
+      "wave": 3
+    },
+    {
+      "groupId": "DB-G16",
+      "members": [
+        "npcs"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G19"
+      ],
+      "optionalTargetGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G15",
+        "DB-G17"
+      ],
+      "lockKeys": [
+        "dataset:npcs"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G17",
+      "members": [
+        "professions",
+        "materials-ingredients",
+        "crafting-recipes",
+        "gathering-tools"
+      ],
+      "cycle": true,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G14",
+        "DB-G16",
+        "DB-G17",
+        "DB-G18"
+      ],
+      "lockKeys": [
+        "dataset:professions",
+        "dataset:materials-ingredients",
+        "dataset:crafting-recipes",
+        "dataset:gathering-tools"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "同一隔離スナップショットでID候補確定・参照検証。全件整合後に別承認。分割本番書き込み不可。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G18",
+      "members": [
+        "gathering-spots"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G17",
+        "DB-G19"
+      ],
+      "optionalTargetGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "lockKeys": [
+        "dataset:gathering-spots"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 2
+    },
+    {
+      "groupId": "DB-G19",
+      "members": [
+        "regions-towns"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [
+        "DB-G15",
+        "DB-G16",
+        "DB-G19",
+        "DB-G20"
+      ],
+      "lockKeys": [
+        "dataset:regions-towns"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    },
+    {
+      "groupId": "DB-G20",
+      "members": [
+        "transportation"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G15",
+        "DB-G17",
+        "DB-G19"
+      ],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:transportation"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 4
+    },
+    {
+      "groupId": "DB-G21",
+      "members": [
+        "market-prices"
+      ],
+      "cycle": false,
+      "prerequisites": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G17"
+      ],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:market-prices"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 3
+    },
+    {
+      "groupId": "DB-G22",
+      "members": [
+        "game-changes"
+      ],
+      "cycle": true,
+      "prerequisites": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G07",
+        "DB-G08",
+        "DB-G09",
+        "DB-G10",
+        "DB-G11",
+        "DB-G12",
+        "DB-G13",
+        "DB-G14",
+        "DB-G15",
+        "DB-G16",
+        "DB-G17",
+        "DB-G18",
+        "DB-G19",
+        "DB-G20",
+        "DB-G21",
+        "DB-G23"
+      ],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:game-changes"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "同一隔離スナップショットでID候補確定・参照検証。全件整合後に別承認。分割本番書き込み不可。",
+      "wave": 5
+    },
+    {
+      "groupId": "DB-G23",
+      "members": [
+        "translations"
+      ],
+      "cycle": false,
+      "prerequisites": [],
+      "optionalTargetGroups": [],
+      "lockKeys": [
+        "dataset:translations"
+      ],
+      "approval": "hold",
+      "recordIds": null,
+      "approvedBatchCount": null,
+      "cyclePolicy": "先行グループの必要な個別レコード確認後、隔離候補を作成。",
+      "wave": 1
+    }
+  ],
+  "dbWaves": [
+    {
+      "wave": 1,
+      "groupIds": [
+        "DB-G01",
+        "DB-G06",
+        "DB-G09",
+        "DB-G14",
+        "DB-G17",
+        "DB-G19",
+        "DB-G23"
+      ]
+    },
+    {
+      "wave": 2,
+      "groupIds": [
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G10",
+        "DB-G11",
+        "DB-G16",
+        "DB-G18"
+      ]
+    },
+    {
+      "wave": 3,
+      "groupIds": [
+        "DB-G07",
+        "DB-G08",
+        "DB-G12",
+        "DB-G15",
+        "DB-G21"
+      ]
+    },
+    {
+      "wave": 4,
+      "groupIds": [
+        "DB-G13",
+        "DB-G20"
+      ]
+    },
+    {
+      "wave": 5,
+      "groupIds": [
+        "DB-G22"
+      ]
+    }
+  ],
+  "articleTopics": [
+    {
+      "scopeKey": "ART-01-01",
+      "priorityWithinWave": 1,
+      "wave": 1,
+      "prerequisiteGroups": [],
+      "sourceCandidates": [],
+      "completionCriteria": "導入手順・動作確認・接続条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-01",
+        "path:docs/guide/getting-started.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/getting-started.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-01",
+            "path:docs/guide/getting-started.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-02",
+      "priorityWithinWave": 2,
+      "wave": 1,
+      "prerequisiteGroups": [],
+      "sourceCandidates": [],
+      "completionCriteria": "対応版・配布元・導入・互換性",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-02",
+        "path:docs/guide/modpacks.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/modpacks.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-02",
+            "path:docs/guide/modpacks.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-03",
+      "priorityWithinWave": 3,
+      "wave": 1,
+      "prerequisiteGroups": [],
+      "sourceCandidates": [],
+      "completionCriteria": "導入・インスタンス・起動・失敗時の対処",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-03",
+        "path:docs/guide/prism-launcher.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/prism-launcher.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-03",
+            "path:docs/guide/prism-launcher.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-04",
+      "priorityWithinWave": 4,
+      "wave": 2,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G14",
+        "DB-G23"
+      ],
+      "sourceCandidates": [
+        "SRC-01",
+        "SRC-02",
+        "SRC-04",
+        "SRC-05",
+        "SRC-14",
+        "SRC-15"
+      ],
+      "completionCriteria": "基本操作・戦闘・通貨・移動・用語",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-04",
+        "path:docs/guide/basic-systems.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/basic-systems.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-04",
+            "path:docs/guide/basic-systems.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-05",
+      "priorityWithinWave": 5,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G13",
+        "DB-G14",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "Lv.1～30の順路・解放・装備・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-05",
+        "path:docs/guide/early-game.md",
+        "overlap:02"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/early-game.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-05",
+            "path:docs/guide/early-game.md",
+            "overlap:02"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-06",
+      "priorityWithinWave": 6,
+      "wave": 1,
+      "prerequisiteGroups": [],
+      "sourceCandidates": [],
+      "completionCriteria": "クライアント版・設定・キー・トラブル対処",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-06",
+        "path:docs/guide/settings.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/settings.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-06",
+            "path:docs/guide/settings.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-07",
+      "priorityWithinWave": 7,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G06",
+        "DB-G15",
+        "DB-G21"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-09",
+        "SRC-14"
+      ],
+      "completionCriteria": "金策別条件・費用・収益・計測日時",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-07",
+        "path:docs/guide/money-making.md",
+        "overlap:01"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/money-making.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-07",
+            "path:docs/guide/money-making.md",
+            "overlap:01"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-01-08",
+      "priorityWithinWave": 8,
+      "wave": 6,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G22"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-05",
+        "SRC-14"
+      ],
+      "completionCriteria": "変更点・復帰条件・確認版・進行順",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-01-08",
+        "path:docs/guide/returning-players.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-01-08-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guide/returning-players.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-01-08",
+            "path:docs/guide/returning-players.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-01",
+      "priorityWithinWave": 9,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "5職業各ページ・武器・役割・長短",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-01",
+        "path:docs/classes/archer/index.md",
+        "path:docs/classes/warrior/index.md",
+        "path:docs/classes/mage/index.md",
+        "path:docs/classes/assassin/index.md",
+        "path:docs/classes/shaman/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/archer/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-01",
+            "path:docs/classes/archer/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-01-U02",
+          "kind": "existing_page_review",
+          "path": "docs/classes/warrior/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-01",
+            "path:docs/classes/warrior/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-01-U03",
+          "kind": "existing_page_review",
+          "path": "docs/classes/mage/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-01",
+            "path:docs/classes/mage/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-01-U04",
+          "kind": "existing_page_review",
+          "path": "docs/classes/assassin/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-01",
+            "path:docs/classes/assassin/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-01-U05",
+          "kind": "existing_page_review",
+          "path": "docs/classes/shaman/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-01",
+            "path:docs/classes/shaman/index.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-02",
+      "priorityWithinWave": 10,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G12"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "15アーキタイプ各ページ・運用・適性",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-02",
+        "path:docs/classes/archer/boltslinger.md",
+        "path:docs/classes/archer/sharpshooter.md",
+        "path:docs/classes/archer/trapper.md",
+        "path:docs/classes/warrior/fallen.md",
+        "path:docs/classes/warrior/battle-monk.md",
+        "path:docs/classes/warrior/paladin.md",
+        "path:docs/classes/mage/riftwalker.md",
+        "path:docs/classes/mage/light-bender.md",
+        "path:docs/classes/mage/arcanist.md",
+        "path:docs/classes/assassin/shadestepper.md",
+        "path:docs/classes/assassin/trickster.md",
+        "path:docs/classes/assassin/acrobat.md",
+        "path:docs/classes/shaman/summoner.md",
+        "path:docs/classes/shaman/ritualist.md",
+        "path:docs/classes/shaman/acolyte.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/archer/boltslinger.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/archer/boltslinger.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U02",
+          "kind": "existing_page_review",
+          "path": "docs/classes/archer/sharpshooter.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/archer/sharpshooter.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U03",
+          "kind": "existing_page_review",
+          "path": "docs/classes/archer/trapper.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/archer/trapper.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U04",
+          "kind": "existing_page_review",
+          "path": "docs/classes/warrior/fallen.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/warrior/fallen.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U05",
+          "kind": "existing_page_review",
+          "path": "docs/classes/warrior/battle-monk.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/warrior/battle-monk.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U06",
+          "kind": "existing_page_review",
+          "path": "docs/classes/warrior/paladin.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/warrior/paladin.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U07",
+          "kind": "existing_page_review",
+          "path": "docs/classes/mage/riftwalker.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/mage/riftwalker.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U08",
+          "kind": "existing_page_review",
+          "path": "docs/classes/mage/light-bender.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/mage/light-bender.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U09",
+          "kind": "existing_page_review",
+          "path": "docs/classes/mage/arcanist.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/mage/arcanist.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U10",
+          "kind": "existing_page_review",
+          "path": "docs/classes/assassin/shadestepper.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/assassin/shadestepper.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U11",
+          "kind": "existing_page_review",
+          "path": "docs/classes/assassin/trickster.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/assassin/trickster.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U12",
+          "kind": "existing_page_review",
+          "path": "docs/classes/assassin/acrobat.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/assassin/acrobat.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U13",
+          "kind": "existing_page_review",
+          "path": "docs/classes/shaman/summoner.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/shaman/summoner.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U14",
+          "kind": "existing_page_review",
+          "path": "docs/classes/shaman/ritualist.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/shaman/ritualist.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-02-U15",
+          "kind": "existing_page_review",
+          "path": "docs/classes/shaman/acolyte.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-02",
+            "path:docs/classes/shaman/acolyte.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-03",
+      "priorityWithinWave": 11,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "アビリティ個別候補・効果・条件・ツリー",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-03",
+        "path:docs/classes/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-03",
+            "path:docs/classes/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-03",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-04",
+      "priorityWithinWave": 12,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G12"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "6レベル帯別候補・装備条件・成立確認",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-04",
+        "path:docs/classes/index.md",
+        "overlap:03"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-04",
+            "path:docs/classes/index.md",
+            "overlap:03"
+          ]
+        },
+        {
+          "unitKey": "ART-02-04-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-04",
+            "new-path:unassigned",
+            "overlap:03"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-05",
+      "priorityWithinWave": 13,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G07",
+        "DB-G12"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "用途別候補・武器別候補・成立と適性",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-05",
+        "path:docs/classes/index.md",
+        "overlap:03"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-05",
+            "path:docs/classes/index.md",
+            "overlap:03"
+          ]
+        },
+        {
+          "unitKey": "ART-02-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-05",
+            "new-path:unassigned",
+            "overlap:03"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-02-06",
+      "priorityWithinWave": 14,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G02",
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G12"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "リンク・条件・評価根拠・比較",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-02-06",
+        "path:docs/classes/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-02-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/classes/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-06",
+            "path:docs/classes/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-02-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-02-06",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-01",
+      "priorityWithinWave": 15,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G13",
+        "DB-G14",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "レベル帯別ルート・必要条件・所要時間",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-01",
+        "path:docs/leveling/index.md",
+        "overlap:02"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-01",
+            "path:docs/leveling/index.md",
+            "overlap:02"
+          ]
+        },
+        {
+          "unitKey": "ART-03-01-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-01",
+            "new-path:unassigned",
+            "overlap:02"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-02",
+      "priorityWithinWave": 16,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G13",
+        "DB-G14",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "completionCriteria": "狩場個別候補・座標・モブ・効率",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-02",
+        "path:docs/leveling/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-02",
+            "path:docs/leveling/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-03-02-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-02",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-03",
+      "priorityWithinWave": 17,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G14"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "XP装備個別候補・条件・効果",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-03",
+        "path:docs/leveling/index.md",
+        "overlap:03"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-03",
+            "path:docs/leveling/index.md",
+            "overlap:03"
+          ]
+        },
+        {
+          "unitKey": "ART-03-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-03",
+            "new-path:unassigned",
+            "overlap:03"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-04",
+      "priorityWithinWave": 18,
+      "wave": 2,
+      "prerequisiteGroups": [
+        "DB-G06",
+        "DB-G14"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "ブースト別候補・条件・重複制限",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-04",
+        "path:docs/leveling/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-04",
+            "path:docs/leveling/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-03-04-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-04",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-05",
+      "priorityWithinWave": 19,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G12",
+        "DB-G13",
+        "DB-G14"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "人数別条件・役割・注意点",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-05",
+        "path:docs/leveling/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-05",
+            "path:docs/leveling/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-03-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-05",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-03-06",
+      "priorityWithinWave": 20,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G13",
+        "DB-G14"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "completionCriteria": "XP/h・測定条件・比較",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-03-06",
+        "path:docs/leveling/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-03-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/leveling/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-06",
+            "path:docs/leveling/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-03-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-03-06",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-01",
+      "priorityWithinWave": 21,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "一覧・分類・検索・解放条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-01",
+        "path:docs/quests/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-01",
+            "path:docs/quests/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-04-01-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-01",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-02",
+      "priorityWithinWave": 22,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G16",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "序盤優先クエスト個別候補・条件・手順",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-02",
+        "path:docs/quests/index.md",
+        "overlap:02"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-02",
+            "path:docs/quests/index.md",
+            "overlap:02"
+          ]
+        },
+        {
+          "unitKey": "ART-04-02-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-02",
+            "new-path:unassigned",
+            "overlap:02"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-03",
+      "priorityWithinWave": 23,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G16"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "解放クエスト個別候補・条件・解放先",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-03",
+        "path:docs/quests/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-03",
+            "path:docs/quests/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-04-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-03",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-04",
+      "priorityWithinWave": 24,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G16",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "手順・座標・画像許諾・ギミック",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-04",
+        "path:docs/quests/index.md",
+        "overlap:07"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-04",
+            "path:docs/quests/index.md",
+            "overlap:07"
+          ]
+        },
+        {
+          "unitKey": "ART-04-04-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-04",
+            "new-path:unassigned",
+            "overlap:07"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-05",
+      "priorityWithinWave": 25,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "ボス・報酬・攻略条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-05",
+        "path:docs/quests/index.md",
+        "overlap:04"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-05",
+            "path:docs/quests/index.md",
+            "overlap:04"
+          ]
+        },
+        {
+          "unitKey": "ART-04-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-05",
+            "new-path:unassigned",
+            "overlap:04"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-04-06",
+      "priorityWithinWave": 26,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "ヒントとネタバレ分離・表示動作",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-04-06",
+        "path:docs/quests/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-04-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/quests/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-06",
+            "path:docs/quests/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-04-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-04-06",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-01",
+      "priorityWithinWave": 27,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G10"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "一覧・分類・検索・出典",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-01",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-01",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-01-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-01",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-02",
+      "priorityWithinWave": 28,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G07",
+        "DB-G10"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "装備個別候補・性能・条件・入手",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-02",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-02",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-02-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-02",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-03",
+      "priorityWithinWave": 29,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G07",
+        "DB-G08"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "レアリティとセット個別候補・効果",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-03",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-03",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-03",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-04",
+      "priorityWithinWave": 30,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "鑑定・ステータス・計算条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-04",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-04",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-04-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-04",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-05",
+      "priorityWithinWave": 31,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G09"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "Powder個別候補・効果・装着条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-05",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-05",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-05",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-06",
+      "priorityWithinWave": 32,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G11",
+        "DB-G17"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "製作品個別候補・素材・耐久・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-06",
+        "path:docs/items/index.md",
+        "overlap:06"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-06",
+            "path:docs/items/index.md",
+            "overlap:06"
+          ]
+        },
+        {
+          "unitKey": "ART-05-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-06",
+            "new-path:unassigned",
+            "overlap:06"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-07",
+      "priorityWithinWave": 33,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G06",
+        "DB-G15",
+        "DB-G21"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-09",
+        "SRC-14"
+      ],
+      "completionCriteria": "入手先・価格区分・観測日時",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-07",
+        "path:docs/items/index.md",
+        "overlap:01"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-07",
+            "path:docs/items/index.md",
+            "overlap:01"
+          ]
+        },
+        {
+          "unitKey": "ART-05-07-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-07",
+            "new-path:unassigned",
+            "overlap:01"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-05-08",
+      "priorityWithinWave": 34,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G03",
+        "DB-G04",
+        "DB-G05",
+        "DB-G12"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "評価尺度・比較条件・計算",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-05-08",
+        "path:docs/items/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-05-08-U01",
+          "kind": "existing_page_review",
+          "path": "docs/items/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-08",
+            "path:docs/items/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-05-08-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-05-08",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-01",
+      "priorityWithinWave": 35,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "一覧・入場・参加・解放条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-01",
+        "path:docs/endgame/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-01",
+            "path:docs/endgame/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-06-01-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-01",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-02",
+      "priorityWithinWave": 36,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "ダンジョン個別候補・手順・報酬",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-02",
+        "path:docs/endgame/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-02",
+            "path:docs/endgame/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-06-02-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-02",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-03",
+      "priorityWithinWave": 37,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "レイド個別候補・編成・ギミック",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-03",
+        "path:docs/endgame/index.md",
+        "overlap:05"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-03",
+            "path:docs/endgame/index.md",
+            "overlap:05"
+          ]
+        },
+        {
+          "unitKey": "ART-06-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-03",
+            "new-path:unassigned",
+            "overlap:05"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-04",
+      "priorityWithinWave": 38,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "ボス・ギミック個別候補・フェーズ・対処",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-04",
+        "path:docs/endgame/index.md",
+        "overlap:04"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-04",
+            "path:docs/endgame/index.md",
+            "overlap:04"
+          ]
+        },
+        {
+          "unitKey": "ART-06-04-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-04",
+            "new-path:unassigned",
+            "overlap:04"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-05",
+      "priorityWithinWave": 39,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G06",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "報酬・交換先・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-05",
+        "path:docs/endgame/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-05",
+            "path:docs/endgame/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-06-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-05",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-06",
+      "priorityWithinWave": 40,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G12",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "成立確認済み構成・役割・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-06",
+        "path:docs/endgame/index.md",
+        "overlap:03"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-06",
+            "path:docs/endgame/index.md",
+            "overlap:03"
+          ]
+        },
+        {
+          "unitKey": "ART-06-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-06",
+            "new-path:unassigned",
+            "overlap:03"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-06-07",
+      "priorityWithinWave": 41,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "周回時間・費用・難易度・測定条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-06-07",
+        "path:docs/endgame/index.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-06-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/endgame/index.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-07",
+            "path:docs/endgame/index.md"
+          ]
+        },
+        {
+          "unitKey": "ART-06-07-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-06-07",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-01",
+      "priorityWithinWave": 42,
+      "wave": 2,
+      "prerequisiteGroups": [
+        "DB-G17"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-14"
+      ],
+      "completionCriteria": "基礎・種類・解放・操作",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-01",
+        "path:docs/professions/basics.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/basics.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-01",
+            "path:docs/professions/basics.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-02",
+      "priorityWithinWave": 43,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G17",
+        "DB-G18"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "採集4種個別ページ・場所・道具",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-02",
+        "path:docs/professions/mining.md",
+        "path:docs/professions/woodcutting.md",
+        "path:docs/professions/fishing.md",
+        "path:docs/professions/farming.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/mining.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-02",
+            "path:docs/professions/mining.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-02-U02",
+          "kind": "existing_page_review",
+          "path": "docs/professions/woodcutting.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-02",
+            "path:docs/professions/woodcutting.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-02-U03",
+          "kind": "existing_page_review",
+          "path": "docs/professions/fishing.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-02",
+            "path:docs/professions/fishing.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-02-U04",
+          "kind": "existing_page_review",
+          "path": "docs/professions/farming.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-02",
+            "path:docs/professions/farming.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-03",
+      "priorityWithinWave": 44,
+      "wave": 2,
+      "prerequisiteGroups": [
+        "DB-G17"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "製作8種個別ページ・レシピ・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-03",
+        "path:docs/professions/weaponsmithing.md",
+        "path:docs/professions/armouring.md",
+        "path:docs/professions/woodworking.md",
+        "path:docs/professions/tailoring.md",
+        "path:docs/professions/jeweling.md",
+        "path:docs/professions/cooking.md",
+        "path:docs/professions/alchemism.md",
+        "path:docs/professions/scribing.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/weaponsmithing.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/weaponsmithing.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U02",
+          "kind": "existing_page_review",
+          "path": "docs/professions/armouring.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/armouring.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U03",
+          "kind": "existing_page_review",
+          "path": "docs/professions/woodworking.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/woodworking.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U04",
+          "kind": "existing_page_review",
+          "path": "docs/professions/tailoring.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/tailoring.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U05",
+          "kind": "existing_page_review",
+          "path": "docs/professions/jeweling.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/jeweling.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U06",
+          "kind": "existing_page_review",
+          "path": "docs/professions/cooking.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/cooking.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U07",
+          "kind": "existing_page_review",
+          "path": "docs/professions/alchemism.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/alchemism.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-03-U08",
+          "kind": "existing_page_review",
+          "path": "docs/professions/scribing.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-03",
+            "path:docs/professions/scribing.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-04",
+      "priorityWithinWave": 45,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G14",
+        "DB-G17",
+        "DB-G18"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "レベル帯別育成・費用・経験値",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-04",
+        "path:docs/professions/leveling.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/leveling.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-04",
+            "path:docs/professions/leveling.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-05",
+      "priorityWithinWave": 46,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G17",
+        "DB-G18"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "採集場所・素材個別候補・座標",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-05",
+        "path:docs/professions/materials.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/materials.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-05",
+            "path:docs/professions/materials.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-05",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-06",
+      "priorityWithinWave": 47,
+      "wave": 2,
+      "prerequisiteGroups": [
+        "DB-G06",
+        "DB-G14",
+        "DB-G17"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "道具・ブースト個別候補・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-06",
+        "path:docs/professions/tools-boosts.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/tools-boosts.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-06",
+            "path:docs/professions/tools-boosts.md"
+          ]
+        },
+        {
+          "unitKey": "ART-07-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-06",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-07",
+      "priorityWithinWave": 48,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G11",
+        "DB-G17"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "レシピ個別候補・材料・成功条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-07",
+        "path:docs/professions/recipes.md",
+        "overlap:06"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/recipes.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-07",
+            "path:docs/professions/recipes.md",
+            "overlap:06"
+          ]
+        },
+        {
+          "unitKey": "ART-07-07-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-07",
+            "new-path:unassigned",
+            "overlap:06"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-07-08",
+      "priorityWithinWave": 49,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G17",
+        "DB-G21"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-09",
+        "SRC-14"
+      ],
+      "completionCriteria": "金策・収益・比較・測定条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-07-08",
+        "path:docs/professions/money.md",
+        "path:docs/professions/efficiency.md",
+        "overlap:01"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-07-08-U01",
+          "kind": "existing_page_review",
+          "path": "docs/professions/money.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-08",
+            "path:docs/professions/money.md",
+            "overlap:01"
+          ]
+        },
+        {
+          "unitKey": "ART-07-08-U02",
+          "kind": "existing_page_review",
+          "path": "docs/professions/efficiency.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-07-08",
+            "path:docs/professions/efficiency.md",
+            "overlap:01"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-01",
+      "priorityWithinWave": 50,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "探索基礎・解放・操作",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-01",
+        "path:docs/exploration/basics.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/basics.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-01",
+            "path:docs/exploration/basics.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-02",
+      "priorityWithinWave": 51,
+      "wave": 3,
+      "prerequisiteGroups": [
+        "DB-G16",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "地域・街・施設個別候補・座標",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-02",
+        "path:docs/exploration/regions.md",
+        "path:docs/exploration/towns.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/regions.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-02",
+            "path:docs/exploration/regions.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-02-U02",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/towns.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-02",
+            "path:docs/exploration/towns.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-02-U03",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-02",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-03",
+      "priorityWithinWave": 52,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G19",
+        "DB-G20"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "移動手段別候補・費用・解放",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-03",
+        "path:docs/exploration/travel.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/travel.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-03",
+            "path:docs/exploration/travel.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-03-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-03",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-04",
+      "priorityWithinWave": 53,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "通常・秘密個別候補・座標・報酬・ネタバレ",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-04",
+        "path:docs/exploration/discoveries.md",
+        "path:docs/exploration/secret-discoveries.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/discoveries.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-04",
+            "path:docs/exploration/discoveries.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-04-U02",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/secret-discoveries.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-04",
+            "path:docs/exploration/secret-discoveries.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-04-U03",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-04",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-05",
+      "priorityWithinWave": 54,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "宝箱個別候補・場所・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-05",
+        "path:docs/exploration/loot-chests.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/loot-chests.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-05",
+            "path:docs/exploration/loot-chests.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-05-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-05",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-06",
+      "priorityWithinWave": 55,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "Lootrun個別候補・条件・手順",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-06",
+        "path:docs/exploration/lootruns.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/lootruns.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-06",
+            "path:docs/exploration/lootruns.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-06",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-07",
+      "priorityWithinWave": 56,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "イベント・特殊エリア個別候補・出現条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-07",
+        "path:docs/exploration/events.md",
+        "path:docs/exploration/special-areas.md",
+        "path:docs/exploration/other.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/events.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-07",
+            "path:docs/exploration/events.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-07-U02",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/special-areas.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-07",
+            "path:docs/exploration/special-areas.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-07-U03",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/other.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-07",
+            "path:docs/exploration/other.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-07-U04",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-07",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-08",
+      "priorityWithinWave": 57,
+      "wave": 5,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G19",
+        "DB-G20"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "ルート別候補・移動・計測条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-08",
+        "path:docs/exploration/routes.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-08-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/routes.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-08",
+            "path:docs/exploration/routes.md"
+          ]
+        },
+        {
+          "unitKey": "ART-08-08-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-08",
+            "new-path:unassigned"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-08-09",
+      "priorityWithinWave": 58,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15",
+        "DB-G16",
+        "DB-G19"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-10",
+        "SRC-14"
+      ],
+      "completionCriteria": "座標・検索・保存・進捗・復元",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-08-09",
+        "path:docs/exploration/map.md",
+        "overlap:07"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-08-09-U01",
+          "kind": "existing_page_review",
+          "path": "docs/exploration/map.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-08-09",
+            "path:docs/exploration/map.md",
+            "overlap:07"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-01",
+      "priorityWithinWave": 59,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "所属条件・役職・基本操作",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-01",
+        "path:docs/guilds/basics.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-01-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/basics.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-01",
+            "path:docs/guilds/basics.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-02",
+      "priorityWithinWave": 60,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "メリット・解放・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-02",
+        "path:docs/guilds/benefits.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-02-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/benefits.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-02",
+            "path:docs/guilds/benefits.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-03",
+      "priorityWithinWave": 61,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "領地・戦争条件・基本ルール",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-03",
+        "path:docs/guilds/war-basics.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-03-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/war-basics.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-03",
+            "path:docs/guilds/war-basics.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-04",
+      "priorityWithinWave": 62,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G12",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "戦争手順・敵・立ち回り",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-04",
+        "path:docs/guilds/war-guide.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-04-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/war-guide.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-04",
+            "path:docs/guilds/war-guide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-05",
+      "priorityWithinWave": 63,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G01",
+        "DB-G02",
+        "DB-G12",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "ビルド成立・編成・役割",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-05",
+        "path:docs/guilds/war-builds.md",
+        "overlap:03"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-05-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/war-builds.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-05",
+            "path:docs/guilds/war-builds.md",
+            "overlap:03"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-06",
+      "priorityWithinWave": 64,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G12",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-08",
+        "SRC-14"
+      ],
+      "completionCriteria": "Guild Raid個別候補・条件・通常レイドとの差",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-06",
+        "path:docs/guilds/raids.md",
+        "overlap:05"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-06-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/raids.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-06",
+            "path:docs/guilds/raids.md",
+            "overlap:05"
+          ]
+        },
+        {
+          "unitKey": "ART-09-06-U02",
+          "kind": "future_individual_expansion",
+          "path": null,
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-06",
+            "new-path:unassigned",
+            "overlap:05"
+          ]
+        }
+      ]
+    },
+    {
+      "scopeKey": "ART-09-07",
+      "priorityWithinWave": 65,
+      "wave": 4,
+      "prerequisiteGroups": [
+        "DB-G14",
+        "DB-G15"
+      ],
+      "sourceCandidates": [
+        "SRC-02",
+        "SRC-04",
+        "SRC-14"
+      ],
+      "completionCriteria": "報酬・育成・費用・条件",
+      "approvedArticleIds": null,
+      "approvedArticleCount": null,
+      "approval": "hold",
+      "lockKeys": [
+        "topic:ART-09-07",
+        "path:docs/guilds/rewards.md"
+      ],
+      "units": [
+        {
+          "unitKey": "ART-09-07-U01",
+          "kind": "existing_page_review",
+          "path": "docs/guilds/rewards.md",
+          "articleId": null,
+          "approval": "hold",
+          "lockKeys": [
+            "topic:ART-09-07",
+            "path:docs/guilds/rewards.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "articleWaves": [
+    {
+      "wave": 1,
+      "scopeKeys": [
+        "ART-01-01",
+        "ART-01-02",
+        "ART-01-03",
+        "ART-01-06"
+      ]
+    },
+    {
+      "wave": 2,
+      "scopeKeys": [
+        "ART-01-04",
+        "ART-03-04",
+        "ART-07-01",
+        "ART-07-03",
+        "ART-07-06"
+      ]
+    },
+    {
+      "wave": 3,
+      "scopeKeys": [
+        "ART-02-01",
+        "ART-02-03",
+        "ART-03-03",
+        "ART-05-01",
+        "ART-05-04",
+        "ART-05-05",
+        "ART-05-06",
+        "ART-07-02",
+        "ART-07-04",
+        "ART-07-05",
+        "ART-07-07",
+        "ART-08-02"
+      ]
+    },
+    {
+      "wave": 4,
+      "scopeKeys": [
+        "ART-01-07",
+        "ART-02-02",
+        "ART-02-04",
+        "ART-02-05",
+        "ART-02-06",
+        "ART-04-01",
+        "ART-04-02",
+        "ART-04-03",
+        "ART-04-04",
+        "ART-04-05",
+        "ART-04-06",
+        "ART-05-02",
+        "ART-05-03",
+        "ART-05-07",
+        "ART-05-08",
+        "ART-06-01",
+        "ART-06-02",
+        "ART-06-03",
+        "ART-06-04",
+        "ART-06-05",
+        "ART-06-06",
+        "ART-06-07",
+        "ART-07-08",
+        "ART-08-01",
+        "ART-08-04",
+        "ART-08-05",
+        "ART-08-06",
+        "ART-08-07",
+        "ART-08-09",
+        "ART-09-01",
+        "ART-09-02",
+        "ART-09-03",
+        "ART-09-04",
+        "ART-09-05",
+        "ART-09-06",
+        "ART-09-07"
+      ]
+    },
+    {
+      "wave": 5,
+      "scopeKeys": [
+        "ART-01-05",
+        "ART-03-01",
+        "ART-03-02",
+        "ART-03-05",
+        "ART-03-06",
+        "ART-08-03",
+        "ART-08-08"
+      ]
+    },
+    {
+      "wave": 6,
+      "scopeKeys": [
+        "ART-01-08"
+      ]
+    }
+  ],
+  "sharedExistingPaths": [
+    {
+      "path": "docs/classes/index.md",
+      "scopeKeys": [
+        "ART-02-03",
+        "ART-02-04",
+        "ART-02-05",
+        "ART-02-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/leveling/index.md",
+      "scopeKeys": [
+        "ART-03-01",
+        "ART-03-02",
+        "ART-03-03",
+        "ART-03-04",
+        "ART-03-05",
+        "ART-03-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/quests/index.md",
+      "scopeKeys": [
+        "ART-04-01",
+        "ART-04-02",
+        "ART-04-03",
+        "ART-04-04",
+        "ART-04-05",
+        "ART-04-06"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/items/index.md",
+      "scopeKeys": [
+        "ART-05-01",
+        "ART-05-02",
+        "ART-05-03",
+        "ART-05-04",
+        "ART-05-05",
+        "ART-05-06",
+        "ART-05-07",
+        "ART-05-08"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    },
+    {
+      "path": "docs/endgame/index.md",
+      "scopeKeys": [
+        "ART-06-01",
+        "ART-06-02",
+        "ART-06-03",
+        "ART-06-04",
+        "ART-06-05",
+        "ART-06-06",
+        "ART-06-07"
+      ],
+      "rule": "既存ページを共有する区分。記事数の二重計上禁止、統合・分割は個別承認まで保留"
+    }
+  ],
+  "conceptualOverlapCandidates": [
+    {
+      "scopeKeys": [
+        "ART-01-07",
+        "ART-05-07",
+        "ART-07-08"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-01-05",
+        "ART-03-01",
+        "ART-04-02"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-02-04",
+        "ART-02-05",
+        "ART-03-03",
+        "ART-06-06",
+        "ART-09-05"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-04-05",
+        "ART-06-04"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-06-03",
+        "ART-09-06"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-07-07",
+        "ART-05-06"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    },
+    {
+      "scopeKeys": [
+        "ART-04-04",
+        "ART-08-09"
+      ],
+      "rule": "内容重複候補。主記事・相互リンク・分割方針はP-01-06以降で確認。自動統合なし"
+    }
+  ],
+  "concurrency": {
+    "mode": "plan_only",
+    "lockPolicy": "同一dataset・topic・実パス・内容重複グループを同時編集しない。未確定新規パスは一括保留。ロック取得順は辞書順、競合時は停止、待機中の自動書き込み禁止。",
+    "revisionPolicy": "HEAD・元ファイルSHA256・B-05/B-06 revision/所有/保護項目・承認スナップショットを再読取照合。変更時は候補破棄ではなく再レビュー。",
+    "unknownPathPolicy": "新規パス・記事IDがnullなら本番作業不可。既存パスは候補であり記事完成・所有権を意味しない。",
+    "parallelLimit": null,
+    "automaticMerge": false,
+    "productionLockImplementation": false,
+    "stopOn": [
+      "ロック衝突",
+      "元リビジョン変化",
+      "対象未承認",
+      "依存先未確認",
+      "参照不整合",
+      "バックアップ条件未達"
+    ]
+  },
+  "backup": {
+    "policyPath": "management/backup-policy.md",
+    "status": "hold",
+    "actualBackupPerformed": false,
+    "approvedDestination": null,
+    "expectedArchiveSha256": null,
+    "requiredBeforeProduction": [
+      "別途実行承認と独立保存先承認",
+      "clean HEAD・現在リビジョンの一致",
+      "独立完全ZIP（必要時は完全+差分ZIP）、個別SHA256・期待アーカイブSHA256照合",
+      "保存容量・世代上限・空き容量・協調ロック確認、自動削除禁止",
+      "別ディレクトリで隔離復元、全件一致・40種スキーマ・厳格ビルド検証",
+      "復元・切り戻し・本番反映は別承認とCAS確認"
+    ],
+    "stopOn": [
+      "未承認保存先",
+      "期待ハッシュなし・不一致",
+      "復元失敗",
+      "容量超過",
+      "競合・ベース差分",
+      "元データ不整合"
+    ]
+  },
+  "limitations": [
+    "型レベルの許容参照先から作成した保守的順序で、実レコードの依存関係や必要件数は未確認。",
+    "優先順はwaveと既存確定区分順の候補。実際の工数・並列数・日程・個別ID・対象母数・主記事・統合分割は未承認。",
+    "F-07の実運用独立保存・長期保存・Git履歴保存・暗号化・定期実行は未承認または未実施。",
+    "P-01-07/08で管理・総合検証を行う。全15種許諾、正式対象版、未確認242件を維持。"
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "project": "Wynncraft 日本語攻略Wiki",
-  "wikiVersion": "ver.0.145.0",
+  "wikiVersion": "ver.0.146.0",
   "phase": "データ登録・記事制作準備",
   "snapshotDate": "2026-12-09",
   "datePrecision": "day (JST)",
-  "baselineCommit": "7970a0acc0c9e14a31ced6e981ec3c748c72d931",
+  "baselineCommit": "1cf81958965adca58bcf0e5336cf36846738ed69",
   "sources": {
     "specifications": "AGENTS.md",
     "tasks": "management/tasks.json",
     "inventory": {
-      "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
-      "method": "前版430ファイルに隔離検証差分の新規4ファイル加算。検証専用CI除外。"
+      "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+      "method": "前版434ファイルに隔離検証差分の新規4ファイル加算。検証専用CI除外。"
     },
     "previousAudit": {
       "commit": "5b16075b2a28098e32c91ff7e94aa32a7cb9f15d",
@@ -19,8 +19,8 @@
       "scope": "前回のコード・記事棚卸し。今回の全本文・ブラウザ再検査ではない。監査記録ファイルは未作成。"
     },
     "publication": {
-      "commit": "7970a0acc0c9e14a31ced6e981ec3c748c72d931",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48195325526",
+      "commit": "1cf81958965adca58bcf0e5336cf36846738ed69",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48209610425",
       "conclusion": "success"
     },
     "b05Integration": {
@@ -241,6 +241,11 @@
     "p0105Verification": {
       "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
       "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
+      "conclusion": "success"
+    },
+    "p0106Verification": {
+      "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
       "conclusion": "success"
     }
   },
@@ -752,7 +757,7 @@
     "note": "承認済み機能実装50タスク単位。必須工程完了。残るE-07/E-08はリリース後区分。次工程の新規対象・タスクは未承認のため推奨IDはnull。次工程案はphaseTransition参照。"
   },
   "inventory": {
-    "repositoryFiles": 434,
+    "repositoryFiles": 438,
     "markdownPages": 79,
     "guideAndCategoryPages": 77,
     "templates": 68,
@@ -2142,16 +2147,16 @@
       "path": "management/p01-tasks.json",
       "approval": "承認済み（準備8工程のみ）",
       "completion": {
-        "completed": 5,
+        "completed": 6,
         "total": 8,
-        "percent": 62.5,
-        "next": "P-01-06"
+        "percent": 75,
+        "next": "P-01-07"
       },
       "verification": {
-        "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
+        "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
         "conclusion": "success",
-        "steps": 48
+        "steps": 53
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -2163,7 +2168,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-05完了は65区分の制作候補管理と構造検証を意味し、個別記事の完成・承認・真偽や意味的網羅性を保証しない。140候補単位は記事総数ではなく、72既存パスは完成数ではない。重複統合・分割・制作順・DB参照の循環はP-01-06で検討。記事ID・候補記事数・承認済み記事数・完成記事数・正式対象版はnull。全15種の許諾・公式API正規規約・Wikiライセンス差・実データ回帰は保留。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+      "limitations": "P-01-06の完了は型レベルの保守的順序案・競合停止・バックアップ条件の構造検証を意味し、193辺は実レコード依存ではない。23グループと各waveは制作単位候補であり実工数・日程・並列数・個別ID・記事総数・主記事・統合分割は未確定。任意参照の整合は実候補で個別確認。実運用ロック機能・実運用独立バックアップ・長期保存・暗号化・Git履歴保存は未実施または未承認。正式対象版・全15種許諾・未確認242件維持。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -2209,6 +2214,23 @@
         "approvedArticleTotal": null,
         "completedArticleCount": null,
         "approvedGameVersion": null
+      },
+      "productionOrder": {
+        "path": "management/production-order.json",
+        "databaseTypes": 40,
+        "groups": 23,
+        "cycleGroups": 4,
+        "requiredTypeEdges": 193,
+        "dbWaves": 5,
+        "articleTopics": 65,
+        "articleUnits": 140,
+        "articleWaves": 6,
+        "sharedPaths": 5,
+        "conceptualOverlapGroups": 7,
+        "approvedRecordTotal": null,
+        "approvedArticleTotal": null,
+        "approvedGameVersion": null,
+        "actualBackupPerformed": false
       }
     }
   },
@@ -2513,8 +2535,8 @@
       "reason": "独立バックアップ・復元試験未実施"
     },
     "priorBuildAndDeploy": {
-      "commit": "7970a0acc0c9e14a31ced6e981ec3c748c72d931",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48195325526",
+      "commit": "1cf81958965adca58bcf0e5336cf36846738ed69",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48209610425",
       "conclusion": "success"
     },
     "currentBuildAndDeploy": {
@@ -3805,16 +3827,16 @@
       "path": "management/p01-tasks.json",
       "approval": "承認済み（準備8工程のみ）",
       "completion": {
-        "completed": 5,
+        "completed": 6,
         "total": 8,
-        "percent": 62.5,
-        "next": "P-01-06"
+        "percent": 75,
+        "next": "P-01-07"
       },
       "verification": {
-        "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
-        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
+        "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
         "conclusion": "success",
-        "steps": 48
+        "steps": 53
       },
       "restrictions": {
         "registrationAllowed": false,
@@ -3826,7 +3848,7 @@
         "automaticApproval": false,
         "formalReleaseAllowed": false
       },
-      "limitations": "P-01-05完了は65区分の制作候補管理と構造検証を意味し、個別記事の完成・承認・真偽や意味的網羅性を保証しない。140候補単位は記事総数ではなく、72既存パスは完成数ではない。重複統合・分割・制作順・DB参照の循環はP-01-06で検討。記事ID・候補記事数・承認済み記事数・完成記事数・正式対象版はnull。全15種の許諾・公式API正規規約・Wikiライセンス差・実データ回帰は保留。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+      "limitations": "P-01-06の完了は型レベルの保守的順序案・競合停止・バックアップ条件の構造検証を意味し、193辺は実レコード依存ではない。23グループと各waveは制作単位候補であり実工数・日程・並列数・個別ID・記事総数・主記事・統合分割は未確定。任意参照の整合は実候補で個別確認。実運用ロック機能・実運用独立バックアップ・長期保存・暗号化・Git履歴保存は未実施または未承認。正式対象版・全15種許諾・未確認242件維持。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
       "sourcePolicy": {
         "path": "management/source-policy.json",
         "sourceCount": 15,
@@ -3872,6 +3894,23 @@
         "approvedArticleTotal": null,
         "completedArticleCount": null,
         "approvedGameVersion": null
+      },
+      "productionOrder": {
+        "path": "management/production-order.json",
+        "databaseTypes": 40,
+        "groups": 23,
+        "cycleGroups": 4,
+        "requiredTypeEdges": 193,
+        "dbWaves": 5,
+        "articleTopics": 65,
+        "articleUnits": 140,
+        "articleWaves": 6,
+        "sharedPaths": 5,
+        "conceptualOverlapGroups": 7,
+        "approvedRecordTotal": null,
+        "approvedArticleTotal": null,
+        "approvedGameVersion": null,
+        "actualBackupPerformed": false
       }
     }
   },
@@ -3951,16 +3990,16 @@
     "path": "management/p01-tasks.json",
     "approval": "承認済み（準備8工程のみ）",
     "completion": {
-      "completed": 5,
+      "completed": 6,
       "total": 8,
-      "percent": 62.5,
-      "next": "P-01-06"
+      "percent": 75,
+      "next": "P-01-07"
     },
     "verification": {
-      "commit": "ae3662222c6856a4f4b63e7f9b2fc05c9e210496",
-      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48198600417",
+      "commit": "2f6f2e6a25e688258b2bf8822daddf02e52ed508",
+      "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48212266123",
       "conclusion": "success",
-      "steps": 48
+      "steps": 53
     },
     "restrictions": {
       "registrationAllowed": false,
@@ -3972,7 +4011,7 @@
       "automaticApproval": false,
       "formalReleaseAllowed": false
     },
-    "limitations": "P-01-05完了は65区分の制作候補管理と構造検証を意味し、個別記事の完成・承認・真偽や意味的網羅性を保証しない。140候補単位は記事総数ではなく、72既存パスは完成数ではない。重複統合・分割・制作順・DB参照の循環はP-01-06で検討。記事ID・候補記事数・承認済み記事数・完成記事数・正式対象版はnull。全15種の許諾・公式API正規規約・Wikiライセンス差・実データ回帰は保留。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
+    "limitations": "P-01-06の完了は型レベルの保守的順序案・競合停止・バックアップ条件の構造検証を意味し、193辺は実レコード依存ではない。23グループと各waveは制作単位候補であり実工数・日程・並列数・個別ID・記事総数・主記事・統合分割は未確定。任意参照の整合は実候補で個別確認。実運用ロック機能・実運用独立バックアップ・長期保存・暗号化・Git履歴保存は未実施または未承認。正式対象版・全15種許諾・未確認242件維持。実データ登録・攻略記事公開・無断取得・課金・権限変更・定期実行・自動承認なし。",
     "sourcePolicy": {
       "path": "management/source-policy.json",
       "sourceCount": 15,
@@ -4018,6 +4057,23 @@
       "approvedArticleTotal": null,
       "completedArticleCount": null,
       "approvedGameVersion": null
+    },
+    "productionOrder": {
+      "path": "management/production-order.json",
+      "databaseTypes": 40,
+      "groups": 23,
+      "cycleGroups": 4,
+      "requiredTypeEdges": 193,
+      "dbWaves": 5,
+      "articleTopics": 65,
+      "articleUnits": 140,
+      "articleWaves": 6,
+      "sharedPaths": 5,
+      "conceptualOverlapGroups": 7,
+      "approvedRecordTotal": null,
+      "approvedArticleTotal": null,
+      "approvedGameVersion": null,
+      "actualBackupPerformed": false
     }
   }
 }
