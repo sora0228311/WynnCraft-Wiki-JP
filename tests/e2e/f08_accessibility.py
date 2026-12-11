@@ -40,7 +40,21 @@ def classify(m):
         if m[key]:review.append(code)
     if not m['contrastSamples']:review.append('CONTRAST_NOT_SAMPLED')
     return blocked,review
+def error_category(exc):
+    # Emit only allowlisted diagnostic categories, never raw browser error text or URLs.
+    if isinstance(exc,AssertionError):return 'ASSERTION'
+    msg=str(exc).lower()
+    if 'timeout' in msg or type(exc).__name__=='TimeoutError':return 'TIMEOUT'
+    if 'target closed' in msg or 'has been closed' in msg or 'page crashed' in msg:return 'TARGET_CLOSED'
+    if 'cancelled' in msg or 'canceled' in msg or 'interrupted' in msg or 'err_aborted' in msg:return 'NAVIGATION_INTERRUPTED'
+    if 'connection reset' in msg or 'connection refused' in msg or 'broken pipe' in msg or 'err_connection' in msg:return 'CONNECTION'
+    if 'nsurlerrordomain' in msg:return 'WEBKIT_NETWORK'
+    return 'OTHER'
 def selftest():
+    assert error_category(AssertionError())=='ASSERTION'
+    assert error_category(RuntimeError('Navigation interrupted'))=='NAVIGATION_INTERRUPTED'
+    assert error_category(RuntimeError('Connection reset'))=='CONNECTION'
+    assert error_category(RuntimeError('unknown private text'))=='OTHER'
     m=dict(h1=1,lang='ja',overflow=0,unnamedControls=0,imagesWithoutAlt=0,unnamedGraphics=0,lowContrast=0,smallText=0,contrastSamples=1)
     assert classify(m)==([],[])
     assert classify(dict(m,overflow=20))[0]==['PAGE_OVERFLOW']
@@ -67,13 +81,19 @@ def run(site,out):
                     for device,w,h,touch in SIZES:
                         c=browser.new_context(viewport={'width':w,'height':h},has_touch=touch,locale='ja-JP',service_workers='block')
                         c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
-                        p=c.new_page();p.set_default_timeout(8000)
                         for scheme in ('default','slate'):
                             for path in PAGES:
-                                case=dict(engine=engine,device=device,width=w,height=h,theme=scheme,page=path or '/')
+                                # Independent page per display case; keep viewport context and theme storage.
+                                # Do not retry or discard a failed case.
+                                case=dict(engine=engine,device=device,width=w,height=h,theme=scheme,page=path or '/',independentPage=True)
+                                p=None
                                 try:
+                                    case['stage']='page_create'
+                                    p=c.new_page();p.set_default_timeout(8000)
                                     case['stage']='navigation'
-                                    res=p.goto(base+path,wait_until='load',timeout=15000);assert res and res.status==200
+                                    res=p.goto(base+path,wait_until='load',timeout=15000)
+                                    case['httpStatus']=res.status if res else None
+                                    assert res and res.status==200
                                     case['stage']='theme'
                                     switch_theme(p,scheme)
                                     case['stage']='fonts'
@@ -86,7 +106,13 @@ def run(site,out):
                                         p.screenshot(path=str(out/f'{engine}-{device}-{scheme}.png'),timeout=10000)
                                     case['stage']='complete'
                                 except Exception as exc:
-                                    case.update(blocked=['PAGE_CHECK_FAILED'],review=[],errorType=type(exc).__name__)
+                                    case.update(blocked=['PAGE_CHECK_FAILED'],review=[],errorType=type(exc).__name__,errorCategory=error_category(exc))
+                                finally:
+                                    if p is not None:
+                                        try:p.close()
+                                        except Exception as exc:
+                                            case.setdefault('blocked',[]).append('PAGE_CLOSE_FAILED')
+                                            case['closeErrorCategory']=error_category(exc)
                                 report['cases'].append(case)
                         c.close()
                     # Real keyboard activation and browser accessibility snapshot on the synthetic site.
@@ -152,7 +178,7 @@ def run(site,out):
     report['metricTotals']['minContrast']=min((m['minContrast'] for m in metrics if m.get('minContrast') is not None),default=None)
     # Store only fixed scenario codes and numeric measurements, not page contents.
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('F08 '+json.dumps(dict(summary=report['summary'],metricTotals=report['metricTotals'],engines=report['engines'],sourceUnchanged=report['sourceUnchanged'],blockedCases=[{k:v for k,v in x.items() if k in ('engine','device','theme','page','blocked','stage','errorType')} for x in report['cases']+report['interactions'] if x['blocked']]),ensure_ascii=False),flush=True)
+    print('F08 '+json.dumps(dict(summary=report['summary'],metricTotals=report['metricTotals'],engines=report['engines'],sourceUnchanged=report['sourceUnchanged'],blockedCases=[{k:v for k,v in x.items() if k in ('engine','device','theme','page','blocked','stage','errorType','errorCategory','closeErrorCategory','httpStatus','independentPage')} for x in report['cases']+report['interactions'] if x['blocked']]),ensure_ascii=False),flush=True)
     return 0 if report['summary']['cases']==330 and report['summary']['interactions']==6 and not report['summary']['blocked'] and report['sourceUnchanged'] else 1
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--site',type=Path,required=True);a.add_argument('--output',type=Path,required=True);args=a.parse_args()

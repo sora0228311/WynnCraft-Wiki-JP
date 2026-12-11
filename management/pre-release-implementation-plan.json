@@ -71,7 +71,22 @@
         "実稼働前の利用条件・権限・承認の明示"
       ],
       "coverageComplete": false,
-      "correctionStatus": "history_format_fixed_isolated_candidate"
+      "correctionStatus": "history_fixed_f08_page_isolation_candidate",
+      "correctionAttempts": [
+        {
+          "runId": 48688050669,
+          "commit": "79e7eeee7236debdb47a8184a4ed302a5b319b12",
+          "conclusion": "failure",
+          "steps": 56,
+          "success": 32,
+          "failed": 1,
+          "skipped": 23,
+          "failedStep": "F-08 accessibility",
+          "case": "webkit tablet default exploration/ navigation PAGE_CHECK_FAILED",
+          "rootCause": null,
+          "historyUnitTests": "success"
+        }
+      ]
     },
     {
       "id": "E-08",
