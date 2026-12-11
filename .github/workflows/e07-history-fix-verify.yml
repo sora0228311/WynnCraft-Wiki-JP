@@ -1,0 +1,11 @@
+name: E-07 changelog correction isolated verification
+on:
+  push:
+    branches: [e07-history-format-fix]
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/wiki-checks.yml
+    permissions:
+      contents: read

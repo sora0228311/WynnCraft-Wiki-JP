@@ -48,3 +48,6 @@ test("explicit preparation task IDs, all eight; no partial or inferred matches",
  for(let i=0;i<8;i++){const id="P-01-0"+(i+1);assert.deepEqual(x.rows[i].tasks,[id]);assert.equal(C.query(x.rows,{task:id}).rows.length,1);}
  for(const id of ["P-01","P-01-09","P-01-011","G-03"])assert.equal(C.query(x.rows,{task:id}).rows.length,0);
 });
+
+
+test("explicit E-07 partial implementation format preserves task ID without implying completion",()=>{const x=C.prepare([{title:"2026年12月10日 — ver.0.149.0",body:"運営・自動化工程 E-07：初期実装として監視候補を管理。稼働未承認。"}]);assert.deepEqual(x.rows[0].tasks,["E-07"]);assert.equal(C.query(x.rows,{task:"E-07"}).rows.length,1);const invalid=C.prepare([{title:"2026年12月10日 — ver.0.149.0",body:"E-07初期実装：監視候補"}]);assert.deepEqual(invalid.rows[0].tasks,[]);});

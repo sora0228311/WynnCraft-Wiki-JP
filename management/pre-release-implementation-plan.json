@@ -46,7 +46,22 @@
         "rootCause": null
       },
       "productionPublication": {
-        "conclusion": null
+        "commit": "0009719251c084aed63bc75d0364ba565cf7cafa",
+        "workflowUrl": "https://github.com/sora0228311/WynnCraft-Wiki-JP/actions/runs/48427637329",
+        "runId": 48427637329,
+        "conclusion": "failure",
+        "steps": 56,
+        "success": 8,
+        "failed": 1,
+        "skipped": 47,
+        "failedStep": "Run node tests/run-unit.cjs",
+        "failedTests": [
+          "real history and home latest five",
+          "history matches current"
+        ],
+        "rootCause": "E-07初期実装という更新履歴見出しが既存工程ID抽出規則に不適合",
+        "build": "skipped",
+        "deploy": "skipped"
       },
       "limitations": "E-07初期オフラインプレビューの合格のみ。8分類全無効・スケジュール/通知先/承認null。実データの監視・既存処理の実行接続・永続競合ロック・実再試行/タイムアウト・実通知/スケジュール・運用権限/費用/利用上限・停止/再開の実運用は未実装または未承認。上限は隔離検証の仮値。11-9全240仕様の個別適合は未判定。旧50工程の完了条件・状態を維持し、E-07部分実装を独立台帳に記録。次は残存オフライン機能の詳細設計・検証（実稼働は別承認）とE-08。実取得・登録・攻略記事公開・定期実行・外部通知・課金・権限変更・自動承認なし。",
       "remainingOffline": [
@@ -55,7 +70,8 @@
         "競合・永続状態の隔離設計とテスト",
         "実稼働前の利用条件・権限・承認の明示"
       ],
-      "coverageComplete": false
+      "coverageComplete": false,
+      "correctionStatus": "history_format_fixed_isolated_candidate"
     },
     {
       "id": "E-08",
@@ -94,5 +110,5 @@
   "billingChangesAllowed": false,
   "permissionChangesAllowed": false,
   "externalAcquisitionAllowed": false,
-  "updatedAt": "2026-12-10"
+  "updatedAt": "2026-12-11"
 }
